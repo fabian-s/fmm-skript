@@ -143,8 +143,9 @@ Algorithmen mit besserer Komplexität als $O(n^3)$. Der erste stammt von
 Strassen (1969): Er zerlegt beide Matrizen in vier Blöcke und kommt mit
 sieben statt acht Blockmultiplikationen aus. Rekursiv angewandt kostet das
 $O\bigl(n^{\log_2 7}\bigr)$ Operationen, also etwa $O(n^{2{,}8})$, denn
-$\log_2 7 \approx 2{,}807$. Der aktuelle Rekord liegt bei etwa
-$O(n^{2{,}37})$ (Alman et al., 2024). 2022 hat DeepMinds AlphaTensor per
+$\log_2 7 \approx 2{,}807$. Der aktuelle Rekord (2026) ist
+$O(n^{2{,}25 + \varepsilon})$ für jedes $\varepsilon > 0$, der Exponent lässt sich also
+beliebig nah an $9/4$ drücken. 2022 hat DeepMinds AlphaTensor per
 Reinforcement Learning bisher unbekannte Multiplikationsschemata für kleine
 Matrixformate gefunden.
 
