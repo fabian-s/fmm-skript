@@ -111,4 +111,28 @@ const H = [[2, 3], [3, 4]];
   assert.ok(Math.abs(num - 32.768) < 5e-8, `Gegenprobe ${num}`);
 }
 
+// --- S107, Konvexität: Hesse-Matrix der Ridge-Zielfunktion (Gegenprüfung) -------------
+// ℓ(β) = ‖y − Xβ‖² + λ‖β‖², Gradient 2(XᵀXβ − Xᵀy + λβ)ᵀ, Hesse-Matrix 2(XᵀX + λI)
+{
+  const X = [[1, 1], [1, 2], [1, 3]], y = [1, 2, 2];
+  const XtX = [[3, 6], [6, 14]], Xty = [5, 11];
+  for (const lam of [0, 1.5]) {
+    const grad = (b) => [0, 1].map((i) => 2 * (XtX[i][0] * b[0] + XtX[i][1] * b[1] - Xty[i] + lam * b[i]));
+    const b0 = [0.5, 0.4];
+    if (lam === 1.5) { nah(grad(b0)[0], -0.7, 1e-12); nah(grad(b0)[1], -3.6, 1e-12); } // Zahlen aus S106
+    const Hl = [[2 * (3 + lam), 12], [12, 2 * (14 + lam)]];
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+      const bp = [...b0], bm = [...b0]; bp[i] += 1e-5; bm[i] -= 1e-5;
+      nah((grad(bp)[j] - grad(bm)[j]) / 2e-5, Hl[i][j], 1e-6, `Ridge-Hesse[${i}][${j}]`);
+    }
+    for (const h of [[1, 0], [2, -1], [-0.3, 0.7], [14, -6]]) {
+      const Xh = X.map((z) => z[0] * h[0] + z[1] * h[1]);
+      const q = h[0] * (XtX[0][0] * h[0] + XtX[0][1] * h[1]) + h[1] * (XtX[1][0] * h[0] + XtX[1][1] * h[1]);
+      nah(q, Xh.reduce((s, v) => s + v * v, 0), 1e-9, "hᵀXᵀXh = ‖Xh‖²");
+      const qH = h[0] * (Hl[0][0] * h[0] + Hl[0][1] * h[1]) + h[1] * (Hl[1][0] * h[0] + Hl[1][1] * h[1]);
+      assert.ok(qH >= 0, "Ridge-Hesse-Matrix positiv semidefinit");
+    }
+  }
+}
+
 console.log("10c-kettenregel-hesse: alle Prüfungen bestanden");

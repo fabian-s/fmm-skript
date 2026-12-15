@@ -294,7 +294,8 @@ auswerten gibt höchstens so viel wie erst auswerten und dann mischen.
 @satz:jensen-ungleichung deckt nur Zufallsvariablen mit endlichem Träger ab. Für allgemeine
 integrierbare $X$ gilt die Ungleichung ebenfalls; der Beweis läuft dann über Stützgeraden
 (@bemerkung:randpunkte-und-wozu-subgradienten-gut). Für konkave $f$ dreht sie sich um, dort
-gilt $f(\E[X]) \ge \E[f(X)]$. Mit der Wurzel folgt daraus $\E[S] \le \sqrt{\E[S^2]} = \sigma$: Die
+gilt $f(\E[X]) \ge \E[f(X)]$, was etwa beim Logarithmus in Likelihood-Rechnungen oft gebraucht
+wird. Mit der konkaven Wurzel und $X = S^2$ folgt $\E[S] \le \sqrt{\E[S^2]} = \sigma$: Die
 Stichprobenstandardabweichung $S$ unterschätzt $\sigma$ im Mittel, obwohl $S^2$
 :k[erwartungstreu]{#unbiased-estimator} ist.
 :::
@@ -527,8 +528,7 @@ Taylorformeln gelten. Für (1) $\Leftrightarrow$ (2) allein genügt einfache
 
 Die naheliegende Verschärfung gilt nur in einer Richtung. Ist $\bH_f(\bx)$ an jeder Stelle
 positiv *definit*, so ist $f$ strikt konvex. Die Umkehrung ist falsch: $f(x) = x^4$ ist strikt
-konvex, hat aber $f''(0) = 0$. *Stark* konvex (@definition:starke-konvexitaet) ist sie deshalb
-nicht: Dazu müsste die Krümmung überall mindestens $\mu > 0$ sein. Dieselbe Funktion zeigt in
+konvex, hat aber $f''(0) = 0$. Dieselbe Funktion zeigt in
 @bemerkung:wenn-die-hesse-matrix-nichts-entscheidet, dass die zweite Ableitung im
 semidefiniten Fall nichts entscheidet.
 :::
@@ -554,7 +554,7 @@ lautet $\bQ \succeq 0$.
 
 Praktisch prüfen wir so: Sieht $f$ nicht konvex aus, suchen wir ein Paar, das
 @eq:konvexitaet-als-ungleichung verletzt. Sonst zerlegen wir $f$ in Bausteine und wenden
-@satz:operationen-die-konvexitaet-erhalten an; Verkettungen gehören nicht dazu, $(x^2 - 1)^2$
+@satz:operationen-die-konvexitaet-erhalten an; Verkettungen gehören nicht dazu: $(x^2 - 1)^2$
 ist Quadrat nach $x^2 - 1$, konvex nach konvex, und doch eine Doppelmulde. Für einen glatten Rest rechnen wir die
 Hesse-Matrix aus.
 

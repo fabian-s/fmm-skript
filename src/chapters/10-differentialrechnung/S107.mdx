@@ -138,9 +138,8 @@ $$
 $$
 
 Die $3$ entsteht auf zwei Wegen, als $\partial(3x_1 + 4x_2)/\partial x_1$
-und als $\partial(2x_1 + 3x_2)/\partial x_2$. Zufall ist das nicht, sobald
-$f \in \Ccal^2$ ist, also alle zweiten partiellen Ableitungen existieren und stetig sind.
-Das verlangen wir ab jetzt.
+und als $\partial(2x_1 + 3x_2)/\partial x_2$. Zufall ist das nicht, wenn alle zweiten
+partiellen Ableitungen stetig sind ($f \in \Ccal^2$); das verlangen wir ab jetzt.
 
 :::satz[#satz-von-schwarz (Satz von Schwarz)]
 Seien $S \subseteq \R^n$ offen und $f\colon S \to \R$ zweimal stetig differenzierbar
@@ -226,8 +225,7 @@ gegen $\partial_j\partial_i f(\bx)$ beziehungsweise $\partial_i\partial_j f(\bx)
 :::bemerkung[#was-die-symmetrie-spart (Was die Symmetrie spart)]
 Aus @satz:satz-von-schwarz folgt sofort
 $\corange{\bH_f(\bx)} = \corange{\bH_f(\bx)}^\top$: Die Hesse-Matrix einer
-$\Ccal^2$-Funktion ist :k[symmetrisch]{#symmetric-matrix}. Die Reihenfolge, in der wir
-partiell ableiten, spielt also keine Rolle.
+$\Ccal^2$-Funktion ist :k[symmetrisch]{#symmetric-matrix}.
 
 Statt aller $n^2$ Einträge müssen wir nur die
 $n(n+1)/2$ Einträge auf und über der Diagonalen berechnen und speichern. Für $n = 100$ sind
@@ -391,8 +389,6 @@ Einträgen. Für $f \in \Ccal^3$ ist er in allen drei Indizes symmetrisch.
 
 ### Krümmung, Definitheit und kritische Punkte
 
-Die Hesse-Matrix beschreibt die lokale Krümmung von $f$.
-
 :::satz[#hesse-kriterium-fuer-kritische-punkte (Hesse-Kriterium für kritische Punkte)]
 Seien $S \subseteq \R^n$ offen, $f \in \Ccal^2(S)$ und $\bx^* \in S$ ein kritischer Punkt,
 also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt:
@@ -508,9 +504,13 @@ $$
 
 Für eine :k[konvexe Funktion]{#convexity} liegt die Verbindungsstrecke zwischen zwei
 Punkten des Graphen nie unter dem Graphen. @satz:konvexitaet-und-positive-semidefinitheit übersetzt das in eine punktweise
-Bedingung an die zweite Ableitung. Konvexe :k[Optimierungsprobleme]{#optimization} sind
-handhabbar, weil dort jeder kritische Punkt schon ein globales Minimum ist; Sattelpunkte,
-an denen ein Verfahren hängenbleiben könnte, gibt es nicht.
+Bedingung an die zweite Ableitung. Die Ridge-Zielfunktion mit dem Gradienten
+@eq:ridge-regression erfüllt sie: Ihre Hesse-Matrix $2(\bX^\top\bX + \lambda\bI_p)$ ist wegen
+$\bh^\top\bX^\top\bX\bh = \left\|\bX\bh\right\|_2^2 \ge 0$ für $\lambda \ge 0$ positiv
+semidefinit. Konvexe :k[Optimierungsprobleme]{#optimization} sind
+handhabbar, weil dort jeder kritische Punkt schon ein globales Minimum ist, hier jede
+Lösung der Normalengleichungen; Sattelpunkte, an denen ein Verfahren hängenbleiben könnte,
+gibt es nicht. Mehr dazu in @kap:konvexitaet.
 
 :::::vertiefung[Zwei Gegenbeispiele zu den Voraussetzungen offen und konvex]
 
@@ -549,9 +549,6 @@ konvexe Fortsetzung auf $\R$ gibt es nicht. @satz:konvexitaet-und-positive-semid
 
 ::::
 :::::
-
-:k[Konvexität]{#convexity} und ihre Folgen für Optimierungsverfahren behandelt
-@kap:konvexitaet.
 
 ### Warum das in der Praxis zählt
 

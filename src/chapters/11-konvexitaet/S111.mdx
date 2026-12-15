@@ -24,12 +24,21 @@ Jedes lokale Minimum ist dort ein globales. Darauf bauen viele Standardverfahren
 auf, etwa die :k[Maximum-Likelihood-Schätzung]{#likelihood} in verallgemeinerten linearen
 Modellen, Support Vector Machines und die Ridge-Regression, deren Zielfunktion wir in
 @sec:differentialrechnung/produkt-kettenregel abgeleitet haben. Bei der Likelihood ist auf
-das Vorzeichen zu achten: Konvex ist dort in der Regel die *negative* Log-Likelihood, die wir
-minimieren.
+das Vorzeichen zu achten: Meist ist die Log-Likelihood konkav (in verallgemeinerten linearen
+Modellen etwa bei kanonischem Link), konvex ist dann die *negative* Log-Likelihood, die wir
+minimieren. Eindeutig ist das Minimum eines konvexen Problems damit noch nicht, und ob es
+überhaupt angenommen wird, ist eine eigene Frage; @sec:konvexe-optimierung hält die drei
+Aussagen auseinander.
 
-In der Wahrscheinlichkeitstheorie liefert Konvexität Ungleichungen für Erwartungswerte. Der
-Prototyp ist die Jensen-Ungleichung (@sec:eigenschaften); ihrem einfachsten Fall begegnen wir
-schon in @beispiel:der-erwartungswert-ist-eine am Würfel.
+In der Wahrscheinlichkeitstheorie liefert Konvexität Ungleichungen für Erwartungswerte. Die
+Jensen-Ungleichung ist der Prototyp (@sec:eigenschaften); die
+Kullback-Leibler-Divergenz ist konvex, was in der Variationsinferenz gebraucht wird; und die
+Nichtnegativität der Varianz ist die Jensen-Ungleichung für
+$x \mapsto x^2$:
+
+$$
+\E[X^2] \ge \left(\E[X]\right)^2 .
+$$
 
 An Vorwissen brauchen wir
 :k[Vektorräume]{#vector-space} und
@@ -87,20 +96,21 @@ $\Xcal = T_X = \{x_1, \dots, x_k\} \subset \R$, in @definition:konvexkombination
 $V = \R$. Ihr :k[Erwartungswert]{#expected-value}
 
 $$
-\cgreen{\E(X)} = \sum_{x_j \in T_X} \cgreen{\Pr(X = x_j)}\, x_j
+\cgreen{\E[X]} = \sum_{x_j \in T_X} \cgreen{\Pr(X = x_j)}\, x_j
 $$
 
 ist eine Konvexkombination der Werte des Trägers mit den Wahrscheinlichkeiten als Gewichten,
-denn diese sind nichtnegativ und summieren sich zu $1$.
+denn diese sind nichtnegativ und summieren sich zu $1$. Bei abzählbar unendlichem Träger wird
+daraus eine Reihe, und wir bräuchten einen Grenzübergang.
 
 Beim fairen Würfel etwa tragen alle sechs Augenzahlen das Gewicht $\tfrac{1}{6}$, und wir
-erhalten das arithmetische Mittel $\cgreen{\E(X)} = 3{,}5$. Daran hängt eine Aussage, die
+erhalten das arithmetische Mittel $\cgreen{\E[X]} = 3{,}5$. Daran hängt eine Aussage, die
 im ganzen Kapitel wiederkehrt: Ein gewichteter Durchschnitt verlässt den Bereich seiner
-Zutaten nicht. $\E(X)$ liegt zwischen $1$ und $6$, obwohl kein einzelner Wurf jemals $3{,}5$
+Zutaten nicht. $\E[X]$ liegt zwischen $1$ und $6$, obwohl kein einzelner Wurf jemals $3{,}5$
 zeigt.
 
 Transformieren wir erst und mitteln dann, kommt etwas anderes heraus als umgekehrt:
-$\E(X^2) = \tfrac{91}{6} \approx 15{,}17$, aber $\left(\E(X)\right)^2 = 12{,}25$, und die
+$\E[X^2] = \tfrac{91}{6} \approx 15{,}17$, aber $\left(\E[X]\right)^2 = 12{,}25$, und die
 Differenz $\tfrac{35}{12} \approx 2{,}92$ ist die :k[Varianz]{#variance .hilfreich}. Dass sie nie negativ
 ist, gilt für jede Zufallsvariable; das ist die Jensen-Ungleichung aus @sec:eigenschaften.
 :::
@@ -239,8 +249,8 @@ nur größer werden; gilt das auch für die Liste ihrer Extrempunkte?
 
 Die Fläche wächst monoton, die Liste der Extrempunkte nicht: Bei $k = 5$ fällt
 $(1{,}5;\ 1{,}4)$ heraus, während der neue Punkt $(2{,}6;\ 1{,}5)$ nachrückt
-(@bemerkung:extrempunkt-zu-sein-ist-keine). Die Anzahl der Ecken bleibt bei einem solchen
-Tausch gleich.
+(@bemerkung:extrempunkt-zu-sein-ist-keine). Die Anzahl der Ecken bleibt bei diesem Tausch
+gleich; schließt ein neuer Punkt zwei alte Ecken ein, sinkt sie sogar.
 
 Der grüne Punkt ist der Mittelwert der freigeschalteten Punkte, also die Konvexkombination
 mit lauter Gewichten $\tfrac{1}{k}$. Er bleibt immer in der blauen Fläche, so wie der
@@ -370,7 +380,7 @@ Der Erwartungswert einer diskreten Zufallsvariablen mit endlichem Träger ist ei
 Konvexkombination der Trägerwerte.
 
 Die Gewichte sind die Wahrscheinlichkeiten $\Pr(X = x_j)$, nichtnegativ und mit Summe $1$
-(@beispiel:der-erwartungswert-ist-eine). Deshalb liegt $\E(X)$ zwischen dem kleinsten und
+(@beispiel:der-erwartungswert-ist-eine). Deshalb liegt $\E[X]$ zwischen dem kleinsten und
 dem größten Trägerwert.
 :::
 

@@ -40,7 +40,9 @@ Dürfen wir uns nur entlang der Kurve $\cred{g(\bx)} = 0$ bewegen, dann zählt
 am Optimum nur noch die Richtung entlang der Kurve: Gäbe es dort eine
 Richtung mit Steigung nach unten, könnten wir den Zielwert weiter senken.
 Am Optimum $\cgreen{\bx^\star}$ hat $f$ also entlang der Nebenbedingung keine
-Steigung mehr. Das heißt geometrisch:
+Steigung mehr: Für die Tangentenrichtung $\bd$ der Kurve ist die
+:d[Richtungsableitung]{#richtungsableitung}
+$\corange{\nabla f(\bx^\star)}\,\bd = 0$. Das heißt geometrisch:
 
 - $\corange{\nabla f(\bx^\star)}$ steht senkrecht auf der Tangente der
   Nebenbedingungskurve,
@@ -52,6 +54,23 @@ $$
 \exists\, \lambda \in \R \colon \quad
 \corange{\nabla f(\bx^\star)} + \lambda\, \corange{\nabla g(\bx^\star)} = \bnull^\top .
 $$
+
+:::interaktiv[Höhenlinien, Gerade und zwei Pfeile]
+Das Widget zeigt das Problem aus @bemerkung:das-optimum-liegt-oft-auf-der: grau die
+Höhenlinien von $f$, violett die gerade erreichte, rot die Nebenbedingung und orange die beiden Gradienten an einem
+verschiebbaren Punkt der Geraden. Daneben steht dieselbe Funktion als Fläche, auf
+die die Nebenbedingung als rote Kurve gehoben ist. Die drei Knöpfe wechseln zwischen
+der Gleichung und den beiden Ungleichungen; die Ungleichungen brauchen wir erst im
+nächsten Unterabschnitt.
+
+<LagrangeGeometrie />
+
+Nur an einer Stelle der Geraden sind die beiden Pfeile *parallel*, und nur dort
+liefern beide Komponenten der Gleichung oben, $2x + \lambda = 0$ und
+$2y + \lambda = 0$ (das Widget nennt sie Stationaritätsgleichungen), denselben
+Multiplikator: $\lambda^\star = -1$ im Punkt $(0{,}5;\, 0{,}5)$ mit $f^\star = 0{,}5$. Überall
+sonst schneidet die Höhenlinie die Gerade, statt sie zu berühren.
+:::
 
 :::bemerkung[#auch-null-ist-ein-zulaessiger (Auch null ist ein zulässiger Multiplikator)]
 $\lambda = 0$ ist erlaubt: Liegt das unbeschränkte Minimum auf der
@@ -88,22 +107,15 @@ $$
 $$
 :::
 
-Die erste Gleichung ist die Parallelitätsbedingung von oben, für alle
-$m$ Nebenbedingungen gleichzeitig; die zweite ist die Zulässigkeit. Statt
+Ausgeschrieben ist
+$\nabla_{\bx} \Lcal = \corange{\nabla f} + \sum_i \lambda_i\, \corange{\nabla g_i}$,
+der Gradient nur nach $\bx$. Die erste Gleichung ist also die Parallelitätsbedingung
+von oben, für alle $m$ Nebenbedingungen gleichzeitig; die zweite ist die
+Zulässigkeit, und wegen $\partial \Lcal / \partial \lambda_i = g_i$ sagt sie, dass
+auch die Ableitungen nach den Multiplikatoren verschwinden. Statt
 eines Minimierungsproblems mit Nebenbedingung lösen wir also ein Gleichungssystem in
 den $n + m$ Unbekannten $(\bx, \blambda)$, und dafür haben wir die Verfahren
 aus @sec:nichtlineare-gleichungen.
-
-Ohne die Unabhängigkeitsbedingung gilt der Satz nicht. Minimieren wir
-$f(x, y) = x$ unter $\cred{g(x, y)} = y^2 - x^3 = 0$, so erzwingt die
-Nebenbedingung $x \ge 0$, und das Minimum liegt im Ursprung. Dort ist wegen
-$\corange{\nabla g(x, y)} = (-3x^2,\, 2y)$ aber
-$\corange{\nabla g(0, 0)} = \bnull^\top$, während
-$\corange{\nabla f} = (1, 0)$ nirgends verschwindet: Kein $\lambda$ erfüllt
-die Stationaritätsgleichung.
-
-Hinreichende Bedingungen sind feiner (zweite Ableitungen der
-Lagrange-Funktion auf dem Tangentialraum); dazu Heath, Ch. 6.2.3.
 
 :::beispiel[#minimieren-auf-einer-geraden (Minimieren auf einer Geraden)]
 Wir minimieren $f(x, y) = x^2 + y^2$ unter $\cred{x + y - 1 = 0}$.
@@ -129,33 +141,33 @@ $f(x^\star, y^\star) = \tfrac12$. Das passt zur Geometrie: Im Punkt
 $(\tfrac12, \tfrac12)$ ist $\corange{\nabla f} = (1, 1)$ parallel zu
 $\corange{\nabla g} = (1, 1)$, und das Vorzeichen von $\lambda^\star$ ist
 negativ. Bei Gleichungsnebenbedingungen ist das erlaubt.
+
+Dass der Punkt ein Minimum ist und kein Maximum, sagt diese Rechnung nicht, denn
+die Bedingung ist nur notwendig. Hier prüfen wir es direkt: Auf der Geraden ist
+$f(x, 1 - x) = 2x^2 - 2x + 1$, eine nach oben geöffnete Parabel mit Scheitel
+$x = \tfrac12$.
 :::
 
-:::interaktiv[Höhenlinien, Gerade und zwei Pfeile]
-Das Widget zeigt das Beispiel: grau die Höhenlinien von $f$, violett die gerade
-erreichte, rot die Nebenbedingung und orange die beiden Gradienten an einem
-verschiebbaren Punkt der Geraden. Daneben steht dieselbe Funktion als Fläche, auf
-die die Nebenbedingung als rote Kurve gehoben ist. Die drei Knöpfe wechseln zwischen
-der Gleichung und den beiden Ungleichungen.
+Ohne die Unabhängigkeitsbedingung gilt der Satz nicht. Minimieren wir
+$f(x, y) = x$ unter $\cred{g(x, y)} = y^2 - x^3 = 0$, so erzwingt die
+Nebenbedingung $x \ge 0$, und das Minimum liegt im Ursprung. Dort ist wegen
+$\corange{\nabla g(x, y)} = (-3x^2,\, 2y)$ aber
+$\corange{\nabla g(0, 0)} = \bnull^\top$, während
+$\corange{\nabla f} = (1, 0)$ nirgends verschwindet: Kein $\lambda$ erfüllt
+die Stationaritätsgleichung.
 
-<LagrangeGeometrie />
-
-Nur an einer Stelle der Geraden sind die beiden Pfeile *parallel*, und nur dort
-liefern beide Stationaritätsgleichungen denselben Multiplikator,
-$\lambda^\star = -1$ im Punkt $(0{,}5;\, 0{,}5)$ mit $f^\star = 0{,}5$. Überall
-sonst schneidet die Höhenlinie die Gerade, statt sie zu berühren. Die
-Ungleichungs-Modi nehmen die KKT-Bedingungen vorweg: Bei $x + y \ge 1$ zeigen die
-Pfeile im Optimum gegeneinander, $\mu = 1 > 0$, und die Nebenbedingung bindet. Bei
-$x + y \le 1$ verlangte jeder Randpunkt $\mu < 0$; stattdessen gewinnt das
-unbeschränkte Minimum $(0;\, 0)$ mit $\mu = 0$.
-:::
+Hinreichende Bedingungen sind feiner (zweite Ableitungen der
+Lagrange-Funktion auf dem Tangentialraum); dazu Heath, Ch. 6.2.3.
 
 ### Ungleichungen: die KKT-Bedingungen
 
 Bei Ungleichungs-Nebenbedingungen $\cred{h_j(\bx)} \le 0$ kommt eine neue
 Unterscheidung dazu: Eine Ungleichung kann im Optimum *aktiv* sein (es gilt
 Gleichheit, sie kann die Bewegung blockieren) oder *inaktiv* (es gilt strikte
-Ungleichheit, lokal schränkt sie nichts ein).
+Ungleichheit, lokal schränkt sie nichts ein). Für $f(x) = (x - 3)^2$ unter
+$x \le 2$ liegt das Minimum am Rand $x = 2$, die Schranke ist aktiv. Unter
+$x \le 5$ liegt es bei $x = 3$, als gäbe es die Schranke nicht. Welcher Fall
+eintritt, wissen wir vorher nicht; die folgenden Bedingungen decken beide ab.
 
 :::satz[#karush-kuhn-tucker-bedingungen (Karush-Kuhn-Tucker-Bedingungen)]
 Sei $\cgreen{\bx^\star}$ ein lokales Minimum von $f$ unter
@@ -170,6 +182,10 @@ $\lambda_i, \mu_j$ mit:
 3. *Duale Zulässigkeit:* $\mu_j \ge 0$
 4. *Komplementarität:* $\mu_j\, h_j(\bx^\star) = 0$ für alle $j$
 :::
+
+Die Bedingungen 1 und 2 kennen wir von Lagrange, ergänzt um die Ungleichungen;
+„primal“ heißt, was $\bx$ betrifft, „dual“, was die Multiplikatoren betrifft.
+Neu sind 3 und 4.
 
 :::bemerkung[#komplementaritaet-bindet-oder (Komplementarität: bindet oder abgeschaltet)]
 Bedingung 4 verlangt je Ungleichung, dass mindestens einer der beiden Faktoren null ist:
@@ -192,7 +208,7 @@ Die $\lambda_i$ der Gleichungen bleiben vorzeichenfrei.
 Wir minimieren $f(x) = (x - 3)^2$ unter $0 \le x \le 2$, also mit
 $\cred{h_1(x)} = -x \le 0$ und $\cred{h_2(x)} = x - 2 \le 0$.
 
-Die KKT-Bedingungen lauten
+Mit $h_1'(x) = -1$ und $h_2'(x) = 1$ lauten die KKT-Bedingungen
 
 $$ {#eq-eine-box-beschraenkung}
 2(x^\star - 3) - \mu_1 + \mu_2 = 0, \qquad
@@ -216,6 +232,34 @@ Anschaulich zeigt die negative Ableitung $-f'(2) = 2$ nach rechts, Richtung
 des unbeschränkten Minimums, aber die aktive Schranke $\cred{h_2}$ blockiert
 jede weitere Bewegung. Diese blockierte Abstiegsrichtung entspricht
 $\mu_2 > 0$.
+:::
+
+Dasselbe in zwei Dimensionen zeigen die Ungleichungs-Knöpfe des Widgets oben. Bei
+$x + y \ge 1$ zeigen die Pfeile im Optimum gegeneinander, $\mu = 1 > 0$, und die
+Nebenbedingung bindet. Bei $x + y \le 1$ verlangte der einzige Randpunkt mit
+parallelen Pfeilen $\mu = -1 < 0$; stattdessen gewinnt das unbeschränkte Minimum
+$(0;\, 0)$ mit $\mu = 0$.
+
+:::vertiefung[Was der Multiplikator misst: der Preis der Nebenbedingung]
+Der Multiplikator ist mehr als eine Hilfsgröße. In @beispiel:eine-box-beschraenkung
+lockern wir die obere Schranke von $2$ auf $2{,}1$: Das Optimum rückt nach
+$x^\star = 2{,}1$, und der Zielwert fällt von $1$ auf $0{,}9^2 = 0{,}81$, also um
+$0{,}19 \approx \mu_2 \cdot 0{,}1$. Allgemein ist für die Schranke $x \le u$ der
+optimale Wert $f^\star(u) = (u - 3)^2$ mit Ableitung $2(u - 3) = -2 = -\mu_2$ bei
+$u = 2$. Der Multiplikator gibt an, um wie viel der optimale Zielwert je Einheit
+sinkt, um die wir die Nebenbedingung lockern. In der Ökonomie heißt er deshalb
+*Schattenpreis* (shadow price) der Nebenbedingung.
+
+Daran lassen sich zwei Aussagen des Satzes ablesen. Lockern kann den optimalen
+Wert nie verschlechtern, also ist $\mu_j \ge 0$. Und eine inaktive Schranke zu
+lockern bringt nichts, also ist ihr Preis $\mu_j = 0$: Das ist die
+Komplementarität.
+
+Bei Gleichungen gilt dieselbe Lesart mit freiem Vorzeichen. Ersetzen wir in
+@beispiel:minimieren-auf-einer-geraden die Nebenbedingung durch $x + y = b$, so ist
+$x^\star = y^\star = b/2$, $\lambda^\star = -b$ und $f^\star(b) = b^2/2$, also
+$\tfrac{d}{db} f^\star(b) = b = -\lambda^\star$. Bei $b = 1$ kostet es Zielwert,
+die rechte Seite zu erhöhen, und senkt ihn, sie zu verkleinern.
 :::
 
 ### Anwendung: Ridge und Lasso als beschränkte Optimierung
@@ -248,6 +292,8 @@ und die Stationarität liefert mit den Gradienten aus
 $$
 \nabla_{\bbeta} \Lcal^\top
 = -2\bX^\top(\by - \bX\bbeta) + 2\mu\bbeta = \bnull
+\quad\iff\quad
+\bigl(\bX^\top\bX + \mu\bI\bigr)\bbeta = \bX^\top\by
 \quad\implies\quad
 \wh{\bbeta}_{\text{Ridge}} = \bigl(\bX^\top\bX + \mu\bI\bigr)^{-1}\bX^\top\by .
 $$
@@ -259,7 +305,11 @@ gehört das bindende Budget $c = \|\wh{\bbeta}(\lambda)\|_2^2$ mit derselben Lö
 solange die Nebenbedingung bindet: Ist $c$ so groß, dass der
 Kleinste-Quadrate-Schätzer selbst zulässig ist, erzwingt die Komplementarität
 $\mu = 0$, und das entspricht $\lambda = 0$. Welches $c$ zu welchem $\lambda$
-gehört, hängt von den Daten ab; eine Umrechnungsformel gibt es nicht. Für
+gehört, hängt von den Daten ab; eine Umrechnungsformel gibt es nicht, nur die
+Richtung: Je größer $\lambda$, desto kleiner das Budget. Gerechnet wird deshalb
+die penalisierte Form, in R etwa mit `glmnet()` für ein ganzes Gitter von
+$\lambda$-Werten (`alpha = 0` für Ridge, `alpha = 1` für Lasso; die Zielfunktion
+ist dort anders skaliert). Für
 $\mu > 0$ ist $\bX^\top\bX + \mu\bI$ symmetrisch positiv definit, das System
 also eindeutig lösbar (@sec:lgs/cholesky), auch wenn $\bX$ keinen vollen Rang hat.
 :::
@@ -273,7 +323,11 @@ Nebenbedingung, so liegt die Lösung dort, wo die um ihn herum wachsende
 Ellipse den Bereich zuerst berührt. Einen Kreis trifft sie fast immer in
 einem glatten Randpunkt, an dem beide Koordinaten von null verschieden sind.
 Die Raute hat ihre Ecken auf den Achsen, und dort trifft die Ellipse häufig
-zuerst auf; dann ist eine Koordinate exakt null. Dieser Ecken-Fall ist der
+zuerst auf; dann ist eine Koordinate exakt null. Der Grund: An einem glatten
+Randpunkt muss die Abstiegsrichtung $-\corange{\nabla f}^\top$ genau die eine
+Normale des Randes treffen. In der Ecke $(c;\, 0)$ genügt es, dass sie zwischen
+den Normalen $(1;\, 1)$ und $(1;\, -1)$ der beiden anstoßenden Kanten liegt. Ein
+ganzer Fächer von Ellipsenlagen endet deshalb in derselben Ecke. Dieser Ecken-Fall ist der
 geometrische Grund für die Sparsity des Lasso. Formal steckt dahinter das Subdifferential der Betragsfunktion
 (@definition:subgradient-und-subdifferential): An den Ecken ist
 $\|\bbeta\|_1$ nicht differenzierbar, die KKT-Stationarität gilt dort nur mit
@@ -314,7 +368,8 @@ Punkt $\cgreen{\bx^\star}$, der die KKT-Bedingungen erfüllt, ein globales
 Minimum.
 :::
 
-Diese Richtung braucht keine Regularitätsbedingung; die umgekehrte aus
+Diese Richtung braucht keine Regularitätsbedingung wie die lineare
+Unabhängigkeit der Gradienten; die umgekehrte aus
 @satz:karush-kuhn-tucker-bedingungen braucht sie auch bei konvexen Problemen.
 
 :::vertiefung[Beweis und Grenzen von KKT bei konvexen Problemen]
@@ -407,9 +462,9 @@ Stationarität $1 + \mu \cdot 2x^\star = 0$ scheitert an jedem $\mu \ge 0$.
 :::frage{wahr}
 Die Lasso-Lösung muss nicht in einer Ecke der Raute liegen.
 
-In der Ecke liegt sie nur, solange das Budget klein genug ist. Im Widget sitzt
-die Lösung für $c \le 1{,}30$ exakt in $(c;\, 0)$, bei $c = 1{,}40$ dagegen
-liest das Readout $(1{,}36;\, 0{,}04)$: beide Koordinaten sind besetzt. Die
+In der Ecke liegt sie nur, solange der Radius $r$ der Raute klein genug ist. Im Widget sitzt
+die Lösung für $r \le 1{,}30$ exakt in $(r;\, 0)$, bei $r = 1{,}40$ dagegen
+zeigt die Ablesezeile $(1{,}36;\, 0{,}04)$: beide Koordinaten sind besetzt. Die
 Sparsity des Lasso ist eine Tendenz, keine Garantie.
 :::
 

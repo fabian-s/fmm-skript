@@ -290,7 +290,9 @@ $x_i$ sind gerade nichtnegative Gewichte mit Summe eins. Also ist $\cblue{\Delta
 
 *Geometrie.* $\cblue{\Delta^2}$ ist die Strecke von $(1,0)^\top$ nach $(0,1)^\top$,
 $\cblue{\Delta^3}$ das Dreieck mit den Ecken $\corange{\be_1}, \corange{\be_2}, \corange{\be_3}$
-im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder.
+im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder. Der Simplex ist außerdem
+:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
+nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$.
 
 *Bedeutung in der Statistik.* Ein Punkt von $\cblue{\Delta^N}$ ist eine
 Wahrscheinlichkeitsverteilung über $N$ Ereignisse. Der Vektor $\bp = (0{,}2;\ 0{,}5;\ 0{,}3)^\top$
@@ -304,7 +306,9 @@ $$
 $$
 
 deren Werte nichtnegativ sind und sich nach Konstruktion zu eins addieren. Für
-$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$.
+$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$. Dieselbe
+Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
+$\cblue{\Delta^N}$ beschreibt.
 :::
 
 :::vertiefung[Warum die Ecken des Simplex seine Extrempunkte sind]
@@ -426,7 +430,10 @@ geschätzt wird. Der Unterschied hat Folgen: Das Cholesky-Verfahren aus
 Fall.
 
 Die positiv definiten Matrizen bilden ebenfalls eine konvexe Menge, mit demselben Beweis und
-strikten Ungleichungen für $\bx \neq \bnull$.
+strikten Ungleichungen für $\bx \neq \bnull$; sie ist das Innere von $\cblue{\Pcal_n}$ *innerhalb des Raums der
+symmetrischen Matrizen*. Im vollen $\R^{n \times n}$ hat $\cblue{\Pcal_n}$ für $n \ge 2$ gar
+kein Inneres, denn die Forderung $\bA = \bA^\top$ sperrt die Menge in einen echten
+Untervektorraum.
 
 Statistisch heißt Konvexität: Jede Mischung $\lambda\bSigma_1 + (1-\lambda)\bSigma_2$ zweier
 Kovarianzmatrizen ist wieder eine. Schrumpfungsschätzer (shrinkage) nutzen das:
@@ -803,7 +810,8 @@ $\bv \neq \bnull$ erreicht $\bv^\top\bx$ dort sein Supremum nie.
 können; für allgemeine Teilmengen von $\N_0^n$ ist das selbst schwer, und darin liegt die
 Schwierigkeit der ganzzahligen Optimierung. Ist die zulässige Menge ein Polyeder wie in
 @beispiel:ein-dreieck-als-schnitt-dreier, so ist die Suche über die Ecken die Grundidee der
-linearen Programmierung, die wir nicht behandeln.
+linearen Programmierung, die wir nicht behandeln; @sec:optim/beschraenkt geht Nebenbedingungen
+über Lagrange-Multiplikatoren und die Karush-Kuhn-Tucker-Bedingungen an.
 :::
 
 *Vertiefung: Boyd und Vandenberghe, Convex Optimization, §2.1 bis §2.3: affine und konvexe

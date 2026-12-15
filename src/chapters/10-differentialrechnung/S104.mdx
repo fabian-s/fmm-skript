@@ -254,7 +254,7 @@ sich gegen das $\det(\bSigma)$ aus @eq:identitaeten-fuer-skalar-zu-matrix-2.
 ::::vertiefung[Beide Formeln an der Korrelationsmatrix, und woher die Reihenfolge kommt]
 
 An $\bSigma(\rho)$ vom Anfang des Abschnitts lässt sich die Formel für die Log-Determinante
-von Hand prüfen (für $\left|\rho\right| < 1$, sonst ist $\bSigma(\rho)$ nicht invertierbar). Direkt ist $\det\bigl(\bSigma(\rho)\bigr) = 1 - \rho^2$, also
+von Hand prüfen (für $\left|\rho\right| < 1$; bei $\rho = \pm 1$ ist $\bSigma(\rho)$ nicht invertierbar). Direkt ist $\det\bigl(\bSigma(\rho)\bigr) = 1 - \rho^2$, also
 $\partial \log(1 - \rho^2)/\partial \rho = -2\rho/(1 - \rho^2)$. Für die Formel brauchen wir
 
 $$
@@ -302,8 +302,8 @@ jeder Eintrag anders von $x$ abhängt (einer gar nicht), und eine Drehmatrix.
 <IdentitaetenSkalarMatrix />
 
 Spur- und Determinantenzeile stimmen über den ganzen Reglerbereich überein, bis auf
-$10^{-9}$. Die beiden Tafeln zur Inversen decken sich, außer dicht an $x = 0$:
-Dort werden die Einträge von $\bF^{-1}$ riesig und der Differenzenquotient ungenau, die
+$10^{-9}$. Die beiden Tafeln zur Inversen decken sich, außer dicht an $x = 0$
+in den ersten beiden Beispielen: Dort werden die Einträge von $\bF^{-1}$ riesig und der Differenzenquotient ungenau, die
 Formel bleibt richtig. Die Drehmatrix hat die
 konstante Determinante $1$, also muss $\tr[\bF^{-1}\, \partial \bF/\partial x]$
 verschwinden. Bei der Diagonalmatrix zeigt der Schieber die Lücke bei $x = 0$: Dort ist
@@ -699,7 +699,7 @@ Wert muss die Lücke $y_{13}$ bekommen, damit die ergänzte Matrix Rang $1$ hat?
 $2{,}5$. Bei Rang $1$ ist die erste Zeile ein Vielfaches der zweiten. Die erste Spalte legt
 den Faktor $5/4$ fest, also ist $y_{13} = \tfrac{5}{4} \cdot 2 = 2{,}5$. Auf diesen Wert
 läuft das Rang-1-Modell im Widget zu. Das Rang-2-Modell erreicht denselben Verlust null und
-sagt dort etwa $1{,}58$ voraus: Über die Lücken sagt der Verlust nichts.
+sagt dort etwa $1{,}6$ voraus: Über die Lücken sagt der Verlust nichts.
 :::
 
 ::::

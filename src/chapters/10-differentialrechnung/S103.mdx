@@ -240,7 +240,7 @@ ist hier keine Näherung, sondern eine Identität.
 :::
 
 Das Residuum $\bA\bx - \bb$ vom Anfang des Abschnitts hat also die Jacobimatrix $\bA$;
-die Konstante $\bb$ trägt nach (1) nichts bei.
+die Konstante $\bb$ trägt nach @satz:jacobimatrizen-der-grundbausteine(1) nichts bei.
 Zusammen mit der Kettenregel lassen sich aus den vier Bausteinen fast alle Ableitungen
 dieses Kapitels zusammensetzen.
 
@@ -264,7 +264,6 @@ $$
 \corange{\bJ_f(\bx)} = \begin{pmatrix} 2x_1 & -2x_2 \\ 2x_2 & 2x_1 \end{pmatrix} .
 $$
 
-Die erste Zeile ist der Gradient von $x_1^2 - x_2^2$, die zweite der von $2x_1x_2$.
 An der Stelle $\bx_0 = (1;\ 0{,}5)^\top$ ist
 
 $$
@@ -367,7 +366,8 @@ Die Formate passen: Rechts steht eine $p \times m$-Matrix
 mal eine $m \times n$-Matrix, das Produkt ist $p \times n$, und das
 verlangt @definition:jacobimatrix für eine Abbildung von $\R^n$ nach $\R^p$. Der Satz
 ist die Koordinatenfassung der allgemeinen Kettenregel, @satz:kettenregel in
-@sec:produkt-kettenregel; dort steht auch der Beweis. Für $n = m = p = 1$ ist er die
+@sec:produkt-kettenregel; dort steht auch der Beweis, mit $f$ als innerer und $g$ als
+äußerer Abbildung. Für $n = m = p = 1$ ist er die
 bekannte Regel $(f \circ g)'(x) = f'(g(x))\,g'(x)$; jetzt zählt die Reihenfolge der
 Faktoren, die zuerst ausgeführte Abbildung $g$ steht rechts.
 

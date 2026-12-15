@@ -72,6 +72,10 @@ Damit ist $f(\corange{\bx^\star})$ der kleinste Funktionswert überhaupt.
 :::::
 
 :::bemerkung[#was-daraus-folgt-und-was-nicht (Was daraus folgt, und was nicht)]
+*Jeder kritische Punkt ist ein globales Minimum.* Das ist die Richtung (2) $\Rightarrow$ (1)
+des Satzes. Die vorsichtigere Fassung „jeder kritische Punkt ist ein lokales Minimum" bleibt
+unter dem, was der Satz hergibt.
+
 *Jedes lokale Minimum ist ein globales Minimum.* Für differenzierbares $f$ folgt das aus dem
 Satz, weil auch in einem lokalen Minimum der Gradient verschwindet. Es gilt aber für jedes
 konvexe $f$ auf einer konvexen Menge, ganz ohne Ableitung, also auch für den Betrag oder den
@@ -97,7 +101,8 @@ $$
 
 Mit $\bv = \bnull$ lautet @eq:subgradient-und-subdifferential gerade
 $f(\by) \ge f(\corange{\bx^\star})$ für alle $\by$; beide Richtungen stehen also schon in der
-Definition, auch an Randpunkten. Beim Betrag liegt $0$ in
+Definition, auch an Randpunkten. Dass $\partial f(\corange{\bx^\star})$ in inneren Punkten nicht
+leer ist, sichert @satz:existenz-von-subgradienten-im-inneren. Beim Betrag liegt $0$ in
 $\partial f(0) = [-1, 1]$, und beim LASSO führt das Kriterium auf eine Schwellenwertregel, die
 Koeffizienten exakt auf null setzt (@beispiel:das-subdifferential-des-betrags).
 :::
@@ -197,8 +202,9 @@ $$
 
 Gegenüber der Sehnenungleichung @eq:konvexitaet-als-ungleichung wird aus $\le$ ein
 $\cred{<}$; dafür müssen $\bx \neq \by$ und $\lambda \in (0,1)$ sein, sonst stünde links und
-rechts derselbe Wert. Die Parabel $x^2$ ist strikt konvex, der Betrag nicht: Rechts von null
-ist er eine Gerade.
+rechts derselbe Wert. Informell kam der Begriff schon in
+@bemerkung:wie-wir-die-ungleichung-lesen vor. Die Parabel $x^2$ ist strikt konvex, der Betrag
+nicht: Rechts von null ist er eine Gerade.
 
 :::satz[#hoechstens-eine-minimalstelle (Höchstens eine Minimalstelle)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ strikt konvex.
@@ -272,7 +278,7 @@ $\ell(\beta) = \log(1 + e^{\beta}) - \beta + \log(1 + e^{-\beta})$, und dieser W
 $1{,}386$ bei $\beta = 0$ auf $9{,}1 \cdot 10^{-5}$ bei $\beta = 10$, bleibt aber für jedes
 endliche $\beta$ positiv. In R bricht `glm()` auf diesen beiden Beobachtungen bei
 $\beta \approx 23{,}6$ ab und meldet Konvergenz, weil sich der Wert kaum noch ändert; bei
-größeren trennbaren Datensätzen warnt es mit „fitted probabilities numerically 0 or 1
+anderen trennbaren Datensätzen warnt es oft mit „fitted probabilities numerically 0 or 1
 occurred". Ein Ridge-Strafterm repariert hier nicht die Eindeutigkeit, die schon
 da ist, sondern die Existenz: Der Zusatz $\lambda\beta^2$ ist koerziv, und für
 $\lambda = 0{,}2$ liegt das Minimum bei $\beta = 1{,}18$.
@@ -284,14 +290,15 @@ In einer Variablen lassen sich die drei Fälle nebeneinander zeichnen. Nicht kon
 Doppelmulde $f(x) = x^4 - 3x^2 - x + 3$ aus @sec:projektion-konvexe-funktionen.
 
 :::interaktiv[Drei Landschaften nebeneinander]
-Ein Abstieg startet einmal links, einmal rechts. In welchen Tafeln endet er an
-verschiedenen Stellen, und wo schadet das?
+Denken wir uns in jeder Tafel einen Abstieg, der einmal ganz links und einmal ganz rechts
+startet. In welchen Tafeln endet er an verschiedenen Stellen, und wo schadet das?
 
 <Landschaften />
 
 In der Tafel „strikt konvex" enden beide Läufe an der einzigen Minimalstelle
 (@satz:hoechstens-eine-minimalstelle). In der Tafel „konvex, aber nicht strikt" enden sie an
-den Rändern des flachen Stücks von $-0{,}8$ bis $0{,}8$. Das schadet nicht: Der Wert ist
+den Rändern des flachen Stücks von $-0{,}8$ bis $0{,}8$, auf dem in @eq:strikte-konvexitaet
+Gleichheit steht. Das schadet nicht: Der Wert ist
 derselbe, und die Minimalstellen bilden ein Intervall
 (@satz:die-minimalstellen-bilden-eine-konvexe). In der Tafel „nicht konvex" verschwindet
 $f'(x) = 4x^3 - 6x - 1$ in beiden Tälern, bei $-1{,}13$ und $1{,}30$, die Werte sind
@@ -354,12 +361,14 @@ auch wenn Rechenweg, Laufzeit und Abbruchstatus vom Startwert abhängen.
   :d[Hesse-Matrix]{#hesse-matrix} $\bX^\top\bW\bX$ mit einer nichtnegativen Diagonalmatrix $\bW$, ist also stets
   konvex und bei vollem Spaltenrang und positiven Gewichten strikt konvex
   (@beispiel:logistische-regression-ist-ein-konvexes). Bei nicht-kanonischem Link ist
-  Konvexität nicht mehr automatisch.
+  Konvexität nicht mehr automatisch; im Probit-Modell besteht sie trotzdem, weil die
+  Verteilungsfunktion der Normalverteilung log-konkav ist.
 - Support Vector Machines: Die Zielfunktion $\tfrac12\left\|\bw\right\|_2^2 + C\sum_i
   \max\{0,\ 1 - y_i(\bw^\top\bx_i + b)\}$ ist konvex
   (@satz:operationen-die-konvexitaet-erhalten) und in $\bw$ strikt konvex, der Trennvektor
-  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig, der
-  Achsenabschnitt $b$ nicht immer.
+  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig. Der
+  Achsenabschnitt $b$ geht nur über den stückweise linearen Hinge-Verlust ein und kann
+  mehrdeutig bleiben.
 - Ridge-Regression,
   $\min_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2$, für
   jedes $\lambda > 0$ und jedes $\bX$ (@beispiel:kleinste-quadrate-und-ridge), ebenso das
@@ -388,10 +397,11 @@ verschiedene Implementierungen dürfen verschiedene Koeffizienten melden.
 Startwerte können dann in verschiedene Einzugsgebiete führen, und ein stationäres Ergebnis
 ist nicht notwendig global optimal.
 
-- :k[Neuronale Netze]{#neural-network}: Vertauschen wir in einer Lösung zwei Neuronen einer
-  Schicht, so entsteht eine zweite mit demselben Verlust. Bei konvexem Verlust wären nach
-  @satz:die-minimalstellen-bilden-eine-konvexe auch alle Punkte dazwischen optimal; im
-  Mittelpunkt sind beide Neuronen gleich.
+- :k[Neuronale Netze]{#neural-network}: Schon das Vertauschen zweier Neuronen einer Schicht
+  liefert andere Parameter mit demselben Verlust; das Problem ist nicht einmal identifizierbar.
+  Wäre der Verlust konvex, so wäre nach @satz:die-minimalstellen-bilden-eine-konvexe auch der
+  Mittelpunkt zweier solcher Lösungen optimal; dort sind beide Neuronen gleich, und ein
+  solches Netz passt in der Regel schlechter.
 - Clusteranalyse mit $k$-means oder
   :k[Mischverteilungsmodellen]{#gaussian-mixture-model}, die in der Praxis mehrfach neu
   gestartet werden.
