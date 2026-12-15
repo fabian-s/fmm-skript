@@ -83,3 +83,16 @@ for (let t = 0; t < 360; t++) {
   assert.ok(2 * c * c + s * s >= 1 - 1e-12);
 }
 console.log("DID12/05-lgs-beispiele: ok");
+
+// S53, Pivot-Kasten: bei ε = 1e−12 ohne Zeilentausch Fehler ~1,3e−4 (rund vier Stellen),
+// ab ε = 1e−16 schluckt fl(1 − 1/ε) die 1 vollständig.
+{
+  const lauf = (eps) => {
+    const m = 1 / eps, u22 = 1 - m, b1 = 1 + eps;
+    const x2 = (2 - m * b1) / u22, x1 = (b1 - x2) / eps;
+    return { err: Math.abs(x1 - 1) + Math.abs(x2 - 1), geschluckt: u22 === -m };
+  };
+  const a = lauf(1e-12);
+  assert.ok(a.err > 1e-5 && a.err < 1e-3 && !a.geschluckt);
+  assert.ok(!lauf(1e-15).geschluckt && lauf(1e-16).geschluckt && lauf(1e-17).geschluckt);
+}

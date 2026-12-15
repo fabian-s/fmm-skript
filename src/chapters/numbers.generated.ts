@@ -131,10 +131,12 @@ export type NumKey =
   | "beispiel:kkt-stationaritaet-fuer-ridge"
   | "beispiel:kleinste-quadrate-und-ridge"
   | "beispiel:komplexitaet-matrixmultiplikation"
+  | "beispiel:kondition-der-wohnungsregression"
   | "beispiel:konditionszahlen-der-groessenordnung"
   | "beispiel:konvexe-huelle-dreier-punkte"
   | "beispiel:kroneckerprodukt-zweier-kleiner-matrizen"
   | "beispiel:kubischer-spline-durch-vier-punkte"
+  | "beispiel:lgs-kleine-stoerung-grosse-wirkung"
   | "beispiel:lineare-regression"
   | "beispiel:linearitaet-an-einem-zahlenbeispiel"
   | "beispiel:logistische-regression-ist-ein-konvexes"
@@ -142,6 +144,7 @@ export type NumKey =
   | "beispiel:matrix-vektor-multiplikation"
   | "beispiel:matrizenmultiplikation-als-bilineare"
   | "beispiel:minimieren-auf-einer-geraden"
+  | "beispiel:mittelwert-als-kq-loesung"
   | "beispiel:newton-auf-einer-nicht-quadratischen"
   | "beispiel:offener-ball"
   | "beispiel:optimierungsprobleme-in-statistik-und"
@@ -155,6 +158,7 @@ export type NumKey =
   | "beispiel:rangdefizientes-kq-problem"
   | "beispiel:rechenbeispiel-regressionsgerade-durch"
   | "beispiel:reduzierte-svd-einer-rang-1-matrix"
+  | "beispiel:regressionsgerade-ueber-qr"
   | "beispiel:richardson-iteration"
   | "beispiel:ridge-regression"
   | "beispiel:runge-1901"
@@ -163,7 +167,9 @@ export type NumKey =
   | "beispiel:singulaerwerte-der-beispielmatrix"
   | "beispiel:skalarprodukte-sind-bilinear"
   | "beispiel:sketching-zweier-vektoren-mit-10-000"
+  | "beispiel:spd-nachweis-quadratisch-ergaenzen"
   | "beispiel:stochastic-gradient-descent"
+  | "beispiel:summenform-einer-2-2-matrix"
   | "beispiel:sylvester-gleichung-per-vec-trick"
   | "beispiel:taylorapproximation-der"
   | "beispiel:tensorprodukt-dreier-vektoren"
@@ -596,6 +602,7 @@ export type NumKey =
   | "eq:gemittelte-varianz-eines-linearen-2"
   | "eq:generalisierte-kreuzvalidierung"
   | "eq:gestalt-aller-interpolanten"
+  | "eq:gewichtetes-mittel-der-eigenwerte"
   | "eq:glaettung-ist-ein-lineares-kleinste"
   | "eq:glaettung-ist-ein-lineares-kleinste-2"
   | "eq:gradient-der-quadratischen-form"
@@ -605,6 +612,7 @@ export type NumKey =
   | "eq:gradienten-der-completion"
   | "eq:gradientenabstieg-auf-einer-quadrik"
   | "eq:gradientenabstieg-mit-heavy-ball"
+  | "eq:gram-schmidt-schritt"
   | "eq:identitaeten-fuer-matrix-zu-skalar"
   | "eq:identitaeten-fuer-matrix-zu-skalar-2"
   | "eq:identitaeten-fuer-matrix-zu-skalar-3"
@@ -972,7 +980,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "algorithmus:bisektionsverfahren": ["12.1.7", "Algorithmus 12.1.7"],
   "algorithmus:cholesky-verfahren-fuer-das-kq-problem": ["7.3.2", "Algorithmus 7.3.2"],
   "algorithmus:drei-klassische-wahlen-von-c": ["8.3.8", "Algorithmus 8.3.8"],
-  "algorithmus:empfehlungen-ueber-eine-rang-k": ["6.4.11", "Algorithmus 6.4.11"],
+  "algorithmus:empfehlungen-ueber-eine-rang-k": ["6.4.12", "Algorithmus 6.4.12"],
   "algorithmus:fibonacci-schleifenbasiert": ["2.2.2", "Algorithmus 2.2.2"],
   "algorithmus:fixpunktiteration-erster-ordnung": ["12.1.15", "Algorithmus 12.1.15"],
   "algorithmus:gauss-elimination-mit-partieller": ["5.2.3", "Algorithmus 5.2.3"],
@@ -980,7 +988,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "algorithmus:gradientenabstieg-fuer-matrix-completion": ["10.4.13", "Algorithmus 10.4.13"],
   "algorithmus:gradientenabstieg-mit-heavy-ball": ["12.4.13", "Algorithmus 12.4.13"],
   "algorithmus:interpolation-durch-basisdarstellung": ["13.2.7", "Algorithmus 13.2.7"],
-  "algorithmus:kompression-mit-der-svd": ["6.4.9", "Algorithmus 6.4.9"],
+  "algorithmus:kompression-mit-der-svd": ["6.4.10", "Algorithmus 6.4.10"],
   "algorithmus:loesen-von-ax-b-mit-der-lu-zerlegung": ["5.3.6", "Algorithmus 5.3.6"],
   "algorithmus:nelder-mead-gradient-gradientenabstieg": ["12.3.4", "Algorithmus 12.3.4"],
   "algorithmus:nelder-mead-simplexverfahren": ["12.3.2", "Algorithmus 12.3.2"],
@@ -1000,7 +1008,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:affine-funktionen": ["11.3.11", "Beispiel 11.3.11"],
   "beispiel:algorithmenarten-in-ml-und-statistik": ["2.2.4", "Beispiel 2.2.4"],
   "beispiel:alle-unterraeume-einer-rang-1-matrix": ["6.2.12", "Beispiel 6.2.12"],
-  "beispiel:aufgabe-kondition-der-summe": ["4.2.11", "Beispiel 4.2.11"],
+  "beispiel:aufgabe-kondition-der-summe": ["4.2.12", "Beispiel 4.2.12"],
   "beispiel:auswahl-unter-einer-budgetschranke": ["11.2.14", "Beispiel 11.2.14"],
   "beispiel:basisdarstellung-konkret": ["13.2.10", "Beispiel 13.2.10"],
   "beispiel:beispiel-2-3-6": ["2.3.6", "Beispiel 2.3.6"],
@@ -1011,7 +1019,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:beispiel-7-3-6": ["7.3.3", "Beispiel 7.3.3"],
   "beispiel:bias-und-varianz-beim-sinusbeispiel": ["13.8.8", "Beispiel 13.8.8"],
   "beispiel:buckel-auf-dem-einheitsintervall": ["13.6.7", "Beispiel 13.6.7"],
-  "beispiel:cholesky-zerlegung-einer-2-2-matrix": ["5.4.3", "Beispiel 5.4.3"],
+  "beispiel:cholesky-zerlegung-einer-2-2-matrix": ["5.4.4", "Beispiel 5.4.4"],
   "beispiel:das-subdifferential-des-betrags": ["11.4.16", "Beispiel 11.4.16"],
   "beispiel:das-tensorprodukt-von-und": ["9.4.3", "Beispiel 9.4.3"],
   "beispiel:der-aufrufbaum-fuer-n-5": ["2.5.5", "Beispiel 2.5.5"],
@@ -1045,7 +1053,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:drei-nullstellen-bei-grad-hoechstens": ["13.3.3", "Beispiel 13.3.3"],
   "beispiel:drei-punkte-auf-einer-geraden": ["13.3.7", "Beispiel 13.3.7"],
   "beispiel:drei-punkte-zwei-interpolanten": ["13.5.8", "Beispiel 13.5.8"],
-  "beispiel:ein-bild-mit-659-512-pixeln": ["6.4.8", "Beispiel 6.4.8"],
+  "beispiel:ein-bild-mit-659-512-pixeln": ["6.4.9", "Beispiel 6.4.9"],
   "beispiel:ein-dreieck-als-schnitt-dreier": ["11.2.11", "Beispiel 11.2.11"],
   "beispiel:ein-farbbild-als-tensor-der-stufe-3": ["9.2.7", "Beispiel 9.2.7"],
   "beispiel:ein-schlecht-konditioniertes-problem": ["1.1.1", "Beispiel 1.1.1"],
@@ -1054,7 +1062,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:eine-bilineare-abbildung-auf-r2-mal-r2": ["9.2.2", "Beispiel 9.2.2"],
   "beispiel:eine-bivariate-funktion-in-dieser-basis": ["9.4.10", "Beispiel 9.4.10"],
   "beispiel:eine-box-beschraenkung": ["12.5.9", "Beispiel 12.5.9"],
-  "beispiel:eine-duenn-besetzte-bewertungsmatrix": ["6.4.10", "Beispiel 6.4.10"],
+  "beispiel:eine-duenn-besetzte-bewertungsmatrix": ["6.4.11", "Beispiel 6.4.11"],
   "beispiel:eine-quadrik-ausgerechnet": ["11.3.13", "Beispiel 11.3.13"],
   "beispiel:explizite-aequivalenzkonstanten": ["3.5.2", "Beispiel 3.5.2"],
   "beispiel:feature-maps-eine-abbildung-von-tensoren": ["9.2.9", "Beispiel 9.2.9"],
@@ -1090,17 +1098,20 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:kkt-stationaritaet-fuer-ridge": ["12.5.10", "Beispiel 12.5.10"],
   "beispiel:kleinste-quadrate-und-ridge": ["11.3.16", "Beispiel 11.3.16"],
   "beispiel:komplexitaet-matrixmultiplikation": ["1.1.2", "Beispiel 1.1.2"],
+  "beispiel:kondition-der-wohnungsregression": ["7.2.3", "Beispiel 7.2.3"],
   "beispiel:konditionszahlen-der-groessenordnung": ["13.3.10", "Beispiel 13.3.10"],
   "beispiel:konvexe-huelle-dreier-punkte": ["11.1.10", "Beispiel 11.1.10"],
   "beispiel:kroneckerprodukt-zweier-kleiner-matrizen": ["9.3.13", "Beispiel 9.3.13"],
   "beispiel:kubischer-spline-durch-vier-punkte": ["13.4.7", "Beispiel 13.4.7"],
-  "beispiel:lineare-regression": ["7.1.3", "Beispiel 7.1.3"],
+  "beispiel:lgs-kleine-stoerung-grosse-wirkung": ["4.2.9", "Beispiel 4.2.9"],
+  "beispiel:lineare-regression": ["7.1.4", "Beispiel 7.1.4"],
   "beispiel:linearitaet-an-einem-zahlenbeispiel": ["10.5.7", "Beispiel 10.5.7"],
   "beispiel:logistische-regression-ist-ein-konvexes": ["11.4.12", "Beispiel 11.4.12"],
-  "beispiel:lu-zerlegung-einer-3-3-matrix": ["5.3.3", "Beispiel 5.3.3"],
+  "beispiel:lu-zerlegung-einer-3-3-matrix": ["5.3.2", "Beispiel 5.3.2"],
   "beispiel:matrix-vektor-multiplikation": ["2.3.2", "Beispiel 2.3.2"],
   "beispiel:matrizenmultiplikation-als-bilineare": ["9.1.5", "Beispiel 9.1.5"],
   "beispiel:minimieren-auf-einer-geraden": ["12.5.6", "Beispiel 12.5.6"],
+  "beispiel:mittelwert-als-kq-loesung": ["7.1.2", "Beispiel 7.1.2"],
   "beispiel:newton-auf-einer-nicht-quadratischen": ["12.4.4", "Beispiel 12.4.4"],
   "beispiel:offener-ball": ["11.2.4", "Beispiel 11.2.4"],
   "beispiel:optimierungsprobleme-in-statistik-und": ["12.1.4", "Beispiel 12.1.4"],
@@ -1112,8 +1123,9 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:quadratische-funktionen-mit-dem": ["11.4.11", "Beispiel 11.4.11"],
   "beispiel:quadrieren-in-der-ebene": ["10.3.7", "Beispiel 10.3.7"],
   "beispiel:rangdefizientes-kq-problem": ["7.6.2", "Beispiel 7.6.2"],
-  "beispiel:rechenbeispiel-regressionsgerade-durch": ["7.1.8", "Beispiel 7.1.8"],
+  "beispiel:rechenbeispiel-regressionsgerade-durch": ["7.1.9", "Beispiel 7.1.9"],
   "beispiel:reduzierte-svd-einer-rang-1-matrix": ["6.3.4", "Beispiel 6.3.4"],
+  "beispiel:regressionsgerade-ueber-qr": ["7.4.8", "Beispiel 7.4.8"],
   "beispiel:richardson-iteration": ["8.3.11", "Beispiel 8.3.11"],
   "beispiel:ridge-regression": ["10.6.6", "Beispiel 10.6.6"],
   "beispiel:runge-1901": ["13.3.14", "Beispiel 13.3.14"],
@@ -1122,7 +1134,9 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:singulaerwerte-der-beispielmatrix": ["6.2.6", "Beispiel 6.2.6"],
   "beispiel:skalarprodukte-sind-bilinear": ["9.1.4", "Beispiel 9.1.4"],
   "beispiel:sketching-zweier-vektoren-mit-10-000": ["8.4.5", "Beispiel 8.4.5"],
+  "beispiel:spd-nachweis-quadratisch-ergaenzen": ["5.4.2", "Beispiel 5.4.2"],
   "beispiel:stochastic-gradient-descent": ["4.3.2", "Beispiel 4.3.2"],
+  "beispiel:summenform-einer-2-2-matrix": ["6.4.3", "Beispiel 6.4.3"],
   "beispiel:sylvester-gleichung-per-vec-trick": ["9.5.5", "Beispiel 9.5.5"],
   "beispiel:taylorapproximation-der": ["10.8.6", "Beispiel 10.8.6"],
   "beispiel:tensorprodukt-dreier-vektoren": ["9.3.10", "Beispiel 9.3.10"],
@@ -1147,7 +1161,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:zyklische-vertauschung-in-der-statistik": ["3.1.6", "Beispiel 3.1.6"],
   "bemerkung:aequivalenz-ist-nicht-gleichheit": ["3.5.3", "Bemerkung 3.5.3"],
   "bemerkung:allgemeine-dimension-und-was-sie-kostet": ["9.4.12", "Bemerkung 9.4.12"],
-  "bemerkung:analysis-perspektive": ["7.1.6", "Bemerkung 7.1.6"],
+  "bemerkung:analysis-perspektive": ["7.1.7", "Bemerkung 7.1.7"],
   "bemerkung:anmerkungen-zur-methodenwahl": ["7.6.3", "Bemerkung 7.6.3"],
   "bemerkung:approximation-ueber-interpolation": ["13.1.5", "Bemerkung 13.1.5"],
   "bemerkung:arten-von-algorithmen": ["2.1.6", "Bemerkung 2.1.6"],
@@ -1163,7 +1177,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:bemerkung-3-2-2": ["3.2.2", "Bemerkung 3.2.2"],
   "bemerkung:bemerkung-3-3-2": ["3.3.2", "Bemerkung 3.3.2"],
   "bemerkung:bemerkung-3-4-2": ["3.4.2", "Bemerkung 3.4.2"],
-  "bemerkung:bemerkung-7-1-2": ["7.1.2", "Bemerkung 7.1.2"],
+  "bemerkung:bemerkung-7-1-2": ["7.1.3", "Bemerkung 7.1.3"],
   "bemerkung:bemerkung-7-2-2": ["7.2.2", "Bemerkung 7.2.2"],
   "bemerkung:bemerkung-7-4-3": ["7.4.3", "Bemerkung 7.4.3"],
   "bemerkung:bemerkung-7-4-5": ["7.4.5", "Bemerkung 7.4.5"],
@@ -1202,7 +1216,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:drei-abbruchkriterien-und-ihre-grenzen": ["12.3.17", "Bemerkung 12.3.17"],
   "bemerkung:drei-aussagen-die-auseinanderzuhalten": ["11.5.6", "Bemerkung 11.5.6"],
   "bemerkung:drei-auswege": ["13.8.10", "Bemerkung 13.8.10"],
-  "bemerkung:drei-kriterien-fuer-die-wahl-von-k": ["6.4.6", "Bemerkung 6.4.6"],
+  "bemerkung:drei-kriterien-fuer-die-wahl-von-k": ["6.4.7", "Bemerkung 6.4.7"],
   "bemerkung:drei-lesarten-desselben-schritts": ["12.3.5", "Bemerkung 12.3.5"],
   "bemerkung:drei-nachtraege-zu-satz-10-2-8": ["10.2.9", "Bemerkung 10.2.9"],
   "bemerkung:drei-vorbehalte": ["10.8.12", "Bemerkung 10.8.12"],
@@ -1240,7 +1254,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:hinreichend-aber-nicht-notwendig": ["12.1.6", "Bemerkung 12.1.6"],
   "bemerkung:hoeher-ist-nicht-automatisch-besser": ["10.8.5", "Bemerkung 10.8.5"],
   "bemerkung:hoehere-ableitungen-wie-die-definition-zu-lesen-ist": ["10.7.2", "Bemerkung 10.7.2"],
-  "bemerkung:ideale-situationen-fuer-die-svd": ["6.4.14", "Bemerkung 6.4.14"],
+  "bemerkung:ideale-situationen-fuer-die-svd": ["6.4.15", "Bemerkung 6.4.15"],
   "bemerkung:inneres-und-aeusseres-produkt": ["9.3.2", "Bemerkung 9.3.2"],
   "bemerkung:interpolation-im-maschinellen-lernen-und": ["13.1.6", "Bemerkung 13.1.6"],
   "bemerkung:interpretation": ["4.2.4", "Bemerkung 4.2.4"],
@@ -1248,7 +1262,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:interpretation-der-konditionszahl": ["3.5.12", "Bemerkung 3.5.12"],
   "bemerkung:jede-voraussetzung-wird-gebraucht": ["11.3.2", "Bemerkung 11.3.2"],
   "bemerkung:komplementaritaet-bindet-oder": ["12.5.8", "Bemerkung 12.5.8"],
-  "bemerkung:kondition-konditionszahl-einer-matrix": ["4.2.10", "Bemerkung 4.2.10"],
+  "bemerkung:kondition-konditionszahl-einer-matrix": ["4.2.11", "Bemerkung 4.2.11"],
   "bemerkung:kondition-von-eigenwertproblemen": ["8.1.16", "Bemerkung 8.1.16"],
   "bemerkung:konditionszahlen-eine-groessenordnung": ["13.4.13", "Bemerkung 13.4.13"],
   "bemerkung:kovarianzmatrizen-sind-mittel-aeusserer": ["9.3.6", "Bemerkung 9.3.6"],
@@ -1277,7 +1291,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:rand-und-inneres-an-den-gewichten": ["11.1.11", "Bemerkung 11.1.11"],
   "bemerkung:randpunkte-und-wozu-subgradienten-gut": ["11.4.17", "Bemerkung 11.4.17"],
   "bemerkung:rauschen-mini-batches-und-lernraten": ["12.4.17", "Bemerkung 12.4.17"],
-  "bemerkung:rechenaufwand": ["6.4.15", "Bemerkung 6.4.15"],
+  "bemerkung:rechenaufwand": ["6.4.16", "Bemerkung 6.4.16"],
   "bemerkung:rechenregeln-aus-der-bilinearitaet": ["9.4.2", "Bemerkung 9.4.2"],
   "bemerkung:reparatur-die-gesamtnorm": ["3.5.8", "Bemerkung 3.5.8"],
   "bemerkung:schranke-und-messung-sind-zweierlei": ["13.6.8", "Bemerkung 13.6.8"],
@@ -1288,7 +1302,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:spur-verwendete-vorkenntnisse": ["3.1.1", "Bemerkung 3.1.1"],
   "bemerkung:stabilitaet-des-cholesky-verfahrens": ["7.3.4", "Bemerkung 7.3.4"],
   "bemerkung:stabilitaet-und-kondition-ausblick": ["4.1.5", "Bemerkung 4.1.5"],
-  "bemerkung:staerken-schwaechen-ausblick": ["6.4.13", "Bemerkung 6.4.13"],
+  "bemerkung:staerken-schwaechen-ausblick": ["6.4.14", "Bemerkung 6.4.14"],
   "bemerkung:stoerungsanalyse-als-richtungsableitung": ["10.9.2", "Bemerkung 10.9.2"],
   "bemerkung:struktur-ausnutzen": ["5.3.9", "Bemerkung 5.3.9"],
   "bemerkung:stufe-und-dimension-sind-zwei": ["9.2.6", "Bemerkung 9.2.6"],
@@ -1296,7 +1310,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:stufen-addieren-sich-eintraege": ["9.3.8", "Bemerkung 9.3.8"],
   "bemerkung:taxonomie-nach-ableitungsordnung": ["12.3.1", "Bemerkung 12.3.1"],
   "bemerkung:transponieren-und-reihenfolge": ["9.3.14", "Bemerkung 9.3.14"],
-  "bemerkung:typische-singulaerwert-verlaeufe-und-der": ["6.4.7", "Bemerkung 6.4.7"],
+  "bemerkung:typische-singulaerwert-verlaeufe-und-der": ["6.4.8", "Bemerkung 6.4.8"],
   "bemerkung:umkehrfunktionen-binaersuche-und-die": ["12.1.10", "Bemerkung 12.1.10"],
   "bemerkung:unendlich-viele-freiheitsgrade-endlich": ["13.2.2", "Bemerkung 13.2.2"],
   "bemerkung:unendlich-viele-loesungen": ["13.1.9", "Bemerkung 13.1.9"],
@@ -1336,7 +1350,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:was-das-in-zahlen-heisst": ["13.3.13", "Bemerkung 13.3.13"],
   "bemerkung:was-der-produktbau-bedeutet": ["9.4.11", "Bemerkung 9.4.11"],
   "bemerkung:was-der-satz-leistet-und-was-nicht": ["11.2.15", "Bemerkung 11.2.15"],
-  "bemerkung:was-der-satz-liefert-und-was-nicht": ["6.4.5", "Bemerkung 6.4.5"],
+  "bemerkung:was-der-satz-liefert-und-was-nicht": ["6.4.6", "Bemerkung 6.4.6"],
   "bemerkung:was-der-satz-sagt-und-was-nicht": ["10.8.3", "Bemerkung 10.8.3"],
   "bemerkung:was-der-schritt-voraussetzt-und-wie-wir": ["12.4.2", "Bemerkung 12.4.2"],
   "bemerkung:was-der-schwung-bewirkt": ["12.4.14", "Bemerkung 12.4.14"],
@@ -1345,7 +1359,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:was-die-annahme-spart-und-was-sie-kostet": ["9.3.19", "Bemerkung 9.3.19"],
   "bemerkung:was-die-armijo-bedingung-fordert": ["12.3.19", "Bemerkung 12.3.19"],
   "bemerkung:was-die-bedingung-verlangt": ["11.2.2", "Bemerkung 11.2.2"],
-  "bemerkung:was-die-faktoren-bedeuten": ["6.4.12", "Bemerkung 6.4.12"],
+  "bemerkung:was-die-faktoren-bedeuten": ["6.4.13", "Bemerkung 6.4.13"],
   "bemerkung:was-die-lokalitaet-praktisch-bedeutet": ["13.4.17", "Bemerkung 13.4.17"],
   "bemerkung:was-die-randterme-wirklich-brauchen": ["13.5.5", "Bemerkung 13.5.5"],
   "bemerkung:was-die-rate-ueber-datenmengen-sagt": ["13.9.6", "Bemerkung 13.9.6"],
@@ -1384,7 +1398,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:woran-die-ordnung-haengt": ["13.8.3", "Bemerkung 13.8.3"],
   "bemerkung:zaehlen-ist-konvention-die-ordnung-nicht": ["2.5.2", "Bemerkung 2.5.2"],
   "bemerkung:zeilenvektor-nicht-spaltenvektor": ["10.2.2", "Bemerkung 10.2.2"],
-  "bemerkung:ziehen-aus-der-multivariaten": ["5.4.5", "Bemerkung 5.4.5"],
+  "bemerkung:ziehen-aus-der-multivariaten": ["5.4.6", "Bemerkung 5.4.6"],
   "bemerkung:zu-klein-zu-gross-gerade-richtig": ["12.3.7", "Bemerkung 12.3.7"],
   "bemerkung:zum-bau-der-pseudoinversen": ["6.3.6", "Bemerkung 6.3.6"],
   "bemerkung:zur-identitaet-fuer-x-a": ["10.3.5", "Bemerkung 10.3.5"],
@@ -1459,7 +1473,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "definition:positiv-semidefinit": ["11.2.7", "Definition 11.2.7"],
   "definition:qr-orthogonalmatrix": ["7.4.1", "Definition 7.4.1"],
   "definition:qr-zerlegung": ["7.4.4", "Definition 7.4.4"],
-  "definition:rang-k-approximation": ["6.4.3", "Definition 6.4.3"],
+  "definition:rang-k-approximation": ["6.4.4", "Definition 6.4.4"],
   "definition:rechte-und-linke-singulaervektoren": ["6.2.7", "Definition 6.2.7"],
   "definition:reduzierte-svd": ["6.3.2", "Definition 6.3.2"],
   "definition:regressionsmodell-mit-additivem-fehler": ["13.7.1", "Definition 13.7.1"],
@@ -1555,6 +1569,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "eq:gemittelte-varianz-eines-linearen-2": ["13.8.5", "(13.8.5)"],
   "eq:generalisierte-kreuzvalidierung": ["13.8.8", "(13.8.8)"],
   "eq:gestalt-aller-interpolanten": ["13.1.2", "(13.1.2)"],
+  "eq:gewichtetes-mittel-der-eigenwerte": ["6.2.2", "(6.2.2)"],
   "eq:glaettung-ist-ein-lineares-kleinste": ["13.7.3", "(13.7.3)"],
   "eq:glaettung-ist-ein-lineares-kleinste-2": ["13.7.4", "(13.7.4)"],
   "eq:gradient-der-quadratischen-form": ["10.2.3", "(10.2.3)"],
@@ -1564,6 +1579,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "eq:gradienten-der-completion": ["10.4.14", "(10.4.14)"],
   "eq:gradientenabstieg-auf-einer-quadrik": ["12.3.6", "(12.3.6)"],
   "eq:gradientenabstieg-mit-heavy-ball": ["12.4.6", "(12.4.6)"],
+  "eq:gram-schmidt-schritt": ["7.4.1", "(7.4.1)"],
   "eq:identitaeten-fuer-matrix-zu-skalar": ["10.4.10", "(10.4.10)"],
   "eq:identitaeten-fuer-matrix-zu-skalar-2": ["10.4.11", "(10.4.11)"],
   "eq:identitaeten-fuer-matrix-zu-skalar-3": ["10.4.12", "(10.4.12)"],
@@ -1603,14 +1619,14 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "eq:projektionstheorem": ["11.3.1", "(11.3.1)"],
   "eq:quasi-newton-schritt": ["12.4.3", "(12.4.3)"],
   "eq:rang-k-approximation": ["6.4.3", "(6.4.3)"],
-  "eq:rechte-und-linke-singulaervektoren": ["6.2.2", "(6.2.2)"],
+  "eq:rechte-und-linke-singulaervektoren": ["6.2.3", "(6.2.3)"],
   "eq:reduzierte-darstellung": ["6.3.3", "(6.3.3)"],
   "eq:regressionsmodell-mit-additivem-fehler": ["13.7.1", "(13.7.1)"],
   "eq:richtungsableitung": ["10.2.2", "(10.2.2)"],
   "eq:ridge-regression": ["10.6.3", "(10.6.3)"],
   "eq:separierbare-kovarianz": ["9.3.4", "(9.3.4)"],
-  "eq:singulaerwertzerlegung": ["6.2.3", "(6.2.3)"],
-  "eq:singulaerwertzerlegung-2": ["6.2.4", "(6.2.4)"],
+  "eq:singulaerwertzerlegung": ["6.2.4", "(6.2.4)"],
+  "eq:singulaerwertzerlegung-2": ["6.2.5", "(6.2.5)"],
   "eq:spektralnorm-und-groesster-singulaerwert": ["6.4.1", "(6.4.1)"],
   "eq:stochastischer-gradientenabstieg-sgd": ["12.4.8", "(12.4.8)"],
   "eq:streckung-als-quadratische-form": ["6.1.3", "(6.1.3)"],
@@ -1673,7 +1689,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:aufwand-der-matrix-vektor-multiplikation": ["2.3.3", "Satz 2.3.3"],
   "satz:bedingungen-erster-und-zweiter-ordnung": ["12.2.11", "Satz 12.2.11"],
   "satz:charakterisierung-der-fundamentalen": ["6.2.11", "Satz 6.2.11"],
-  "satz:cholesky-zerlegung": ["5.4.2", "Satz 5.4.2"],
+  "satz:cholesky-zerlegung": ["5.4.3", "Satz 5.4.3"],
   "satz:darstellung-multilinearer-abbildungen": ["9.1.6", "Satz 9.1.6"],
   "satz:das-bfgs-update-erfuellt-die": ["12.4.10", "Satz 12.4.10"],
   "satz:das-interpolationsproblem-ist-ein": ["13.2.8", "Satz 13.2.8"],
@@ -1683,19 +1699,19 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:der-raum-aller-tensoren-eines-formats": ["9.2.5", "Satz 9.2.5"],
   "satz:die-b-splines-sind-eine-basis": ["13.4.9", "Satz 13.4.9"],
   "satz:die-ersten-drei-stufen-fuer-vektor-zu": ["10.7.17", "Satz 10.7.17"],
-  "satz:die-gauss-elimination-liefert-eine-lu": ["5.3.2", "Satz 5.3.2"],
+  "satz:die-gauss-elimination-liefert-eine-lu": ["5.3.3", "Satz 5.3.3"],
   "satz:die-iterierten-sind-aehnlich-zu-a": ["8.1.11", "Satz 8.1.11"],
   "satz:die-minimalstellen-bilden-eine-konvexe": ["11.5.3", "Satz 11.5.3"],
   "satz:die-positiv-semidefiniten-matrizen": ["11.2.8", "Satz 11.2.8"],
   "satz:die-qr-iteration-zerlegt-die-potenzen": ["8.1.12", "Satz 8.1.12"],
   "satz:dimension-des-spline-raums": ["13.4.4", "Satz 13.4.4"],
-  "satz:eckart-und-young-beste-approximation-von": ["6.4.4", "Satz 6.4.4"],
+  "satz:eckart-und-young-beste-approximation-von": ["6.4.5", "Satz 6.4.5"],
   "satz:eigenschaften-der-pseudoinversen": ["6.3.8", "Satz 6.3.8"],
   "satz:eigenschaften-der-spur": ["3.1.4", "Satz 3.1.4"],
   "satz:eigenschaften-des-aeusseren-produkts": ["9.3.4", "Satz 9.3.4"],
   "satz:eigenschaften-von-a-a": ["6.2.1", "Satz 6.2.1"],
   "satz:eigenschaften-von-splines-und-b-splines": ["13.4.15", "Satz 13.4.15"],
-  "satz:eindeutige-loesung-bei-vollem": ["7.1.7", "Satz 7.1.7"],
+  "satz:eindeutige-loesung-bei-vollem": ["7.1.8", "Satz 7.1.8"],
   "satz:eine-mse-obergrenze-im-multivariaten": ["13.9.5", "Satz 13.9.5"],
   "satz:erste-und-zweite-ableitung-in": ["10.7.6", "Satz 10.7.6"],
   "satz:existenz-der-lu-zerlegung": ["5.3.4", "Satz 5.3.4"],
@@ -1729,7 +1745,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:kkt-und-konvexitaet": ["12.5.12", "Satz 12.5.12"],
   "satz:komplexitaet-der-iterativen-variante": ["2.5.1", "Satz 2.5.1"],
   "satz:komplexitaet-der-lu-zerlegung": ["5.3.8", "Satz 5.3.8"],
-  "satz:kondition-der-loesung-eines-lgs": ["4.2.9", "Satz 4.2.9"],
+  "satz:kondition-der-loesung-eines-lgs": ["4.2.10", "Satz 4.2.10"],
   "satz:kondition-differenzierbarer-funktionen": ["4.2.5", "Satz 4.2.5"],
   "satz:kondition-und-jacobimatrix": ["4.2.7", "Satz 4.2.7"],
   "satz:konvergenz-der-korrekturiteration": ["8.3.5", "Satz 8.3.5"],
@@ -1744,8 +1760,8 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:konvexitaet-und-positive-semidefinitheit": ["10.7.11", "Satz 10.7.11"],
   "satz:konvexitaetserhaltung": ["11.2.10", "Satz 11.2.10"],
   "satz:konvexkombinationen-zweier-vektoren": ["11.1.4", "Satz 11.1.4"],
-  "satz:kovarianz-unter-dem-cholesky-faktor": ["5.4.4", "Satz 5.4.4"],
-  "satz:kq-loesung-als-projektion": ["7.1.4", "Satz 7.1.4"],
+  "satz:kovarianz-unter-dem-cholesky-faktor": ["5.4.5", "Satz 5.4.5"],
+  "satz:kq-loesung-als-projektion": ["7.1.5", "Satz 7.1.5"],
   "satz:kq-loesung-ueber-die-qr-zerlegung": ["7.4.7", "Satz 7.4.7"],
   "satz:kriterium-des-stumpfen-winkels": ["11.3.3", "Satz 11.3.3"],
   "satz:kritischer-punkt-und-globales-minimum": ["11.5.1", "Satz 11.5.1"],
@@ -1757,7 +1773,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:operationen-die-konvexitaet-erhalten": ["11.4.1", "Satz 11.4.1"],
   "satz:operatornormen-sind-submultiplikativ": ["3.5.5", "Satz 3.5.5"],
   "satz:orthogonalitaet-der-singulaervektoren": ["6.2.8", "Satz 6.2.8"],
-  "satz:problem-normalengleichungen": ["7.1.5", "Satz 7.1.5"],
+  "satz:problem-normalengleichungen": ["7.1.6", "Satz 7.1.6"],
   "satz:produktregel": ["10.6.3", "Satz 10.6.3"],
   "satz:projektionstheorem": ["11.3.1", "Satz 11.3.1"],
   "satz:quadratische-funktionen": ["11.3.12", "Satz 11.3.12"],
@@ -1765,7 +1781,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:richtung-des-staerksten-anstiegs": ["10.2.4", "Satz 10.2.4"],
   "satz:rueckwaertsfehler-beim-linearen": ["3.5.13", "Satz 3.5.13"],
   "satz:satz-3-2-4": ["3.2.4", "Satz 3.2.4"],
-  "satz:satz-7-2-3": ["7.2.3", "Satz 7.2.3"],
+  "satz:satz-7-2-3": ["7.2.4", "Satz 7.2.4"],
   "satz:satz-von-schwarz": ["10.7.4", "Satz 10.7.4"],
   "satz:schrittzahl-der-bisektion": ["12.1.8", "Satz 12.1.8"],
   "satz:singulaerwertzerlegung": ["6.2.13", "Satz 6.2.13"],
@@ -1773,7 +1789,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:spektralnorm-und-spektralzerlegung": ["3.3.7", "Satz 3.3.7"],
   "satz:spur-als-summe-der-eigenwerte": ["3.1.7", "Satz 3.1.7"],
   "satz:stetigkeit-aus-differenzierbarkeit": ["10.5.2", "Satz 10.5.2"],
-  "satz:stoerung-der-designmatrix-erste-ordnung": ["7.2.4", "Satz 7.2.4"],
+  "satz:stoerung-der-designmatrix-erste-ordnung": ["7.2.5", "Satz 7.2.5"],
   "satz:streckung-als-quadratische-form": ["6.1.2", "Satz 6.1.2"],
   "satz:summenform-der-svd": ["6.4.2", "Satz 6.4.2"],
   "satz:svd-loesung-des-kq-problems": ["7.6.1", "Satz 7.6.1"],
