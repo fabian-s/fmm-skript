@@ -24,11 +24,11 @@ Aus der linearen Algebra brauchen wir die
 Außerdem hantieren wir mit normierten Vektorräumen, also
 :k[Vektorräumen]{#vector-space} mit einer :k[Norm]{#norm}, und mit
 beschränkten :k[linearen Abbildungen]{#linear-map} darauf. Aus der Analysis
-setzen wir die :k[Ableitung]{#derivative} $f'(x)$ voraus, die
-:k[partiellen Ableitungen]{#partial-derivative}
-$\partial f(\bx)/\partial x_i$, die lineare Approximation
+setzen wir die :k[Ableitung]{#derivative} $f'(x)$ einer Funktion *einer*
+Variablen voraus, die lineare Approximation
 $f(x+h) \approx f(x) + f'(x)h$ und die Grundzüge der
-:k[Taylorreihen]{#taylor-series}.
+:k[Taylorreihen]{#taylor-series}. Ableitungen nach mehreren Variablen
+führen wir in @sec:gradient von Grund auf ein.
 
 Ein Werkzeug brauchen wir im ganzen Kapitel: die Landau-Notation für kleine
 Argumente. Für eine Funktion $g$ schreiben wir
@@ -41,11 +41,11 @@ $$
 
 Ein $o(h)$-Term verschwindet also *schneller als $h$ selbst*: Sein Verhältnis
 zu $h$ geht gegen null. Für $g(h) = h^2$ etwa
-viertelt sich der Term, wenn wir $h$ halbieren. Genauso schreiben wir
+viertelt sich der Term, wenn wir $h$ halbieren, und $g(h)/h = h$ geht gegen
+null. Dagegen ist $g(h) = 3h$ *nicht* $o(h)$: Der Term wird zwar klein, aber
+nur so schnell wie $h$, der Quotient bleibt $3$. Genauso schreiben wir
 $g(h) = o(\left|h\right|)$ und später $o(\left\|h\right\|)$, wenn der Quotient
-mit $\left|h\right|$ beziehungsweise $\left\|h\right\|$ gegen null geht; für
-reelles $h$ ist $o(\left|h\right|)$ dasselbe wie $o(h)$, denn $g(h)/h$ und
-$g(h)/\left|h\right|$ unterscheiden sich höchstens im Vorzeichen. Die
+mit $\left|h\right|$ beziehungsweise $\left\|h\right\|$ gegen null geht. Die
 Landau-Symbole haben wir in
 @sec:algos/landau für große Argumente kennengelernt, wo sie
 Rechenaufwand messen; hier läuft das Argument gegen null statt gegen unendlich,
@@ -54,7 +54,9 @@ die Rechenregeln bleiben dieselben (:k[O-Notation]{#big-o-notation}).
 Ableitungen und :k[Differenzierbarkeit]{#differentiability}
 kennen wir aus der Analysis für Funktionen einer reellen Variablen. Neu ist die
 *Fréchet-Ableitung*: Mit ihr leiten wir Funktionen ab, die Vektoren oder Matrizen
-als Ein- oder Ausgabe haben, und zwar in beliebigen normierten Räumen. Die
+als Ein- oder Ausgabe haben, etwa die Residuenquadratsumme
+$\left\|\by - \bX\bbeta\right\|_2^2$ nach dem Koeffizientenvektor $\bbeta$
+oder eine Log-Likelihood nach einer Kovarianzmatrix. Die
 Abschnitte @num:differentialrechnung/gradient bis @num:differentialrechnung/matrixableitungen
 behandeln diese Spezialfälle, ab @sec:stetigkeit rechnen wir mit dem neuen
 Begriff. Der Leitgedanke steht in der Überschrift dieses Abschnitts:
@@ -195,7 +197,11 @@ mit $\cgreen{f'(x)} = \cgreen{a}$.
 
 Aussage (3) ist die Fassung, die wir im ganzen Kapitel benutzen: *die
 Funktion, ihre lineare Näherung, und ein Rest, der schneller verschwindet als
-$h$.* Farblich halten wir das durch: blau die Funktion und ihre Werte, grün die
+$h$.* Für $f(x) = x^2$ an der Stelle $x = 1$ mit $f'(1) = 2$ heißt das
+$\cblue{1{,}1^2} = \cblue{1} + \cgreen{2 \cdot 0{,}1} + \cred{0{,}01}$ und
+$\cblue{1{,}01^2} = \cblue{1} + \cgreen{2 \cdot 0{,}01} + \cred{0{,}0001}$:
+Ein Zehntel des Schritts lässt vom Rest nur ein Hundertstel. Die Farben
+behalten wir bei: blau die Funktion und ihre Werte, grün die
 lineare Approximation, rot der Restterm.
 
 :::bemerkung[#was-hier-eigentlich-linear-ist (Was hier linear ist)]
@@ -226,7 +232,7 @@ einen Knick hat?
 :::interaktiv[Sekante, Tangente und der Restterm]
 Zur Wahl stehen zwei glatte Funktionen und die Betragsfunktion aus
 @bemerkung:wenn-es-keine-eindeutige-tangente-gibt. Der rote Balken über $x+h$ ist der Restterm $\cred{r(h)}$, der
-letzte Readout darunter der *relative* Fehler
+letzte Zahl in der Liste darunter der *relative* Fehler
 $\left|\cred{r(h)}\right|/\left|h\right|$.
 
 <SekanteTangenteWidget />
@@ -245,12 +251,13 @@ Approximation ist eine lokale Aussage.
 Lesen wir die Ableitung als lineare Approximation, so brauchen wir vom
 Definitionsbereich nur drei Dinge: Punkte verschieben ($x + h$), Längen messen
 (um „der Fehler wird klein" zu präzisieren) und lineare Abbildungen. Ein
-normierter Vektorraum liefert alle drei Zutaten; einem metrischen Raum ohne
-Vektorraumstruktur fehlt der lineare Teil.
+normierter Vektorraum liefert alle drei Zutaten.
 
-Die folgende Definition geht auf Maurice Fréchet zurück. Sie reicht für alle
-endlich-dimensionalen Räume und für einige unendlich-dimensionale; schwächere
-Varianten (Gateaux- und Hadamard-Ableitung) brauchen wir in diesem Kapitel nicht.
+Die folgende Definition geht auf Maurice Fréchet zurück. In diesem Kapitel sind
+$\D$ und $\E$ fast immer $\R$, $\R^n$ oder ein Raum von Matrizen. Für
+$\D = \R^n$ und $\E = \R^m$ ist eine lineare Abbildung die Multiplikation mit
+einer $m \times n$-Matrix, und diese Matrix rechnen wir in den nächsten
+Abschnitten aus.
 
 :::definition[#frechet-ableitung (Fréchet-Ableitung)]
 Seien $\D$ und $\E$ zwei normierte Vektorräume und $f\colon \D \to \E$. Wir
@@ -335,8 +342,7 @@ $$
 \cred{h^2} = \cred{o(\left|h\right|)} . \quad\checkmark
 $$
 
-Der relative Fehler ist hier exakt $\left|h\right|$: bei $h = 0{,}1$ also $0{,}1$,
-bei $h = 0{,}01$ nur noch $0{,}01$. Das Widget oben zeigt diese Zahlen an.
+Der relative Fehler ist hier exakt $\left|h\right|$, wie im Widget oben.
 
 *Ist $\cgreen{D_x f}$ beschränkt?* Bei festem $x$ ist
 
@@ -417,14 +423,13 @@ zufällig ebenfalls, bei $f(x) = x^3$ mit $D_x f(h) = 3x^2h$ dagegen nicht mehr.
 :::
 
 :::zahlfrage{loesung=0,6 toleranz=0,02}
-Im Widget: Wir wählen $f(x) = x^2$ und stellen $x = 0{,}60$ und $h = 0{,}60$ ein.
-Welchen Wert zeigt der Readout für den relativen Fehler
-$\left|r(h)\right|/\left|h\right|$?
+Sei $f(x) = x^2$, $x = 0{,}6$ und $h = 0{,}6$. Wie groß ist der relative Fehler
+$\left|r(h)\right|/\left|h\right|$ der linearen Approximation?
 
 Der Restterm ist $r(h) = h^2 = 0{,}36$, also
-$\left|r(h)\right|/\left|h\right| = \left|h\right| = 0{,}6$. Dasselbe steht als
-Abstand zwischen der Sekantensteigung $1{,}8$ und der Tangentensteigung $1{,}2$
-in der Readout-Liste.
+$\left|r(h)\right|/\left|h\right| = \left|h\right| = 0{,}6$. Dasselbe ist der
+Abstand zwischen der Sekantensteigung $1{,}8$ und der Tangentensteigung $1{,}2$;
+das Widget zeigt diese Zahlen in seiner Startstellung.
 :::
 
 ::::

@@ -310,9 +310,8 @@ $$
 In der Praxis :k[invertieren]{#matrix-inverse} wir $\bR$ nicht explizit,
 sondern lösen das Dreieckssystem $\bR\wh{\bx} = \bc_1$ durch
 :k[Rückwärtseinsetzen]{#triangular-solve} in $\mathcal{O}(n^2)$ Operationen. Die
-Residuumsnorm bekommen wir dabei ohne Zusatzaufwand: Aus dem Beweis lesen wir
-$\min_{\bx}\|\bA\bx - \bb\|_2 = \left\|\cblue{\bc_2}\right\|_2$ ab, ohne $\wh{\bx}$
-einzusetzen. Invertierbar ist $\bR$ genau für $\rang(\bA) = n$, denn die Multiplikation mit
+Residuumsnorm bekommen wir dabei ohne Zusatzaufwand: Nach dem Beweis ist
+$\min_{\bx}\|\bA\bx - \bb\|_2 = \left\|\cblue{\bc_2}\right\|_2$. Invertierbar ist $\bR$ genau für $\rang(\bA) = n$, denn die Multiplikation mit
 $\bQ^\top$ ändert den Rang nicht; den rangdefizienten Fall behandelt @sec:pseudoinverse.
 
 :::beispiel[#regressionsgerade-ueber-qr (Regressionsgerade über die QR-Zerlegung)]
@@ -326,10 +325,10 @@ und $\bq_2 = \tfrac{1}{\sqrt{2}}(-1, 0, 1)^\top$. Senkrecht auf beiden steht
 $\bq_3 = \tfrac{1}{\sqrt{6}}(1, -2, 1)^\top$. Damit ist
 
 $$
-\bR = \begin{pmatrix} \sqrt{3} & 2\sqrt{3} \\ 0 & \sqrt{2} \end{pmatrix}, \qquad \bQ^\top\bb = \begin{pmatrix} \bq_1^\top\bb \\ \bq_2^\top\bb \\ \bq_3^\top\bb \end{pmatrix} = \begin{pmatrix} 10/\sqrt{3} \\ 3/\sqrt{2} \\ 1/\sqrt{6} \end{pmatrix},
+\bR = \begin{pmatrix} \sqrt{3} & 2\sqrt{3} \\ 0 & \sqrt{2} \end{pmatrix}, \qquad \bQ^\top\bb = \begin{pmatrix} \bq_1^\top\bb \\ \bq_2^\top\bb \\ \bq_3^\top\bb \end{pmatrix} = \begin{pmatrix} 10/\sqrt{3} \\ 3/\sqrt{2} \\ 1/\sqrt{6} \end{pmatrix}.
 $$
 
-also $\bc_1 = \left(10/\sqrt{3},\ 3/\sqrt{2}\right)^\top$ und $\cblue{\bc_2} = 1/\sqrt{6}$.
+Die ersten beiden Einträge bilden $\bc_1$, der dritte ist $\cblue{\bc_2}$.
 Rückwärtseinsetzen in $\bR\wh{\bx} = \bc_1$, von unten:
 
 $$
@@ -339,13 +338,12 @@ $$
 Das ist die Gerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$ von zuvor, und
 $\left|\cblue{\bc_2}\right| = 1/\sqrt{6} \approx 0{,}41$ ist die Norm ihres Residuums.
 Auch $\bR$ und $\bc_1$ kennen wir schon: Es sind $\bL^\top$ und $\by$ aus der
-Cholesky-Rechnung dort, denn $\bA^\top\bA = \bR^\top\bR$ ($\bQ$ fällt wegen
-$\bQ^\top\bQ = \bI$ heraus). QR führt also auf dasselbe Dreieckssystem, ohne
-$\bA^\top\bA$ zu bilden.
+Cholesky-Rechnung dort, denn $\bA^\top\bA = \bR^\top\bR$ und
+$\bA^\top\bb = \bR^\top\bc_1$ ($\bQ$ fällt wegen $\bQ^\top\bQ = \bI$ heraus). QR führt
+also auf dasselbe Dreieckssystem, ohne $\bA^\top\bA$ zu bilden.
 :::
 
-Was noch fehlt, ist ein stabiler Weg zu $\bQ$. In @sec:givens-householder bauen wir $\bQ$
-wie beim Gauß-Verfahren spaltenweise aus einfachen orthogonalen Bausteinen auf:
+Was noch fehlt, ist ein stabiler Weg zu $\bQ$. Den liefern in @sec:givens-householder
 Givens-Rotationen und Householder-Spiegelungen.
 
 ### Selbsttest
@@ -367,19 +365,19 @@ Die QR-Lösung $\bR^{-1}\bc_1$ und die Lösung der Normalengleichungen sind auch
 exakter Rechnung verschiedene Vektoren.
 
 Bei vollem Spaltenrang hat das KQ-Problem genau eine Lösung
-(@satz:eindeutige-loesung-bei-vollem), und beide Wege liefern sie; in
-@beispiel:regressionsgerade-ueber-qr kam dieselbe Gerade heraus wie mit Cholesky. Der
-Unterschied entsteht erst durch Rundungsfehler: Bei den Normalengleichungen wachsen sie
+(@satz:eindeutige-loesung-bei-vollem), und beide Wege liefern sie, wie in
+@beispiel:regressionsgerade-ueber-qr. Der Unterschied entsteht erst durch Rundungsfehler: Bei den Normalengleichungen wachsen sie
 mit $\corange{\kappa_2(\bA)}^2$, bei QR nur mit $\corange{\kappa_2(\bA)}$.
 :::
 
 :::zahlfrage{loesung=5 toleranz=0.01}
-Für ein KQ-Problem mit $m = 4$ und $n = 2$ ist $\bQ^\top\bb = (7, 1, 3, 4)^\top$. Wie groß
+Für ein KQ-Problem mit $m = 4$ und $n = 2$ liefert die QR-Zerlegung
+$\bQ^\top\bb = (7, 1, 3, 4)^\top$. Wie groß
 ist die minimale Residuumsnorm $\min_{\bx}\|\bA\bx - \bb\|_2$?
 
-Die letzten $m - n = 2$ Einträge bilden $\cblue{\bc_2} = (3, 4)^\top$, und nach dem Beweis
-von @satz:kq-loesung-ueber-die-qr-zerlegung ist das Minimum
-$\left\|\cblue{\bc_2}\right\|_2 = 5$. $\wh{\bx}$ brauchen wir dafür nicht.
+Die letzten $m - n = 2$ Einträge bilden $\cblue{\bc_2} = (3, 4)^\top$, und das Minimum ist
+$\left\|\cblue{\bc_2}\right\|_2 = 5$ (@satz:kq-loesung-ueber-die-qr-zerlegung). $\wh{\bx}$
+brauchen wir dafür nicht.
 :::
 
 ::::
