@@ -45,25 +45,23 @@ $$
 :::
 
 :::beispiel[#tensor-produkt-basis-zwei-mal-zwei (Der kleinste Fall: zwei mal zwei)]
-Für $p = 2$ und $K = 2$ nehmen wir je Variable die beiden linearen B-Splines
-$\corange{\phi_1(t)} = 1 - t$ und $\corange{\phi_2(t)} = t$ auf $[0, 1]$.
-Die $2^2 = 4$ Produkte sind
+Für $p = 2$ und $K = 2$ nehmen wir je Variable $\corange{\phi_1(t)} = 1 - t$
+und $\corange{\phi_2(t)} = t$ auf $[0, 1]$. Die $2^2 = 4$ Produkte
 
 $$
 \corange{(1-x_1)(1-x_2)}, \quad \corange{x_1(1-x_2)}, \quad
-\corange{(1-x_1)\,x_2}, \quad \corange{x_1 x_2} .
+\corange{(1-x_1)\,x_2}, \quad \corange{x_1 x_2}
 $$
 
-In jeder Ecke des Quadrats $[0,1]^2$ ist genau eines davon $1$, die anderen
-sind $0$; die Koeffizienten sind also die Eckwerte, von
-$a_{11} = \cgreen{\wh f(0,0)}$ bis $a_{22} = \cgreen{\wh f(1,1)}$. An der
-Stelle $(\tfrac14, \tfrac13)$ haben die Bausteine die Werte
-$(\tfrac34, \tfrac14)$ und $(\tfrac23, \tfrac13)$, und die Zeile der
-Designmatrix ist deren :d[Kroneckerprodukt]{#kroneckerprodukt}
-$(\tfrac23, \tfrac13) \kron (\tfrac34, \tfrac14)
-= (\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$. Aufgespannt wird derselbe
-Raum wie von $1, x_1, x_2, x_1x_2$ in @beispiel:die-tensorproduktbasis-von-p-p,
-nur in einer anderen Basis.
+sind in je einer Ecke des Quadrats $[0,1]^2$ gleich $1$ und in den anderen
+$0$; die Koeffizienten sind also die Eckwerte
+$\cgreen{\wh f(0,0)}, \dots, \cgreen{\wh f(1,1)}$. An der Stelle
+$(\tfrac14, \tfrac13)$ haben die Bausteine die Werte $(\tfrac34, \tfrac14)$
+und $(\tfrac23, \tfrac13)$; die Zeile der Designmatrix ist deren
+:d[Kroneckerprodukt]{#kroneckerprodukt}
+$(\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$. Aufgespannt wird derselbe Raum
+wie von $1, x_1, x_2, x_1x_2$ (@beispiel:die-tensorproduktbasis-von-p-p), nur
+in anderer Basis.
 :::
 
 :::bemerkung[#was-kapitel-9-dazu-schon-gesagt-hat (Was das Tensorkapitel dazu schon gesagt hat)]
@@ -224,7 +222,7 @@ $n \ge 10^{(8+p)/4}$.
 Die dritte Spalte ist eine Orientierung, keine Stichprobenplanung, denn die
 entscheidenden Konstanten hängen am Problem: Zu jeder Zeile gehört
 $K = n^{1/(8+p)} = 10^{1/4} \approx 1{,}78$, weniger als die vier
-Basisfunktionen, die ein kubischer Spline mindestens hat. Ihre Botschaft steckt im
+Basisfunktionen eines kubischen Splines. Ihre Botschaft steckt im
 Exponenten $(8+p)/4$: Jede weitere Variable multipliziert die nötige
 Datenmenge mit $10^{1/4} \approx 1{,}78$, bei $\delta = 10^{-4}$ sogar
 mit $\delta^{-1/8} \approx 3{,}16$. Der Datenbedarf wächst also

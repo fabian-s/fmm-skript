@@ -134,21 +134,21 @@ beiden Fällen eindeutig.
 
 :::beispiel[#vier-punkte-eine-gerade (Vier Punkte, eine Gerade)]
 Zu den Daten $(0, 1)$, $(1, 3)$, $(2, 2)$, $(3, 4)$ und den Basisfunktionen
-$\corange{\phi_1(x)} = 1$, $\corange{\phi_2(x)} = x$ ist
+$\corange{\phi_1(x)} = 1$, $\corange{\phi_2(x)} = x$ lauten Designmatrix und
+Normalengleichungen
 
 $$
 \bB = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix},
 \qquad
-\bB^\top\bB = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix},
-\qquad
-\bB^\top\cblue{\by} = \begin{pmatrix} 10 \\ 19 \end{pmatrix} .
+\begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix} \ba
+= \begin{pmatrix} 10 \\ 19 \end{pmatrix} .
 $$
 
-Die Normalengleichungen liefern $\wh\ba = (1{,}3;\ 0{,}8)^\top$, also
+Die Lösung ist $\wh\ba = (1{,}3;\ 0{,}8)^\top$, also
 $\cgreen{\wh f(x)} = 1{,}3 + 0{,}8\,x$: die Regressionsgerade der
 Einführungsstatistik. Die Residuen $(-0{,}3;\ 0{,}9;\ -0{,}9;\ 0{,}3)$
 verschwinden nicht ($\operatorname{RSS} = 1{,}8$), stehen aber senkrecht auf
-beiden Spalten von $\bB$.
+beiden Spalten.
 :::
 
 :::::vertiefung[Beweis der Kleinste-Quadrate-Darstellung]
@@ -415,7 +415,7 @@ entweder
 Datenpunkten) oder über einer großen B-Spline-Basis mit $K < n$ (*Penalized
 Splines*, die Grundlage der additiven Modelle). Der Strafterm ist das
 :d[Krümmungsfunktional]{#kruemmungsfunktional} aus @sec:minimale-kruemmung, und gesteuert wird mit
-$\lambda \ge 0$ statt mit $K$: Kleines $\lambda$ lässt die Kurve den Punkten
+$\lambda$ statt mit $K$: Kleines $\lambda$ lässt die Kurve den Punkten
 nachlaufen wie großes $K$, großes $\lambda$ drückt sie zur Regressionsgeraden.
 
 ::::vertiefung[Glättungssplines und Penalized Splines im Detail]

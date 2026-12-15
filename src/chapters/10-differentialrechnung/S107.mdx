@@ -89,7 +89,8 @@ wie gewohnt iterativ aus, Stufe für Stufe.
 Argument, wenn die übrigen festgehalten werden (@sec:tensoren/multilinear). Für
 $f\colon \R^n \to \R$ braucht $\cgreen{D^1_{\bx} f}$ einen Zeilenvektor mit $n$ Zahlen,
 $\cgreen{D^2_{\bx} f}$ eine Matrix mit $n^2$ Zahlen, $\cgreen{D^3_{\bx} f}$ einen
-:k[Tensor]{#tensor} dritter Stufe mit $n^3$ Zahlen.
+:k[Tensor]{#tensor} dritter Stufe mit $n^3$ Zahlen. Die Stufe wächst mit $j$, und ab
+$j = 3$ verlassen wir die Matrixsprache (@sec:tensoren/tensoren).
 :::
 
 :::vertiefung[Feinheiten der Definition: Umgebung, Operatornorm und Beschränktheit]
@@ -225,13 +226,15 @@ gegen $\partial_j\partial_i f(\bx)$ beziehungsweise $\partial_i\partial_j f(\bx)
 :::bemerkung[#was-die-symmetrie-spart (Was die Symmetrie spart)]
 Aus @satz:satz-von-schwarz folgt sofort
 $\corange{\bH_f(\bx)} = \corange{\bH_f(\bx)}^\top$: Die Hesse-Matrix einer
-$\Ccal^2$-Funktion ist :k[symmetrisch]{#symmetric-matrix}.
+$\Ccal^2$-Funktion ist :k[symmetrisch]{#symmetric-matrix}. Die Reihenfolge, in der wir
+partiell ableiten, spielt also keine Rolle.
 
 Statt aller $n^2$ Einträge müssen wir nur die
 $n(n+1)/2$ Einträge auf und über der Diagonalen berechnen und speichern. Für $n = 100$ sind
 das $5050$ statt $10\,000$ Zahlen, für $n = 1000$ schon $500\,500$ statt einer Million.
 Das ist etwas *mehr* als die Hälfte, nicht
-weniger, denn $n(n+1)/2 = n^2/2 + n/2$.
+weniger, denn $n(n+1)/2 = n^2/2 + n/2$. Der Quotient fällt mit wachsendem $n$ von $0{,}75$
+bei $n = 2$ auf $0{,}5005$ bei $n = 1000$.
 
 Die Symmetrie zahlt sich auch beim Lösen von Systemen mit $\corange{\bH_f}$ aus: Ist
 $\corange{\bH_f}$ zusätzlich positiv definit, wie oft in der Nähe eines Minimums, so

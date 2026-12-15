@@ -752,7 +752,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 116,
+   "line": 118,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
@@ -813,16 +813,16 @@
    "anchor": "env-addition-und-multiplikation"
   },
   "additives-modell": {
-   "num": "13.9.8",
+   "num": "13.9.9",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 227,
+   "line": 251,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
    "name": "Additives Modell",
-   "label": "13.9.8 (Additives Modell)",
+   "label": "13.9.9 (Additives Modell)",
    "anchor": "env-additives-modell"
   },
   "aehnliche-matrizen-haben-dieselben": {
@@ -1060,16 +1060,16 @@
    "anchor": "env-arten-von-algorithmen"
   },
   "auch-die-auswertung-kostet": {
-   "num": "13.9.7",
+   "num": "13.9.8",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 210,
+   "line": 234,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Auch die Auswertung kostet",
-   "label": "13.9.7 (Auch die Auswertung kostet)",
+   "label": "13.9.8 (Auch die Auswertung kostet)",
    "anchor": "env-auch-die-auswertung-kostet"
   },
   "auch-null-ist-ein-zulaessiger": {
@@ -1463,16 +1463,16 @@
    "anchor": "env-bfgs-update"
   },
   "bias-und-varianz-beim-sinusbeispiel": {
-   "num": "13.8.8",
+   "num": "13.8.9",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 340,
+   "line": 359,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Bias und Varianz beim Sinusbeispiel",
-   "label": "13.8.8 (Bias und Varianz beim Sinusbeispiel)",
+   "label": "13.8.9 (Bias und Varianz beim Sinusbeispiel)",
    "anchor": "env-bias-und-varianz-beim-sinusbeispiel"
   },
   "bilinear-und-eine-warnung": {
@@ -1814,29 +1814,29 @@
    "anchor": "env-der-betrag-ist-konvex"
   },
   "der-bias-faellt-nicht-monoton": {
-   "num": "13.8.9",
+   "num": "13.8.10",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 362,
+   "line": 381,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Der Bias fällt nicht monoton",
-   "label": "13.8.9 (Der Bias fällt nicht monoton)",
+   "label": "13.8.10 (Der Bias fällt nicht monoton)",
    "anchor": "env-der-bias-faellt-nicht-monoton"
   },
   "der-bias-ist-der-approximationsfehler": {
-   "num": "13.8.2",
+   "num": "13.8.3",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 56,
+   "line": 70,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
    "name": "Der Bias ist der Approximationsfehler ohne Rauschen",
-   "label": "13.8.2 (Der Bias ist der Approximationsfehler ohne Rauschen)",
+   "label": "13.8.3 (Der Bias ist der Approximationsfehler ohne Rauschen)",
    "anchor": "env-der-bias-ist-der-approximationsfehler"
   },
   "der-definitionsbereich-muss-mitspielen": {
@@ -1879,16 +1879,16 @@
    "anchor": "env-der-erwartungswert-ist-eine"
   },
   "der-gewinn-und-was-er-kostet": {
-   "num": "13.9.9",
+   "num": "13.9.10",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 251,
+   "line": 275,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Vorteile und Grenzen additiver Modelle",
-   "label": "13.9.9 (Vorteile und Grenzen additiver Modelle)",
+   "label": "13.9.10 (Vorteile und Grenzen additiver Modelle)",
    "anchor": "env-der-gewinn-und-was-er-kostet"
   },
   "der-gradient-einer-zufaellig-gezogenen": {
@@ -1909,7 +1909,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 235,
+   "line": 237,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -1944,16 +1944,16 @@
    "anchor": "env-der-natuerliche-kubische-spline-ist-der"
   },
   "der-praktische-ausweg-gross-waehlen-und": {
-   "num": "13.8.14",
+   "num": "13.8.15",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 478,
+   "line": 497,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Der praktische Ausweg: groß wählen und bestrafen",
-   "label": "13.8.14 (Der praktische Ausweg: groß wählen und bestrafen)",
+   "label": "13.8.15 (Der praktische Ausweg: groß wählen und bestrafen)",
    "anchor": "env-der-praktische-ausweg-gross-waehlen-und"
   },
   "der-raum-aller-tensoren-eines-formats": {
@@ -2221,7 +2221,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 396,
+   "line": 400,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -2559,7 +2559,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 70,
+   "line": 72,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
@@ -2633,16 +2633,16 @@
    "anchor": "env-drei-aussagen-die-auseinanderzuhalten"
   },
   "drei-auswege": {
-   "num": "13.8.10",
+   "num": "13.8.11",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 411,
+   "line": 430,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Drei Auswege",
-   "label": "13.8.10 (Drei Auswege)",
+   "label": "13.8.11 (Drei Auswege)",
    "anchor": "env-drei-auswege"
   },
   "drei-faktoren": {
@@ -2702,7 +2702,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 369,
+   "line": 371,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -3140,16 +3140,16 @@
    "anchor": "env-eine-landkarte-der-optimierungsprobleme"
   },
   "eine-mse-obergrenze-im-multivariaten": {
-   "num": "13.9.5",
+   "num": "13.9.6",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 103,
+   "line": 125,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
    "name": "Eine MSE-Obergrenze im Multivariaten",
-   "label": "13.9.5 (Eine MSE-Obergrenze im Multivariaten)",
+   "label": "13.9.6 (Eine MSE-Obergrenze im Multivariaten)",
    "anchor": "env-eine-mse-obergrenze-im-multivariaten"
   },
   "eine-quadrik-ausgerechnet": {
@@ -3244,16 +3244,16 @@
    "anchor": "env-erweiterte-knotenfolge-und-b-splines"
   },
   "es-bleibt-ein-lineares-kleinste-quadrate": {
-   "num": "13.9.3",
+   "num": "13.9.4",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 57,
+   "line": 79,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Es bleibt ein lineares Kleinste-Quadrate-Problem",
-   "label": "13.9.3 (Es bleibt ein lineares Kleinste-Quadrate-Problem)",
+   "label": "13.9.4 (Es bleibt ein lineares Kleinste-Quadrate-Problem)",
    "anchor": "env-es-bleibt-ein-lineares-kleinste-quadrate"
   },
   "existenz-der-lu-zerlegung": {
@@ -3625,7 +3625,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 259,
+   "line": 264,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
@@ -3638,7 +3638,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 312,
+   "line": 321,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
@@ -3764,29 +3764,29 @@
    "anchor": "env-gauss-rademacher-subsampling"
   },
   "gemittelte-varianz-eines-linearen": {
-   "num": "13.8.4",
+   "num": "13.8.5",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 163,
+   "line": 178,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
    "name": "Gemittelte Varianz eines linearen Schätzers",
-   "label": "13.8.4 (Gemittelte Varianz eines linearen Schätzers)",
+   "label": "13.8.5 (Gemittelte Varianz eines linearen Schätzers)",
    "anchor": "env-gemittelte-varianz-eines-linearen"
   },
   "generalisierte-kreuzvalidierung": {
-   "num": "13.8.11",
+   "num": "13.8.12",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 426,
+   "line": 445,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
    "name": "Generalisierte Kreuzvalidierung",
-   "label": "13.8.11 (Generalisierte Kreuzvalidierung)",
+   "label": "13.8.12 (Generalisierte Kreuzvalidierung)",
    "anchor": "env-generalisierte-kreuzvalidierung"
   },
   "gesamtaufwand": {
@@ -3950,7 +3950,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 62,
+   "line": 63,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
@@ -3976,7 +3976,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 313,
+   "line": 315,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
@@ -4002,7 +4002,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 288,
+   "line": 290,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
@@ -4028,7 +4028,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 113,
+   "line": 115,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
@@ -4041,7 +4041,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 412,
+   "line": 415,
    "legacy": false,
    "kind": "Algorithmus",
    "directive": "algorithmus",
@@ -4193,16 +4193,16 @@
    "anchor": "env-hesse-matrix"
   },
   "heuristisches-balance-modell-fuer-die": {
-   "num": "13.8.7",
+   "num": "13.8.8",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 303,
+   "line": 321,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Heuristisches Balance-Modell für die Knotenzahl",
-   "label": "13.8.7 (Heuristisches Balance-Modell für die Knotenzahl)",
+   "label": "13.8.8 (Heuristisches Balance-Modell für die Knotenzahl)",
    "anchor": "env-heuristisches-balance-modell-fuer-die"
   },
   "hilbert-matrix-inverse-vs-loesen": {
@@ -4535,7 +4535,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 432,
+   "line": 436,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
@@ -4691,7 +4691,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 355,
+   "line": 357,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
@@ -4763,6 +4763,19 @@
    "name": "Kleinste Quadrate und Ridge",
    "label": "11.3.16 (Kleinste Quadrate und Ridge)",
    "anchor": "env-kleinste-quadrate-und-ridge"
+  },
+  "kleinster-fall-mittelwert-gegen-gerade": {
+   "num": "13.8.2",
+   "chapter": "13-funktionsapproximation",
+   "section": "13.8",
+   "file": "src/chapters/13-funktionsapproximation/S138.mdx",
+   "line": 51,
+   "legacy": false,
+   "kind": "Beispiel",
+   "directive": "beispiel",
+   "name": "Der kleinste Fall: Mittelwert gegen Gerade",
+   "label": "13.8.2 (Der kleinste Fall: Mittelwert gegen Gerade)",
+   "anchor": "env-kleinster-fall-mittelwert-gegen-gerade"
   },
   "komplementaritaet-bindet-oder": {
    "num": "12.5.8",
@@ -5497,7 +5510,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 280,
+   "line": 285,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -5792,16 +5805,16 @@
    "anchor": "env-multilineare-abbildung"
   },
   "multivariat-kernkonzepte-des-kapitels": {
-   "num": "13.9.12",
+   "num": "13.9.13",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 369,
+   "line": 395,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Kernkonzepte des Kapitels",
-   "label": "13.9.12 (Kernkonzepte des Kapitels)",
+   "label": "13.9.13 (Kernkonzepte des Kapitels)",
    "anchor": "env-multivariat-kernkonzepte-des-kapitels"
   },
   "namensgeber-und-anwendung": {
@@ -6147,7 +6160,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 47,
+   "line": 48,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
@@ -6481,16 +6494,16 @@
    "anchor": "env-quasi-newton-schritt"
   },
   "radiale-basisfunktionen": {
-   "num": "13.9.11",
+   "num": "13.9.12",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 324,
+   "line": 350,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Radiale Basisfunktionen",
-   "label": "13.9.11 (Radiale Basisfunktionen)",
+   "label": "13.9.12 (Radiale Basisfunktionen)",
    "anchor": "env-radiale-basisfunktionen"
   },
   "rand-und-inneres-an-den-gewichten": {
@@ -6745,7 +6758,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 174,
+   "line": 176,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
@@ -6758,7 +6771,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 157,
+   "line": 159,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
@@ -7650,6 +7663,19 @@
    "label": "13.9.1 (Tensor-Produkt-Basis)",
    "anchor": "env-tensor-produkt-basis"
   },
+  "tensor-produkt-basis-zwei-mal-zwei": {
+   "num": "13.9.2",
+   "chapter": "13-funktionsapproximation",
+   "section": "13.9",
+   "file": "src/chapters/13-funktionsapproximation/S139.mdx",
+   "line": 47,
+   "legacy": false,
+   "kind": "Beispiel",
+   "directive": "beispiel",
+   "name": "Der kleinste Fall: zwei mal zwei",
+   "label": "13.9.2 (Der kleinste Fall: zwei mal zwei)",
+   "anchor": "env-tensor-produkt-basis-zwei-mal-zwei"
+  },
   "tensorprodukt": {
    "num": "9.3.7",
    "chapter": "09-tensoren",
@@ -8210,29 +8236,29 @@
    "anchor": "env-warum-das-in-der-statistik-gebraucht"
   },
   "warum-das-mehr-ist-als-eine-notloesung": {
-   "num": "13.9.10",
+   "num": "13.9.11",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 301,
+   "line": 327,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Warum das mehr ist als eine Notlösung",
-   "label": "13.9.10 (Warum das mehr ist als eine Notlösung)",
+   "label": "13.9.11 (Warum das mehr ist als eine Notlösung)",
    "anchor": "env-warum-das-mehr-ist-als-eine-notloesung"
   },
   "warum-der-nenner-noetig-ist": {
-   "num": "13.8.12",
+   "num": "13.8.13",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 441,
+   "line": 460,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Warum der Nenner nötig ist",
-   "label": "13.8.12 (Warum der Nenner nötig ist)",
+   "label": "13.8.13 (Warum der Nenner nötig ist)",
    "anchor": "env-warum-der-nenner-noetig-ist"
   },
   "warum-der-satz-eine-schranke-ist-und": {
@@ -8357,7 +8383,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 429,
+   "line": 432,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -8626,16 +8652,16 @@
    "anchor": "env-was-die-faktoren-bedeuten"
   },
   "was-die-kriterien-in-unserem-datensatz": {
-   "num": "13.8.13",
+   "num": "13.8.14",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 466,
+   "line": 485,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Was die Kriterien in unserem Datensatz wählen",
-   "label": "13.8.13 (Was die Kriterien in unserem Datensatz wählen)",
+   "label": "13.8.14 (Was die Kriterien in unserem Datensatz wählen)",
    "anchor": "env-was-die-kriterien-in-unserem-datensatz"
   },
   "was-die-lokalitaet-praktisch-bedeutet": {
@@ -8665,16 +8691,16 @@
    "anchor": "env-was-die-randterme-wirklich-brauchen"
   },
   "was-die-rate-ueber-datenmengen-sagt": {
-   "num": "13.9.6",
+   "num": "13.9.7",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 187,
+   "line": 209,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Was die Rate über Datenmengen sagt",
-   "label": "13.9.6 (Was die Rate über Datenmengen sagt)",
+   "label": "13.9.7 (Was die Rate über Datenmengen sagt)",
    "anchor": "env-was-die-rate-ueber-datenmengen-sagt"
   },
   "was-die-reduzierte-form-spart-und-was": {
@@ -8704,16 +8730,16 @@
    "anchor": "env-was-die-symmetrie-spart"
   },
   "was-die-varianzformel-erzaehlt": {
-   "num": "13.8.5",
+   "num": "13.8.6",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 228,
+   "line": 243,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Was die Varianzformel besagt",
-   "label": "13.8.5 (Was die Varianzformel besagt)",
+   "label": "13.8.6 (Was die Varianzformel besagt)",
    "anchor": "env-was-die-varianzformel-erzaehlt"
   },
   "was-die-vier-regeln-zusammen-hergeben": {
@@ -8773,7 +8799,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 204,
+   "line": 206,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -8834,16 +8860,16 @@
    "anchor": "env-was-iterative-verfahren-leisten"
   },
   "was-kapitel-9-dazu-schon-gesagt-hat": {
-   "num": "13.9.2",
+   "num": "13.9.3",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 47,
+   "line": 69,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Was das Tensorkapitel dazu schon gesagt hat",
-   "label": "13.9.2 (Was das Tensorkapitel dazu schon gesagt hat)",
+   "label": "13.9.3 (Was das Tensorkapitel dazu schon gesagt hat)",
    "anchor": "env-was-kapitel-9-dazu-schon-gesagt-hat"
   },
   "was-konvexitaet-aus-der-tabelle-macht": {
@@ -8929,7 +8955,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 93,
+   "line": 95,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -8955,7 +8981,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 478,
+   "line": 482,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -9033,7 +9059,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 307,
+   "line": 308,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -9085,7 +9111,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 422,
+   "line": 426,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -9133,16 +9159,16 @@
    "anchor": "env-wogegen-die-qr-iteration-konvergiert"
   },
   "woran-die-ordnung-haengt": {
-   "num": "13.8.3",
+   "num": "13.8.4",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 142,
+   "line": 157,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Woran die Ordnung hängt",
-   "label": "13.8.3 (Woran die Ordnung hängt)",
+   "label": "13.8.4 (Woran die Ordnung hängt)",
    "anchor": "env-woran-die-ordnung-haengt"
   },
   "zaehlen-ist-konvention-die-ordnung-nicht": {
@@ -9172,16 +9198,16 @@
    "anchor": "env-zahl-der-iterationen"
   },
   "zehn-basisfunktionen-je-variable": {
-   "num": "13.9.4",
+   "num": "13.9.5",
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 82,
+   "line": 104,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Zehn Basisfunktionen je Variable",
-   "label": "13.9.4 (Zehn Basisfunktionen je Variable)",
+   "label": "13.9.5 (Zehn Basisfunktionen je Variable)",
    "anchor": "env-zehn-basisfunktionen-je-variable"
   },
   "zeilenvektor-nicht-spaltenvektor": {
@@ -9189,7 +9215,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 97,
+   "line": 98,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -9211,16 +9237,16 @@
    "anchor": "env-zeit-und-speicheraufwand"
   },
   "zerlegung-des-mittleren-quadratischen": {
-   "num": "13.8.6",
+   "num": "13.8.7",
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 251,
+   "line": 269,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
    "name": "Zerlegung des mittleren quadratischen Fehlers",
-   "label": "13.8.6 (Zerlegung des mittleren quadratischen Fehlers)",
+   "label": "13.8.7 (Zerlegung des mittleren quadratischen Fehlers)",
    "anchor": "env-zerlegung-des-mittleren-quadratischen"
   },
   "ziehen-aus-der-multivariaten": {
@@ -9561,7 +9587,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 231,
+   "line": 255,
    "legacy": false,
    "anchor": "eq-additives-modell"
   },
@@ -9651,7 +9677,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 59,
+   "line": 73,
    "legacy": false,
    "anchor": "eq-der-bias-ist-der-approximationsfehler"
   },
@@ -9660,7 +9686,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 72,
+   "line": 86,
    "legacy": false,
    "anchor": "eq-der-bias-ist-der-approximationsfehler-2"
   },
@@ -9696,7 +9722,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 402,
+   "line": 406,
    "legacy": false,
    "anchor": "eq-die-gradientenkette-eines-netzes"
   },
@@ -9723,7 +9749,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 75,
+   "line": 77,
    "legacy": false,
    "anchor": "eq-differenzierbarkeit"
   },
@@ -9768,7 +9794,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 114,
+   "line": 136,
    "legacy": false,
    "anchor": "eq-eine-mse-obergrenze-im-multivariaten"
   },
@@ -9777,7 +9803,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.9",
    "file": "src/chapters/13-funktionsapproximation/S139.mdx",
-   "line": 123,
+   "line": 145,
    "legacy": false,
    "anchor": "eq-eine-mse-obergrenze-im-multivariaten-2"
   },
@@ -9795,7 +9821,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 85,
+   "line": 86,
    "legacy": false,
    "anchor": "eq-eq-10-2-1"
   },
@@ -9912,7 +9938,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 291,
+   "line": 309,
    "legacy": false,
    "anchor": "eq-eq-13-8-7"
   },
@@ -10074,7 +10100,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.1",
    "file": "src/chapters/10-differentialrechnung/S101.mdx",
-   "line": 265,
+   "line": 270,
    "legacy": false,
    "anchor": "eq-frechet-ableitung"
   },
@@ -10092,7 +10118,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 168,
+   "line": 183,
    "legacy": false,
    "anchor": "eq-gemittelte-varianz-eines-linearen"
   },
@@ -10101,7 +10127,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 176,
+   "line": 191,
    "legacy": false,
    "anchor": "eq-gemittelte-varianz-eines-linearen-2"
   },
@@ -10110,7 +10136,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 430,
+   "line": 449,
    "legacy": false,
    "anchor": "eq-generalisierte-kreuzvalidierung"
   },
@@ -10155,7 +10181,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 317,
+   "line": 319,
    "legacy": false,
    "anchor": "eq-gradient-der-quadratischen-form"
   },
@@ -10182,7 +10208,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 416,
+   "line": 419,
    "legacy": false,
    "anchor": "eq-gradient-gradientenabstieg"
   },
@@ -10290,7 +10316,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 444,
+   "line": 448,
    "legacy": false,
    "anchor": "eq-jacobimatrix-eines-relu-layers"
   },
@@ -10326,7 +10352,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.3",
    "file": "src/chapters/10-differentialrechnung/S103.mdx",
-   "line": 360,
+   "line": 362,
    "legacy": false,
    "anchor": "eq-kettenregel-fuer-jacobimatrizen"
   },
@@ -10605,7 +10631,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.2",
    "file": "src/chapters/10-differentialrechnung/S102.mdx",
-   "line": 163,
+   "line": 165,
    "legacy": false,
    "anchor": "eq-richtungsableitung"
   },
@@ -10839,7 +10865,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.8",
    "file": "src/chapters/13-funktionsapproximation/S138.mdx",
-   "line": 254,
+   "line": 272,
    "legacy": false,
    "anchor": "eq-zerlegung-des-mittleren-quadratischen"
   },

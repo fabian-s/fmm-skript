@@ -50,16 +50,13 @@ Diese Aufteilung ist die Bias-Varianz-Zerlegung in Rohform.
 
 :::beispiel[#kleinster-fall-mittelwert-gegen-gerade (Der kleinste Fall: Mittelwert gegen Gerade)]
 Sei $f(x) = x$, beobachtet an $x = 0, 1, 2$. Mit $K = 1$ und
-$\corange{\phi_1} = 1$ ist $\cgreen{\wh f}$ das Stichprobenmittel
-$\bar y$. Sein Erwartungswert ist $1$, es verfehlt $f$ an den drei Stellen
-also systematisch um $\cred{1}, \cred{0}, \cred{-1}$, im quadratischen
-Mittel um $2/3$; seine Varianz ist $\sigma^2/3$. Mit $K = 2$ und
-$\corange{\phi_2} = x$ passen wir eine Gerade an: Die systematische
-Abweichung ist null, die Varianz an den drei Stellen aber
-$\tfrac56\sigma^2, \tfrac13\sigma^2, \tfrac56\sigma^2$, im Mittel
-$2\sigma^2/3$. Bei $\sigma^2 = 3$ gibt das in der Summe $2/3 + 1 = 5/3$ für
-den Mittelwert gegen $0 + 2 = 2$ für die Gerade: Das zu kleine Modell schätzt
-$f$ genauer als das richtige.
+$\corange{\phi_1} = 1$ ist $\cgreen{\wh f}$ das Stichprobenmittel $\bar y$:
+Es verfehlt $f$ an den drei Stellen systematisch um $\cred{1, 0, -1}$, im
+quadratischen Mittel um $2/3$, und hat die Varianz $\sigma^2/3$. Die Gerade
+($K = 2$, $\corange{\phi_2} = x$) hat keine systematische Abweichung, aber im
+Mittel die Varianz $2\sigma^2/3$. Bei $\sigma^2 = 3$ ist die Summe
+$2/3 + 1 = 5/3$ gegen $0 + 2 = 2$: Das zu kleine Modell schätzt $f$ genauer
+als das richtige.
 :::
 
 ### Bias: zu wenige Basisfunktionen
@@ -89,8 +86,7 @@ $$ {#eq-der-bias-ist-der-approximationsfehler-2}
 = O(K^{-8}) ,
 $$
 
-wobei $\corange{h}$ die Gitterweite der Knoten und $C$ die Konstante aus
-@satz:approximationsfehler-kubischer-splines ist.
+wobei $\corange{h}$ die Gitterweite der Knoten ist.
 :::
 
 :::::vertiefung[Beweis der Bias-Darstellung]
@@ -264,7 +260,7 @@ sondern $3{,}91$; allein am rechten Rand $x = 2\pi$ sind es $135{,}7$.
 ### Der Kompromiss: mittlerer quadratischer Fehler
 
 Beide Fehlerquellen zusammen misst der *mittlere quadratische Fehler* (mean
-squared error, MSE), der erwartete quadrierte Abstand des Schätzers von $f(x)$.
+squared error, MSE).
 
 :::satz[#zerlegung-des-mittleren-quadratischen (Zerlegung des mittleren quadratischen Fehlers)]
 Für jedes $x$ gilt
@@ -330,8 +326,8 @@ g'(K) = -8 c_1 K^{-9} + \frac{c_2}{n} \overset{!}{=} 0
 K^\star = \Bigl(\frac{8 c_1}{c_2}\Bigr)^{1/9} n^{1/9} ,
 $$
 
-und dort sind beide Summanden von derselben Ordnung ($\sim$ und $\asymp$
-heißen: gleich bis auf einen konstanten Faktor):
+und dort sind beide Summanden von derselben Ordnung ($\sim$ und $\asymp$:
+gleich bis auf konstante Faktoren):
 
 $$
 c_1 (K^\star)^{-8} \sim n^{-8/9}, \qquad
@@ -399,7 +395,7 @@ rechnet die Tabelle mit festem Startwert nach, jeder Aufruf zeigt dieselbe
 Simulation.
 
 <Schaetzfrage
-  frage="Welche Zahl K von Basisfunktionen minimiert in dieser festen Simulation den MSE?"
+  frage="Welches K minimiert in dieser festen Simulation den MSE?"
   loesung={12}
   toleranz={0.5}
   einheit="K"

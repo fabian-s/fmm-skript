@@ -172,6 +172,11 @@ Variablen gilt (@satz:taylorentwicklung-ii).
 schwächere Aussage gilt schon ohne die Voraussetzung „$(k+1)$-mal stetig
 differenzierbar" und hat die Bauform von @definition:frechet-ableitung: Näherung plus
 Rest, der schneller verschwindet als die letzte mitgenommene Potenz.
+
+*Der Grenzfall $k = 1$.* Dann lautet @eq:taylorentwicklung-i
+$\cblue{f(x+h)} = \cblue{f(x)} + \cgreen{f'(x)h} + \cred{o(\left|h\right|)}$, also
+Aussage (3) aus @satz:ableitung-als-lineare-approximation. Die Taylorentwicklung
+verallgemeinert die Ableitungsdefinition.
 :::
 
 :::bemerkung[#die-zweite-schreibweise (Die zweite Schreibweise)]
@@ -489,7 +494,8 @@ Die Tangentialebene hat gerade Höhenlinien, die Quadrik gekrümmte. Die Faustza
 und $8$ setzen voraus, dass der jeweils führende Restterm nicht selbst verschwindet; wo
 die Hesse-Matrix nahezu null ist, springt der gemessene Quotient deutlich über den
 Vorhersagewert. Auf der Quadrik im dritten Menüpunkt fällt der $\cgreen{T_2}$-Fehler auf
-Rundungsniveau, weil die Näherung dort exakt ist.
+Rundungsniveau, weil die Näherung dort exakt ist. Darauf beruht der eine exakte
+Newton-Schritt im nächsten Unterabschnitt.
 :::
 
 ### Anwendung: das Newton-Raphson-Verfahren

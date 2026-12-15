@@ -53,15 +53,22 @@ function loese(Ain, bin) {
   // Antwort auf eine Einheitsänderung je Messwert: Die Lösung ist linear in y.
   const fest = [];           // Koeffizienten, die auf KEINEN Messwert reagieren
   const reagiert = [0, 0, 0, 0];
+  let anAllen = 0;           // Koeffizienten, die an allen vier Messwerten hängen
+  const stuecke = new Set();
   for (let i = 0; i < 12; i++) {
-    let irgendwo = false;
+    let wieOft = 0;
     for (let j = 0; j < 4; j++) {
       const e = [0, 0, 0, 0]; e[j] = 1;
       const d = system(e)[i];
-      if (Math.abs(d) > 1e-10) { irgendwo = true; reagiert[j]++; }
+      if (Math.abs(d) > 1e-10) { wieOft++; reagiert[j]++; stuecke.add(`${j}:${Math.floor(i / 4)}`); }
     }
-    if (!irgendwo) fest.push(i);
+    if (wieOft === 0) fest.push(i);
+    if (wieOft === 4) anAllen++;
   }
+  // „die meisten Koeffizienten hängen an allen Daten": 8 von 12
+  assert.equal(anAllen, 8);
+  // jeder Messwert bewegt Koeffizienten in allen drei Stücken
+  assert.equal(stuecke.size, 12);
   // Nur c_13 (x^2 im ersten Stück) steht fest: s''(0) = 2 c_13 = 0.
   assert.deepEqual(fest, [2]);
   // Kein Messwert bewegt alle zwölf: y_0 bewegt 11, die anderen je 10 (numerisch

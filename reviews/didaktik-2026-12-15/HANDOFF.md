@@ -60,10 +60,10 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 11a | 11-konvex S111–S112 | fertig | fertig (11-pruefung.md; 15 Streichungen zurückgeholt, Haupttext +6,0 %) |
 | 11b | 11-konvex S113–S114 | fertig | |
 | 11c | 11-konvex S115, SUe | fertig | |
-| 12a | 12-optim S121–S122 | fertig | offen (nach 12b–12d) |
+| 12a | 12-optim S121–S122 | fertig | läuft |
 | 12b | 12-optim S123 | fertig | |
 | 12c | 12-optim S124 | fertig | |
-| 12d | 12-optim S125–S126, SUe | läuft | |
+| 12d | 12-optim S125–S126, SUe | fertig | |
 | 13a | 13-fa S131–S133 | läuft | offen |
 | 13b | 13-fa S134–S135 | läuft | |
 | 13c | 13-fa S136–S137 | läuft | |

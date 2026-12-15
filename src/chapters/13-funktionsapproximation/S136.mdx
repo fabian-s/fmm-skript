@@ -148,7 +148,7 @@ bleibt dabei fest, verfeinert wird nur das Gitter; die Probleme der
 Polynominterpolation hohen Grades (@sec:polynominterpolation) treten deshalb
 nicht auf. Eine weitere gültige Dezimalstelle kostet bei
 vierter Ordnung $10^{1/4} \approx 1{,}78$-mal so viele Teilintervalle, bei
-Geradenstücken $\sqrt{10} \approx 3{,}16$-mal so viele.
+Geradenstücken $\sqrt{10} \approx 3{,}16$-mal.
 
 :::::vertiefung[Beweis für Geradenstücke und das allgemeine Muster]
 Der Beweis arbeitet auf einem einzelnen Teilintervall, konstruiert eine
@@ -291,9 +291,7 @@ Faktoren bei $16{,}9$ und $16{,}3$. Der Grund ist Punkt 3 von
 auf der Breite $1/\sqrt{\alpha} \approx 0{,}16$ um die Spitze von null
 verschieden, und solange $\corange{h}$ von dieser Größenordnung ist, hängt der
 Fehler stark davon ab, wie die Knoten zur Spitze liegen; die Ordnung $4$ zeigt
-sich erst, wenn $\corange{h}$ klein gegen diese Breite ist. Der
-:k[Logarithmus]{#logarithm} zur Basis $2$ des Faktors ist der gemessene
-Exponent, in der letzten Zeile $\log_2 16{,}3 \approx 4{,}03$.
+sich erst, wenn $\corange{h}$ klein gegen diese Breite ist.
 :::
 
 :::bemerkung[#schranke-und-messung-sind-zweierlei (Schranke und gemessener Fehler)]
@@ -328,11 +326,11 @@ Knoten liegen Funktion und Interpolant nahezu übereinander. Im unteren Bild
 verschwindet der Fehler an jedem Knoten und bildet dazwischen Bäuche, die sich
 um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
 
-Das rechte Bild trägt Schranke und Fehler logarithmisch über der Knotenzahl
-auf, die sich je Marke verdoppelt. Ein fester Faktor je Halbierung wird so zu
-einem festen Schritt nach unten: Die gestrichelte Schranke ist eine Gerade und
-fällt je Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen, die Fehlerkurve
-läuft zuletzt fast parallel dazu.
+Rechts stehen Schranke und Fehler logarithmisch über der Knotenzahl, die sich
+je Marke verdoppelt. Ein fester Faktor je Halbierung wird so zu einem festen
+Schritt nach unten: Die gestrichelte Schranke ist eine Gerade und fällt je
+Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen, die Fehlerkurve läuft
+zuletzt fast parallel.
 :::
 
 ### Was Splines stark macht

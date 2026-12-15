@@ -257,8 +257,8 @@ Messwert verschieben?
 Die Naht ist unsichtbar, obwohl links und rechts davon verschiedene Polynome
 stehen; das Readout zeigt, dass Wert, Steigung und Krümmung bis auf Rundung
 übereinstimmen. Beim Verschieben eines einzigen Messwerts ändern sich dagegen
-zehn oder elf der zwölf Koeffizienten, in allen drei Stücken. Dass eine andere Darstellung desselben
-Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
+zehn oder elf der zwölf Koeffizienten, in allen drei Stücken. Dass eine andere
+Darstellung desselben Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
 :::
 
 ### B-Splines
@@ -266,7 +266,7 @@ Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
 Die stückweise Monomdarstellung aus
 @beispiel:kubischer-spline-durch-vier-punkte erbt die schlechte Kondition der
 :d[Monombasis]{#monombasis-und-vandermonde-matrix} (@sec:polynominterpolation), ihre Matrix hat keine erkennbare
-Struktur, und jeder Koeffizient hängt an allen Daten. Wir suchen deshalb eine
+Struktur, und die meisten Koeffizienten hängen an allen Daten. Wir suchen deshalb eine
 bessere :k[*Basis*]{#basis} von $\Scal_q$ im Sinn von @sec:basisdarstellung;
 nach @satz:dimension-des-spline-raums hat sie genau $m + q$ Funktionen. Die
 abgeschnittenen Potenzen aus demselben Satz taugen dafür nicht, denn jede ist
@@ -393,7 +393,7 @@ das sind $m + 2q + 1 = 5$ Knoten und damit $m + q = 3$ Basisfunktionen.
 
 *Grad 0.* Zu fünf Knoten gehören vier Indikatorfunktionen
 $\corange{B_k^{(0)}} = \ind(\corange{\tau_k} \le x < \corange{\tau_{k+1}})$,
-und zwei davon sind leer:
+bei zweien ist das Intervall leer:
 
 | $k$ | $[\corange{\tau_k}, \corange{\tau_{k+1}})$ | $\corange{B_k^{(0)}}$ |
 |:---:|:---:|:---|
@@ -468,7 +468,7 @@ $$
 
 An der Naht $x = 1$ liefern beide Zeilen den Wert $\tfrac12$ und die Steigung
 $-1$. Aus zwei Hüten mit Knick ist eine Funktion ohne Knick geworden, und ihr
-Träger $[0, 2]$ umfasst beide Träger.
+Träger ist $[\corange{\tau_2}, \corange{\tau_5}] = [0, 2]$.
 :::
 
 ::::interaktiv[Ein Rekursionsschritt Stück für Stück]
@@ -501,7 +501,7 @@ fhat <- Bnew %*% a
 Die erste Hälfte ist der Algorithmus aus @sec:basisdarstellung: Basis
 auswerten, System lösen. Dabei ist `df = 10` die Zahl $m + q$ der
 Basisfunktionen. Ohne `intercept = TRUE` streicht `bs()` die erste davon: In
-einem Regressionsmodell mit Achsenabschnitt wäre sie überzählig, weil sich die
+einem Regressionsmodell mit Achsenabschnitt wäre eine überzählig, weil sich die
 Spalten von $\bB$ wegen der Zerlegung der Eins zur Einserspalte summieren.
 Die zweite wertet den Interpolanten an neuen Stellen
 aus, und dafür muss die neue Basismatrix zu *derselben* Basis gehören; deshalb
