@@ -60,14 +60,14 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 11a | 11-konvex S111–S112 | fertig | fertig (11-pruefung.md; 15 Streichungen zurückgeholt, Haupttext +6,0 %) |
 | 11b | 11-konvex S113–S114 | fertig | |
 | 11c | 11-konvex S115, SUe | fertig | |
-| 12a | 12-optim S121–S122 | fertig | läuft |
+| 12a | 12-optim S121–S122 | fertig | abgebrochen (Limit), neu starten |
 | 12b | 12-optim S123 | fertig | |
 | 12c | 12-optim S124 | fertig | |
 | 12d | 12-optim S125–S126, SUe | fertig | |
 | 13a | 13-fa S131–S133 | fertig | offen |
-| 13b | 13-fa S134–S135 | läuft | |
-| 13c | 13-fa S136–S137 | läuft | |
-| 13d | 13-fa S138–S139, SUe | läuft | |
+| 13b | 13-fa S134–S135 | abgebrochen (Limit), Teilstand ungeprüft; Bericht 13b.md angefangen | |
+| 13c | 13-fa S136–S137 | abgebrochen (Limit), Teilstand ungeprüft; Bericht 13c.md angefangen | |
+| 13d | 13-fa S138–S139, SUe | abgebrochen (Limit), Teilstand ungeprüft; Bericht 13d.md angefangen | |
 
 Phase B, C, D: offen.
 
@@ -130,3 +130,34 @@ Phase B, C, D: offen.
   `streichungen-02-06.md`, `streichungen-07-10.md`; holen budgetbedingt gestrichenen Altbestand zurück,
   Haupttext darf dafür bis +6 % wachsen). Danach: Gegenprüfung Kap. 12 und 13, voller `npm run build`,
   dann Phasen B–D.
+
+## PAUSE seit 2026-12-15, 20:40 UTC (auf Wunsch des Dozenten)
+
+Der Durchgang ist vertagt und soll über die Weihnachtsfeiertage weiterlaufen. Drittes Limit des Tages
+um ca. 20:25 UTC; danach wurde nichts mehr gestartet.
+
+**Neue Vorgaben des Dozenten für die Fortsetzung (verbindlich):**
+- Kleiner Schwarm: höchstens ZWEI Agenten gleichzeitig. Es eilt nicht; das Kontingent soll für andere
+  Projekte reichen.
+- Für die leichteren Aufgaben Opus-Agenten verwenden (Agent-Tool, `model: "opus"`):
+  Streichungsprüfungen, Pop-ups (Phase C), Sammeln der „Für den Dozenten"-Punkte, Handoff-Pflege,
+  mechanische Konsistenzprüfungen. Autorenarbeit an Fachtext, Gegenprüfungen mit Nachrechnen und
+  Widgets (Phase B) bleiben beim stärkeren Modell.
+
+**Stand:**
+- Kap. 1–11: überarbeitet und gegengeprüft; Streichungsprüfung Kap. 02–06 erledigt.
+- Kap. 12: alle vier Scherben fertig (12a–12d), Gegenprüfung abgebrochen (kein Bericht
+  `12-pruefung.md`; evtl. einzelne Edits des Prüfers in S121–S126 im Commit-Stand, ungeprüft).
+- Kap. 13: 13a fertig; 13b, 13c, 13d mitten in den Edits abgebrochen (Befundlisten stehen in
+  `13b.md`, `13c.md`, `13d.md`; Dateien S134–S139 können halbfertige Edits enthalten).
+- Streichungsprüfung Kap. 07–10: abgebrochen, kein Bericht `streichungen-07-10.md`.
+- Nicht begonnen: voller `npm run build` (seit dem Ausgangsstand nicht gelaufen), Browser-Prüfung,
+  Phase B (Widgets), Phase C (Pop-ups), Phase D (Konsistenz, `ZUSAMMENFASSUNG.md`).
+
+**Reihenfolge beim Wiedereinstieg** (Agent-IDs der alten Sitzung sind dann ungültig; Agenten neu
+starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verweisen):
+1. 13b, 13c, 13d fertigstellen (je ein Agent; erst Bericht und Diff lesen, dann weiterarbeiten).
+2. Gegenprüfung Kap. 12, danach Gegenprüfung Kap. 13 (PRUEF-BRIEF.md, Punkte 6/7 betonen).
+3. Streichungsprüfung Kap. 07–10 (Opus).
+4. `npm run gen:numbers`, alle Prüfungen, voller `npm run build`.
+5. Phase B, C, D wie oben beschrieben.
