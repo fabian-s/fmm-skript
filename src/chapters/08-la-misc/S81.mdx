@@ -41,7 +41,9 @@ für $|p| < 1$, in
 ### Eigenwerte ohne charakteristisches Polynom
 
 Gesucht sind Paare aus Eigenwert und Eigenvektor, also $\lambda$ und
-$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. Ein direktes Verfahren dafür
+$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. In der Statistik sind das zum
+Beispiel die Hauptrichtungen einer Kovarianzmatrix und die Varianzen entlang
+dieser Richtungen (@sec:anwendungen). Ein direktes Verfahren dafür
 kennen wir aus der linearen Algebra: die Nullstellen des charakteristischen
 Polynoms $\det(\bA - \lambda\bI) = 0$. Als Algorithmus taugt dieser Weg
 allerdings wenig.
@@ -103,28 +105,11 @@ Pro Schritt fällt genau ein Matrix-Vektor-Produkt an. Für eine volle Matrix
 kostet das $O(n^2)$, für eine dünnbesetzte nur so viel, wie sie Einträge
 ungleich null hat. $\bA$ selbst wird weder zerlegt noch umgeformt.
 
-:::bemerkung[#zwei-schaetzungen-fuer-den-eigenwert (Zwei Schätzungen für den Eigenwert)]
-Ohne Normierung, also für die rohe Iteration $\bz^{(k)} = \bA\bz^{(k-1)}$,
-wächst die Länge in jedem Schritt um ungefähr den Faktor $|\lambda_1|$, und
-der Quotient $\left\|\bz^{(k)}\right\|/\left\|\bz^{(k-1)}\right\|$ strebt
-gegen $|\lambda_1|$. In @algorithmus:potenzmethode ist der Nenner gleich $1$,
-weil $\cblue{\bx^{(k-1)}}$ normiert ist; derselbe Streckfaktor heißt dort
-$\cblue{\lambda^{(k)}} = \left\|\bA\,\cblue{\bx^{(k-1)}}\right\|$. Weil eine
-Länge kein Vorzeichen hat, konvergiert er gegen $|\cgreen{\lambda_1}|$.
-
-Das Vorzeichen bringt der *Rayleigh-Quotient* mit,
-
-$$
-\cblue{\rho^{(k)}} = \frac{\cblue{\bx^{(k)}}^\top \bA\, \cblue{\bx^{(k)}}}{\cblue{\bx^{(k)}}^\top \cblue{\bx^{(k)}}}
-= \cblue{\bx^{(k)}}^\top \bA\, \cblue{\bx^{(k)}} ,
-$$
-
-wobei der Nenner wegen der Normierung gleich $1$ ist.
-:::
-
-Warum funktioniert das? Sei $\bA$ diagonalisierbar mit Eigenvektoren
-$\bv_1, \dots, \bv_n$, und der Start habe die Darstellung
-$\bx^{(0)} = \sum_{i=1}^n c_i\bv_i$. Wegen $\bA\bv_i = \lambda_i\bv_i$ ist
+Warum funktioniert das? Nehmen wir an, $\bA$ habe $n$ linear unabhängige
+Eigenvektoren $\bv_1, \dots, \bv_n$. Solche Matrizen heißen
+*diagonalisierbar*; jede symmetrische Matrix gehört dazu. Die Eigenvektoren
+bilden dann eine Basis, und der Start lässt sich als
+$\bx^{(0)} = \sum_{i=1}^n c_i\bv_i$ schreiben. Wegen $\bA\bv_i = \lambda_i\bv_i$ ist
 $\bA^k\bv_i = \lambda_i^k\bv_i$, also
 $\bA^k\bx^{(0)} = \sum_{i=1}^n c_i\lambda_i^k\bv_i$. Klammern wir den größten
 Faktor aus:
@@ -140,6 +125,30 @@ dämpft jede Anwendung von $\bA$ die $i$-te Komponente gegenüber der ersten um
 den Faktor $\corange{|\lambda_i/\lambda_1|} < 1$. Der rote Rest $\cred{\bs_k}$
 geht deshalb gegen null, und nach dem Normieren bleibt $\pm\cgreen{\bv_1}$
 übrig, sofern $c_1 \neq 0$ ist.
+
+:::bemerkung[#zwei-schaetzungen-fuer-den-eigenwert (Zwei Schätzungen für den Eigenwert)]
+Ohne Normierung, also für die rohe Iteration $\bz^{(k)} = \bA\bz^{(k-1)}$,
+wächst die Länge nach @eq:eq-8-1-1 auf Dauer in jedem Schritt um den Faktor
+$|\lambda_1|$, und
+der Quotient $\left\|\bz^{(k)}\right\|/\left\|\bz^{(k-1)}\right\|$ strebt
+gegen $|\lambda_1|$. In @algorithmus:potenzmethode ist der Nenner gleich $1$,
+weil $\cblue{\bx^{(k-1)}}$ normiert ist; derselbe Streckfaktor heißt dort
+$\cblue{\lambda^{(k)}} = \left\|\bA\,\cblue{\bx^{(k-1)}}\right\|$. Weil eine
+Länge kein Vorzeichen hat, konvergiert er gegen $|\cgreen{\lambda_1}|$.
+
+Das Vorzeichen bringt der *Rayleigh-Quotient* mit,
+
+$$
+\cblue{\rho^{(k)}} = \frac{\cblue{\bx^{(k)}}^\top \bA\, \cblue{\bx^{(k)}}}{\cblue{\bx^{(k)}}^\top \cblue{\bx^{(k)}}}
+= \cblue{\bx^{(k)}}^\top \bA\, \cblue{\bx^{(k)}} ,
+$$
+
+wobei der Nenner wegen der Normierung gleich $1$ ist. Für einen Eigenvektor
+$\bx$ zum Eigenwert $\lambda$ ist $\bx^\top\bA\bx = \lambda\,\bx^\top\bx$, der
+Quotient also genau $\lambda$, samt Vorzeichen. Liegt $\cblue{\bx^{(k)}}$ nahe
+bei $\pm\cgreen{\bv_1}$, so liegt $\cblue{\rho^{(k)}}$ deshalb nahe bei
+$\cgreen{\lambda_1}$.
+:::
 
 :::satz[#konvergenz-der-potenzmethode (Konvergenz der Potenzmethode)]
 Sei $\bA \in \R^{n \times n}$ diagonalisierbar mit einer Basis aus normierten

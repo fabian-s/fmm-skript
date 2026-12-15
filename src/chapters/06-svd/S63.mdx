@@ -256,9 +256,8 @@ $$
   $\bA\pinv$ von $\R^m$ nach $\R^n$ abbilden, und tatsächlich ist $\bA\pinv$ vom
   Format $(n \times r) \cdot (r \times r) \cdot (r \times m) = n \times m$.
 - Für die Nullmatrix, also $r = 0$, setzt man $\bA\pinv = \bnull \in \R^{n \times m}$.
-- Am Rechner wird aus einer exakten Null durch Rundung leicht $10^{-16}$, und
-  der Kehrwert $10^{16}$ würde $\bA\pinv$ beherrschen. `MASS::ginv()` in R
-  behandelt deshalb Singulärwerte unterhalb einer Toleranz als null.
+- In R rechnet `MASS::ginv()` auf diesem Weg. Singulärwerte, die nur durch
+  Rundung von null abweichen, setzt die Funktion vorher auf null.
 :::
 
 ::::vertiefung[Eindeutigkeit der Pseudoinversen]
@@ -361,9 +360,8 @@ Von $\bx$ bleiben die Anteile entlang $\cgreen{\bu_1}, \dots, \cgreen{\bu_r}$
 stehen, alles dazu Senkrechte fällt weg. Weil diese Vektoren eine
 Orthonormalbasis von $\col(\bA)$ sind, ist das die orthogonale Projektion auf
 $\col(\bA)$, also Aussage 1; Aussage 2 geht mit $\cblue{\bV_r}$ genauso. Die
-Aussagen 3 und 4 folgen daraus: Die Spalten von $\bA$ liegen schon in
-$\col(\bA)$, die von $\bA\pinv$ in $\col(\bA^\top)$, und dort ändert die
-Projektion nichts.
+Aussagen 3 und 4 folgen daraus, denn die Spalten von $\bA$ liegen schon in
+$\col(\bA)$ und die von $\bA\pinv$ in $\col(\bA^\top)$.
 
 :::::vertiefung[Beweis der Eigenschaften der Pseudoinversen]
 Der Beweis zeigt, dass $\cgreen{\bU_r\bU_r^\top}$ auf $\col(\bA)$ nichts
@@ -620,9 +618,7 @@ diese Menge eine Gerade.
 Das Residuum hängt nur von der Projektion auf $\cgreen{\col(\bA)}$ ab und ist
 für jede Lösung dasselbe. Die Norm $\left\|\bx\right\|$ dagegen unterscheidet
 die Lösungen, und $\bA\pinv\bb$ ist der Punkt der Lösungsgeraden, der dem
-Ursprung am nächsten liegt: $\bA\pinv\bb$ ist eine Kombination der
-$\cblue{\bv_1}, \dots, \cblue{\bv_r}$, liegt also im Zeilenraum, und der steht
-senkrecht auf dem Kern, in dessen Richtung die Lösungsgerade läuft.
+Ursprung am nächsten liegt.
 :::
 
 ### Selbsttest

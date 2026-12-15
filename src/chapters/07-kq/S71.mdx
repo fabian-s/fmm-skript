@@ -59,8 +59,8 @@ $$
 daher der Name der Methode.
 
 :::beispiel[#mittelwert-als-kq-loesung (Der Mittelwert als KQ-Lösung)]
-Wir messen dieselbe Größe $x$ dreimal: $1$, $2$ und $6$. Kein $x$ erfüllt alle drei
-Gleichungen $x = b_i$. Mit $\bA = (1, 1, 1)^\top$ und $\bb = (1, 2, 6)^\top$ minimieren
+Wir messen dieselbe Größe $x$ dreimal: $1$, $2$ und $6$. Kein $x$ erfüllt $x = 1$,
+$x = 2$ und $x = 6$ zugleich. Mit $\bA = (1, 1, 1)^\top$ und $\bb = (1, 2, 6)^\top$ minimieren
 wir $g(x) = (x-1)^2 + (x-2)^2 + (x-6)^2$. Aus $g'(x) = 6x - 18 = 0$ folgt $\wh{x} = 3$,
 der Mittelwert, mit $g(3) = 14$; der Median $2$ kommt nur auf $g(2) = 17$.
 :::
@@ -98,7 +98,7 @@ $$
 \cbred{\bA} = \begin{pmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_m \end{pmatrix}, \qquad \bb = \begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_m \end{pmatrix}, \qquad \cblue{\bbeta} = \begin{pmatrix} \beta_0 \\ \beta_1 \end{pmatrix}.
 $$
 
-Vorsicht mit den Buchstaben: Die Unbekannte heißt hier $\cblue{\bbeta}$ statt $\bx$,
+Vorsicht: Die Unbekannte heißt hier $\cblue{\bbeta}$ statt $\bx$,
 und die Flächen $x_i$ sind Daten in $\cbred{\bA}$. Die Statistik zählt meist $n$
 Beobachtungen und $p$ Parameter, wir $m$ Zeilen und $n$ Spalten (hier $n = 2$).
 
@@ -151,8 +151,8 @@ $\col(\bA)$.
 
 :::interaktiv[Die Projektion aus verschiedenen Blickrichtungen]
 Links steht die übliche Lehrbuchskizze, rechts dieselbe Konfiguration im
-Raum, drehbar. Die Projektion $\cgreen{\wh{\bb}}$ heißt im Bild $\cgreen{\wh{\by}}$. Die linke Skizze wirkt auch wegen der günstig
-gewählten Blickrichtung so plausibel.
+Raum, drehbar. Die Projektion $\cgreen{\wh{\bb}}$ heißt im Bild $\cgreen{\wh{\by}}$.
+Die linke Skizze wirkt auch wegen der günstig gewählten Blickrichtung so plausibel.
 
 <FigKQGeometrie />
 
@@ -278,9 +278,8 @@ $$
 
 ::::
 
-Das sind $n$ Gleichungen für $n$ Unbekannte, gleich wie groß $m$ ist: für die drei
-Messungen $3x = 9$, im Miniaturbeispiel $10x = 5$, wieder mit $\wh{x} = 3$ und
-$\wh{x} = 1/2$.
+Für die drei Messungen lauten die Normalengleichungen $3x = 9$, im Miniaturbeispiel $10x = 5$: wieder
+$\wh{x} = 3$ und $\wh{x} = 1/2$.
 
 ::::vertiefung[Die Normalengleichungen aus der Analysis]
 :::bemerkung[#analysis-perspektive (Analysis-Perspektive)]
@@ -414,13 +413,6 @@ Spaltenrang.)
 :::
 
 :::frage{wahr}
-$\bA \bA\pinv \bb = \proj_{\col(\bA)} \bb$
-
-$\bA\bA\pinv\bb = \bA\wh{\bx} = \cgreen{\wh{\bb}}$: die KQ-Lösung
-bildet $\bb$ gerade auf seine Projektion in den Spaltenraum ab (@satz:kq-loesung-als-projektion).
-:::
-
-:::frage{wahr}
 $\br = \bb - \bA\wh{\bx} \perp \col(\bA)$
 
 Das ist die Aussage der Normalengleichungen:
@@ -432,8 +424,8 @@ auf allen Spalten von $\bA$.
 Ein überbestimmtes System $\bA\bx = \bb$ mit $m > n$ hat nie eine exakte Lösung.
 
 Liegt $\bb$ in $\col(\bA)$, etwa weil alle Datenpunkte exakt auf einer Geraden liegen,
-ist das System lösbar. Die KQ-Lösung ist dann diese exakte Lösung, mit Residuum
-$\bnull$ (@bemerkung:bemerkung-7-1-2).
+ist das System lösbar, und die KQ-Lösung hat Residuum $\bnull$
+(@bemerkung:bemerkung-7-1-2).
 :::
 
 :::zahlfrage{loesung=2.5 toleranz=0.05}

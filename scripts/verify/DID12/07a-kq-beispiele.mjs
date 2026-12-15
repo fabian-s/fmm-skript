@@ -47,21 +47,6 @@ const kappa2 = (A) => {
   assert.equal(atb / ata, 0.5);
 }
 
-// --- S71: Gegenbeispiel, alle Flächen gleich (x_i = 50) ----------------------
-{
-  const y = [250, 350, 500];
-  const ssr = (b0, b1) => y.reduce((s, yi) => s + (yi - b0 - 50 * b1) ** 2, 0);
-  const ym = (250 + 350 + 500) / 3;
-  // zwei verschiedene Geraden durch (50, ȳ): gleiche Quadratsumme
-  nah(ssr(ym, 0), ssr(ym - 50 * 4, 4), 1e-9);
-  nah(ssr(ym, 0), ssr(0, ym / 50), 1e-9);
-  // eine Gerade, die nicht durch (50, ȳ) geht, ist schlechter
-  assert.ok(ssr(ym + 1, 0) > ssr(ym, 0));
-  // Rang 1: Determinante der Gram-Matrix ist 0
-  const G = gram([[1, 50], [1, 50], [1, 50]]);
-  assert.equal(G[0][0] * G[1][1] - G[0][1] * G[1][0], 0);
-}
-
 // --- S72: κ₂ der Designmatrix der drei Wohnungen (50, 75, 100 m²) -----------
 {
   const A = [[1, 50], [1, 75], [1, 100]];
@@ -103,17 +88,18 @@ const kappa2 = (A) => {
   nah(r[0], 1 / 6, 1e-12); nah(r[1], -1 / 3, 1e-12); nah(r[2], 1 / 6, 1e-12);
 }
 
-// --- S73: Stellenverlust bei κ₂(A) = 10⁵ -------------------------------------
+// --- S73: Selbsttest, Stellen bei κ₂(A) = 10⁴ --------------------------------
 {
   const epsMach = 2 ** -52;
-  const kappa = 1e5;
+  const kappa = 1e4;
   const stellenNG = -Math.log10(kappa ** 2 * epsMach);
   const stellenProblem = -Math.log10(kappa * epsMach);
   console.log("Stellen: Normalengleichungen", stellenNG.toFixed(2), "· Problem", stellenProblem.toFixed(2));
-  nah(stellenNG, 6, 0.5);
-  nah(stellenProblem, 11, 0.5);
-  // Selbsttest: κ₂(A) = 10⁴ ⇒ κ₂(AᵀA) = 10⁸
-  assert.equal(Math.round(Math.log10((1e4) ** 2)), 8);
+  nah(stellenNG, 8, 1);          // Toleranz der Zahlfrage
+  nah(stellenProblem - stellenNG, 4, 1e-9); // der Umweg kostet log10(κ) = 4 Stellen
+  // mit der Rundung ε_mach ≈ 10⁻¹⁶ des Fragetexts: genau 8 und 12
+  nah(-Math.log10(1e8 * 1e-16), 8, 1e-9);
+  nah(-Math.log10(1e4 * 1e-16), 12, 1e-9);
 }
 
 console.log("DID12 07a: Zahlen der neuen Beispiele in S71–S73 geprüft.");

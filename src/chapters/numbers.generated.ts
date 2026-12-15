@@ -131,7 +131,6 @@ export type NumKey =
   | "beispiel:kkt-stationaritaet-fuer-ridge"
   | "beispiel:kleinste-quadrate-und-ridge"
   | "beispiel:komplexitaet-matrixmultiplikation"
-  | "beispiel:kondition-der-wohnungsregression"
   | "beispiel:konditionszahlen-der-groessenordnung"
   | "beispiel:konvexe-huelle-dreier-punkte"
   | "beispiel:kroneckerprodukt-zweier-kleiner-matrizen"
@@ -1098,7 +1097,6 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:kkt-stationaritaet-fuer-ridge": ["12.5.10", "Beispiel 12.5.10"],
   "beispiel:kleinste-quadrate-und-ridge": ["11.3.16", "Beispiel 11.3.16"],
   "beispiel:komplexitaet-matrixmultiplikation": ["1.1.2", "Beispiel 1.1.2"],
-  "beispiel:kondition-der-wohnungsregression": ["7.2.3", "Beispiel 7.2.3"],
   "beispiel:konditionszahlen-der-groessenordnung": ["13.3.10", "Beispiel 13.3.10"],
   "beispiel:konvexe-huelle-dreier-punkte": ["11.1.10", "Beispiel 11.1.10"],
   "beispiel:kroneckerprodukt-zweier-kleiner-matrizen": ["9.3.13", "Beispiel 9.3.13"],
@@ -1781,7 +1779,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:richtung-des-staerksten-anstiegs": ["10.2.4", "Satz 10.2.4"],
   "satz:rueckwaertsfehler-beim-linearen": ["3.5.13", "Satz 3.5.13"],
   "satz:satz-3-2-4": ["3.2.4", "Satz 3.2.4"],
-  "satz:satz-7-2-3": ["7.2.4", "Satz 7.2.4"],
+  "satz:satz-7-2-3": ["7.2.3", "Satz 7.2.3"],
   "satz:satz-von-schwarz": ["10.7.4", "Satz 10.7.4"],
   "satz:schrittzahl-der-bisektion": ["12.1.8", "Satz 12.1.8"],
   "satz:singulaerwertzerlegung": ["6.2.13", "Satz 6.2.13"],
@@ -1789,7 +1787,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:spektralnorm-und-spektralzerlegung": ["3.3.7", "Satz 3.3.7"],
   "satz:spur-als-summe-der-eigenwerte": ["3.1.7", "Satz 3.1.7"],
   "satz:stetigkeit-aus-differenzierbarkeit": ["10.5.2", "Satz 10.5.2"],
-  "satz:stoerung-der-designmatrix-erste-ordnung": ["7.2.5", "Satz 7.2.5"],
+  "satz:stoerung-der-designmatrix-erste-ordnung": ["7.2.4", "Satz 7.2.4"],
   "satz:streckung-als-quadratische-form": ["6.1.2", "Satz 6.1.2"],
   "satz:summenform-der-svd": ["6.4.2", "Satz 6.4.2"],
   "satz:svd-loesung-des-kq-problems": ["7.6.1", "Satz 7.6.1"],

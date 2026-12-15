@@ -41,10 +41,10 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 
 | Scherbe | Dateien | A (Text) | A-V (Prüfung) |
 | --- | --- | --- | --- |
-| 01-02 | 01-intro/*, 02-algos/* | offen | offen |
+| 01-02 | 01-intro/*, 02-algos/* | fertig (57ba29f) | vom Orchestrator gegengelesen |
 | 03 | 03-matrix-spur-norm/* | offen | offen |
-| 04 | 04-fehler/* | offen | offen |
-| 05 | 05-lgs/* | offen | offen |
+| 04 | 04-fehler/* | fertig | läuft |
+| 05 | 05-lgs/* | fertig | läuft |
 | 06a | 06-svd S61–S62 | offen | offen |
 | 06b | 06-svd S63–S65, SUe | offen | |
 | 07a | 07-kq S71–S73 | offen | offen |

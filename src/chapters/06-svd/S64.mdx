@@ -116,12 +116,12 @@ $$
 \bA^\top\bA = \begin{pmatrix} 25 & 15 \\ 15 & 25 \end{pmatrix}
 $$
 
-die Eigenwerte $40$ und $10$ zu den Eigenvektoren $(1, 1)^\top$ und
-$(1, -1)^\top$. Also ist $\corange{\sigma_1} = \sqrt{40} \approx 6{,}32$ und
-$\corange{\sigma_2} = \sqrt{10} \approx 3{,}16$, dazu
-$\cblue{\bv_1} = \tfrac{1}{\sqrt{2}}(1, 1)^\top$,
-$\cblue{\bv_2} = \tfrac{1}{\sqrt{2}}(1, -1)^\top$ und über
-$\cgreen{\bu_i} = \bA\cblue{\bv_i}/\corange{\sigma_i}$ dann
+die Eigenwerte $40$ und $10$, also
+$\corange{\sigma_1} = \sqrt{40} \approx 6{,}32$ und
+$\corange{\sigma_2} = \sqrt{10} \approx 3{,}16$. Die normierten Eigenvektoren
+sind $\cblue{\bv_1} = \tfrac{1}{\sqrt{2}}(1, 1)^\top$ und
+$\cblue{\bv_2} = \tfrac{1}{\sqrt{2}}(1, -1)^\top$, und
+$\cgreen{\bu_i} = \bA\cblue{\bv_i}/\corange{\sigma_i}$ liefert
 $\cgreen{\bu_1} = \tfrac{1}{\sqrt{5}}(1, 2)^\top$,
 $\cgreen{\bu_2} = \tfrac{1}{\sqrt{5}}(2, -1)^\top$. Ausmultipliziert:
 
@@ -196,12 +196,10 @@ Quadratsumme. Den Beweis der Optimalität lassen wir aus (vgl. Heath §3.6; MML
 haben den Fall der Frobeniusnorm behandelt, die Aussage für die Spektralnorm
 geht auf Mirsky (1960) zurück.
 
-In @beispiel:summenform-einer-2-2-matrix ist der Rest
-$\cred{\bA - \bA_1} = \bigl(\begin{smallmatrix} 2 & -2 \\ -1 & 1 \end{smallmatrix}\bigr)$
-in beiden Normen $\sqrt{10} \approx 3{,}16$ groß. Behalten wir stattdessen die
-erste Spalte von $\bA$, also
-$\bB = \bigl(\begin{smallmatrix} 4 & 0 \\ 3 & 0 \end{smallmatrix}\bigr)$, so
-ist der Fehler $5$.
+In @beispiel:summenform-einer-2-2-matrix ist der Rest $\cred{\bA - \bA_1}$ der
+zweite Baustein, in beiden Normen $\sqrt{10} \approx 3{,}16$ groß. Behalten wir
+stattdessen nur die erste Spalte von $\bA$, so bleibt als Rest die zweite
+Spalte $(0, 5)^\top$, und der Fehler ist $5$.
 
 :::bemerkung[#was-der-satz-liefert-und-was-nicht (Was der Satz liefert und was nicht)]
 - **Der Fehler steht in den weggeworfenen Singulärwerten.** Wir kennen den
@@ -262,8 +260,7 @@ Aufwand; drei Kriterien sind gebräuchlich.
 :::
 
 Kriterium 3 hat eine Schwäche: Es rechnet mit Quadraten, und der
-Energieanteil sieht deshalb besser aus als der Fehler dahinter. Zu $p = 0{,}9$
-gehört ein relativer Frobeniusfehler von $\sqrt{0{,}1} \approx 32\,\%$. In
+Energieanteil sieht deshalb besser aus als der Fehler dahinter. In
 @beispiel:summenform-einer-2-2-matrix trägt $\bA_1$ schon $40/50 = 80\,\%$ der
 Energie, der relative Fehler in der Spektralnorm beträgt aber
 $\corange{\sigma_2}/\corange{\sigma_1} = 50\,\%$. Als alleiniges Kriterium
@@ -397,9 +394,8 @@ bekannt. In der Praxis ist die Matrix noch weit
 :k[dünner besetzt]{#sparse-matrix}: Millionen von Nutzern, Hunderttausende von
 Titeln, und pro Zeile eine Handvoll Bewertungen.
 
-Das Verfahren unten füllt die Lücken zuerst mit den Spaltenmitteln der
-bekannten Einträge; das sind der Reihe nach $3{,}5$, $3$, $2{,}5$, $3{,}5$ und
-$4{,}5$.
+Füllen wir die Lücken mit den Spaltenmitteln der bekannten Einträge, so sind
+das der Reihe nach $3{,}5$, $3$, $2{,}5$, $3{,}5$ und $4{,}5$.
 :::
 
 Eine Zerlegung hilft, weil Geschmack Struktur hat: Wer zwei
@@ -563,10 +559,10 @@ Das Testbild im Rang-k-Explorer oben hat
 $\corange{\sigma_1} = \corange{26{,}475}$,
 $\corange{\sigma_2} = \corange{6{,}060}$ und
 $\left\| \bA \right\|_F = 27{,}353$. Wie viel Prozent der Energie
-$\sum_i \corange{\sigma_i}^2 = \left\| \bA \right\|_F^2$ stecken schon in
-$\bA_2$?
+$\left\| \bA \right\|_F^2$ stecken schon in $\bA_2$?
 
-$(26{,}475^2 + 6{,}060^2)/27{,}353^2 \approx 98{,}59\,\%$. Trotzdem sieht die Rekonstruktion bei $k = 2$ noch sichtbar
+$(26{,}475^2 + 6{,}060^2)/27{,}353^2 \approx 98{,}59\,\%$. Trotzdem sieht
+die Rekonstruktion bei $k = 2$ noch sichtbar
 falsch aus: Der Energie-Anteil misst Quadrate und wird deshalb schon von den
 großflächigen Helligkeiten fast ausgeschöpft, während die feinen Kanten in den
 kleinen $\corange{\sigma_i}$ stecken. Ein Kriterium allein reicht für die Wahl
@@ -609,15 +605,13 @@ allerdings nicht (@bemerkung:was-der-satz-liefert-und-was-nicht).
 :::
 
 :::frage{falsch}
-Für $\bA = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$
-ist $\bigl(\begin{smallmatrix} 2{,}5 & 0 \\ 0 & 2{,}5 \end{smallmatrix}\bigr)$
-die beste Rang-1-Approximation.
+Trägt $\bA_k$ schon $90\,\%$ der Energie, so beträgt der relative Fehler in
+der Frobeniusnorm $10\,\%$.
 
-Diese Matrix hat Rang $2$, ist also nicht zugelassen. Die Singulärwerte
-von $\bA$ sind $\corange{\sigma_1} = 3$ und $\corange{\sigma_2} = 2$, die beste
-Rang-1-Approximation ist
-$\bA_1 = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$, und
-der Fehler beträgt $\cred{\left\| \bA - \bA_1 \right\|_2} = \corange{\sigma_2} = 2$.
+Er beträgt $\sqrt{0{,}1} \approx 32\,\%$, denn der Energieanteil ist $1$ minus
+dem *Quadrat* des relativen Frobeniusfehlers
+(@bemerkung:drei-kriterien-fuer-die-wahl-von-k). Für $10\,\%$ Fehler braucht es
+$99\,\%$ der Energie.
 :::
 
 :::frage{falsch}

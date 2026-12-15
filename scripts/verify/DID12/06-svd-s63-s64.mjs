@@ -44,10 +44,9 @@ const outer = (u, v, s = 1) => u.map((a) => v.map((b) => s * a * b));
   assert.ok(5 > s2, "A_1 schlägt den Konkurrenten");
   // Kriterien
   nah(40 / 50, 0.8, 1e-15, "Energieanteil 80 %");
-  nah(Math.sqrt(10 / 50), 0.45, 5e-3, "rel. Frobeniusfehler ≈ 45 %");
   nah(s2 / s1, 0.5, 1e-12, "rel. Spektralfehler 50 %");
-  nah(Math.sqrt(0.1), 0.32, 5e-3, "p = 0,9 → 32 %");
-  nah(Math.sqrt(0.01), 0.1, 1e-15, "p = 0,99 → 10 %");
+  nah(Math.sqrt(0.1), 0.32, 5e-3, "Selbsttest: 90 % Energie → 32 % Fehler");
+  nah(1 - 0.1 ** 2, 0.99, 1e-15, "Selbsttest: 10 % Fehler ↔ 99 % Energie");
 }
 
 // --- S64, Selbsttest: Energieanteil aus den gerundeten Angaben ---
@@ -70,20 +69,13 @@ const outer = (u, v, s = 1) => u.map((a) => v.map((b) => s * a * b));
   const Ap = [[0.25, 0.25, 0], [0.25, 0.25, 0]];
   const b = [[1], [3], [5]];
   assert.deepEqual(mul(Ap, b), [[1], [1]], "A⁺b = (1, 1)");
-  for (const x of [[1, 1], [2, 0], [0, 2]]) assert.deepEqual(mul(A, [[x[0]], [x[1]]]), [[2], [2], [0]], "alle drei treffen (2, 2, 0)");
+  for (const x of [[1, 1], [2, 0]]) assert.deepEqual(mul(A, [[x[0]], [x[1]]]), [[2], [2], [0]], "beide treffen (2, 2, 0)");
   nah(Math.hypot(1, 1), Math.SQRT2, 0, "‖(1,1)‖");
   assert.equal(Math.hypot(2, 0), 2);
   // A⁺b steht senkrecht auf dem Kern span{(1, −1)}
   assert.equal(1 * 1 + 1 * -1, 0);
   // Moore-Penrose-Probe für A⁺
   assert.deepEqual(mul(mul(A, Ap), A), A, "A A⁺ A = A");
-}
-
-// --- S63, Bemerkung zum Bau: ein Rundungsrest von 1e-16 liegt unter der ginv-Toleranz ---
-{
-  const tol = Math.sqrt(Number.EPSILON); // Voreinstellung von MASS::ginv, relativ zu σ1
-  assert.ok(1e-16 < tol * 2, "σ2 = 1e-16 wird bei σ1 = 2 als null behandelt");
-  nah(1 / 1e-16, 1e16, 1, "Kehrwert");
 }
 
 console.log("DID12/06-svd-s63-s64: alle Prüfungen bestanden.");
