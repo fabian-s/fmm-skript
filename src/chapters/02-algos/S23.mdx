@@ -96,8 +96,9 @@ dem Wachstum geht es im Rest des Kapitels.
 <S23FlopWidget />
 </Schaetzfrage>
 
-Entscheidend ist nicht die absolute Zahl, sondern die Zahl der Dimensionen im Produkt;
-der Speicher wächst dabei langsamer als die Rechenzeit.
+Entscheidend ist nicht die absolute Zahl, sondern die Zahl der Dimensionen im Produkt.
+Der Speicher des Matrix-Matrix-Produkts, $nd + dm + nm$ Zahlen, wächst dabei nur auf das
+Vierfache: Rechenzeit und Speicher skalieren nicht gleich.
 :::
 
 <h3 id="sec-2.3-quiz">Selbsttest: Operationen und Speicher zählen</h3>
@@ -244,6 +245,8 @@ die Frage: *Was passiert mit dem Aufwand, wenn sich die Problemgröße verdoppel
   $\log_2(2n) = \log_2(n) + 1$ (:k[Logarithmus]{#logarithm}).
 - *Linear*, $O(n)$: Verdoppelt sich $n$, verdoppelt sich der führende Aufwand.
 - *Quadratisch*, $O(n^2)$: Verdoppelt sich $n$, vervierfacht sich der führende Aufwand.
+- *Kubisch*, $O(n^3)$: Verdoppelt sich $n$, verachtfacht sich der führende Aufwand, wie
+  eben beim Matrix-Matrix-Produkt mit $n = d = m$.
 - *Exponentiell*, $O(2^n)$: Verdoppelt sich $n$, *quadriert* sich die Anzahl der
   Operationen, denn $2^{2n} = \left(2^n\right)^2$. Schon ein einziger Schritt
   $n \to n + 1$ *verdoppelt* den Aufwand.
@@ -276,12 +279,13 @@ Komplexitätsklasse sagt, wer für *hinreichend große* Probleme gewinnt, nicht,
 ::::quiz
 
 :::zahlfrage{loesung=1010 toleranz=5}
-Ab welchem $n$ ist ein Algorithmus mit $n^2$ Operationen schneller als einer mit
-$1000n + 10\,000$ Operationen?
+Ab welchem $n$ ist der $O(n)$-Algorithmus mit $1000n + 10\,000$ Operationen schneller
+als der $O(n^2)$-Algorithmus mit $n^2$ Operationen?
 
-Der Schnittpunkt liegt bei $n = 500 + \sqrt{260\,000} \approx 1009{,}9$. Für $n = 1009$
-stehen $1\,018\,081$ gegen $1\,019\,000$ Operationen, für $n = 1010$ dagegen
-$1\,020\,100$ gegen $1\,020\,000$.
+Die Kurven schneiden sich dort, wo $n^2 = 1000n + 10\,000$ gilt, also bei
+$n = 500 + \sqrt{260\,000} \approx 1009{,}9$. Für $n = 1009$ braucht der quadratische
+Algorithmus noch weniger ($1\,018\,081$ gegen $1\,019\,000$ Operationen), für $n = 1010$
+zum ersten Mal mehr ($1\,020\,100$ gegen $1\,020\,000$).
 :::
 
 :::zahlfrage{loesung=8 toleranz=0}

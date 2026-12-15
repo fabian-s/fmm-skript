@@ -40,16 +40,17 @@ Anschaulich heißt das:
 - $a_n = o(b_n)$: $a_n$ wächst *langsamer* als $b_n$;
   gegenüber $b_n$ wird $a_n$ vernachlässigbar klein.
 - $a_n = O(b_n)$: $a_n$ wächst *höchstens so schnell* wie
-  $b_n$; die Vergleichsfolge $b_n$ ist gegenüber $a_n$ nicht
-  vernachlässigbar.
+  $b_n$; auf Dauer bleibt $a_n$ unter einem festen Vielfachen von $b_n$.
 - Zusätzlich schreiben wir $a_n = \Theta(b_n)$, falls $a_n = O(b_n)$ und
   $b_n = O(a_n)$ gilt: $a_n$ wächst *genauso schnell* wie $b_n$.
 
 Bei Groß-O steht der Limes superior statt des Grenzwerts, weil der Quotient
 $a_n/b_n$ nicht :k[konvergieren]{#convergence} muss; er darf zum Beispiel
-oszillieren. Die Bedingung bedeutet: Ab irgendeinem Index gilt
+oszillieren. Für $a_n = \left(2 + (-1)^n\right) n$ springt $a_n / n$ zwischen $1$ und
+$3$ und hat keinen Grenzwert, trotzdem ist $a_n = O(n)$. Die Bedingung bedeutet
+nämlich nur: Ab irgendeinem Index gilt
 $\left\vert a_n \right\vert \le C \cdot \left\vert b_n \right\vert$ für eine
-Konstante $C$.
+Konstante $C$ (hier $C = 3$).
 
 Streng genommen bezeichnen $O(b_n)$ und $o(b_n)$ *Mengen* von Folgen, nämlich alle
 Folgen, die die jeweilige Bedingung erfüllen; korrekt wäre also $a_n \in O(b_n)$.

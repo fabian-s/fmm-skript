@@ -111,11 +111,12 @@ $$
 
 und die Differenz $\cred{122{,}5} - \cblue{100} = 22{,}5$ stimmt.
 Beide Terme sind aber riesig ($\approx 10^{18}$), und die ganze Information
-über die Varianz steckt in ihren letzten drei Ziffern. Bei der Größenordnung
-$10^{18}$ liegen benachbarte :k[Gleitkommazahlen]{#floating-point .hilfreich} schon $128$
-auseinander; feiner kann die Maschine dort nicht auflösen. In R
-(Doppelpräzision) werden deshalb *beide* Terme auf dieselbe Maschinenzahl
-gerundet:
+über die Varianz steckt in ihren letzten drei Ziffern. Eine
+:k[Gleitkommazahl]{#floating-point .hilfreich} in Doppelpräzision, dem Zahlentyp
+von R, trägt aber nur etwa 16 signifikante Dezimalstellen. Bei der Größenordnung
+$10^{18}$, also 19 Stellen vor dem Komma, liegen benachbarte Gleitkommazahlen
+deshalb schon $128$ auseinander; feiner kann die Maschine dort nicht auflösen.
+*Beide* Terme werden auf dieselbe Maschinenzahl gerundet:
 
 $$
 \cred{1\,000\,000\,020\,000\,000\,128} - \cblue{1\,000\,000\,020\,000\,000\,128} = 0.
@@ -150,8 +151,8 @@ $$
 Die erste Klammerung ist exakt: $\cred{x} + \cblue{y} = 0$ hebt die großen
 Zahlen genau auf, danach überlebt die $\cgreen{1}$. In der zweiten Klammerung
 muss die Maschine $\cblue{-10^{30}} + \cgreen{1}$ als Gleitkommazahl speichern.
-Bei der Größenordnung $10^{30}$ liegen benachbarte Maschinenzahlen aber etwa
-$10^{14}$ auseinander. Die $\cgreen{1}$ ist viel kleiner als diese Auflösung,
+Bei der Größenordnung $10^{30}$ sind die 16 Stellen aber längst aufgebraucht:
+Benachbarte Maschinenzahlen liegen dort etwa $10^{14}$ auseinander. Die $\cgreen{1}$ ist viel kleiner als diese Auflösung,
 das Zwischenergebnis wird auf $\cblue{-10^{30}}$ zurückgerundet, und am Ende
 steht $0$ statt $1$.
 
