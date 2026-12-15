@@ -133,6 +133,7 @@ export type NumKey =
   | "beispiel:komplexitaet-matrixmultiplikation"
   | "beispiel:konditionszahlen-der-groessenordnung"
   | "beispiel:konvexe-huelle-dreier-punkte"
+  | "beispiel:kovarianz-ist-bilinear"
   | "beispiel:kroneckerprodukt-zweier-kleiner-matrizen"
   | "beispiel:kubischer-spline-durch-vier-punkte"
   | "beispiel:lgs-kleine-stoerung-grosse-wirkung"
@@ -1099,6 +1100,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:komplexitaet-matrixmultiplikation": ["1.1.2", "Beispiel 1.1.2"],
   "beispiel:konditionszahlen-der-groessenordnung": ["13.3.10", "Beispiel 13.3.10"],
   "beispiel:konvexe-huelle-dreier-punkte": ["11.1.10", "Beispiel 11.1.10"],
+  "beispiel:kovarianz-ist-bilinear": ["9.1.6", "Beispiel 9.1.6"],
   "beispiel:kroneckerprodukt-zweier-kleiner-matrizen": ["9.3.13", "Beispiel 9.3.13"],
   "beispiel:kubischer-spline-durch-vier-punkte": ["13.4.7", "Beispiel 13.4.7"],
   "beispiel:lgs-kleine-stoerung-grosse-wirkung": ["4.2.9", "Beispiel 4.2.9"],
@@ -1688,7 +1690,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:bedingungen-erster-und-zweiter-ordnung": ["12.2.11", "Satz 12.2.11"],
   "satz:charakterisierung-der-fundamentalen": ["6.2.11", "Satz 6.2.11"],
   "satz:cholesky-zerlegung": ["5.4.3", "Satz 5.4.3"],
-  "satz:darstellung-multilinearer-abbildungen": ["9.1.6", "Satz 9.1.6"],
+  "satz:darstellung-multilinearer-abbildungen": ["9.1.7", "Satz 9.1.7"],
   "satz:das-bfgs-update-erfuellt-die": ["12.4.10", "Satz 12.4.10"],
   "satz:das-interpolationsproblem-ist-ein": ["13.2.8", "Satz 13.2.8"],
   "satz:das-tensorprodukt-ist-bilinear": ["9.3.9", "Satz 9.3.9"],

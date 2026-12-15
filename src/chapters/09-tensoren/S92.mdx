@@ -228,7 +228,8 @@ die Vektorisierung aus @sec:zusammenfassung.
 :::
 
 :::interaktiv[Ein Stufe-3-Tensor, Scheibe für Scheibe]
-Was bleibt von einem Stufe-3-Tensor übrig, wenn wir die dritte Indexposition $k$ festhalten?
+Was bleibt von einem Stufe-3-Tensor $(T_{i,j,k})$ übrig, wenn wir den dritten Index
+festhalten? Er heißt hier und im Widget $k$ und ist nicht die Stufe.
 
 <TensorScheibenViewer />
 
@@ -237,6 +238,13 @@ Tensors. Der Tensor ist der Stapel dieser Scheiben.
 :::
 
 ### Anwendungen: Bilder, Stapel, Feature-Maps
+
+In der Statistik sind Tensoren höherer Stufe zuerst Kontingenztafeln mit mehr
+als zwei Merkmalen. Der R-Datensatz `Titanic` kreuzt Klasse, Geschlecht,
+Altersgruppe und Überleben; `dim(Titanic)` liefert `4 2 2 2`, also einen
+Tensor der Stufe $4$ mit $4 \cdot 2 \cdot 2 \cdot 2 = 32$ Einträgen, und
+`Titanic[1, 1, 2, 1]` ist die Zahl $118$ der erwachsenen Männer der ersten
+Klasse, die nicht überlebten. R nennt solche Objekte `array`.
 
 Ein Graustufenbild hält je Bildpunkt eine Zahl fest und ist damit eine Matrix:
 Eine Indexposition läuft über die Höhe, die andere über die Breite. Ein Farbbild
@@ -395,8 +403,8 @@ Einträge um den Faktor $4/3$ (@beispiel:feature-maps-eine-abbildung-von-tensore
 ::::quiz
 
 :::zahlfrage{loesung=64 toleranz=0}
-Wie viele Einträge zeigt der Zahlen-Stapel des Widgets bei vier Scheiben einer
-$4\times4$-Matrix?
+Ein Stufe-3-Tensor besteht wie im Widget aus vier Scheiben, jede eine
+$4\times4$-Matrix. Wie viele Einträge hat er?
 
 Die zusätzliche Indexposition multipliziert die Zahl der Einträge mit der Zahl
 der Scheiben.

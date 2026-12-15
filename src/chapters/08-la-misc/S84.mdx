@@ -33,9 +33,10 @@ zwischen ihnen ist gleichverteilt. Im $\R^n$ mit großem $n$ stehen zwei
 zufällige Vektoren dagegen mit hoher Wahrscheinlichkeit fast senkrecht
 aufeinander. Für unabhängige, standardnormalverteilte $\bs_1, \bs_2 \in \R^n$
 hat der Kosinus des Winkels zwischen ihnen den Erwartungswert $0$ und die
-Varianz $1/n$. Seine Streuung schrumpft also wie $1/\sqrt{n}$: In hohen
-Dimensionen drängt sich der Winkel um $90^\circ$ zusammen, zufällige Richtungen
-sind praktisch :k[orthogonal]{#orthogonality}.
+Varianz $1/n$. Seine Streuung schrumpft also wie $1/\sqrt{n}$: Bei
+$n = 10\,000$ beträgt sie $0{,}01$, und der Winkel weicht typischerweise nur
+um gut ein halbes Grad von $90^\circ$ ab. In hohen Dimensionen sind zufällige
+Richtungen praktisch :k[orthogonal]{#orthogonality}.
 
 :::::vertiefung[Fast-Orthogonalität zufälliger Vektoren]
 
@@ -125,15 +126,24 @@ zwischen $60^\circ$ und $120^\circ$. Die Aussage lebt von großem $n$.
 
 :::::
 
-Ziehen wir $m$ solcher Richtungen und schreiben sie als Zeilen in eine Matrix
-$\bS$, so stehen je zwei Zeilen fast senkrecht aufeinander. Ein
-Orthonormalsystem sind sie deshalb nicht: Für eine Gauss-Zeile
-$\bs_i \sim \Ncal(\bnull, \bI_n/m)$ ist
-$\E\left[\left\|\bs_i\right\|^2\right] = n/m$, bei $n = 10\,000$ und
-$m = 50$ also $200$. Die fast senkrechten Richtungen verdankt $\bS$ der hohen
-Dimension, die passende Skalierung dem Faktor $1/m$ in der Verteilung. Die Abbildung
-$\bx \mapsto \bS\bx$ misst die Länge von $\bx$ dann entlang $m$ zufälliger,
-fast senkrechter Achsen.
+Ziehen wir $m$ solcher Richtungen und schreiben sie als Zeilen
+$\bs_1^\top, \dots, \bs_m^\top$ in eine Matrix $\bS$, so ist die $i$-te
+Komponente von $\bS\bx$ das Skalarprodukt $\bs_i^\top\bx$: Die Abbildung
+$\bx \mapsto \bS\bx$ misst $\bx$ entlang $m$ zufälliger, fast senkrechter
+Achsen. Damit dabei die Länge stimmt, geben wir den Einträgen die Varianz
+$1/m$, also $\bs_i \sim \Ncal(\bnull, \bI_n/m)$. Dann hat
+$\bs_i^\top\bx = \sum_j s_{ij}x_j$ den Erwartungswert $0$ und die Varianz
+$\sum_j x_j^2/m = \left\|\bx\right\|^2/m$. Jedes Quadrat
+$\left(\bs_i^\top\bx\right)^2$ ist also im Mittel $\left\|\bx\right\|^2/m$,
+und die $m$ Quadrate summieren sich zu
+
+$$
+\E\left[\left\|\bS\bx\right\|^2\right] = \left\|\bx\right\|^2 .
+$$
+
+Ein Orthonormalsystem sind die Zeilen dabei nicht. Ihre eigene Länge ist mit
+$\E\left[\left\|\bs_i\right\|^2\right] = n/m$ weit von $1$ entfernt, bei
+$n = 10\,000$ und $m = 50$ sind das $200$.
 
 :::definition[#sketching-matrix-und-skizze (Sketching-Matrix und Skizze)]
 Sei $m < n$. Eine Zufallsmatrix $\bS \in \R^{m \times n}$ heißt
@@ -212,17 +222,22 @@ keine Garantie für die eine Skizze, mit der wir gerade rechnen.
 :::
 
 ::::quiz
-:::zahlfrage{loesung=10 toleranz=0.2}
-Wie groß ist im Sketching-Widget die eingeblendete Faustregel in Prozent bei $m=50$?
+:::zahlfrage{loesung=200 toleranz=2}
+Bei $m = 50$ zeigt das orange Band die Faustregel $1/\sqrt{2m} = 10\,\%$. Wie
+viele Zeilen $m$ braucht eine Skizze, damit die Faustregel auf $5\,\%$ fällt?
 
-Nach dem Einblenden zeigt das orange Band $1/\sqrt{2m} = 10\,\%$.
+$m = 200$: Aus $1/\sqrt{2m} = 0{,}05$ folgt $2m = 400$. Der Regler des Widgets
+endet bei $m = 100$ und damit bei rund $7\,\%$.
 :::
 ::::
 
 ### Der Einbettungssatz
 
-Der folgende Satz macht das präzise. Sein Beweis braucht nur Erwartungswert,
-Varianz und die Tschebyscheff-Ungleichung.
+Wie groß muss $m$ sein, damit eine Skizze die Länge eines Vektors mit
+vorgegebener Sicherheit trifft? Der folgende Satz beantwortet das für jede
+Verteilung, die zwei Momentenbedingungen erfüllt. Sein Beweis braucht nur
+Erwartungswert, Varianz und die Tschebyscheff-Ungleichung
+$\Pr\left(\left|Z - \E[Z]\right| \ge t\right) \le \var[Z]/t^2$.
 
 :::satz[#zufaellige-einbettung-eines-festen (Zufällige Einbettung eines festen Vektors)]
 Sei $\bS \in \R^{m \times n}$ eine Zufallsmatrix, deren Zeilen
@@ -250,6 +265,14 @@ $$ {#eq-zufaellige-einbettung-eines-festen-3}
 \corange{\eps} = \sqrt{\frac{K}{\delta m}} .
 $$
 :::
+
+Die erste Bedingung sorgt dafür, dass $\left\|\bS\bx\right\|^2$ im Mittel
+stimmt; für Gauss-Zeilen haben wir das oben nachgerechnet. Die zweite begrenzt,
+wie weit eine einzelne Messung $\bs_i^\top\bv$ ausreißen kann, und damit die
+Streuung um dieses Mittel. Die Aussage selbst: Mit Wahrscheinlichkeit
+$1 - \delta$ liegt das Längenquadrat um höchstens den Anteil $\corange{\eps}$
+daneben, und $\corange{\eps}$ fällt wie $1/\sqrt{m}$. Die Dimension $n$ kommt
+in der Schranke nicht vor.
 
 :::::vertiefung[Beweis des Einbettungssatzes]
 
@@ -354,8 +377,10 @@ $0{,}949 \le \left\|\cblue{\bS\bx}\right\|/\left\|\cgreen{\bx}\right\| \le 1{,}0
 Eine Verzerrung von $10\,\%$ im Quadrat sind rund $5\,\%$ in der Länge.
 
 Winkel behandelt der Satz zunächst gar nicht. Sie folgen aber, denn
-Skalarprodukte lassen sich über die Polarisationsformel aus Längen
-zurückgewinnen; damit ist auch die Winkelaussage aus
+Skalarprodukte lassen sich aus Längen zurückgewinnen
+(Polarisationsformel):
+$\bx^\top\by = \tfrac{1}{4}\bigl(\left\|\bx+\by\right\|^2 - \left\|\bx-\by\right\|^2\bigr)$.
+Damit ist auch die Winkelaussage aus
 @definition:sketching-matrix-und-skizze gerechtfertigt.
 
 :::::vertiefung[Winkeltreue und viele Paare]
@@ -463,8 +488,8 @@ $$
 also ebenfalls $K = 3$. Der praktische Vorteil gegenüber Gauss liegt im
 Erzeugen und Speichern: ein Bit pro Eintrag.
 
-**Subsampling.** $\bs_i = \sqrt{n/m}\,\be_{K_i}$ mit
-$K_i \sim \unif\{1, \dots, n\}$, die Skizze greift also $m$ zufällige
+**Subsampling.** $\bs_i = \sqrt{n/m}\,\be_{J_i}$ mit
+$J_i \sim \unif\{1, \dots, n\}$, die Skizze greift also $m$ zufällige
 Koordinaten heraus und skaliert sie. Auch hier ist
 $\E\left[\bs_i\bs_i^\top\right] = \frac{n}{m}\cdot\frac{1}{n}\bI_n = \bI_n/m$.
 Das vierte Moment sieht aber anders aus:
@@ -480,7 +505,8 @@ Dieses $K$ hängt von den Daten ab. Für einen gestreuten Vektor mit
 $v_j = \pm 1/\sqrt{n}$ ist $\sum_j v_j^4 = 1/n$ und damit $K = 1$, besser als
 Gauss. Für $\bv = \be_1$ dagegen ist $K = n$: Die gesamte Information steckt
 in einer Koordinate, und die Stichprobe mit Zurücklegen erwischt sie nur mit
-Wahrscheinlichkeit $1-(1-1/n)^m$ überhaupt. Subsampling taugt also, wenn die
+Wahrscheinlichkeit $1-(1-1/n)^m$ überhaupt, bei $n = 10\,000$ und $m = 50$
+sind das $0{,}5\,\%$. Subsampling taugt also, wenn die
 Information über viele Koordinaten verteilt ist, und versagt, wenn sie in
 wenigen sitzt.
 :::
@@ -591,7 +617,9 @@ Punktepaares mit Wahrscheinlichkeit $95\,\%$ auf $10\,\%$ genau erhalten,
 gemessen im Quadrat der Länge, in der Länge selbst auf rund $5\,\%$. Der
 Speicher sinkt von $10\,000$ auf $6000$ Zahlen je Punkt, und eine einzelne
 Distanzberechnung kostet statt $O(n)$ nur noch $O(m)$ Operationen, beide Male
-ein Gewinn um den Faktor $n/m \approx 1{,}7$. Typische Anwendungen sind die Suche
+ein Gewinn um den Faktor $n/m \approx 1{,}7$. In
+@eq:dimensionsreduktion-mit-matrix-sketching kommt $n$ aber nicht vor: Für
+$n = 10^6$ genügten dieselben $6000$ Zeilen, und der Faktor wäre $167$. Typische Anwendungen sind die Suche
 nach nächsten Nachbarn und die Clusteranalyse in hohen Dimensionen: Beide
 berühren die Daten fast nur über Abstände, und die bleiben unter der Skizze
 erhalten.
@@ -611,7 +639,10 @@ also die Verlässlichkeit eines Münzwurfs. Für Gauss-Skizzen ist das viel zu
 pessimistisch, denn dort lässt sich exakt rechnen. Ist $\bz \in \R^n$ fest, so
 sind die $m$ Komponenten $\bs_i^\top\bz$ von $\bS\bz$ unabhängig
 $\Ncal(0, \left\|\bz\right\|^2/m)$-verteilt; damit ist
-$\left\|\bS\bz\right\|^2/\left\|\bz\right\|^2$ genau $\chi^2_m/m$-verteilt.
+$\left\|\bS\bz\right\|^2/\left\|\bz\right\|^2$ genau $\chi^2_m/m$-verteilt,
+mit Erwartungswert $1$ und Varianz $2/m$. Beim Wurzelziehen halbiert sich die
+relative Streuung; daher die Faustregel $\tfrac{1}{2}\sqrt{2/m} = 1/\sqrt{2m}$
+für die Länge.
 Die Verteilungsfunktion verlangt für $\corange{\eps} = 0{,}1$ und
 $\delta = 0{,}05$ nur $m = 768$ Zeilen; Tschebyscheff fordert das Achtfache.
 Auch die Ziehung aus @beispiel:sketching-zweier-vektoren-mit-10-000 lässt sich

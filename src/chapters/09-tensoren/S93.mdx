@@ -24,7 +24,8 @@ $$ {#eq-aeusseres-produkt}
 $$
 
 also die Matrix mit den Einträgen
-$(\cblue{\bv} \otimes \cgreen{\bw})_{ij} = \corange{v_i w_j}$.
+$(\cblue{\bv} \otimes \cgreen{\bw})_{ij} = \corange{v_i w_j}$. In R:
+`outer(v, w)` oder kurz `v %o% w`.
 :::
 
 :::bemerkung[#inneres-und-aeusseres-produkt (Inneres und äußeres Produkt)]
@@ -102,6 +103,12 @@ verschieden, und sei $\bM = \cblue{\bv} \otimes \cgreen{\bw}$. Dann gilt:
    die :k[Hyperebene]{#hyperplane} durch den Ursprung senkrecht zu
    $\cgreen{\bw}$; sie hat die Dimension $n - 1$.
 :::
+
+Zur Probe mit $\bM$ aus @beispiel:aeusseres-produkt-zweier-vektoren: Für
+$\bx = (1, 1, 0)^\top$ ist $\inner{\cgreen{\bw}, \bx} = -2 + 3 = 1$ und
+$\bM\bx = (1, 2)^\top = 1 \cdot \cblue{\bv}$. Für $\bx = (3, 2, 0)^\top$ ist
+$\inner{\cgreen{\bw}, \bx} = -6 + 6 = 0$, und tatsächlich ist
+$\bM\bx = (-6 + 6,\, -12 + 12)^\top = \bnull$.
 
 :::::vertiefung[Beweis der Eigenschaften des äußeren Produkts]
 
@@ -197,13 +204,22 @@ $$
 = \E[\bx \otimes \bx] - \E[\bx] \otimes \E[\bx] ,
 $$
 
-denn $\E[\bx \otimes \bmu] = \bmu \otimes \bmu = \E[\bmu \otimes \bx]$, und von
-den drei gleichen Termen bleibt einer mit negativem Vorzeichen übrig. Die Formel
+denn ausmultipliziert stehen vier Terme da,
+$\E[\bx \otimes \bx] - \E[\bx \otimes \bmu] - \E[\bmu \otimes \bx] + \bmu \otimes \bmu$,
+und die letzten drei sind bis auf das Vorzeichen alle gleich $\bmu \otimes \bmu$:
+Der feste Vektor $\bmu$ darf aus dem Erwartungswert heraus. Die Formel
 ist die mehrdimensionale Fassung von
 $\var(X) = \E[X^2] - \E[X]^2$; numerisch ist sie aus demselben Grund heikel wie
 dort, siehe die :k[Auslöschung]{#cancellation .hilfreich} in
 @sec:algos/probleme-algorithmen.
 :::
+
+Allgemein ist jedes Produkt $\bA\bB^\top$ die Summe der äußeren Produkte
+zusammengehöriger Spalten, $\bA\bB^\top = \sum_l \ba_l \otimes \bb_l$. Für
+$\bA = \bB = \bX^\top$ mit einer Designmatrix $\bX$ heißt das
+$\bX^\top\bX = \sum_i \bx_i \otimes \bx_i$: Die Matrix der
+:k[Normalengleichungen]{#normal-equations} sammelt je Beobachtung
+$\bx_i^\top$ (Zeile von $\bX$) eine Rang-1-Matrix auf.
 
 Auch der Aufmerksamkeitsmechanismus (attention) moderner Sprachmodelle rechnet
 mit äußeren Produkten. Seine übliche Form ist
@@ -214,10 +230,10 @@ $$
 $$
 
 wobei die Zeilen von $\bQ$, $\bK$ und $\bV$ Anfragen (queries), Schlüssel (keys)
-und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist. Wie
-$\bU_r\bSigma_r\bV_r^\top$ in @bemerkung:die-svd-als-summe-aeusserer-produkte
-ist der Faktor $\bQ\bK^\top$ eine Summe äußerer Produkte, eines je Spalte von
-$\bQ$ und $\bK$.
+und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; die
+Funktion $\softmax$ macht aus jeder Zeile positive Gewichte mit Summe $1$. Der
+Faktor $\bQ\bK^\top$ ist nach der Regel eben eine Summe von $d_k$ äußeren
+Produkten, eines je Spalte von $\bQ$ und $\bK$.
 
 :::vertiefung[Empirische Kovarianz und Attention]
 Für jede einzelne Realisierung mit $\bx \neq \bmu$ ist $(\bx - \bmu) \otimes (\bx - \bmu)$ nach
@@ -405,50 +421,6 @@ Stelle $(i_1, i_2)$ ist die mit $\cblue{a_{i_1 i_2}}$ skalierte Kopie von
 $\cgreen{\bB}$.
 :::
 
-:::bemerkung[#zwei-bedeutungen-zwei-zeichen (Zwei Bedeutungen, zwei Zeichen)]
-Für zwei Matrizen $\cblue{\bA} \in \R^{m \times n}$ und
-$\cgreen{\bB} \in \R^{p \times q}$ sind jetzt zwei Produkte erklärt:
-
-- Das *Tensorprodukt* nach @definition:tensorprodukt liefert einen Tensor der Stufe $4$,
-  $C \in \R^{m \times n \times p \times q}$ mit
-  $\corange{c_{i_1, i_2, j_1, j_2}} = \cblue{a_{i_1, i_2}}\cgreen{b_{j_1, j_2}}$.
-- Das *Kroneckerprodukt* nach @definition:kroneckerprodukt liefert eine Matrix
-  $\bD \in \R^{mp \times nq}$ mit
-
-  $$ {#eq-zwei-bedeutungen-zwei-zeichen}
-  \corange{d_{(i_1 - 1)p + j_1,\; (i_2 - 1)q + j_2}} = \cblue{a_{i_1, i_2}}\cgreen{b_{j_1, j_2}} .
-  $$
-
-Beide enthalten dieselben $mnpq$ Zahlen, nur verschieden angeordnet: $\bD$ ist
-die *abgeflachte* Fassung von $C$. Die Indexformel
-@eq:zwei-bedeutungen-zwei-zeichen sagt, wie abgeflacht wird. Die $mp$ Zeilen
-zerfallen in $m$ Gruppen zu je $p$; die Gruppe wählt $i_1$, die Position in der
-Gruppe $j_1$. Für die Spalten gilt dasselbe mit $i_2$ und $j_2$. Der Index des
-ersten Faktors läuft also langsam, der des zweiten schnell.
-
-In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
-verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
-Kroneckerprodukt und behalten $\otimes$ dem äußeren Produkt und dem
-Tensorprodukt vor. Beim Lesen anderer Texte müssen wir die Unterscheidung selbst
-treffen.
-:::
-
-:::vertiefung[Das Kroneckerprodukt zweier Vektoren]
-Fassen wir $\cblue{\bv} \in \R^{m}$ und $\cgreen{\bw} \in \R^{n}$ als
-$(m \times 1)$- und $(n \times 1)$-Matrizen auf, so ist ihr Kroneckerprodukt der
-Vektor der Länge $mn$, der die Zeilen des äußeren Produkts hintereinanderhängt.
-Steht der zweite Faktor dagegen als Zeilenvektor da, kommt das äußere Produkt
-selbst heraus:
-
-$$
-\begin{pmatrix} 1 \\ 2 \end{pmatrix} \kron \begin{pmatrix} 3 \\ 5 \\ 7 \end{pmatrix}
-= \begin{pmatrix} \corange{3} & \corange{5} & \corange{7} & \corange{6} & \corange{10} & \corange{14} \end{pmatrix}^\top ,
-\qquad
-\begin{pmatrix} 1 \\ 2 \end{pmatrix} \kron \begin{pmatrix} 3 & 5 & 7 \end{pmatrix}
-= \begin{pmatrix} \corange{3} & \corange{5} & \corange{7} \\ \corange{6} & \corange{10} & \corange{14} \end{pmatrix} .
-$$
-:::
-
 :::beispiel[#kroneckerprodukt-zweier-kleiner-matrizen (Kroneckerprodukt zweier kleiner Matrizen)]
 Für
 
@@ -483,6 +455,54 @@ $$
 $$
 
 Der Block oben rechts ist die Nullmatrix, weil $\cblue{a_{12}} = \cblue{0}$ ist.
+In R: `kronecker(A, B)` oder kurz `A %x% B`.
+:::
+
+:::bemerkung[#zwei-bedeutungen-zwei-zeichen (Zwei Bedeutungen, zwei Zeichen)]
+Für zwei Matrizen $\cblue{\bA} \in \R^{m \times n}$ und
+$\cgreen{\bB} \in \R^{p \times q}$ sind jetzt zwei Produkte erklärt:
+
+- Das *Tensorprodukt* nach @definition:tensorprodukt liefert einen Tensor der Stufe $4$,
+  $C \in \R^{m \times n \times p \times q}$ mit
+  $\corange{c_{i_1, i_2, j_1, j_2}} = \cblue{a_{i_1, i_2}}\cgreen{b_{j_1, j_2}}$.
+- Das *Kroneckerprodukt* nach @definition:kroneckerprodukt liefert eine Matrix
+  $\bD \in \R^{mp \times nq}$ mit
+
+  $$ {#eq-zwei-bedeutungen-zwei-zeichen}
+  \corange{d_{(i_1 - 1)p + j_1,\; (i_2 - 1)q + j_2}} = \cblue{a_{i_1, i_2}}\cgreen{b_{j_1, j_2}} .
+  $$
+
+Beide enthalten dieselben $mnpq$ Zahlen, nur verschieden angeordnet: $\bD$ ist
+die *abgeflachte* Fassung von $C$. Die Indexformel
+@eq:zwei-bedeutungen-zwei-zeichen sagt, wie abgeflacht wird. Die $mp$ Zeilen
+zerfallen in $m$ Gruppen zu je $p$; die Gruppe wählt $i_1$, die Position in der
+Gruppe $j_1$. Für die Spalten gilt dasselbe mit $i_2$ und $j_2$. Der Index des
+ersten Faktors läuft also langsam, der des zweiten schnell. In
+@beispiel:kroneckerprodukt-zweier-kleiner-matrizen ($p = q = 3$) etwa landet
+$\cblue{a_{2,2}}\cgreen{b_{3,1}} = \cblue{5} \cdot (\cgreen{-1}) = \corange{-5}$
+in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$.
+
+In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
+verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
+Kroneckerprodukt und behalten $\otimes$ dem äußeren Produkt und dem
+Tensorprodukt vor. Beim Lesen anderer Texte müssen wir die Unterscheidung selbst
+treffen.
+:::
+
+:::vertiefung[Das Kroneckerprodukt zweier Vektoren]
+Fassen wir $\cblue{\bv} \in \R^{m}$ und $\cgreen{\bw} \in \R^{n}$ als
+$(m \times 1)$- und $(n \times 1)$-Matrizen auf, so ist ihr Kroneckerprodukt der
+Vektor der Länge $mn$, der die Zeilen des äußeren Produkts hintereinanderhängt.
+Steht der zweite Faktor dagegen als Zeilenvektor da, kommt das äußere Produkt
+selbst heraus:
+
+$$
+\begin{pmatrix} 1 \\ 2 \end{pmatrix} \kron \begin{pmatrix} 3 \\ 5 \\ 7 \end{pmatrix}
+= \begin{pmatrix} \corange{3} & \corange{5} & \corange{7} & \corange{6} & \corange{10} & \corange{14} \end{pmatrix}^\top ,
+\qquad
+\begin{pmatrix} 1 \\ 2 \end{pmatrix} \kron \begin{pmatrix} 3 & 5 & 7 \end{pmatrix}
+= \begin{pmatrix} \corange{3} & \corange{5} & \corange{7} \\ \corange{6} & \corange{10} & \corange{14} \end{pmatrix} .
+$$
 :::
 
 :::bemerkung[#transponieren-und-reihenfolge (Transponieren und Reihenfolge)]
@@ -513,9 +533,11 @@ beginnt mit $\cgreen{3} \cdot \cblue{2}$.
 :::
 
 :::interaktiv[Kroneckerprodukte selbst ausrechnen]
-Der Rechner zeigt $\cgreen{\bB^\top} \kron \cblue{\bA}$ in Blockdarstellung,
-den Operator des vec-Tricks aus @satz:vektorisierung-eines-matrixprodukts. Was
-ändert sich, wenn wir die Faktoren vertauschen?
+Der Rechner zeigt das Kroneckerprodukt $\cgreen{\bB^\top} \kron \cblue{\bA}$
+zweier $2 \times 2$-Matrizen in Blockdarstellung. Gerade diese Kombination
+brauchen wir in @sec:zusammenfassung wieder; was die Auswertung dort über
+$\vec(\bX)$ sagt, können wir hier noch überlesen. Was ändert sich, wenn wir
+die Faktoren vertauschen?
 
 <KroneckerRechner />
 
@@ -556,10 +578,11 @@ $$
 \end{pmatrix} .
 $$
 
-Als Kovarianzmatrix gelesen: Die $np$ Koordinaten zerfallen in $p$ Gruppen zu
-je $n$, und gekoppelt sind nur gleiche Positionen verschiedener Gruppen, mit der
-Stärke $\cblue{s_{ij}}$. Das sind $n$ unabhängige Kopien der
-$\cblue{\bS}$-Struktur, ineinandergeschoben.
+Ist $\cblue{\bS}$ symmetrisch und die Kovarianzmatrix von $p$ Messungen an
+einer Person, so ist $\cblue{\bS} \kron \cgreen{\bI_n}$ die Kovarianzmatrix
+von $n$ unabhängigen Personen, sortiert nach Messung: erst die erste Messung
+aller $n$ Personen, dann die zweite und so weiter. Gekoppelt sind nur
+Messungen $i$ und $j$ derselben Person, mit der Kovarianz $\cblue{s_{ij}}$.
 :::
 
 :::beispiel[#i-n-k-s-ist-blockdiagonal (I_n ⊗_K S ist blockdiagonal)]
@@ -576,12 +599,10 @@ $$
 $$
 
 mit $n$ Kopien von $\cblue{\bS} \in \R^{p \times p}$ auf der Diagonalen und
-Nullen sonst. In der Statistik ist das die Kovarianzmatrix eines Vektors, der
-aus $n$ voneinander unabhängigen Blöcken besteht, die alle dieselbe
-Kovarianzmatrix $\cblue{\bS}$ haben; ein typischer Fall sind $n$ Personen mit
-je $p$ Messungen. Dieselben zwei Faktoren ergeben je nach Reihenfolge
-eine blockdiagonale oder eine über die ganze Matrix verteilte Struktur
-(@beispiel:s-k-i-n-verteilt-die-eintraege).
+Nullen sonst. Das sind dieselben $n$ unabhängigen Personen mit je $p$
+Messungen wie in @beispiel:s-k-i-n-verteilt-die-eintraege, jetzt sortiert nach
+Person: erst alle Messungen der ersten, dann alle der zweiten. Die Reihenfolge
+der Faktoren ist also die Reihenfolge, in der wir die Daten stapeln.
 :::
 
 ### Anwendung: separierbare Kovarianz
