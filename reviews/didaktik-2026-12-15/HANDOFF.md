@@ -60,7 +60,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 11a | 11-konvex S111–S112 | fertig | offen (nach 11c) |
 | 11b | 11-konvex S113–S114 | fertig | |
 | 11c | 11-konvex S115, SUe | offen | |
-| 12a | 12-optim S121–S122 | offen | offen |
+| 12a | 12-optim S121–S122 | fertig | offen (nach 12b–12d) |
 | 12b | 12-optim S123 | offen | |
 | 12c | 12-optim S124 | offen | |
 | 12d | 12-optim S125–S126, SUe | offen | |

@@ -51,6 +51,13 @@ umgebenden Text der aktuellen Datei:
    Quizfolien und sind Kernstoff. Wörter in Selbsttest-Blöcken dürfen das
    Budget um bis zu einen Prozentpunkt überziehen.
 
+7. **Gestrichenen Altbestand bewerten.** Die Autoren haben teils Text des
+   Dozenten gestrichen, um Budget zu gewinnen (in ihren Berichten unter
+   „Gestrichen"/„Für den Dozenten"). Jede Streichung mit dem Original
+   vergleichen: War es echte Wiederholung, bleibt sie. Trug die Stelle
+   Inhalt (eine Präzisierung, ein Anwendungsbezug, ein Vorbehalt), kommt
+   sie wortgleich zurück; dafür darf das Kapitel bis +6 % Haupttext haben.
+
 Mängel selbst beheben, chirurgisch, nur in den MDX-Dateien des Kapitels und
 den zugehörigen DID12-Prüfskripten (kein TSX, keine Registry, nichts unter
 `src/lib` oder `src/concepts`, keine `*.generated.*`). Kein git außer

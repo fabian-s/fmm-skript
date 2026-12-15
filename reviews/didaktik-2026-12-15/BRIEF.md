@@ -147,6 +147,11 @@ September um 15 % gekürzt. Blast es nicht wieder auf.**
 - Jede Änderung muss einen Befund aus §2 beheben. Kein Umformulieren aus
   Geschmack: Der Stil ist vom Dozenten abgenommen. Absätze ohne Befund
   bleiben wortgleich.
+- **Vorhandenen Text nicht fürs Budget opfern.** Gestrichen wird nur echte
+  Wiederholung. Inhaltliche Aussagen des Dozenten (Präzisierungen,
+  Anwendungsbeispiele, Vorbehalte) bleiben, auch wenn sie am Rand stehen.
+  Reicht das Budget nicht: weniger hinzufügen und den Rest als Vorschlag
+  mit Wortlaut in den Bericht.
 - **Selbsttestfragen nie fürs Budget streichen.** Viele stammen von den
   Quizfolien der Vorlesung und sind Kernstoff. Ersetzen oder ändern nur,
   wenn eine Frage falsch, mehrdeutig oder nur am Widget ablesbar ist; die
