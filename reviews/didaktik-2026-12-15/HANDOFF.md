@@ -55,7 +55,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 09b | 09-tensoren S94–S95 | fertig | |
 | 10a | 10-diff S101–S103 | fertig | offen (nach 10c, 10d) |
 | 10b | 10-diff S104–S105 | fertig | |
-| 10c | 10-diff S106–S107 | offen | |
+| 10c | 10-diff S106–S107 | fertig | |
 | 10d | 10-diff S108–S109, SUe | offen | |
 | 11a | 11-konvex S111–S112 | offen | offen |
 | 11b | 11-konvex S113–S114 | offen | |

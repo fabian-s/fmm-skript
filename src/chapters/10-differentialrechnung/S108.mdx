@@ -172,11 +172,6 @@ Variablen gilt (@satz:taylorentwicklung-ii).
 schwächere Aussage gilt schon ohne die Voraussetzung „$(k+1)$-mal stetig
 differenzierbar" und hat die Bauform von @definition:frechet-ableitung: Näherung plus
 Rest, der schneller verschwindet als die letzte mitgenommene Potenz.
-
-*Der Grenzfall $k = 1$.* Dann lautet @eq:taylorentwicklung-i
-$\cblue{f(x+h)} = \cblue{f(x)} + \cgreen{f'(x)h} + \cred{o(\left|h\right|)}$, also
-Aussage (3) aus @satz:ableitung-als-lineare-approximation. Die Taylorentwicklung
-verallgemeinert die Ableitungsdefinition.
 :::
 
 :::bemerkung[#die-zweite-schreibweise (Die zweite Schreibweise)]
@@ -287,10 +282,8 @@ $$ {#eq-taylorentwicklung-ii}
 $$
 :::
 
-Wir brauchen den Satz nur für $V = \R^n$ und $W = \R^m$; ein *Banachraum* ist ein
-vollständiger normierter Raum, und $\R^m$ ist einer. Der Summand zu $j = 1$ ist dann
-$\cgreen{D_{\bx} f(\bh)} = \corange{\bJ_f(\bx)}\bh$ aus @sec:jacobi, und für $n = m = 1$
-steht wörtlich @eq:taylorentwicklung-i da.
+Für uns ist $V = \R^n$ und $W = \R^m$ (ein *Banachraum* ist ein vollständiger normierter
+Raum, $\R^m$ ist einer). Für $n = m = 1$ steht wörtlich @eq:taylorentwicklung-i da.
 
 :::::vertiefung[Beweis der allgemeinen Taylorentwicklung]
 
@@ -418,36 +411,27 @@ $$ {#eq-taylorapproximation-fuer-vektor-zu}
 \end{aligned}
 $$
 
-Mit dem Entwicklungspunkt $\bx_0$ und $\bh = \bx - \bx_0$ lautet dieselbe Aussage
-
-$$
-\begin{aligned}
-\cblue{f(\bx)}
-&= \cblue{f(\bx_0)} + \corange{\nabla f(\bx_0)}(\bx - \bx_0) + \cred{o(\left\|\bx - \bx_0\right\|)} \\
-&= \cblue{f(\bx_0)} + \corange{\nabla f(\bx_0)}(\bx - \bx_0)
- + \tfrac{1}{2}(\bx - \bx_0)^\top \corange{\bH_f(\bx_0)}(\bx - \bx_0)
- + \cred{o(\left\|\bx - \bx_0\right\|^2)} .
-\end{aligned}
-$$
-
-Die ersten beiden Zeilen kommen mit $f \in \Ccal^1$ bzw. $f \in \Ccal^2$ aus.
+Die ersten beiden Zeilen kommen mit $f \in \Ccal^1$ bzw. $f \in \Ccal^2$ aus. Die
+Schreibweise mit Entwicklungspunkt $\bx_0$ entsteht wie in
+@bemerkung:die-zweite-schreibweise durch $\bh = \bx - \bx_0$.
 :::
 
 Gradient und Hesse-Matrix tauchen auf, weil @satz:erste-und-zweite-ableitung-in
 $\cgreen{D_{\bx} f(\bh)}$ in $\corange{\nabla f(\bx)}\bh$ und
 $\cgreen{D^2_{\bx} f(\bh, \bh)}$ in die :k[quadratische Form]{#quadratic-form}
-$\bh^\top \corange{\bH_f(\bx)}\bh$ übersetzt. Beides sind Zahlen: Die Formate sind
-$(1 \times n)(n \times 1)$ und $(1 \times n)(n \times n)(n \times 1)$. Für $n = 1$ stehen
-dort $f'(x)h$ und $f''(x)h^2$ aus @eq:taylorpolynom. Die dritte Ordnung
+$\bh^\top \corange{\bH_f(\bx)}\bh$ übersetzt. Beides sind Zahlen mit den Formaten
+$(1 \times n)(n \times 1)$ und $(1 \times n)(n \times n)(n \times 1)$; für $n = 1$ stehen
+dort $f'(x)h$ und $f''(x)h^2$. Die dritte Ordnung
 ist ein :k[Tensor]{#tensor} (@sec:tensoren/tensoren), deshalb steht dort die
-ausgeschriebene Summe. Praktisch verwendet werden fast nur die ersten beiden Zeilen; ihre
-rechten Seiten ohne Restterm nennen wir wieder $\cgreen{T_1(\bh)}$ und $\cgreen{T_2(\bh)}$.
+ausgeschriebene Summe. Praktisch verwendet werden fast nur die ersten beiden Zeilen; ohne
+Restterm nennen wir sie wieder $\cgreen{T_1(\bh)}$ und $\cgreen{T_2(\bh)}$.
 
 :::beispiel[#taylor-zweiter-ordnung-von-hand (Taylorpolynom zweiter Ordnung von Hand)]
-Sei $\cblue{f(\bx)} = x_1 e^{x_2}$ mit Entwicklungspunkt $\bx = (1, 0)^\top$, also
-$\cblue{f(\bx)} = 1$. Dort ist
+Für $\cblue{f(\bx)} = x_1 e^{x_2}$ ist im Entwicklungspunkt $\bx = (1, 0)^\top$
 
 $$
+\cblue{f(\bx)} = 1 ,
+\qquad
 \corange{\nabla f(\bx)} = \begin{pmatrix} e^{x_2} & x_1 e^{x_2} \end{pmatrix}
 = \begin{pmatrix} 1 & 1 \end{pmatrix} ,
 \qquad
@@ -455,18 +439,12 @@ $$
 = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} .
 $$
 
-Für den Zuwachs $\bh = (0{,}1;\ 0{,}2)^\top$ ist
-$\corange{\nabla f(\bx)}\bh = 0{,}1 + 0{,}2 = 0{,}3$ und
+Für $\bh = (0{,}1;\ 0{,}2)^\top$ ist $\corange{\nabla f(\bx)}\bh = 0{,}3$ und
 $\bh^\top\corange{\bH_f(\bx)}\bh = 2h_1h_2 + h_2^2 = 0{,}08$, also
-
-$$
-\cgreen{T_1(\bh)} = 1 + 0{,}3 = 1{,}3 ,
-\qquad
-\cgreen{T_2(\bh)} = 1{,}3 + \tfrac{1}{2} \cdot 0{,}08 = 1{,}34 .
-$$
-
-Der wahre Wert ist $\cblue{f(\bx + \bh)} = 1{,}1\,e^{0{,}2} \approx 1{,}3435$; die Fehler
-sind $\cred{0{,}0435}$ und $\cred{0{,}0035}$.
+$\cgreen{T_1(\bh)} = 1{,}3$ und
+$\cgreen{T_2(\bh)} = 1{,}3 + \tfrac{1}{2} \cdot 0{,}08 = 1{,}34$. Der wahre Wert
+$\cblue{f(\bx + \bh)} = 1{,}1\,e^{0{,}2} \approx 1{,}3435$ liegt um $\cred{0{,}0435}$ und
+$\cred{0{,}0035}$ daneben.
 :::
 
 :::bemerkung[#ebene-und-quadrik (Ebene und Quadrik)]
@@ -498,14 +476,12 @@ dieselbe Idee mit Flächen im Raum.
 <Taylor2DSchaetzung />
 
 Die Tangentialebene hat gerade Höhenlinien, die Quadrik gekrümmte. In
-@beispiel:taylor-zweiter-ordnung-von-hand fallen die Fehler mit dem halben Zuwachs
-$(0{,}05;\ 0{,}1)^\top$ von $0{,}0435$ auf $0{,}0104$ und von $0{,}0035$ auf $0{,}00043$,
-also um die Faktoren $4{,}2$ und $8{,}2$. Die Faustzahlen $4$
+@beispiel:taylor-zweiter-ordnung-von-hand fallen die Fehler mit dem halben Zuwachs auf
+$0{,}0104$ und $0{,}00043$, um die Faktoren $4{,}2$ und $8{,}2$. Die Faustzahlen $4$
 und $8$ setzen voraus, dass der jeweils führende Restterm nicht selbst verschwindet; wo
 die Hesse-Matrix nahezu null ist, springt der gemessene Quotient deutlich über den
 Vorhersagewert. Auf der Quadrik im dritten Menüpunkt fällt der $\cgreen{T_2}$-Fehler auf
-Rundungsniveau, weil die Näherung dort exakt ist. Darauf beruht der eine exakte
-Newton-Schritt im nächsten Unterabschnitt.
+Rundungsniveau, weil die Näherung dort exakt ist.
 :::
 
 ### Anwendung: das Newton-Raphson-Verfahren
@@ -516,7 +492,7 @@ Allgemeinen nicht, für eine quadratische Funktion mit positiv definiter Hesse-M
 schon: Dort ist „Gradient gleich null" ein lineares Gleichungssystem (@kap:lgs). Die
 Idee des
 :k[Newton-Raphson-Verfahrens]{#newtons-method} ist deshalb, an der aktuellen
-Stelle $\bx^{(k)}$ ($k$ zählt ab hier die Schritte, nicht mehr die Ordnung) die quadratische Näherung aus @korollar:taylorapproximation-fuer-vektor-zu hinzulegen und
+Stelle $\bx^{(k)}$ ($k$ zählt jetzt Schritte, nicht mehr die Ordnung) die quadratische Näherung aus @korollar:taylorapproximation-fuer-vektor-zu hinzulegen und
 ihren stationären Punkt zu bestimmen:
 
 $$
@@ -545,10 +521,8 @@ $$
 Der letzte Schritt setzt voraus, dass $\corange{\bH_f(\bx^{(k)})}$ invertierbar
 ist; sonst hat $\cgreen{T_2}$ keinen oder unendlich viele kritische Punkte. Beide Seiten
 sind Zeilenvektoren (Konvention aus @sec:gradient). Transponieren führt zurück zu
-Spalten, und weil $\corange{\bH_f}$ symmetrisch ist, steht dann
-$\bx - \bx^{(k)} = -\corange{\bH_f(\bx^{(k)})^{-1}}\,\corange{\nabla f(\bx^{(k)})}^\top$ da:
-eine $n \times n$-Matrix mal eine Spalte. Für $n = 1$ ist das $-f'(x^{(k)})/f''(x^{(k)})$,
-Steigung durch Krümmung.
+Spalten: $\bx - \bx^{(k)} = -\corange{\bH_f(\bx^{(k)})^{-1}}\,\corange{\nabla f(\bx^{(k)})}^\top$,
+weil $\corange{\bH_f}$ symmetrisch ist. Für $n = 1$ ist das $-f'(x^{(k)})/f''(x^{(k)})$.
 
 :::algorithmus[#newton-raphson-verfahren (Newton-Raphson-Verfahren)]
 Gegeben seien $f\colon \R^n \to \R$ zweimal stetig differenzierbar und ein
@@ -568,8 +542,8 @@ $\corange{\bH_f(\bx^{(k)})}$ invertierbar ist:
 :::
 
 :::beispiel[#newton-schritte-von-hand (Newton-Schritte von Hand)]
-*Eine Variable.* $\cblue{f(x)} = x^3/3 - x$ hat $f'(x) = x^2 - 1$, $f''(x) = 2x$ und ein
-lokales Minimum in $x^* = 1$. Der Newton-Schritt und sein Abstand zu $x^*$ sind
+$\cblue{f(x)} = x^3/3 - x$ hat $f'(x) = x^2 - 1$, $f''(x) = 2x$ und ein lokales Minimum in
+$x^* = 1$. Der Newton-Schritt und sein Abstand zu $x^*$ sind
 
 $$
 x^{(k+1)} = x^{(k)} - \frac{(x^{(k)})^2 - 1}{2x^{(k)}} ,
@@ -577,19 +551,10 @@ x^{(k+1)} = x^{(k)} - \frac{(x^{(k)})^2 - 1}{2x^{(k)}} ,
 x^{(k+1)} - 1 = \frac{\bigl(x^{(k)} - 1\bigr)^2}{2x^{(k)}} .
 $$
 
-Vom Start $x^{(0)} = 2$ aus entstehen $1{,}25$, $1{,}025$ und $1{,}0003$. Der Abstand zu
-$x^*$ fällt von $1$ über $0{,}25$ und $0{,}025$ auf $0{,}0003$: Er wird in jedem Schritt
-quadriert und durch $2x^{(k)} \approx 2$ geteilt. Das heißt *quadratische Konvergenz*
+Von $x^{(0)} = 2$ aus entstehen $1{,}25$, $1{,}025$ und $1{,}0003$. Der Abstand zu $x^*$
+wird je Schritt quadriert und durch $2x^{(k)} \approx 2$ geteilt: $1$, $0{,}25$, $0{,}025$,
+$0{,}0003$. Das heißt *quadratische Konvergenz*
 (:k[Konvergenzordnung]{#rate-of-convergence}).
-
-*Zwei Variablen.* Für $\cblue{f(\bx)} = 2x_1^2 + 2x_1x_2 + 3x_2^2 - 4x_1 - 6x_2$ ist
-$\corange{\nabla f(\bx)} = (4x_1 + 2x_2 - 4,\ 2x_1 + 6x_2 - 6)$ und
-$\corange{\bH_f} = \bigl(\begin{smallmatrix} 4 & 2 \\ 2 & 6 \end{smallmatrix}\bigr)$. Vom
-Start $\bnull$ aus löst der Schritt $\bd = \bx^{(1)} - \bx^{(0)}$ das System
-$\corange{\bH_f}\bd = -\corange{\nabla f(\bnull)}^\top = (4, 6)^\top$, also
-$\bd = (0{,}6;\ 0{,}8)^\top$. In $\bx^{(1)} = \bd$ ist der Gradient
-$(2{,}4 + 1{,}6 - 4,\ 1{,}2 + 4{,}8 - 6) = \bnull^\top$: Ein Schritt genügt, weil $f$
-quadratisch ist (@bemerkung:ebene-und-quadrik).
 :::
 
 :::bemerkung[#drei-vorbehalte (Drei Vorbehalte)]
@@ -612,6 +577,24 @@ dass der Schritt in die falsche Richtung zeigt. Die Gegenmittel,
 Schrittweitensteuerung und Trust-Region, gehören zur :k[Optimierung]{#optimization}
 in @kap:optim.
 :::
+
+::::vertiefung[Ein Newton-Schritt in zwei Variablen von Hand]
+Für $\cblue{f(\bx)} = 2x_1^2 + 2x_1x_2 + 3x_2^2 - 4x_1 - 6x_2$ ist
+$\corange{\nabla f(\bx)} = (4x_1 + 2x_2 - 4,\ 2x_1 + 6x_2 - 6)$ und
+$\corange{\bH_f} = \bigl(\begin{smallmatrix} 4 & 2 \\ 2 & 6 \end{smallmatrix}\bigr)$. Vom
+Start $\bx^{(0)} = \bnull$ aus lösen wir
+$\corange{\bH_f}\bd = -\corange{\nabla f(\bnull)}^\top = (4, 6)^\top$, also
+
+$$
+4d_1 + 2d_2 = 4 , \quad 2d_1 + 6d_2 = 6
+\qquad\Longrightarrow\qquad
+\bd = (0{,}6;\ 0{,}8)^\top = \bx^{(1)} .
+$$
+
+Dort ist der Gradient $(2{,}4 + 1{,}6 - 4,\ 1{,}2 + 4{,}8 - 6) = \bnull^\top$: Ein Schritt
+genügt, weil $f$ quadratisch und damit $\cgreen{T_2} = \cblue{f}$ ist
+(@bemerkung:ebene-und-quadrik). Das ist der zweite Menüpunkt des Widgets unten.
+::::
 
 :::bemerkung[#warum-statistik-und-ml-voll-davon-sind (Newton in Statistik und ML)]
 Die :k[Maximum-Likelihood-Schätzung]{#likelihood} maximiert die Log-Likelihood
@@ -734,9 +717,8 @@ und $8{,}78$.
 In @beispiel:newton-schritte-von-hand liegt der Abstand zum Minimum nach drei Schritten
 bei $3{,}05 \cdot 10^{-4}$. In welchem Schritt unterschreitet er zum ersten Mal $10^{-10}$?
 
-In Schritt $5$. Quadrieren und Halbieren macht aus $3{,}05 \cdot 10^{-4}$ erst
-$4{,}65\cdot 10^{-8}$ und dann $1{,}1\cdot 10^{-15}$; der letzte Schritt überspringt sieben
-Größenordnungen auf einmal, wie die Fehlerspalte des Widgets zeigt. Das ist
+In Schritt $5$. Quadrieren und Halbieren macht daraus erst $4{,}65\cdot 10^{-8}$ und
+dann $1{,}1\cdot 10^{-15}$; der letzte Schritt überspringt sieben Größenordnungen auf einmal. Das ist
 quadratische Konvergenz in Zahlen: Sobald der Fehler klein genug ist, verdoppelt sich die
 Zahl der gültigen Stellen mit jedem Schritt.
 :::
