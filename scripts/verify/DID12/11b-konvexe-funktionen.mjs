@@ -33,6 +33,7 @@ const nah = (a, b, tol, was = "") => assert.ok(Math.abs(a - b) <= tol, `${was}: 
   assert.deepEqual(m, [1, 5]);
   assert.ok(m[1] >= f(m[0])); assert.equal(f(1), 1);
   // Gegenbeispiel f(x) = -x²: Mittelpunkt (0, -1) von (-1,-1), (1,-1); -1 < f(0) = 0
+  // (steht nur noch in der Selbsttest-Erklärung von S113; die Kopie im Haupttext hat die Gegenprüfung gestrichen)
   const g = (t) => -t * t;
   assert.equal(g(-1), -1); assert.equal(g(1), -1);
   assert.ok(-1 < g(0));
@@ -76,6 +77,7 @@ const nah = (a, b, tol, was = "") => assert.ok(Math.abs(a - b) <= tol, `${was}: 
 }
 
 // --- S114, x⁴ strikt, aber nicht stark konvex: f'' = 12x² hat Infimum 0 ------------------
+// (der Satz dazu in S114 wurde in der Gegenprüfung zurückgenommen; die Aussage steht in 12-optim/S123)
 {
   const f2 = (x) => 12 * x * x;
   assert.equal(f2(0), 0);
