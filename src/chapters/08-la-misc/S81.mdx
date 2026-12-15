@@ -41,9 +41,8 @@ für $|p| < 1$, in
 ### Eigenwerte ohne charakteristisches Polynom
 
 Gesucht sind Paare aus Eigenwert und Eigenvektor, also $\lambda$ und
-$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. In der Statistik sind das zum
-Beispiel die Hauptrichtungen einer Kovarianzmatrix und die Varianzen entlang
-dieser Richtungen (@sec:anwendungen). Ein direktes Verfahren dafür
+$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. In der Statistik sind das etwa
+die Hauptrichtungen einer Kovarianzmatrix (@sec:anwendungen). Ein direktes Verfahren dafür
 kennen wir aus der linearen Algebra: die Nullstellen des charakteristischen
 Polynoms $\det(\bA - \lambda\bI) = 0$. Als Algorithmus taugt dieser Weg
 allerdings wenig.
@@ -75,8 +74,7 @@ Situationen iterieren wir trotzdem lieber:
 
 Iterative Verfahren kommen oft mit
 :k[Matrix-Vektor-Produkten]{#matrix-vector-product} als einziger Operation an
-$\bA$ aus und nutzen so die Dünnbesetztheit. Über die Abbruchbedingung
-steuern wir außerdem, wie viel Genauigkeit wir gegen Laufzeit tauschen.
+$\bA$ aus und nutzen so die Dünnbesetztheit.
 
 ### Die Potenzmethode
 
@@ -105,10 +103,9 @@ Pro Schritt fällt genau ein Matrix-Vektor-Produkt an. Für eine volle Matrix
 kostet das $O(n^2)$, für eine dünnbesetzte nur so viel, wie sie Einträge
 ungleich null hat. $\bA$ selbst wird weder zerlegt noch umgeformt.
 
-Warum funktioniert das? Nehmen wir an, $\bA$ habe $n$ linear unabhängige
-Eigenvektoren $\bv_1, \dots, \bv_n$. Solche Matrizen heißen
-*diagonalisierbar*; jede symmetrische Matrix gehört dazu. Die Eigenvektoren
-bilden dann eine Basis, und der Start lässt sich als
+Warum funktioniert das? Sei $\bA$ *diagonalisierbar*, habe also $n$ linear
+unabhängige Eigenvektoren $\bv_1, \dots, \bv_n$; jede symmetrische Matrix
+gehört dazu. Die $\bv_i$ bilden dann eine Basis, in der wir den Start als
 $\bx^{(0)} = \sum_{i=1}^n c_i\bv_i$ schreiben. Wegen $\bA\bv_i = \lambda_i\bv_i$ ist
 $\bA^k\bv_i = \lambda_i^k\bv_i$, also
 $\bA^k\bx^{(0)} = \sum_{i=1}^n c_i\lambda_i^k\bv_i$. Klammern wir den größten
@@ -127,13 +124,11 @@ geht deshalb gegen null, und nach dem Normieren bleibt $\pm\cgreen{\bv_1}$
 übrig, sofern $c_1 \neq 0$ ist.
 
 :::bemerkung[#zwei-schaetzungen-fuer-den-eigenwert (Zwei Schätzungen für den Eigenwert)]
-Ohne Normierung, also für die rohe Iteration $\bz^{(k)} = \bA\bz^{(k-1)}$,
-wächst die Länge nach @eq:eq-8-1-1 in jedem Schritt um ungefähr den Faktor
-$|\lambda_1|$, und der Quotient $\left\|\bz^{(k)}\right\|/\left\|\bz^{(k-1)}\right\|$ strebt
-gegen $|\lambda_1|$. In @algorithmus:potenzmethode ist der Nenner gleich $1$,
-weil $\cblue{\bx^{(k-1)}}$ normiert ist; derselbe Streckfaktor heißt dort
-$\cblue{\lambda^{(k)}} = \left\|\bA\,\cblue{\bx^{(k-1)}}\right\|$. Weil eine
-Länge kein Vorzeichen hat, konvergiert er gegen $|\cgreen{\lambda_1}|$.
+Nach @eq:eq-8-1-1 streckt jede Anwendung von $\bA$ die Iterierte auf Dauer um
+den Faktor $|\lambda_1|$. Weil $\cblue{\bx^{(k-1)}}$ normiert ist, ist dieser
+Streckfaktor gerade
+$\cblue{\lambda^{(k)}} = \left\|\bA\,\cblue{\bx^{(k-1)}}\right\|$. Als Länge
+hat er kein Vorzeichen und konvergiert gegen $|\cgreen{\lambda_1}|$.
 
 Das Vorzeichen bringt der *Rayleigh-Quotient* mit,
 
@@ -143,10 +138,8 @@ $$
 $$
 
 wobei der Nenner wegen der Normierung gleich $1$ ist. Für einen Eigenvektor
-$\bx$ zum Eigenwert $\lambda$ ist $\bx^\top\bA\bx = \lambda\,\bx^\top\bx$, der
-Quotient also genau $\lambda$, samt Vorzeichen. Liegt $\cblue{\bx^{(k)}}$ nahe
-bei $\pm\cgreen{\bv_1}$, so liegt $\cblue{\rho^{(k)}}$ deshalb nahe bei
-$\cgreen{\lambda_1}$.
+zum Eigenwert $\lambda$ ist der Zähler $\bx^\top(\lambda\bx)$ und der Quotient
+genau $\lambda$, samt Vorzeichen.
 :::
 
 :::satz[#konvergenz-der-potenzmethode (Konvergenz der Potenzmethode)]
@@ -272,11 +265,11 @@ c_2 = \bv_2^\top\bx^{(0)} = \frac{4 + 1{,}3}{\sqrt{5}} \approx 2{,}370 .
 $$
 
 Der Start liegt also fast in Richtung $\bv_2$, und $c_1$ ist knapp neunmal
-kleiner als $c_2$. Nach @eq:eq-8-1-1 schrumpft das Verhältnis von $\bv_2$- zu
-$\bv_1$-Anteil in jedem Schritt auf das $\corange{4/9}$-Fache. Nach $k$
-Schritten beträgt es $\tfrac{c_2}{c_1}\,\corange{(4/9)}^k \approx 8{,}83 \cdot
-\corange{0{,}444}^k$, also $1{,}74$ bei $k = 2$ und $0{,}78$ bei $k = 3$. Die
-Iteration muss ihren Rückstand erst aufholen:
+kleiner als $c_2$. Nach @eq:eq-8-1-1 ist das Verhältnis von $\bv_2$- zu
+$\bv_1$-Anteil nach $k$ Schritten
+$\tfrac{c_2}{c_1}\,\corange{(4/9)}^k \approx 8{,}83 \cdot \corange{0{,}444}^k$
+und fällt erst bei $k = 3$ unter $1$. Die Iteration muss ihren Rückstand
+aufholen:
 
 $$
 \begin{array}{c|c|c|c|c}
@@ -293,9 +286,8 @@ k & \cblue{\bx^{(k)}} & \cblue{\lambda^{(k)}} & \cblue{\rho^{(k)}} & \cred{\sin 
 \end{array}
 $$
 
-Bis $k = 2$ überwiegt der $\bv_2$-Anteil, ab $k = 3$ der
-$\cgreen{\bv_1}$-Anteil, und ab $k = 4$ liegt die Iterierte im selben
-Quadranten wie $\cgreen{\bv_1}$. Danach schrumpft der Winkelrest in jedem
+Bis $k = 2$ überwiegt der $\bv_2$-Anteil, und erst ab $k = 4$ liegt die
+Iterierte im selben Quadranten wie $\cgreen{\bv_1}$. Danach schrumpft der Winkelrest in jedem
 Schritt auf ungefähr das $\corange{0{,}444}$-Fache, wie
 @satz:konvergenz-der-potenzmethode vorhersagt: $0{,}151/0{,}326 \approx 0{,}46$
 und $0{,}068/0{,}151 \approx 0{,}45$. Beide Eigenwertschätzungen konvergieren
@@ -344,41 +336,34 @@ dann verstärkt.
 **Kein separierter größter Eigenwert.** Gilt $|\lambda_1| = |\lambda_2|$ mit
 $\lambda_2 \neq \lambda_1$, etwa bei $\lambda_2 = -\lambda_1$ oder bei einem
 komplexen Eigenwertpaar, so ist die Rate $\corange{|\lambda_2/\lambda_1|} = 1$,
-und die Iterierten laufen gegen keine feste Richtung mehr. Für
-$\bA = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ etwa
-springt die Iterierte vom Start $(1, 1)^\top$ aus endlos zwischen den
-Richtungen $(1, -1)^\top$ und $(1, 1)^\top$ hin und her. Und
+und die Iterierten laufen gegen keine feste Richtung mehr. Und
 selbst wenn die beiden nur *nahe* beieinanderliegen, wird die Methode sehr
 langsam. In beiden Fällen brauchen wir andere Verfahren.
 :::
 
 :::interaktiv[Die Potenzmethode Schritt für Schritt]
-Was auf $\bv_2$ selbst geschieht, sagt
-@bemerkung:wann-die-potenzmethode-versagt. Und knapp daneben? Bei $27^\circ$
+Auf $\bv_2$ selbst versagt die Methode. Und knapp daneben? Bei $27^\circ$
 liegt der Start ein knappes halbes Grad neben $\bv_2$. Schätzen wir vorab, wie
-viele Schritte die Iteration von dort mehr braucht als vom Textbeispiel
-($33^\circ$) aus, bis der Winkelrest unter $0{,}1$ fällt.
+viele Schritte mehr als im Textbeispiel ($33^\circ$) nötig sind, bis der
+Winkelrest unter $0{,}1$ fällt.
 
 <PotenzmethodenStepper />
 
-Genau auf $\bv_2$ gestartet, bleibt die normierte Iterierte für immer stehen.
-Bei $27^\circ$ zeigt das Widget $c_1 = 0{,}008$, rund fünfzehnmal weniger als
-die $0{,}112$ des Textbeispiels, und trotzdem fällt der Winkelrest schon bei
-$k = 9$ unter $0{,}1$ statt bei $k = 6$. Jeder Schritt macht den Faktor $9/4$
-gut, ein schlechter Start kostet deshalb nur wenige Schritte mehr. Die Rate
+Bei $27^\circ$ ist $c_1 = 0{,}008$ rund fünfzehnmal kleiner als im
+Textbeispiel ($0{,}112$), und trotzdem fällt der Winkelrest schon bei $k = 9$
+unter $0{,}1$ statt bei $k = 6$: Jeder Schritt macht den Faktor $9/4$ gut. Ein
+schlechter Start kostet nur wenige Schritte, denn die Rate
 $\corange{|\lambda_2/\lambda_1|}$ hängt an der Matrix, nicht am Start.
 :::
 
 ::::quiz
 :::zahlfrage{loesung=0.9 toleranz=0.01}
 Eine symmetrische Matrix hat die Eigenwerte $10$, $9$ und $1$. Auf das
-Wievielfache schrumpft der Winkelrest der Potenzmethode auf Dauer in jedem
-Schritt?
+Wievielfache schrumpft der Winkelrest der Potenzmethode auf Dauer pro Schritt?
 
-Es zählt das Verhältnis der beiden *betragsgrößten* Eigenwerte,
-$\corange{|\lambda_2/\lambda_1|} = 0{,}9$; der kleinste Eigenwert spielt für die
-Rate keine Rolle. Für einen tausendmal kleineren Winkelrest braucht es damit
-rund $66$ Schritte, bei der Beispielmatrix mit der Rate $4/9$ nur $9$.
+Es zählen die beiden *betragsgrößten* Eigenwerte:
+$\corange{|\lambda_2/\lambda_1|} = 0{,}9$. Ein tausendmal kleinerer Winkelrest
+kostet damit rund $66$ Schritte, bei der Beispielmatrix (Rate $4/9$) nur $9$.
 :::
 ::::
 
@@ -449,10 +434,9 @@ $\tr(\bQ\bA\bQ^{-1}) = \tr(\bA\bQ^{-1}\bQ) = \tr(\bA)$.
 
 :::::
 
-Ist $\bB$ diagonal oder auch nur eine obere Dreiecksmatrix, so stehen die
-Eigenwerte auf der Diagonalen: $\bB - \lambda\bI$ ist dann ebenfalls dreieckig,
-und die Determinante einer Dreiecksmatrix ist das Produkt ihrer
-Diagonaleinträge, also $\det(\bB - \lambda\bI) = \prod_i (b_{ii} - \lambda)$.
+Ist $\bB$ diagonal oder auch nur eine Dreiecksmatrix, stehen die Eigenwerte
+auf der Diagonalen: Die Determinante einer Dreiecksmatrix ist das Produkt
+ihrer Diagonaleinträge, also $\det(\bB - \lambda\bI) = \prod_i (b_{ii} - \lambda)$.
 
 ::::beispiel[#diagonalisierung-durch-eine (Diagonalisierung durch eine Orthogonalmatrix)]
 Wir bleiben bei $\bA$ aus @beispiel:potenzmethode-an-einer-2-2-matrix und wählen
@@ -538,16 +522,12 @@ Gegeben sei $\bA \in \R^{n \times n}$.
 :::
 
 Der zweite Schritt sieht willkürlich aus, ist aber eine
-Ähnlichkeitstransformation. Multiplizieren wir die Zerlegung von links mit
-$(\bQ^{(k)})^\top = (\bQ^{(k)})^{-1}$, so steht da
-$\bR^{(k)} = (\bQ^{(k)})^\top\bA^{(k-1)}$, und damit ist
+Ähnlichkeitstransformation. Wegen
+$\bR^{(k)} = (\bQ^{(k)})^\top\bA^{(k-1)}$ ist nämlich
 
 $$
 \cblue{\bA^{(k)}} = \bR^{(k)}\bQ^{(k)} = (\bQ^{(k)})^\top \bA^{(k-1)} \bQ^{(k)} .
 $$
-
-Die Rolle von $\bQ$ aus @satz:aehnliche-matrizen-haben-dieselben spielt hier
-$(\bQ^{(k)})^\top$.
 
 :::satz[#die-iterierten-sind-aehnlich-zu-a (Die Iterierten sind ähnlich zu A)]
 Mit $\bQ_k := \bQ^{(1)}\bQ^{(2)}\cdots\bQ^{(k)}$ gilt für die Iterierten aus
@@ -573,9 +553,7 @@ $$ {#eq-die-qr-iteration-zerlegt-die-potenzen}
 $$
 
 Die Faktoren der QR-Iteration liefern also nebenbei die QR-Zerlegung der
-$k$-ten Potenz von $\bA$: $\bQ_k$ ist als Produkt von Orthogonalmatrizen
-orthogonal, $\bR_k$ als Produkt oberer Dreiecksmatrizen wieder eine obere
-Dreiecksmatrix.
+$k$-ten Potenz von $\bA$.
 :::
 
 :::::vertiefung[Beweise der Ähnlichkeit und der Potenzzerlegung]
@@ -671,10 +649,9 @@ Orthonormalisierung nach jedem Schritt. Ohne diese Orthonormalisierung
 liefen alle $n$ Spalten gegen dieselbe Richtung $\cgreen{\bv_1}$, und die
 übrigen Eigenrichtungen gingen verloren.
 
-Daran sehen wir auch, warum $\cblue{\bA^{(k)}}$ dreieckig wird. Die erste
-Spalte $\bq_1$ von $\bQ_k$ ist das normierte $\bA^k\be_1$ und läuft wie in der
-Potenzmethode gegen $\pm\cgreen{\bv_1}$, also ist
-$\bA\bq_1 \approx \cgreen{\lambda_1}\bq_1$. Die erste Spalte von
+Daran sehen wir, warum $\cblue{\bA^{(k)}}$ dreieckig wird. Die erste Spalte
+$\bq_1$ von $\bQ_k$ ist das normierte $\bA^k\be_1$ und läuft wie in der
+Potenzmethode gegen $\pm\cgreen{\bv_1}$. Die erste Spalte von
 $\cblue{\bA^{(k)}} = \bQ_k^\top\bA\bQ_k$ ist deshalb
 
 $$
@@ -682,10 +659,7 @@ $$
 $$
 
 mit dem Eigenwert oben und Nullen darunter. Für die weiteren Spalten gilt
-Entsprechendes: Die ersten $j$ Spalten von $\bQ_k$ spannen im Grenzwert
-denselben Raum auf wie $\bv_1, \dots, \bv_j$, und $\bA$ bildet diesen Raum in
-sich ab. Deshalb verschwinden in Spalte $j$ die Einträge unterhalb der
-Diagonalen.
+Entsprechendes.
 :::
 
 :::bemerkung[#wogegen-die-qr-iteration-konvergiert (Wogegen die QR-Iteration konvergiert)]
@@ -704,9 +678,7 @@ $$
 
 so konvergiert $\cblue{\bA^{(k)}}$ gegen eine obere Dreiecksmatrix mit den
 Eigenwerten auf der Diagonalen. Das ist die *Schur-Zerlegung* von $\bA$. Die
-Einträge unterhalb der Diagonalen fallen dabei
-:k[linear]{#rate-of-convergence}, also pro Schritt um einen festen Faktor: der
-Eintrag an der
+Einträge unterhalb der Diagonalen fallen dabei :k[linear]{#rate-of-convergence}, der Eintrag an der
 Stelle $(i, j)$ mit $i > j$ wie $\corange{|\lambda_i/\lambda_j|}^k$; die
 langsamste dieser Raten gehört zum engsten Paar benachbarter Eigenwerte.
 
@@ -714,8 +686,8 @@ Ist $\bA$ zusätzlich **symmetrisch**, so ist wegen @eq:die-iterierten-sind-aehn
 $\cblue{\bA^{(k)}} = \bQ_k^\top\bA\bQ_k$ symmetrisch, und eine symmetrische
 obere Dreiecksmatrix ist diagonal. In diesem Fall gilt außerdem
 $\bA = \cgreen{\bV}\bLambda\cgreen{\bV}^\top$ mit orthogonalem $\cgreen{\bV}$
-aus Eigenvektoren, und weil $\bQ_k$ bis auf die Vorzeichen der Spalten gegen
-$\cgreen{\bV}$ läuft, folgt
+aus Eigenvektoren, und mit $\bQ_k \to \cgreen{\bV}$ (bis auf Vorzeichen der
+Spalten) folgt
 
 $$
 \bQ_k^\top\bA\bQ_k \longrightarrow \cgreen{\bV}^\top\bA\cgreen{\bV}
@@ -797,20 +769,17 @@ Drei Matrizen stehen als Knöpfe bereit: die Beispielmatrix, die unsymmetrische
 Matrix $\bigl(\begin{smallmatrix} 2 & 3 \\ 1 & 4 \end{smallmatrix}\bigr)$ mit
 den Eigenwerten $5$ und $1$ und die Drehung aus
 @bemerkung:wogegen-die-qr-iteration-konvergiert. Überlegen wir vor dem Klicken:
-Welche wird diagonal, welche nur dreieckig, und bei welcher geht es am
-schnellsten? Links stehen die Einträge von $\bA^{(k)}$ und das aufgesammelte
-Produkt $\bQ_k$; rechts fällt der Betrag der Nebendiagonalen auf
-logarithmischer Skala, wo lineare Konvergenz als Gerade erscheint.
+Welche wird diagonal, welche nur dreieckig, und welche am schnellsten? Rechts
+fällt der Betrag der Nebendiagonalen auf logarithmischer Skala, wo lineare
+Konvergenz als Gerade erscheint.
 
 <QrIterationsDemo />
 
 Die drei Eingaben zeigen die drei Fälle aus
 @bemerkung:wogegen-die-qr-iteration-konvergiert: Getrennte Beträge und Symmetrie
 führen auf eine Diagonalmatrix mit Eigenvektoren in $\bQ_k$, getrennte Beträge
-ohne Symmetrie nur auf eine Dreiecksmatrix (hier bleibt rechts oben eine $2$
-stehen), gleiche Beträge auf Stillstand. Mit der Rate $\corange{1/5}$ drückt
-die unsymmetrische Matrix ihre Nebendiagonale in $15$ Schritten unter
-$10^{-9}$, die Beispielmatrix braucht mit $\corange{4/9}$ dafür $29$. Was
+ohne Symmetrie nur auf eine Dreiecksmatrix, und zwar mit der Rate
+$\corange{1/5}$ in $15$ statt $29$ Schritten, gleiche Beträge auf Stillstand. Was
 die Iteration liefert, hängt an den Eigenschaften von $\bA$, nicht an der Zahl
 der Schritte.
 :::
@@ -824,10 +793,7 @@ stark von der Matrix ab.
 - *Eigenwerte* sind gut konditioniert, wenn $\bA$ nahezu symmetrisch ist. Für
   exakt symmetrische Matrizen verschiebt eine ebenfalls symmetrische Störung
   $\bDelta$ jeden Eigenwert um höchstens $\left\|\bDelta\right\|_2$. Bei stark
-  unsymmetrischen Matrizen gibt es keine solche Schranke:
-  $\bigl(\begin{smallmatrix} 1 & 1000 \\ 0 & 1 \end{smallmatrix}\bigr)$ hat den
-  doppelten Eigenwert $1$; ersetzen wir die Null durch $0{,}001$, werden
-  daraus die Eigenwerte $0$ und $2$.
+  unsymmetrischen Matrizen gibt es keine solche Schranke.
 - *Eigenvektoren* sind schlecht konditioniert, wenn Eigenwerte nahe
   beieinanderliegen. Der Grenzfall macht klar, warum: Bei
   $\lambda_i = \lambda_j$ spannen die zugehörigen Eigenvektoren eine ganze
@@ -843,14 +809,11 @@ langsame Konvergenz haben hier dieselbe Ursache.
 :::bemerkung[#eigenwerte-aufwand (Aufwand)]
 Ein Schritt von @algorithmus:qr-iteration zerlegt eine volle Matrix und
 kostet $O(n^3)$. Der praktische QR-Eigenwertalgorithmus reduziert $\bA$ deshalb
-einmalig in $O(n^3)$ auf *Hessenbergform*, eine obere Dreiecksmatrix mit einer
-zusätzlichen Nebendiagonalen darunter. Danach kostet ein QR-Schritt (*Sweep*)
-$O(n^2)$, bei symmetrischen Matrizen (Tridiagonalform) sogar nur $O(n)$. Wie
-viele Sweeps nötig sind, hängt von der Eigenwertverteilung und zwei
-Beschleunigern ab: *Shifts* zerlegen $\bA^{(k)} - \mu\bI$ statt $\bA^{(k)}$ und
-verbessern so die Rate, *Deflation* spaltet fertig konvergierte Eigenwerte ab.
-Oft sind es wenige. So rechnet `eigen()` in R für unsymmetrische Matrizen
-(LAPACK-Routine `DGEEV`). Ein Schritt der Potenzmethode kostet dagegen nur ein
+einmalig in $O(n^3)$ auf *Hessenbergform* (obere Dreiecksmatrix plus eine
+Nebendiagonale darunter); danach kostet ein QR-Schritt (*Sweep*) $O(n^2)$,
+bei symmetrischen Matrizen (Tridiagonalform) sogar nur $O(n)$. Wie viele Sweeps
+nötig sind, hängt von Shifts, Deflation und Eigenwertverteilung ab; oft sind es
+wenige. Ein Schritt der Potenzmethode kostet dagegen nur ein
 Matrix-Vektor-Produkt, liefert aber auch nur einen Eigenwert.
 
 Für große dünnbesetzte Matrizen sind iterative Verfahren wie die

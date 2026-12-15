@@ -34,14 +34,11 @@ $1$ der betragsgrößte Eigenwert; der zugehörige Eigenvektor lässt sich
 nichtnegativ wählen und taugt damit erst als Score-Verteilung.
 
 Für die Potenzmethode reicht das noch nicht: @satz:konvergenz-der-potenzmethode
-verlangt einen *einfachen* betragsgrößten Eigenwert, der von allen übrigen
-betragsmäßig getrennt ist, und das ist beim rohen Web-Graphen nicht gegeben.
+verlangt einen *einfachen* betragsgrößten Eigenwert, und das ist beim rohen Web-Graphen nicht gegeben.
 Seiten ohne ausgehende Links liefern gar keine Spaltensumme $1$. Zerfällt das
 Netz in mehrere Teile, so gehören zu jedem Teil eigene Eigenvektoren zum
-Eigenwert $1$. Und schon zwei Seiten, die nur aufeinander verlinken, haben
-$\bA = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ mit den
-Eigenwerten $1$ und $-1$: Die Iteration tauscht ihre beiden Scores endlos hin
-und her. Leere Spalten
+Eigenwert $1$. Und zwei Seiten, die nur aufeinander verlinken, tauschen ihre
+Scores endlos hin und her (Eigenwerte $1$ und $-1$). Leere Spalten
 füllen wir deshalb gleichverteilt auf: Wer nirgendwohin verlinkt, gibt seinen
 Score an alle weiter. Gegen die restlichen Eigenwerte vom Betrag $1$ hilft ein
 *Dämpfungsfaktor* $\alpha$ mit $0 < \alpha < 1$, mit dem wir zu
@@ -84,30 +81,17 @@ $\corange{0{,}85}^{50} \approx 3 \cdot 10^{-4}$. Insgesamt $O(n)$ statt
 $O(n^3)$: Erst das macht die Websuche in dieser Größe möglich.
 
 :::interaktiv[PageRank auf einem Vier-Seiten-Netz]
-Das Netz hat die sechs Links $a \to b$, $a \to c$, $b \to c$, $c \to a$,
-$c \to d$ und $d \to a$. Seite $a$ verlinkt auf zwei Seiten und gibt jeder die
-Hälfte ihres Scores, $d$ gibt alles an $a$. Spalte für Spalte ist das
-
-$$
-\bA = \begin{pmatrix}
-0 & 0 & 1/2 & 1 \\
-1/2 & 0 & 0 & 0 \\
-1/2 & 1 & 0 & 0 \\
-0 & 0 & 1/2 & 0
-\end{pmatrix} .
-$$
-
-Welche Scores erwarten wir für die vier Seiten? Verfolgen wir die
-Potenziteration, gestartet in der Gleichverteilung.
+Auf $a$ und $c$ zeigen je zwei Links, auf $b$ und $d$ nur einer. Welche Scores
+erwarten wir? Verfolgen wir die Potenziteration auf dem kleinen Netz.
 
 <PagerankDemo />
 
-Die Iteration läuft gegen $\cgreen{\bx} = (1/3,\ 1/6,\ 1/3,\ 1/6)^\top$. Die
-erste Zeile von $\bx = \bA\bx$ bestätigt das: $x_a = x_c/2 + x_d = 1/6 + 1/6 =
-1/3$. Auf $a$ und $c$ zeigen je zwei Links, auf $b$ und $d$ nur einer, und in
-diesem kleinen Netz findet die Iteration gerade dieses Verhältnis wieder. Im
-Allgemeinen ist der Score aber keine Zählung von Links, sondern ein Fixpunkt:
-Er hängt davon ab, wie viel die verweisenden Seiten selbst wert sind.
+Die Iteration läuft gegen $(1/3,\ 1/6,\ 1/3,\ 1/6)^\top$. Die Probe für
+Seite $a$, auf die $c$ (zwei ausgehende Links) und $d$ (einer) zeigen:
+$x_a = x_c/2 + x_d = 1/6 + 1/6 = 1/3$. Dass die Scores hier der Zahl der
+eingehenden Links folgen, liegt an diesem kleinen Netz. Der Score ist keine
+Zählung von Links, sondern ein Fixpunkt: Er hängt davon ab, wie viel die
+verweisenden Seiten selbst wert sind.
 :::
 
 ::::quiz
@@ -116,9 +100,8 @@ Ist $\bA$ spaltenstochastisch, so haben $\bx$ und $\bA\bx$ für jeden Vektor
 $\bx$ dieselbe Summe der Einträge.
 
 Die Einträge von $\bA\bx$ summieren sich zu
-$\sum_i \sum_j a_{ij}x_j = \sum_j \bigl(\sum_i a_{ij}\bigr)x_j = \sum_j x_j$,
-weil jede Spaltensumme $1$ ist. Deshalb kommt das PageRank-Widget ohne
-Normieren aus: Die vier Scores summieren sich in jedem Schritt zu $1$.
+$\sum_j \bigl(\sum_i a_{ij}\bigr)x_j = \sum_j x_j$, weil jede Spaltensumme $1$
+ist. Deshalb kommt das PageRank-Widget ohne Normieren aus.
 :::
 ::::
 

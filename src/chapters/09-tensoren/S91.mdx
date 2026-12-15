@@ -105,25 +105,8 @@ f(c\,\cblue{x}, \cgreen{y})
 $$
 
 Halten wir umgekehrt $\cblue{x}$ fest, läuft dieselbe Rechnung im zweiten
-Argument:
-
-$$
-\begin{aligned}
-f(\cblue{x}, \cgreen{y_1} + \cgreen{y_2})
-&= \cblue{x}\,(\cgreen{y_1} + \cgreen{y_2})
- = \cblue{x}\cgreen{y_1} + \cblue{x}\cgreen{y_2}
- = f(\cblue{x}, \cgreen{y_1}) + f(\cblue{x}, \cgreen{y_2}) , \\
-f(\cblue{x}, c\,\cgreen{y})
-&= \cblue{x}\,(c\,\cgreen{y}) = c\,(\cblue{x}\cgreen{y})
- = c\,f(\cblue{x}, \cgreen{y}) .
-\end{aligned}
-$$
-
-Die Funktion ist also **in jedem Argument einzeln** linear. Dieselbe Rechnung
-ohne die geometrische Deutung zeigt zugleich, dass die Multiplikation reeller
-Zahlen $(\cblue{x_1}, \cgreen{x_2}) \mapsto \cblue{x_1}\cgreen{x_2}$ bilinear
-ist; gebraucht haben wir nur Distributiv-, Assoziativ- und Kommutativgesetz in
-$\R$.
+Argument. Die Funktion ist also **in jedem Argument einzeln** linear; gebraucht
+haben wir nur Distributiv-, Assoziativ- und Kommutativgesetz in $\R$.
 :::
 
 :::interaktiv[Verdoppeln, einmal beide Seiten und einmal nur eine]
@@ -182,31 +165,30 @@ $(c\cblue{\bA})(c\cgreen{\bB}) = \cred{c^2}\,\corange{\bA\bB}$, wie es
 :::
 
 :::beispiel[#kovarianz-ist-bilinear (Die Kovarianz ist bilinear)]
-Aus der Statistik kennen wir eine bilineare Abbildung schon: die Kovarianz
-zweier Zufallsvariablen. Es gilt
-$\cov(\cblue{aX + bY}, \cgreen{Z}) = a\,\cov(\cblue{X}, \cgreen{Z}) + b\,\cov(\cblue{Y}, \cgreen{Z})$
-und ebenso im zweiten Argument. Die Rechenregel
-$\var(cX) = \cov(cX, cX) = \cred{c^2}\,\var(X)$ ist damit der Fall $n = 2$ von
-@bemerkung:bilinear-und-eine-warnung: Verdoppeln wir eine Messgröße, so
-vervierfacht sich ihre Varianz.
+Aus der Statistik kennen wir die Kovarianz zweier Zufallsvariablen. Sie ist
+bilinear:
+$\cov(\cblue{aX + bY}, \cgreen{Z}) = a\,\cov(\cblue{X}, \cgreen{Z}) + b\,\cov(\cblue{Y}, \cgreen{Z})$,
+ebenso im zweiten Argument. Die Regel
+$\var(cX) = \cov(cX, cX) = \cred{c^2}\,\var(X)$ ist der Fall $n = 2$ von
+@bemerkung:bilinear-und-eine-warnung.
 :::
 
 ### Darstellung durch Koeffizienten
 
 Sind die beteiligten Räume Koordinatenräume, lässt sich jede multilineare
-Abbildung durch eine endliche Liste von Zahlen vollständig beschreiben. Am
-kleinsten Fall sehen wir, warum. Für bilineares $T\colon \R^2 \times \R^2 \to \R$
-schreiben wir $\bx = x_1\be_1 + x_2\be_2$ und $\by = y_1\be_1 + y_2\be_2$ und
-ziehen erst die eine, dann die andere Summe aus $T$ heraus:
+Abbildung durch eine endliche Liste von Zahlen vollständig beschreiben. Für
+bilineares $T\colon \R^2 \times \R^2 \to \R$ sehen wir das direkt: Wir schreiben
+$\bx = x_1\be_1 + x_2\be_2$, $\by = y_1\be_1 + y_2\be_2$ und ziehen erst die
+eine, dann die andere Summe aus $T$ heraus:
 
 $$
 T(\bx, \by) = x_1 y_1\,\corange{T(\be_1, \be_1)} + x_1 y_2\,\corange{T(\be_1, \be_2)}
 + x_2 y_1\,\corange{T(\be_2, \be_1)} + x_2 y_2\,\corange{T(\be_2, \be_2)} .
 $$
 
-Die vier Zahlen $\corange{T(\be_i, \be_j)}$ legen $T$ also fest. Der folgende
-Satz sagt dasselbe für $k$ Argumente und Werte im $\R^m$; dafür braucht er $k$
-Eingangsindizes und einen Ausgangsindex $j$.
+Die vier Zahlen $\corange{T(\be_i, \be_j)}$ legen $T$ also fest. Der Satz
+sagt dasselbe für $k$ Argumente und Werte im $\R^m$, mit $k$ Eingangsindizes
+und einem Ausgangsindex $j$.
 
 :::satz[#darstellung-multilinearer-abbildungen (Darstellung multilinearer Abbildungen)]
 Eine Abbildung $T\colon \R^{n_1} \times \cdots \times \R^{n_k} \to \R^m$ ist
@@ -303,13 +285,6 @@ nicht mit $c$ (@bemerkung:bilinear-und-eine-warnung). In
 müsste $2\,f(1, 1) = 2$ liefern. Bilinear und linear zugleich ist nur die
 Nullabbildung, denn aus $c^2 f(\bv, \bw) = c\,f(\bv, \bw)$ für alle $c$ folgt
 $f(\bv, \bw) = \bnull$.
-:::
-
-:::frage{wahr}
-Halten wir in einer multilinearen Abbildung alle Argumente bis auf das $i$-te
-fest, so ist die verbleibende Abbildung $V_i \to W$ linear.
-
-Das ist @definition:multilineare-abbildung in Worten, und zwar für jedes $i$.
 :::
 
 :::frage{falsch}

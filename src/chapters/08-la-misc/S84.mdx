@@ -141,9 +141,9 @@ $$
 \E\left[\left\|\bS\bx\right\|^2\right] = \left\|\bx\right\|^2 .
 $$
 
-Ein Orthonormalsystem sind die Zeilen dabei nicht. Ihre eigene Länge ist mit
-$\E\left[\left\|\bs_i\right\|^2\right] = n/m$ weit von $1$ entfernt, bei
-$n = 10\,000$ und $m = 50$ sind das $200$.
+Ein Orthonormalsystem sind die Zeilen dabei nicht: Es ist
+$\E\left[\left\|\bs_i\right\|^2\right] = n/m$, bei $n = 10\,000$ und
+$m = 50$ also $200$.
 
 :::definition[#sketching-matrix-und-skizze (Sketching-Matrix und Skizze)]
 Sei $m < n$. Eine Zufallsmatrix $\bS \in \R^{m \times n}$ heißt
@@ -234,8 +234,7 @@ endet bei $m = 100$ und damit bei rund $7\,\%$.
 ### Der Einbettungssatz
 
 Wie groß muss $m$ sein, damit eine Skizze die Länge eines Vektors mit
-vorgegebener Sicherheit trifft? Der folgende Satz beantwortet das für jede
-Verteilung, die zwei Momentenbedingungen erfüllt. Sein Beweis braucht nur
+vorgegebener Sicherheit trifft? Der Beweis des folgenden Satzes braucht nur
 Erwartungswert, Varianz und die Tschebyscheff-Ungleichung
 $\Pr\left(\left|Z - \E[Z]\right| \ge t\right) \le \var[Z]/t^2$.
 
@@ -267,12 +266,11 @@ $$
 :::
 
 Die erste Bedingung sorgt dafür, dass $\left\|\bS\bx\right\|^2$ im Mittel
-stimmt; für Gauss-Zeilen haben wir das oben nachgerechnet. Die zweite begrenzt,
-wie weit eine einzelne Messung $\bs_i^\top\bv$ ausreißen kann, und damit die
-Streuung um dieses Mittel. Die Aussage selbst: Mit Wahrscheinlichkeit
-$1 - \delta$ liegt das Längenquadrat um höchstens den Anteil $\corange{\eps}$
-daneben, und $\corange{\eps}$ fällt wie $1/\sqrt{m}$. Die Dimension $n$ kommt
-in der Schranke nicht vor.
+stimmt, wie oben für Gauss-Zeilen nachgerechnet; die zweite begrenzt die
+Streuung um dieses Mittel. Mit Wahrscheinlichkeit $1 - \delta$ liegt das
+Längenquadrat dann um höchstens den Anteil $\corange{\eps}$ daneben.
+$\corange{\eps}$ fällt wie $1/\sqrt{m}$, und die Dimension $n$ kommt in der
+Schranke nicht vor.
 
 :::::vertiefung[Beweis des Einbettungssatzes]
 
@@ -505,8 +503,7 @@ Dieses $K$ hängt von den Daten ab. Für einen gestreuten Vektor mit
 $v_j = \pm 1/\sqrt{n}$ ist $\sum_j v_j^4 = 1/n$ und damit $K = 1$, besser als
 Gauss. Für $\bv = \be_1$ dagegen ist $K = n$: Die gesamte Information steckt
 in einer Koordinate, und die Stichprobe mit Zurücklegen erwischt sie nur mit
-Wahrscheinlichkeit $1-(1-1/n)^m$ überhaupt, bei $n = 10\,000$ und $m = 50$
-sind das $0{,}5\,\%$. Subsampling taugt also, wenn die
+Wahrscheinlichkeit $1-(1-1/n)^m$ überhaupt. Subsampling taugt also, wenn die
 Information über viele Koordinaten verteilt ist, und versagt, wenn sie in
 wenigen sitzt.
 :::

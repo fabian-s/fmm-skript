@@ -130,9 +130,8 @@ $$
 \;\to\; \cred{0{,}033} \;\to\; \cred{0{,}013} \;\to\; \cdots
 $$
 
-Von Schritt zu Schritt fällt der Fehler auf das $0{,}33$-, $0{,}39$-,
-$0{,}40$- und $0{,}40$-fache: Der Faktor pendelt sich bei $0{,}4$ ein. Woher
-kommt diese Zahl, und hätte jedes andere $\gamma$ auch funktioniert?
+Je Schritt fällt der Fehler auf das $0{,}33$-, $0{,}39$-, $0{,}40$- und
+$0{,}40$-fache. Woher kommt die $0{,}4$, und hätte jedes $\gamma$ funktioniert?
 :::
 
 ### Die Iteration und ihr Konvergenzsatz
@@ -289,24 +288,21 @@ $$
 $$
 
 Der Satz erlaubt je Schritt höchstens das $0{,}405$-fache. Die beobachteten
-Quotienten $0{,}33$, $0{,}39$, $0{,}40$, $0{,}40$ bleiben darunter und nähern
-sich der Schranke von unten.
+Quotienten bleiben darunter und nähern sich der Schranke von unten.
 
 :::interaktiv[Richardson Schritt für Schritt, mit einstellbarem γ]
-Ab welcher Schrittweite divergiert diese Iteration? Aus den beiden Eigenwerten
-von $\bA$ lässt sich die Grenze ausrechnen. Schätzen wir sie, bevor wir den
-Verlauf ansehen.
+Ab welcher Schrittweite divergiert diese Iteration? Schätzen wir die Grenze
+aus den Eigenwerten von $\bA$, bevor wir den Verlauf ansehen.
 
 <RichardsonSchaetzfrage />
 
-Die Grenze liegt bei $\gamma^* = 2/\lambda_{\max} \approx 0{,}433$. Für
-größere $\gamma$ ist $1 - \gamma\lambda_{\max} < -1$: Der Fehleranteil in
-Richtung des zugehörigen Eigenvektors wechselt in jedem Schritt das Vorzeichen
-und wächst. Die zulässige Schrittweite bestimmt also der größte Eigenwert von
-$\bA$. Am schnellsten ist die Iteration bei
-$\gamma = 2/(\lambda_{\min} + \lambda_{\max}) = 2/7 \approx 0{,}286$, wo beide
-Beträge $|1 - \gamma\lambda|$ gleich groß sind:
-$\corange{\rho} = \sqrt{5}/7 \approx \corange{0{,}319}$.
+Die Grenze liegt bei $\gamma^* = 2/\lambda_{\max} \approx 0{,}433$. Darüber ist
+$1 - \gamma\lambda_{\max} < -1$, und der Fehleranteil in Richtung des
+zugehörigen Eigenvektors wächst mit wechselndem Vorzeichen. Die zulässige
+Schrittweite bestimmt also der größte Eigenwert. Am schnellsten ist
+$\gamma = 2/(\lambda_{\min} + \lambda_{\max}) = 2/7 \approx 0{,}286$ mit
+$\corange{\rho} = \sqrt{5}/7 \approx \corange{0{,}319}$; dort sind beide
+Beträge $|1 - \gamma\lambda|$ gleich groß.
 :::
 
 ::::quiz
@@ -315,10 +311,10 @@ Halbieren wir im Beispiel die Schrittweite von $\gamma = 0{,}25$ auf
 $0{,}125$, so konvergiert die Iteration schneller, weil kleinere Schritte
 vorsichtiger sind.
 
-Sie konvergiert weiterhin, aber langsamer. Die Rate ist jetzt der größere der
-Beträge $|1 - 0{,}125 \cdot 4{,}618| = 0{,}42$ und
+Sie konvergiert langsamer. Die Rate ist der größere der Beträge
+$|1 - 0{,}125 \cdot 4{,}618| = 0{,}42$ und
 $|1 - 0{,}125 \cdot 2{,}382| = 0{,}70$, also $0{,}70$ statt $0{,}405$: Den
-Fehleranteil zum kleinen Eigenwert dämpft ein so kurzer Schritt kaum noch.
+Fehleranteil zum kleinen Eigenwert dämpft ein so kurzer Schritt kaum.
 :::
 ::::
 
@@ -329,13 +325,6 @@ Gesucht ist die kleinste Ordnung, die stimmt; zur
 :k[Landau-Notation]{#big-o-notation} siehe @sec:algos/landau.
 
 ::::quiz
-
-:::frage{falsch}
-Mit $\bC = \gamma\bI_n$ kostet ein Iterationsschritt $O(1)$ Operationen.
-
-Schon das Ergebnis hat $n$ Komponenten, und jede muss geschrieben werden. Unter
-$O(n)$ geht es also gar nicht.
-:::
 
 :::frage{falsch}
 Mit $\bC = \gamma\bI_n$ kostet ein Iterationsschritt $O(n)$ Operationen.
@@ -399,15 +388,6 @@ Das wäre die Schrittzahl bei einem Fehler, der nur wie $1/k$ fällt. Hier fäll
 er wie $\corange{\rho}^{\,k}$, und das ist ungleich schneller: Für
 $\eps = 10^{-6}$ stünden hier eine Million Schritte statt der 15, die für das
 System aus @beispiel:richardson-iteration genügen.
-:::
-
-:::frage{falsch}
-Für $\left\|\cblue{\bx^{(k)}} - \cgreen{\bx}\right\| \le \eps$ brauchen wir
-$k = O(1/\eps^k)$ Schritte.
-
-Das kann schon formal nicht stimmen, denn $k$ steht auf beiden Seiten. Eine
-Schranke für $k$ darf nur von $\eps$, $\corange{\rho}$ und dem Startfehler
-abhängen.
 :::
 
 ::::

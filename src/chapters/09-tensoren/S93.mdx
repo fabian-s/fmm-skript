@@ -217,9 +217,9 @@ dort, siehe die :k[Auslöschung]{#cancellation .hilfreich} in
 Allgemein ist jedes Produkt $\bA\bB^\top$ die Summe der äußeren Produkte
 zusammengehöriger Spalten, $\bA\bB^\top = \sum_l \ba_l \otimes \bb_l$. Für
 $\bA = \bB = \bX^\top$ mit einer Designmatrix $\bX$ heißt das
-$\bX^\top\bX = \sum_i \bx_i \otimes \bx_i$: Die Matrix der
-:k[Normalengleichungen]{#normal-equations} sammelt je Beobachtung
-$\bx_i^\top$ (Zeile von $\bX$) eine Rang-1-Matrix auf.
+$\bX^\top\bX = \sum_i \bx_i \otimes \bx_i$ mit den Zeilen $\bx_i^\top$ von
+$\bX$: Zur Matrix der :k[Normalengleichungen]{#normal-equations} trägt jede
+Beobachtung eine Rang-1-Matrix bei.
 
 Auch der Aufmerksamkeitsmechanismus (attention) moderner Sprachmodelle rechnet
 mit äußeren Produkten. Seine übliche Form ist
@@ -485,8 +485,7 @@ in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$.
 In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
 verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
 Kroneckerprodukt und behalten $\otimes$ dem äußeren Produkt und dem
-Tensorprodukt vor. Beim Lesen anderer Texte müssen wir die Unterscheidung selbst
-treffen.
+Tensorprodukt vor.
 :::
 
 :::vertiefung[Das Kroneckerprodukt zweier Vektoren]
@@ -533,11 +532,10 @@ beginnt mit $\cgreen{3} \cdot \cblue{2}$.
 :::
 
 :::interaktiv[Kroneckerprodukte selbst ausrechnen]
-Der Rechner zeigt das Kroneckerprodukt $\cgreen{\bB^\top} \kron \cblue{\bA}$
-zweier $2 \times 2$-Matrizen in Blockdarstellung. Gerade diese Kombination
-brauchen wir in @sec:zusammenfassung wieder; was die Auswertung dort über
-$\vec(\bX)$ sagt, können wir hier noch überlesen. Was ändert sich, wenn wir
-die Faktoren vertauschen?
+Der Rechner zeigt $\cgreen{\bB^\top} \kron \cblue{\bA}$ für zwei
+$2 \times 2$-Matrizen in Blockdarstellung. Diese Kombination brauchen wir in
+@sec:zusammenfassung wieder; was die Auswertung über $\vec(\bX)$ sagt, gehört
+dorthin. Was ändert sich, wenn wir die Faktoren vertauschen?
 
 <KroneckerRechner />
 
@@ -803,16 +801,6 @@ Transponieren zieht in beide Faktoren hinein, ohne ihre Reihenfolge zu
 vertauschen; die Indexformel @eq:zwei-bedeutungen-zwei-zeichen zeigt es unmittelbar
 (@bemerkung:transponieren-und-reihenfolge). Anders als beim Matrixprodukt mit
 $(\bA\bB)^\top = \bB^\top\bA^\top$ dreht sich die Reihenfolge nicht um.
-:::
-
-:::frage{wahr}
-Die Matrix $\bI_n \kron \bS$ mit $\bS \in \R^{p \times p}$ ist
-blockdiagonal mit $n$ Kopien von $\bS$.
-
-Der Block an der Stelle $(i,j)$ ist $\delta_{ij}\bS$, außerhalb der Diagonalen
-steht also die Nullmatrix (@beispiel:i-n-k-s-ist-blockdiagonal). In der umgekehrten Reihenfolge
-entsteht dagegen $\bS \kron \bI_n$, dessen Einträge über die ganze Matrix
-verteilt sind (@beispiel:s-k-i-n-verteilt-die-eintraege).
 :::
 
 :::zahlfrage{loesung=265 toleranz=0}
