@@ -7,8 +7,9 @@ weil es keine Abstiegsrichtung mehr findet, so fragt sich, ob wir das Beste gefu
 nur ein Zwischenergebnis. Für allgemeine Funktionen ist die Antwort unbefriedigend: Ein
 verschwindender :d[Gradient]{#gradient} kann zu einem Minimum, einem Maximum oder einem Sattelpunkt gehören
 (@satz:hesse-kriterium-fuer-kritische-punkte in @sec:differentialrechnung/hoehere-ableitungen),
-und selbst ein echtes lokales Minimum kann weit über dem globalen liegen. Für konvexe
-Funktionen entfällt diese Unterscheidung.
+und selbst ein *lokales* Minimum, ein Punkt mit dem kleinsten Wert in einer
+:k[Umgebung]{#neighborhood}, kann weit über dem *globalen* liegen, dem kleinsten Wert überhaupt.
+Für konvexe Funktionen entfällt diese Unterscheidung.
 
 :::satz[#kritischer-punkt-und-globales-minimum (Kritischer Punkt und globales Minimum)]
 Sei $f\colon \R^n \to \R$ differenzierbar und :k[konvex]{#convexity}, und sei
@@ -17,6 +18,13 @@ $\corange{\bx^\star} \in \R^n$. Dann sind die folgenden beiden Aussagen äquival
 1. $\corange{\bx^\star}$ ist ein globales Minimum von $f$.
 2. $\nabla f(\corange{\bx^\star}) = \bnull^\top$.
 :::
+
+Der Schluss von (2) auf (1) ist ein Bild. Die Tangentialebene einer konvexen Funktion verläuft
+nie über dem Graphen (@eq:konvexe-funktionen-von-vektoren-zu). Bei verschwindendem Gradienten
+ist sie waagrecht, und der ganze Graph liegt auf oder über der Höhe $f(\corange{\bx^\star})$.
+Für den Kleinste-Quadrate-Verlust $\left\|\bA\bw - \by\right\|^2$ aus
+@beispiel:kleinste-quadrate-und-ridge wird (2) zu $\bA^\top\bA\bw = \bA^\top\by$. Weil er
+konvex ist, genügt es, diese :k[Normalengleichungen]{#normal-equations} zu lösen.
 
 :::::vertiefung[Beweis: Kritische Punkte konvexer Funktionen sind global]
 
@@ -63,10 +71,6 @@ Damit ist $f(\corange{\bx^\star})$ der kleinste Funktionswert überhaupt.
 :::::
 
 :::bemerkung[#was-daraus-folgt-und-was-nicht (Was daraus folgt, und was nicht)]
-*Jeder kritische Punkt ist ein globales Minimum.* Das ist die Richtung (2) $\Rightarrow$ (1)
-des Satzes. Die vorsichtigere Fassung „jeder kritische Punkt ist ein lokales Minimum" bleibt
-unter dem, was der Satz hergibt.
-
 *Jedes lokale Minimum ist ein globales Minimum.* Für differenzierbares $f$ folgt das aus dem
 Satz, weil auch in einem lokalen Minimum der Gradient verschwindet. Es gilt aber für jedes
 konvexe $f$ auf einer konvexen Menge, ganz ohne Ableitung, also auch für den Betrag oder den
@@ -92,8 +96,7 @@ $$
 
 Mit $\bv = \bnull$ lautet @eq:subgradient-und-subdifferential gerade
 $f(\by) \ge f(\corange{\bx^\star})$ für alle $\by$; beide Richtungen stehen also schon in der
-Definition, auch an Randpunkten. Dass $\partial f(\corange{\bx^\star})$ in inneren Punkten nicht
-leer ist, sichert @satz:existenz-von-subgradienten-im-inneren. Beim Betrag liegt $0$ in
+Definition, auch an Randpunkten. Beim Betrag liegt $0$ in
 $\partial f(0) = [-1, 1]$, und beim LASSO führt das Kriterium auf eine Schwellenwertregel, die
 Koeffizienten exakt auf null setzt (@beispiel:das-subdifferential-des-betrags).
 :::
@@ -115,8 +118,10 @@ Für hinreichend kleines $\lambda$ liegt $\cgreen{\bz_\lambda}$ aber in jeder vo
 Minimalität.
 :::
 
-Ist die Minimalstelle nicht eindeutig, so bilden die Minimalstellen eine konvexe Menge;
-deshalb ist in der Statistik von der *Lösungsmenge* eines konvexen Problems die Rede.
+Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Mit der Matrix
+$\bA$ aus @beispiel:kleinste-quadrate-und-ridge (zwei gleiche Spalten) und
+$\by = (1, 2, 3)^\top$ ist $\bA\bw = (w_1 + w_2)\,\by$, der Verlust also null auf der ganzen
+Geraden $w_1 + w_2 = 1$. Eine solche *Lösungsmenge* ist bei konvexen Problemen immer konvex.
 
 :::satz[#die-minimalstellen-bilden-eine-konvexe (Die Minimalstellen bilden eine konvexe Menge)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ konvex. Dann
@@ -190,13 +195,17 @@ $$
 
 Gegenüber der Sehnenungleichung @eq:konvexitaet-als-ungleichung wird aus $\le$ ein
 $\cred{<}$; dafür müssen $\bx \neq \by$ und $\lambda \in (0,1)$ sein, sonst stünde links und
-rechts derselbe Wert. Informell kam der Begriff schon in
-@bemerkung:wie-wir-die-ungleichung-lesen vor.
+rechts derselbe Wert. Die Parabel $x^2$ ist strikt konvex, der Betrag nicht: Rechts von null
+ist er eine Gerade. Hinreichend ist eine überall positiv definite Hesse-Matrix
+(@bemerkung:wo-die-voraussetzungen-stecken).
 
 :::satz[#hoechstens-eine-minimalstelle (Höchstens eine Minimalstelle)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ strikt konvex.
 Dann besitzt $f$ höchstens eine Minimalstelle.
 :::
+
+Denn zwischen zwei verschiedenen Minimalstellen läge der Mittelpunkt nach
+@eq:strikte-konvexitaet echt tiefer als beide.
 
 :::::vertiefung[Beweis der Eindeutigkeit bei strikter Konvexität]
 

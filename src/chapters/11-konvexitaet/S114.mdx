@@ -200,8 +200,9 @@ die $\ell_1$-Norm ist eine Norm. Die Zielfunktion ist also konvex, an den Stelle
 $w_j = 0$ aber nicht differenzierbar, und @satz:quadratische-funktionen greift nicht mehr.
 
 *Hinge-Verlust und Support Vector Machines.* Der Verlust $\ell(u) = \max\{0,\, 1 - u\}$ mit
-$u = y_i\,\bx_i^\top\bbeta$ ist ein Maximum zweier affiner Funktionen von $\bbeta$, nach
-Regel (3) also konvex. Die Summe über die Beobachtungen ist es nach Regel (1) ebenfalls.
+$u = y_i\,\bx_i^\top\bbeta$ und $y_i \in \{-1, +1\}$ ist das Maximum der affinen Funktionen
+$0$ und $1 - u$ von $\bbeta$, nach Regel (3) also konvex. Die Summe über die Beobachtungen ist
+es nach Regel (1) ebenfalls.
 
 *Vom empirischen zum theoretischen Risiko.* Ist $\btheta \mapsto \ell(\btheta; \bz)$ für jede
 Beobachtung konvex, so ist das empirische Risiko
@@ -293,8 +294,9 @@ auswerten gibt höchstens so viel wie erst auswerten und dann mischen.
 @satz:jensen-ungleichung deckt nur Zufallsvariablen mit endlichem Träger ab. Für allgemeine
 integrierbare $X$ gilt die Ungleichung ebenfalls; der Beweis läuft dann über Stützgeraden
 (@bemerkung:randpunkte-und-wozu-subgradienten-gut). Für konkave $f$ dreht sie sich um, dort
-gilt $f(\E[X]) \ge \E[f(X)]$, was etwa beim Logarithmus in Likelihood-Rechnungen oft gebraucht
-wird.
+gilt $f(\E[X]) \ge \E[f(X)]$. Mit der Wurzel folgt daraus $\E[S] \le \sqrt{\E[S^2]} = \sigma$: Die
+Stichprobenstandardabweichung $S$ unterschätzt $\sigma$ im Mittel, obwohl $S^2$
+:k[erwartungstreu]{#unbiased-estimator} ist.
 :::
 
 :::beispiel[#die-varianz-ist-nicht-negativ (Die Varianz ist nicht negativ)]
@@ -337,8 +339,12 @@ Varianz $0$.
 
 ### Konvexität an der Ableitung ablesen
 
-Die Bausteine selbst mussten wir bisher aus der Definition prüfen. Für zweimal stetig
-differenzierbare Funktionen entscheidet die zweite Ableitung.
+Die Bausteine selbst mussten wir bisher aus der Definition prüfen. Mit Ableitungen geht es
+schneller, und in einer Variablen kennen wir beide Kriterien als Bild. Die
+:k[Tangente]{#tangent-line} an $f(x) = x^2$ in $\corange{x}$ liegt nirgends über dem
+Graphen, denn $y^2 - \left[x^2 + 2x(y - x)\right] = (y - x)^2 \ge 0$, und $f''(x) = 2 \ge 0$
+heißt, dass die Steigung wächst. Der folgende Satz überträgt beides auf $n$ Variablen: Gradient
+statt $f'$, Hesse-Matrix statt $f''$.
 
 :::satz[#konvexe-funktionen-von-vektoren-zu (Konvexe Funktionen von Vektoren zu Skalaren)]
 Sei $\cblue{\Xcal} \subseteq \R^n$ eine *offene*, konvexe Menge und
@@ -354,13 +360,12 @@ die folgenden Aussagen äquivalent:
    :k[positiv semidefinit]{#positive-definite .hilfreich} für alle $\bx \in \cblue{\Xcal}$.
 :::
 
-Aussage (1) ist die Sehnenbedingung: Die Verbindungsstrecke zwischen zwei Punkten
-des Graphen verläuft nie unter dem Graphen. Aussage (2) ist die Tangentenbedingung: Die
+Aussage (1) ist die Sehnenbedingung aus @sec:projektion-konvexe-funktionen. Aussage (2) ist
+die Tangentenbedingung: Die
 Tangentialebene im Punkt $\corange{\bx}$ verläuft nie über dem Graphen, die lineare Näherung
 unterschätzt $f$ also überall. Aussage (3) ist die punktweise Krümmungsbedingung: In keiner
 Richtung und an keiner Stelle krümmt sich $f$ nach unten, denn die
-:k[quadratische Form]{#quadratic-form} $\bh^\top\bH_f(\bx)\bh$ ist überall nichtnegativ. In
-einer Variablen wird (3) zur Bedingung $f'' \ge 0$.
+:k[quadratische Form]{#quadratic-form} $\bh^\top\bH_f(\bx)\bh$ ist überall nichtnegativ.
 
 Die Äquivalenz von (1) und (3) kennen wir als @satz:konvexitaet-und-positive-semidefinitheit
 aus @sec:differentialrechnung/hoehere-ableitungen, dort ohne Beweis. Der Beweis führt über (2)
@@ -522,17 +527,16 @@ Taylorformeln gelten. Für (1) $\Leftrightarrow$ (2) allein genügt einfache
 
 Die naheliegende Verschärfung gilt nur in einer Richtung. Ist $\bH_f(\bx)$ an jeder Stelle
 positiv *definit*, so ist $f$ strikt konvex. Die Umkehrung ist falsch: $f(x) = x^4$ ist strikt
-konvex, hat aber $f''(0) = 0$. Dieselbe Funktion zeigt in
+konvex, hat aber $f''(0) = 0$. *Stark* konvex (@definition:starke-konvexitaet) ist sie deshalb
+nicht: Dazu müsste die Krümmung überall mindestens $\mu > 0$ sein. Dieselbe Funktion zeigt in
 @bemerkung:wenn-die-hesse-matrix-nichts-entscheidet, dass die zweite Ableitung im
 semidefiniten Fall nichts entscheidet.
 :::
 
 :::beispiel[#quadratische-funktionen-mit-dem (Quadratische Funktionen, mit dem Kriterium nachgerechnet)]
-@satz:quadratische-funktionen hat für die quadratische Funktion
-$f(\bx) = \bx^\top\bQ\bx + \bb^\top\bx + a$ schon gezeigt: Ist der symmetrische Anteil
-$\bQ_{\mathrm{sym}} = \tfrac12(\bQ + \bQ^\top)$ positiv semidefinit, so ist $f$ konvex.
-@satz:konvexe-funktionen-von-vektoren-zu liefert denselben Schluss kürzer und zusätzlich die
-Umkehrung, macht die Bedingung also zu einem *genau dann, wenn*.
+Für $f(\bx) = \bx^\top\bQ\bx + \bb^\top\bx + a$ liefert
+@satz:konvexe-funktionen-von-vektoren-zu den Schluss von @satz:quadratische-funktionen kürzer
+und zusätzlich die Umkehrung.
 Den Gradienten der quadratischen Form kennen wir aus
 @sec:differentialrechnung/gradient, und noch einmal ableiten gibt die
 Hesse-Matrix:
@@ -547,6 +551,12 @@ Die Hesse-Matrix ist konstant, und nach (3) ist $f$ genau dann konvex, wenn
 $\bQ + \bQ^\top \succeq 0$ gilt. Für symmetrisches $\bQ$ steht dort $2\bQ$, und die Bedingung
 lautet $\bQ \succeq 0$.
 :::
+
+In der Praxis prüfen wir so: Sieht $f$ nicht konvex aus, suchen wir ein Paar, das
+@eq:konvexitaet-als-ungleichung verletzt. Sonst zerlegen wir $f$ in Bausteine und wenden
+@satz:operationen-die-konvexitaet-erhalten an; Verkettungen gehören nicht dazu, $(x^2 - 1)^2$
+ist Quadrat nach $x^2 - 1$, konvex nach konvex, und doch eine Doppelmulde. Für einen glatten Rest rechnen wir die
+Hesse-Matrix aus.
 
 ::::vertiefung[Zwei weitere Beispiele zum Hesse-Kriterium]
 
@@ -641,15 +651,16 @@ konvex, wenn an jeder Stelle *alle* Eigenwerte nichtnegativ sind. Es gibt dann n
 Richtung, in der sich die Funktion nach unten krümmt, und damit auch keine Sattelpunkte, in denen
 ein Verfahren steckenbleiben könnte.
 
-Den Gradiententerm dürfen wir in dieser Näherung nur an kritischen Punkten weglassen.
+„Tal" und „Kuppe" stimmen wörtlich nur an kritischen Punkten; überall sonst kommt zur Krümmung
+die Neigung $\nabla f(\corange{\bx})\,\bh$ hinzu.
 :::
 
 ### Stützgeraden und Subgradienten
 
 Aussage (2) von @satz:konvexe-funktionen-von-vektoren-zu besagt: Eine konvexe Funktion liegt
 nirgends unter ihrer Tangentialebene. Was aber, wenn es keine Tangente gibt? Der Betrag hat im
-Nullpunkt keine, der LASSO-Strafterm ebenfalls nicht. Die *Existenz* einer Stützgeraden bleibt
-aber erhalten, auch wenn die Ableitung fehlt.
+Nullpunkt keine, der LASSO-Strafterm ebenfalls nicht. Eine *Stützgerade*, also eine Gerade
+durch den Graphenpunkt, die nirgends über dem Graphen liegt, gibt es aber auch dort.
 
 :::definition[#subgradient-und-subdifferential (Subgradient und Subdifferential)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex, $f\colon \cblue{\Xcal} \to \R$ und
@@ -851,11 +862,11 @@ scheitert schon an $y = 1$, $v = -c < 0$ an $y = 1/(4c^2)$
 :::
 
 :::zahlfrage{loesung=1.5556 toleranz=0.01}
-Stellen wir im Jensen-Widget $f(x) = x^2$ und gleiche Gewichte ein. Wie groß ist die Differenz
-zwischen der grünen und der orangen Markierung?
+Das Jensen-Widget hat die Stützstellen $0{,}5$, $1{,}5$ und $3{,}5$. Wie groß ist für
+$f(x) = x^2$ und gleiche Gewichte die Differenz zwischen der grünen und der orangen Markierung?
 
 $1{,}5556$, nämlich $4{,}9167 - 3{,}3611$. Diese Lücke ist die gewichtete Varianz der drei
-Stützstellen $0{,}5$, $1{,}5$ und $3{,}5$ um ihren Mittelwert $\tfrac{11}{6} = 1{,}8333$
+Stützstellen um ihren Mittelwert $\tfrac{11}{6} = 1{,}8333$
 (@beispiel:die-varianz-ist-nicht-negativ). Sie verschwindet genau dann, wenn alles Gewicht auf einer Stützstelle
 liegt; für die konkave Wurzel wechselt sie das Vorzeichen.
 :::

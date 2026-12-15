@@ -85,3 +85,16 @@ const g1 = gq(d[0], d[1]);
 nah(g1[0], 0, 1e-14); nah(g1[1], 0, 1e-14);
 
 console.log("10d-taylor-newton: alle Prüfungen bestanden");
+
+// Nachtrag: Teiler 2x^(k) = 4 / 2,5 / 2,05 in den ersten drei Schritten;
+// Kasten „Newton Schritt für Schritt": e_2/e_1² = 1/(2·1,25) = 0,4, während die
+// erste Zeile der Widget-Tabelle (Start (2; 1,5), e_0 enthält x2) davon abweicht.
+{
+  const xs = [2, 1.25, 1.025];
+  assert.deepEqual(xs.map((v) => 2 * v), [4, 2.5, 2.05]);
+  nah(1 / 4, 0.25); nah(0.25 ** 2 / 2.5, 0.025); assert.equal(rund(0.025 ** 2 / 2.05, 4), 0.0003);
+  const e0 = Math.hypot(2 - 1, 1.5), e1 = 0.25, e2 = 0.025;
+  nah(e2 / e1 ** 2, 1 / (2 * 1.25));
+  assert.ok(Math.abs(e1 / e0 ** 2 - 1 / (2 * 2)) > 0.1); // 0,077 statt 0,25
+}
+console.log("10d-taylor-newton: Nachtrag bestanden");

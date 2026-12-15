@@ -29,7 +29,9 @@ Einbuchtungen noch Löcher.
 
 Nachweis und Widerlegung sind ungleich schwer. Ein einziges Paar, dessen Strecke heraushängt,
 widerlegt die Konvexität. Für den Nachweis dagegen müssen wir über *alle* Paare und alle
-$\lambda$ argumentieren, und dazu brauchen wir eine Rechnung, keine Beispiele.
+$\lambda$ argumentieren. Das Muster ist jedes Mal dasselbe: zwei beliebige Punkte
+$\bx, \by$ der Menge und ein $\lambda \in [0,1]$ nehmen und nachrechnen, dass
+$\cgreen{\lambda\bx + (1-\lambda)\by}$ die Bedingung, die die Menge beschreibt, wieder erfüllt.
 :::
 
 :::interaktiv[Welche Mengen sind konvex?]
@@ -44,8 +46,7 @@ Bei Kreisscheibe und Dreieck findet sich kein solches Paar, beim Kreisring und b
 Parabelunterseite schnell. Der vorbereitete Knopf setzt beim Ring die Punkte
 $(1{,}1;\ 0)^\top$ und $(0;\ 1{,}1)^\top$; ihr Mittelpunkt hat die Norm
 $1{,}1/\sqrt2 \approx 0{,}778$ und unterschreitet den Innenradius $0{,}8$. Bei der Parabel
-verlässt die Strecke die Menge sogar auf ganzer Länge. Der Ring vertritt im Selbsttest die
-Einheitssphäre, die als Kurve ohne Dicke nicht anklickbar wäre.
+verlässt die Strecke die Menge sogar auf ganzer Länge.
 :::
 
 Die Definition spricht nur über zwei Punkte; für die :d[konvexe Hülle]{#konvexe-huelle .hilfreich} brauchen wir beliebig
@@ -113,7 +114,9 @@ $$
 \conv(\cblue{\Xcal}) = \cblue{\Xcal} .
 $$
 
-Eine Menge ist also genau dann konvex, wenn sie mit ihrer konvexen Hülle übereinstimmt.
+Eine konvexe Menge stimmt also mit ihrer konvexen Hülle überein. Die Umkehrung gilt auch,
+weil $\conv(\Xcal)$ immer konvex ist (erster Schritt im Beweis von
+@satz:konvexe-huelle-als-durchschnitt).
 
 ::why[der Satz liefert $\conv(\Xcal) \subseteq \Xcal$, die Einerkombination die umgekehrte Inklusion; die Definition der konvexen Hülle steht in @sec:konvexkombinationen]
 :::
@@ -190,10 +193,13 @@ $x \mapsto x^2$ eine konvexe Funktion ist (@sec:projektion-konvexe-funktionen).
 :::
 
 :::zahlfrage{loesung=0.38 toleranz=0.01}
-Setzen wir im Widget oben den Kreisring und drücken auf „Gegenbeispiel setzen". Ab welchem
-$\lambda$ verlässt die Strecke die Menge?
+Im Kreisring des Widgets oben verbinden wir $\bx = (1{,}1;\ 0)^\top$
+und $\by = (0;\ 1{,}1)^\top$ („Gegenbeispiel setzen"). Ab welchem $\lambda$
+verlässt die Strecke die Menge?
 
 Ab $\lambda \approx 0{,}380$, und sie kehrt bei $0{,}620$ zurück; dazwischen liegt sie im Loch.
+Die beiden Grenzen lösen
+$\left\|\lambda\bx + (1-\lambda)\by\right\|^2 = 1{,}1^2\left(\lambda^2 + (1-\lambda)^2\right) = 0{,}8^2$.
 Für die Widerlegung genügt ein einziges $\lambda$.
 :::
 
@@ -261,13 +267,13 @@ vier Ecken.
 :::
 
 :::beispiel[#der-simplex (Der Simplex)]
-Der *Simplex*
+Die Gewichtsvektoren aus @definition:konvexkombination bilden selbst eine Menge, den *Simplex*
 
 $$
-\cblue{\Delta^N} = \left\{\bx \in \R^N\colon x_i \ge 0 \text{ für alle } i, \ \sum_{i=1}^N x_i = 1\right\}
+\cblue{\Delta^N} = \left\{\bx \in \R^N\colon x_i \ge 0 \text{ für alle } i, \ \sum_{i=1}^N x_i = 1\right\} .
 $$
 
-ist konvex. Seien $\bx, \by \in \cblue{\Delta^N}$ und $\lambda \in [0,1]$. Die Komponenten von
+Er ist konvex. Seien $\bx, \by \in \cblue{\Delta^N}$ und $\lambda \in [0,1]$. Die Komponenten von
 $\cgreen{\lambda\bx + (1-\lambda)\by}$ sind als Summe nichtnegativer Zahlen wieder
 nichtnegativ, und für die Gesamtsumme gilt
 
@@ -284,9 +290,7 @@ $x_i$ sind gerade nichtnegative Gewichte mit Summe eins. Also ist $\cblue{\Delta
 
 *Geometrie.* $\cblue{\Delta^2}$ ist die Strecke von $(1,0)^\top$ nach $(0,1)^\top$,
 $\cblue{\Delta^3}$ das Dreieck mit den Ecken $\corange{\be_1}, \corange{\be_2}, \corange{\be_3}$
-im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder. Der Simplex ist außerdem
-:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
-nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$.
+im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder.
 
 *Bedeutung in der Statistik.* Ein Punkt von $\cblue{\Delta^N}$ ist eine
 Wahrscheinlichkeitsverteilung über $N$ Ereignisse. Der Vektor $\bp = (0{,}2;\ 0{,}5;\ 0{,}3)^\top$
@@ -300,9 +304,7 @@ $$
 $$
 
 deren Werte nichtnegativ sind und sich nach Konstruktion zu eins addieren. Für
-$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$. Dieselbe
-Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
-$\cblue{\Delta^N}$ beschreibt.
+$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$.
 :::
 
 :::vertiefung[Warum die Ecken des Simplex seine Extrempunkte sind]
@@ -319,7 +321,8 @@ von $\cblue{\Delta^N}$, und deshalb nicht extrem.
 ### Der Kegel der positiv semidefiniten Matrizen
 
 Das dritte Beispiel liegt in einem Raum von Matrizen: Die $n \times n$-Matrizen bilden selbst
-einen :k[Vektorraum]{#vector-space}, und mehr verlangt @definition:konvexe-menge nicht.
+einen :k[Vektorraum]{#vector-space}, und mehr verlangt @definition:konvexe-menge nicht. Es ist
+die Menge, in der alle Kovarianzmatrizen liegen.
 
 :::definition[#positiv-semidefinit (Positiv semidefinit)]
 Eine :k[symmetrische]{#symmetric-matrix} Matrix $\bA \in \R^{n \times n}$ heißt
@@ -335,6 +338,18 @@ $$
 \cblue{\Pcal_n} := \left\{\bA \in \R^{n \times n}\colon \bA = \bA^\top, \ \bx^\top\bA\bx \ge 0 \ \ \forall\, \bx \in \R^n \right\} .
 $$
 :::
+
+Ein Beispiel: Für
+$\bA_b = \bigl(\begin{smallmatrix} 1 & b \\ b & 1\end{smallmatrix}\bigr)$ gibt quadratische
+Ergänzung
+
+$$
+\bx^\top\bA_b\bx = x_1^2 + 2b\,x_1x_2 + x_2^2 = (x_1 + b\,x_2)^2 + (1 - b^2)\,x_2^2 .
+$$
+
+Für $|b| \le 1$ ist das nie negativ, also $\bA_b \succeq 0$. Für $b = 2$ dagegen liefert
+$\cred{\bx = (-2, 1)^\top}$ den Wert $\cred{-3}$: Lauter positive Einträge machen eine Matrix
+nicht positiv semidefinit.
 
 Die Symmetrie ist dabei wesentlich: Die :k[quadratische Form]{#quadratic-form .hilfreich}
 $\bx^\top\bA\bx$ sieht von $\bA$ nur den symmetrischen Anteil $(\bA + \bA^\top)/2$, und nur für
@@ -377,6 +392,11 @@ Damit ist $\bA_\lambda \in \cblue{\Pcal_n}$.
 
 ::::
 
+$\cblue{\Pcal_n}$ ist außerdem ein *Kegel* (cone): Mit $\bA$ enthält die Menge jedes
+Vielfache $t\bA$, $t \ge 0$, denn $\bx^\top(t\bA)\bx = t\,\bx^\top\bA\bx \ge 0$. Eine
+Kreisscheibe ist konvex, aber kein Kegel; die beiden Koordinatenachsen des $\R^2$ zusammen
+sind ein Kegel, aber nicht konvex.
+
 :::bemerkung[#kovarianzmatrizen-sind-semidefinit-nicht (Kovarianzmatrizen sind semidefinit, nicht immer definit)]
 Kovarianzmatrizen sind stets symmetrisch und positiv *semi*definit und bilden die konvexe
 Menge $\cblue{\Pcal_n}$. Für einen Zufallsvektor $\bX$ mit
@@ -406,10 +426,11 @@ geschätzt wird. Der Unterschied hat Folgen: Das Cholesky-Verfahren aus
 Fall.
 
 Die positiv definiten Matrizen bilden ebenfalls eine konvexe Menge, mit demselben Beweis und
-strikten Ungleichungen; sie ist das Innere von $\cblue{\Pcal_n}$ *innerhalb des Raums der
-symmetrischen Matrizen*. Im vollen $\R^{n \times n}$ hat $\cblue{\Pcal_n}$ für $n \ge 2$ gar
-kein Inneres, denn die Forderung $\bA = \bA^\top$ sperrt die Menge in einen echten
-Untervektorraum.
+strikten Ungleichungen für $\bx \neq \bnull$.
+
+Statistisch heißt Konvexität: Jede Mischung $\lambda\bSigma_1 + (1-\lambda)\bSigma_2$ zweier
+Kovarianzmatrizen ist wieder eine. Schrumpfungsschätzer (shrinkage) nutzen das:
+$0{,}9\,\cred{\bSigma} + 0{,}1\,\bI = \bA_{0{,}9}$ ist positiv definit.
 :::
 
 Für $n = 2$ besteht eine symmetrische Matrix
@@ -418,7 +439,8 @@ und $\cblue{\Pcal_2}$ lässt sich vollständig zeichnen. Wie sieht diese Menge a
 erkennen wir ihren Rand?
 
 :::interaktiv[Der Kegel im Fall zweier Dimensionen]
-Die Bedingung aus @definition:positiv-semidefinit lässt sich für $n = 2$ in drei Ungleichungen übersetzen:
+Die Bedingung aus @definition:positiv-semidefinit lässt sich für $n = 2$ mit derselben
+quadratischen Ergänzung wie bei $\bA_b$ in drei Ungleichungen übersetzen:
 $a \ge 0$, $c \ge 0$ und $ac \ge b^2$. Die linke Tafel zeigt davon den Schnitt bei festem $b$.
 Die rechte zeigt dieselbe Menge im Raum der drei Zahlen, aber in gedrehten Koordinaten:
 waagerecht $\tfrac{a-c}{2}$ und $b$, senkrecht die halbe :d[Spur]{#spur} $\tfrac{a+c}{2}$. Darin ist
@@ -427,12 +449,12 @@ $\tfrac{a+c}{2} \ge \sqrt{\bigl(\tfrac{a-c}{2}\bigr)^2 + b^2}$.
 
 <PsdKegel />
 
-$\cblue{\Pcal_2}$ ist ein Kegel mit gekrümmtem Rand: Mit $\bA$ gehört der ganze Halbstrahl
-$t\bA$, $t \ge 0$, dazu, denn alle drei Bedingungen sind homogen. Der Rand $ac = b^2$ besteht
+$\cblue{\Pcal_2}$ ist ein Kegel mit gekrümmtem Rand; der grüne Halbstrahl $t\bA$, $t \ge 0$,
+zeigt die Kegeleigenschaft. Der Rand $ac = b^2$ besteht
 aus den semidefiniten Matrizen mit Determinante $0$, also vom Rang $1$ oder $0$; innen liegen
 die positiv definiten, außen die indefiniten und die negativ semidefiniten Matrizen. In den
-drei Voreinstellungen mit Spur $2$ wandert der kleinere Eigenwert von $b = 0$ über $b = 1$ zu
-$b = 2$ von positiv über null ins Negative. @satz:die-positiv-semidefiniten-matrizen sagt im
+Voreinstellungen „Einheitsmatrix", „Rang 1" und „indefinit", also $\bA_b$ mit $b = 0, 1, 2$,
+wandert der kleinere Eigenwert $1 - b$ von positiv über null ins Negative. @satz:die-positiv-semidefiniten-matrizen sagt im
 Bild: Die Strecke zwischen zwei Punkten des Kegels taucht nie unter die gekrümmte Randfläche.
 :::
 
@@ -451,10 +473,10 @@ $(Z, Z)^\top$ aus @bemerkung:kovarianzmatrizen-sind-semidefinit-nicht.
 :::frage{falsch}
 Weil $\cblue{\Pcal_2}$ ein Kegel ist, gehört mit $\bA$ auch $-\bA$ dazu.
 
-Ein Kegel im hier gemeinten Sinn ist unter Multiplikation mit *nichtnegativen* Skalaren
-abgeschlossen, nicht unter Vorzeichenwechsel. Wäre $\cblue{\Pcal_2}$ unter $t < 0$
-abgeschlossen, so wäre die Menge ein Untervektorraum, und $\bx^\top\bA\bx \ge 0$ könnte
-nur für $\bA = \bnull$ gelten.
+Ein Kegel ist unter Multiplikation mit *nichtnegativen* Skalaren abgeschlossen, nicht unter
+Vorzeichenwechsel. Schon die Einheitsmatrix zeigt es: $\bI \in \cblue{\Pcal_2}$, aber
+$\bx^\top(-\bI)\bx = -\left\|\bx\right\|^2 < 0$ für $\bx \neq \bnull$. Mit $\bA$ und $-\bA$
+zugleich liegt nur $\bA = \bnull$ im Kegel.
 :::
 
 ::::
@@ -478,6 +500,9 @@ Sei $\cblue{\Xcal}$ konvex und sei $(\cblue{\Xcal_i})_{i \in I}$ eine Familie ko
    $f(\cblue{\Xcal}) = \{\by = f(\bx)\colon \bx \in \cblue{\Xcal}\}$ konvex;
 4. *Summe:* $\cblue{\Xcal_1} \oplus \cblue{\Xcal_2} := \{\bx_1 + \bx_2\colon \bx_1 \in \cblue{\Xcal_1}, \bx_2 \in \cblue{\Xcal_2}\}$ für $\cblue{\Xcal_1}, \cblue{\Xcal_2} \subseteq \R^n$.
 :::
+
+Die Vereinigung fehlt in der Liste: $\cred{[0,1] \cup [2,3]}$ enthält $1$ und $2$, aber nicht
+deren Mittelpunkt $1{,}5$.
 
 :::::vertiefung[Beweis der Konvexitätserhaltung]
 
@@ -643,7 +668,7 @@ kleinste.
 
 ### Anwendung: lineare Ziele werden in Ecken angenommen
 
-Sei $\cblue{\Xcal} \subseteq \N^n$ eine Menge von Zusammenstellungen: Ein Vektor
+Sei $\cblue{\Xcal} \subseteq \N_0^n$ eine Menge von Zusammenstellungen: Ein Vektor
 $\bx \in \cblue{\Xcal}$ sagt mit $x_i = k$, dass $k$ Einheiten des $i$-ten Gegenstands vorhanden
 sind. Jeder Gegenstand hat einen Wert $v_i$, und gesucht ist die wertvollste zulässige
 Zusammenstellung,
@@ -655,6 +680,10 @@ $$
 
 Das Elementzeichen steht, weil das Argmax nicht eindeutig sein muss. Ist $\cblue{\Xcal}$ groß,
 so ist das Absuchen aller Vektoren aussichtslos; der folgende Satz verkleinert die Suche.
+
+Im Bild: Punkte mit gleichem Zielwert $\bv^\top\bx = c$ liegen auf einer Geraden senkrecht zu
+$\bv$. Schieben wir sie in Richtung $\bv$, bis sie die konvexe Hülle gerade noch berührt,
+bleibt eine Ecke oder eine ganze Kante.
 
 :::satz[#lineare-ziele-und-extrempunkte (Lineare Ziele und Extrempunkte)]
 Sei $\cblue{\Xcal} \subset \R^n$ endlich und nichtleer, sei $\bv \in \R^n$ und
@@ -739,7 +768,7 @@ Zwei Gegenstände, der erste kostet $2$ und ist $5$ wert, der zweite kostet $3$ 
 Das Budget beträgt $12$, ganze Einheiten sind zu wählen:
 
 $$
-\cblue{\Xcal} = \left\{\bx \in \N^2\colon 2x_1 + 3x_2 \le 12\right\} ,
+\cblue{\Xcal} = \left\{\bx \in \N_0^2\colon 2x_1 + 3x_2 \le 12\right\} ,
 \qquad
 \bv = (5, 8)^\top .
 $$
@@ -771,11 +800,10 @@ nötig: Der offene Ball aus @beispiel:offener-ball hat gar keine Extrempunkte, u
 $\bv \neq \bnull$ erreicht $\bv^\top\bx$ dort sein Supremum nie.
 
 *Die Hülle muss bekannt sein.* Der Satz nützt nur, wenn wir $\conv(\cblue{\Xcal})$ beschreiben
-können; für allgemeine Teilmengen von $\N^n$ ist das selbst schwer, und darin liegt die
+können; für allgemeine Teilmengen von $\N_0^n$ ist das selbst schwer, und darin liegt die
 Schwierigkeit der ganzzahligen Optimierung. Ist die zulässige Menge ein Polyeder wie in
 @beispiel:ein-dreieck-als-schnitt-dreier, so ist die Suche über die Ecken die Grundidee der
-linearen Programmierung, die wir nicht behandeln; @sec:optim/beschraenkt geht Nebenbedingungen
-über Lagrange-Multiplikatoren und die Karush-Kuhn-Tucker-Bedingungen an.
+linearen Programmierung, die wir nicht behandeln.
 :::
 
 *Vertiefung: Boyd und Vandenberghe, Convex Optimization, §2.1 bis §2.3: affine und konvexe

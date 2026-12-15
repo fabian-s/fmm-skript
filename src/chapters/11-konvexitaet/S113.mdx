@@ -26,10 +26,8 @@ Wir nennen $\corange{\wh{\bx}}$ die :k[*Projektion*]{#projection .hilfreich} von
 $\cblue{\Xcal}$.
 :::
 
-Für die Einheitskreisscheibe im $\R^2$ und $\bx = (1{,}6;\ 1{,}2)^\top$ etwa ist
-$\corange{\wh{\bx}} = \bx/\left\|\bx\right\| = (0{,}8;\ 0{,}6)^\top$, im Abstand $1$. Die
-offene Kreisscheibe hätte keinen nächsten Punkt, die Kreislinie von ihrem Mittelpunkt aus
-unendlich viele.
+Für die Einheitskreisscheibe und $\bx = (1{,}6;\ 1{,}2)^\top$ ist
+$\corange{\wh{\bx}} = \bx/\left\|\bx\right\| = (0{,}8;\ 0{,}6)^\top$, im Abstand $1$.
 
 :::::vertiefung[Beweisskizze und Voraussetzungen des Projektionstheorems]
 
@@ -300,7 +298,7 @@ $\R^n \times \R$ ist.
 
 Für $f(x) = x^2$ liegen $(-1, 1)$ und $(3, 9)$ im Epigraphen, ihr Mittelpunkt
 $\cgreen{(1, 5)}$ auch, denn $5 \ge f(1) = 1$. Bei $f(x) = -x^2$ dagegen liegt der Mittelpunkt
-$\cred{(0, -1)}$ von $(-1,-1)$ und $(1,-1)$ wegen $-1 < f(0) = 0$ unter dem Graphen.
+$\cred{(0, -1)}$ von $(-1,-1)$ und $(1,-1)$ wegen $-1 < f(0) = 0$ nicht im Epigraphen.
 
 :::bemerkung[#der-definitionsbereich-muss-mitspielen (Der Definitionsbereich muss mitspielen)]
 Dass $\Xcal$ dabei konvex ist, müssen wir nicht eigens fordern: Mit $(\bx, f(\bx))$ und
@@ -372,9 +370,8 @@ Konvexkombination der beiden Punkte damit wieder in $\cblue{\epi(f)}$.
 Für $f\colon \R^n \to \R$ hat @eq:konvexitaet-als-ungleichung eine anschauliche Bedeutung. Die rechte Seite ist der
 Wert, den die Verbindungsstrecke zwischen den Graphenpunkten $(\bx, f(\bx))$ und
 $(\by, f(\by))$ an der Stelle $\cgreen{\lambda\bx + (1-\lambda)\by}$ hat, die linke der
-Funktionswert dort. Die *Sehne* liegt also nie unter dem Graphen; konvexe Funktionen sind in
-diesem Sinn nach oben geöffnet. Im Beispiel von oben ($x = -1$, $y = 3$, $\lambda = \tfrac12$)
-steht links $f(1) = 1$ und rechts $\tfrac12(1 + 9) = 5$.
+Funktionswert dort, im Beispiel oben $5$ gegen $f(1) = 1$. Die *Sehne* liegt also nie unter
+dem Graphen; konvexe Funktionen sind in diesem Sinn nach oben geöffnet.
 
 Wir nennen $f$ *konkav* (concave), wenn $-f$ konvex ist; für
 konkave Funktionen dreht sich in @eq:konvexitaet-als-ungleichung das Ungleichheitszeichen um, die Sehne liegt nie
@@ -645,7 +642,7 @@ $$
 
 :::schritt
 Die Definitheit ($f(\bx) = 0 \implies \bx = \bnull$) geht nirgends ein; der Beweis gilt also
-auch für Halbnormen, denen nur diese eine Eigenschaft fehlt, und für $n = 1$ ist er der aus @beispiel:der-betrag-ist-konvex.
+auch für Halbnormen, und für $n = 1$ ist er der aus @beispiel:der-betrag-ist-konvex.
 
 ::why[die drei Normeigenschaften stehen als @definition:matrixnorm in @kap:matrix-spur-norm, dort für Matrizen formuliert; @bemerkung:bemerkung-3-2-2 hält fest, dass es dieselben Axiome sind]
 :::

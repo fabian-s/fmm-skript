@@ -110,3 +110,17 @@ Phase B, C, D: offen.
   Regel; die Prüfer holen dort gestrichene Fragen zurück (06: Frage zu
   diag(2,5; 2,5) in S64 vom Orchestrator wieder eingesetzt; S61-Frage zum
   Spektralsatz blieb gestrichen, reine Wiedergabe).
+- 2026-12-15 ~17:50 UTC: Nutzungslimit zum zweiten Mal erreicht (Reset 19:20 UTC).
+  Phase A + Gegenprüfung fertig für Kap. 1–9. Kap. 10: 10a, 10b, 10c fertig,
+  10d (S108–S109) mitten in den Edits abgebrochen. Kap. 11: 11a, 11b, 11c
+  abgebrochen (11a hatte gerade die Befundliste geschrieben). Kap. 12: 12a,
+  12b abgebrochen (kaum begonnen); 12c, 12d und Kap. 13 nicht gestartet.
+  Gegenprüfung Kap. 10 steht aus. Auftrag an den Prüfer von Kap. 10 zusätzlich:
+  Namenstausch f∘g (10.3) gegen g∘f (10.6) vereinheitlichen oder überbrücken;
+  die in 10b (Σ(ρ)-Rechnung) und 10c (Konvexität der Quadratsumme) aus
+  Budgetgründen ausgelagerten bzw. weggelassenen Stücke bewerten.
+  Nächste Schritte nach dem Reset: abgebrochene Agenten fortsetzen (IDs gibt
+  es nur in der laufenden Sitzung; in einer neuen Sitzung die Scherbe mit der
+  Vorlage unten neu starten, vorhandene Teil-Edits per
+  `git diff 5f4ff9f -- <datei>` ansehen lassen), dann 12c, 12d, 13a–13d,
+  Gegenprüfungen 10–13, danach Phase B–D.
