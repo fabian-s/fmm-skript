@@ -50,7 +50,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 07a | 07-kq S71–S73 | fertig | läuft |
 | 07b | 07-kq S74–S76, SUe | fertig | |
 | 08a | 08-la-misc S81–S82 | offen | offen |
-| 08b | 08-la-misc S83–S85, SUe | offen | |
+| 08b | 08-la-misc S83–S85, SUe | fertig | |
 | 09a | 09-tensoren S91–S93 | offen | offen |
 | 09b | 09-tensoren S94–S95 | offen | |
 | 10a | 10-diff S101–S103 | offen | offen |

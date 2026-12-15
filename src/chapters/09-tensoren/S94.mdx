@@ -2,8 +2,8 @@ import { TensorbasisExplorer } from "./widgets/S94Tensorbasis";
 
 In @sec:produkte war $\otimes$ eine Rechenvorschrift für Vektoren und :d[Tensoren]{#tensor}.
 Jetzt fragen wir nach dem Raum, in dem diese Produkte leben, und machen so aus
-zwei Vektorräumen einen dritten. Am Ende des Abschnitts wird so aus der Basis
-$\{1, x\}$ für Geraden die Basis $\{1, x, y, xy\}$ für Flächen.
+zwei Vektorräumen einen dritten, am Ende aus der Basis $\{1, x\}$ für Geraden
+die Basis $\{1, x, y, xy\}$ für Flächen.
 
 ### Der Raum V ⊗ W
 
@@ -11,8 +11,7 @@ Sei zunächst $V = \R^m$ und $W = \R^n$ mit dem :d[äußeren Produkt]{#aeusseres
 $\cblue{\bv} \otimes \cgreen{\bw} = \cblue{\bv}\cgreen{\bw}^\top$. Die Menge
 aller dieser Produkte ist als Vektorraum unbrauchbar, denn sie ist nicht unter
 Addition abgeschlossen: Die Summe zweier Matrizen vom :k[Rang]{#rank} $1$ hat im
-Allgemeinen den Rang $2$, so wie $\be_1\be_1^\top + \be_2\be_2^\top = \bI_2$.
-Der kleinste Vektorraum, der alle Produkte enthält,
+Allgemeinen den Rang $2$. Der kleinste Vektorraum, der alle Produkte enthält,
 ist ihre :k[lineare Hülle]{#span}.
 
 :::definition[#tensorprodukt-von-vektorraeumen (Tensorprodukt von Vektorräumen)]
@@ -39,7 +38,7 @@ Tensoren*.
 Nicht jede bilineare Abbildung eignet sich als $\otimes$: Auch die Nullabbildung
 ist bilinear, ihre Bilder spannen aber nur den Nullraum auf. Gemeint ist ein
 $\otimes$, zwischen dessen Produkten nur die Gleichungen gelten, die die
-Bilinearität erzwingt. Präzise fasst das die *universelle Eigenschaft* aus der
+Bilinearität erzwingt. Präzise fasst das die *universelle Eigenschaft* der
 folgenden Vertiefung; das äußere Produkt und das Produkt von Funktionen in den
 Beispielen unten haben sie.
 
@@ -159,8 +158,8 @@ aus und meinen Verschiedenes: ein einzelnes Element und den ganzen Raum, den
 alle diese Elemente aufspannen.
 
 Auch der Raum der Paare $V \times W$ ist etwas anderes: Ein Paar aus
-$\R^2 \times \R^3$ hat $2 + 3 = 5$ Koordinaten, eine Matrix aus
-$\R^2 \otimes \R^3$ hat $2 \cdot 3 = 6$ Einträge.
+$\R^2 \times \R^3$ hat $2+3=5$ Koordinaten, eine Matrix aus
+$\R^2 \otimes \R^3$ hat $2\cdot 3=6$ Einträge.
 
 :::beispiel[#die-einheitsmatrix-ist-kein-elementarer (Die Einheitsmatrix ist kein elementarer Tensor)]
 Sei $V = W = \R^2$ und
@@ -204,9 +203,6 @@ $$
 Insbesondere kommt jede Matrix mit höchstens $\min(m,n)$ elementaren Tensoren
 aus.
 :::
-
-Weniger als $r$ Summanden reichen nie (Vertiefung): Die kleinste Zahl
-elementarer Tensoren, die $\bA$ darstellen, ist der Rang.
 
 :::::vertiefung[Beweis über die Singulärwertzerlegung]
 
@@ -417,11 +413,11 @@ f = \corange{2}\,\phi_1 + \corange{3}\,\phi_2 + (\corange{-1})\,\phi_3 + \corang
 $$
 
 Ein Produkt $\cblue{g(x)}\,\cgreen{h(y)}$, also ein elementarer Tensor, ist $f$
-nicht: Die Zeilen der Koeffizientenmatrix
+nicht: Die Zeilen von
 $\corange{\bC} = \bigl(\begin{smallmatrix}2&-1\\3&5\end{smallmatrix}\bigr)$
 sind keine Vielfachen voneinander, $\corange{\bC}$ hat also nicht die Form
 $\ba\bb^\top$ aus @bemerkung:eine-feinheit. Zu
-$\cblue{(1+2x)}\cgreen{(3-y)} = 3 + 6x - y - 2xy$ gehört dagegen
+$\cblue{(1+2x)}\cgreen{(3-y)} = 3+6x-y-2xy$ gehört dagegen
 $\bigl(\begin{smallmatrix}3&-1\\6&-2\end{smallmatrix}\bigr)
 = \cblue{\binom{1}{2}}\cgreen{(3,\,-1)}$.
 :::
@@ -451,8 +447,7 @@ verschieben dann $c_{22}$.
 
 Mit $c_{22} = 0$ ist die Fläche eine Ebene, und die Höhenlinien sind parallele
 Geraden. Ein $c_{22} \neq 0$ biegt die Ebene: Die Höhenlinien krümmen sich, und
-die Steigung in $x$-Richtung hängt vom gewählten $y$ ab. Die Gitterlinien der
-Fläche bleiben trotzdem Geraden.
+die Steigung in $x$-Richtung hängt vom gewählten $y$ ab.
 :::
 
 :::bemerkung[#allgemeine-dimension-und-was-sie-kostet (Allgemeine Dimension und Fluch der Dimensionalität)]
@@ -471,10 +466,9 @@ das $4^{10} = 1\,048\,576$ Basisfunktionen. Zum Vergleich: Der Raum der Polynome
 mit *Gesamtgrad* höchstens $d$ in $k$ Variablen hat nur $\binom{d+k}{k}$
 Dimensionen, für $d = 3$ und $k = 10$ also $\binom{13}{10} = 286$.
 
-Verwendet wird die Konstruktion trotzdem vielfach, vor allem für wenige
-Variablen: in der Statistik als Tensorprodukt-Splines für die multivariate
-Regression, etwa in generalisierten additiven Modellen (generalized additive
-models, GAM), in der Numerik bei Finite-Elemente-Methoden auf Rechteckgittern.
+Für wenige Variablen wird die Konstruktion trotzdem viel verwendet, in der
+Statistik als Tensorprodukt-Splines für die multivariate Regression, etwa in
+generalisierten additiven Modellen (generalized additive models, GAM).
 :::
 
 :::bemerkung[#kronecker-designmatrix-tensorprodukt-splines (Kronecker-Designmatrix für Tensorprodukt-Splines)]
@@ -485,12 +479,7 @@ also $(\bB_x)_{ij} = B_j(x_i)$ mit der $j$-ten Basisfunktion $B_j$, analog
 $(\bB_y)_{lk} = \wt{B}_k(y_l)$. Die Tensorprodukt-Spline-Fläche
 $f(x,y) = \sum_{j,k} c_{jk}\,B_j(x)\,\wt{B}_k(y)$ mit der Koeffizientenmatrix
 $\bC = (c_{jk}) \in \R^{K_x \times K_y}$ hat auf dem $n_x \times n_y$-Gitter die
-Werte $\bF = \bB_x\bC\bB_y^\top$. Für die Basis $\{1, x\}$ auf den
-Gitterpunkten $0$ und $1$ etwa ist
-$\bB_x = \bB_y = \bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$,
-und $f = 2 + 3x - y + 5xy$ hat die Eckwerte
-$\bF = \bigl(\begin{smallmatrix}2&1\\5&9\end{smallmatrix}\bigr)$.
-Der vec-Trick, den @sec:zusammenfassung als
+Werte $\bF = \bB_x\bC\bB_y^\top$. Der vec-Trick, den @sec:zusammenfassung als
 @satz:vektorisierung-eines-matrixprodukts nachreicht, liefert
 
 $$
@@ -524,8 +513,8 @@ das spart Speicher und meist auch Rechenzeit.
 :::frage{falsch}
 Für $f(x,y) = 2 + 3x - y + 5xy$ ist die Steigung in $x$-Richtung überall $3$.
 
-Sie ist $3 + 5y$, also $3$ nur bei $y = 0$ und $8$ bei $y = 1$. Erst mit
-$c_{22} = 0$ wäre die Fläche eine Ebene mit derselben Steigung für jedes $y$.
+Sie ist $3 + 5y$, bei $y = 1$ also $8$. Erst mit $c_{22} = 0$ wäre sie überall
+gleich.
 :::
 
 :::frage{wahr}

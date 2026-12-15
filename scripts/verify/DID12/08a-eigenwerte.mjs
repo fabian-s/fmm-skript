@@ -1,5 +1,6 @@
 // Didaktik-Durchgang 2026-12-15, Scherbe 08a (S81, S82): Nachweis der neu in den
-// Text aufgenommenen Zahlen. Aufruf: node scripts/verify/DID12/08a-eigenwerte.mjs
+// Text aufgenommenen Zahlen sowie der im Bericht (reviews/didaktik-2026-12-15/08a.md)
+// aus Budgetgründen nur vorgeschlagenen Beispiele. Aufruf: node scripts/verify/DID12/08a-eigenwerte.mjs
 import assert from "node:assert/strict";
 
 const nah = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} != ${b} (tol ${tol})`);
