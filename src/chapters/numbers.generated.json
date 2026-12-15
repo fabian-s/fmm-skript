@@ -2750,29 +2750,29 @@
    "anchor": "env-drei-punkte-zwei-interpolanten"
   },
   "drei-vorbehalte": {
-   "num": "10.8.12",
+   "num": "10.8.14",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 530,
+   "line": 595,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Drei Vorbehalte",
-   "label": "10.8.12 (Drei Vorbehalte)",
+   "label": "10.8.14 (Drei Vorbehalte)",
    "anchor": "env-drei-vorbehalte"
   },
   "ebene-und-quadrik": {
-   "num": "10.8.10",
+   "num": "10.8.11",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 439,
+   "line": 472,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Ebene und Quadrik",
-   "label": "10.8.10 (Ebene und Quadrik)",
+   "label": "10.8.11 (Ebene und Quadrik)",
    "anchor": "env-ebene-und-quadrik"
   },
   "eckart-und-young-beste-approximation-von": {
@@ -4232,16 +4232,16 @@
    "anchor": "env-hoechstens-eine-minimalstelle"
   },
   "hoeher-ist-nicht-automatisch-besser": {
-   "num": "10.8.5",
+   "num": "10.8.6",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 197,
+   "line": 251,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Höher ist nicht automatisch besser",
-   "label": "10.8.5 (Höher ist nicht automatisch besser)",
+   "label": "10.8.6 (Höher ist nicht automatisch besser)",
    "anchor": "env-hoeher-ist-nicht-automatisch-besser"
   },
   "hoehere-ableitungen-wie-die-definition-zu-lesen-ist": {
@@ -5857,16 +5857,16 @@
    "anchor": "env-newton-bei-nicht-konvexen-funktionen"
   },
   "newton-raphson-verfahren": {
-   "num": "10.8.11",
+   "num": "10.8.12",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 513,
+   "line": 553,
    "legacy": false,
    "kind": "Algorithmus",
    "directive": "algorithmus",
    "name": "Newton-Raphson-Verfahren",
-   "label": "10.8.11 (Newton-Raphson-Verfahren)",
+   "label": "10.8.12 (Newton-Raphson-Verfahren)",
    "anchor": "env-newton-raphson-verfahren"
   },
   "newton-raphson-verfahren-fuer": {
@@ -5881,6 +5881,19 @@
    "name": "Newton-Raphson-Verfahren für Nullstellen",
    "label": "12.1.11 (Newton-Raphson-Verfahren für Nullstellen)",
    "anchor": "env-newton-raphson-verfahren-fuer"
+  },
+  "newton-schritte-von-hand": {
+   "num": "10.8.13",
+   "chapter": "10-differentialrechnung",
+   "section": "10.8",
+   "file": "src/chapters/10-differentialrechnung/S108.mdx",
+   "line": 570,
+   "legacy": false,
+   "kind": "Beispiel",
+   "directive": "beispiel",
+   "name": "Newton-Schritte von Hand",
+   "label": "10.8.13 (Newton-Schritte von Hand)",
+   "anchor": "env-newton-schritte-von-hand"
   },
   "newton-verfahren-fuer-die-optimierung": {
    "num": "12.4.1",
@@ -7507,17 +7520,30 @@
    "label": "12.3.1 (Taxonomie nach Ableitungsordnung)",
    "anchor": "env-taxonomie-nach-ableitungsordnung"
   },
-  "taylorapproximation-der": {
-   "num": "10.8.6",
+  "taylor-zweiter-ordnung-von-hand": {
+   "num": "10.8.10",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 212,
+   "line": 446,
+   "legacy": false,
+   "kind": "Beispiel",
+   "directive": "beispiel",
+   "name": "Taylorpolynom zweiter Ordnung von Hand",
+   "label": "10.8.10 (Taylorpolynom zweiter Ordnung von Hand)",
+   "anchor": "env-taylor-zweiter-ordnung-von-hand"
+  },
+  "taylorapproximation-der": {
+   "num": "10.8.5",
+   "chapter": "10-differentialrechnung",
+   "section": "10.8",
+   "file": "src/chapters/10-differentialrechnung/S108.mdx",
+   "line": 197,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Taylorapproximation der Exponentialfunktion",
-   "label": "10.8.6 (Taylorapproximation der Exponentialfunktion)",
+   "label": "10.8.5 (Taylorapproximation der Exponentialfunktion)",
    "anchor": "env-taylorapproximation-der"
   },
   "taylorapproximation-fuer-vektor-zu": {
@@ -7525,7 +7551,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 397,
+   "line": 401,
    "legacy": false,
    "kind": "Korollar",
    "directive": "korollar",
@@ -7551,7 +7577,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 275,
+   "line": 274,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
@@ -8279,7 +8305,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 363,
+   "line": 367,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -8340,16 +8366,16 @@
    "anchor": "env-warum-newton-die-kondition-nicht-spuert"
   },
   "warum-statistik-und-ml-voll-davon-sind": {
-   "num": "10.8.13",
+   "num": "10.8.15",
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 551,
+   "line": 616,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Newton in Statistik und ML",
-   "label": "10.8.13 (Newton in Statistik und ML)",
+   "label": "10.8.15 (Newton in Statistik und ML)",
    "anchor": "env-warum-statistik-und-ml-voll-davon-sind"
   },
   "warum-wir-trotzdem-mit-o-nmk-rechnen": {
@@ -10388,7 +10414,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 521,
+   "line": 561,
    "legacy": false,
    "anchor": "eq-newton-raphson-verfahren"
   },
@@ -10622,7 +10648,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 404,
+   "line": 408,
    "legacy": false,
    "anchor": "eq-taylorapproximation-fuer-vektor-zu"
   },
@@ -10649,7 +10675,7 @@
    "chapter": "10-differentialrechnung",
    "section": "10.8",
    "file": "src/chapters/10-differentialrechnung/S108.mdx",
-   "line": 281,
+   "line": 280,
    "legacy": false,
    "anchor": "eq-taylorentwicklung-ii"
   },

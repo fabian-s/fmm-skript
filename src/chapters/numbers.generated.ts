@@ -148,6 +148,7 @@ export type NumKey =
   | "beispiel:minimieren-auf-einer-geraden"
   | "beispiel:mittelwert-als-kq-loesung"
   | "beispiel:newton-auf-einer-nicht-quadratischen"
+  | "beispiel:newton-schritte-von-hand"
   | "beispiel:offener-ball"
   | "beispiel:optimierungsprobleme-in-statistik-und"
   | "beispiel:potenzmethode-an-einer-2-2-matrix"
@@ -173,6 +174,7 @@ export type NumKey =
   | "beispiel:stochastic-gradient-descent"
   | "beispiel:summenform-einer-2-2-matrix"
   | "beispiel:sylvester-gleichung-per-vec-trick"
+  | "beispiel:taylor-zweiter-ordnung-von-hand"
   | "beispiel:taylorapproximation-der"
   | "beispiel:tensorprodukt-dreier-vektoren"
   | "beispiel:uebung-das-punktweise-maximum"
@@ -995,7 +997,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "algorithmus:loesen-von-ax-b-mit-der-lu-zerlegung": ["5.3.6", "Algorithmus 5.3.6"],
   "algorithmus:nelder-mead-gradient-gradientenabstieg": ["12.3.4", "Algorithmus 12.3.4"],
   "algorithmus:nelder-mead-simplexverfahren": ["12.3.2", "Algorithmus 12.3.2"],
-  "algorithmus:newton-raphson-verfahren": ["10.8.11", "Algorithmus 10.8.11"],
+  "algorithmus:newton-raphson-verfahren": ["10.8.12", "Algorithmus 10.8.12"],
   "algorithmus:newton-raphson-verfahren-fuer": ["12.1.11", "Algorithmus 12.1.11"],
   "algorithmus:newton-verfahren-fuer-die-optimierung": ["12.4.1", "Algorithmus 12.4.1"],
   "algorithmus:polynominterpolation-in-der-monombasis": ["13.3.8", "Algorithmus 13.3.8"],
@@ -1118,6 +1120,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:minimieren-auf-einer-geraden": ["12.5.6", "Beispiel 12.5.6"],
   "beispiel:mittelwert-als-kq-loesung": ["7.1.2", "Beispiel 7.1.2"],
   "beispiel:newton-auf-einer-nicht-quadratischen": ["12.4.4", "Beispiel 12.4.4"],
+  "beispiel:newton-schritte-von-hand": ["10.8.13", "Beispiel 10.8.13"],
   "beispiel:offener-ball": ["11.2.4", "Beispiel 11.2.4"],
   "beispiel:optimierungsprobleme-in-statistik-und": ["12.1.4", "Beispiel 12.1.4"],
   "beispiel:potenzmethode-an-einer-2-2-matrix": ["8.1.5", "Beispiel 8.1.5"],
@@ -1143,7 +1146,8 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:stochastic-gradient-descent": ["4.3.2", "Beispiel 4.3.2"],
   "beispiel:summenform-einer-2-2-matrix": ["6.4.3", "Beispiel 6.4.3"],
   "beispiel:sylvester-gleichung-per-vec-trick": ["9.5.5", "Beispiel 9.5.5"],
-  "beispiel:taylorapproximation-der": ["10.8.6", "Beispiel 10.8.6"],
+  "beispiel:taylor-zweiter-ordnung-von-hand": ["10.8.10", "Beispiel 10.8.10"],
+  "beispiel:taylorapproximation-der": ["10.8.5", "Beispiel 10.8.5"],
   "beispiel:tensorprodukt-dreier-vektoren": ["9.3.10", "Beispiel 9.3.10"],
   "beispiel:uebung-das-punktweise-maximum": ["11.4.3", "Beispiel 11.4.3"],
   "beispiel:uebung-die-summe-zweier-konvexer": ["11.4.2", "Beispiel 11.4.2"],
@@ -1224,8 +1228,8 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:drei-kriterien-fuer-die-wahl-von-k": ["6.4.7", "Bemerkung 6.4.7"],
   "bemerkung:drei-lesarten-desselben-schritts": ["12.3.5", "Bemerkung 12.3.5"],
   "bemerkung:drei-nachtraege-zu-satz-10-2-8": ["10.2.10", "Bemerkung 10.2.10"],
-  "bemerkung:drei-vorbehalte": ["10.8.12", "Bemerkung 10.8.12"],
-  "bemerkung:ebene-und-quadrik": ["10.8.10", "Bemerkung 10.8.10"],
+  "bemerkung:drei-vorbehalte": ["10.8.14", "Bemerkung 10.8.14"],
+  "bemerkung:ebene-und-quadrik": ["10.8.11", "Bemerkung 10.8.11"],
   "bemerkung:eigenschaften-kosten-und-l-bfgs": ["12.4.11", "Bemerkung 12.4.11"],
   "bemerkung:eigenwerte-als-kruemmungen": ["11.4.13", "Bemerkung 11.4.13"],
   "bemerkung:eigenwerte-aufwand": ["8.1.17", "Bemerkung 8.1.17"],
@@ -1257,7 +1261,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:hauptidee-der-randomisierung": ["8.4.1", "Bemerkung 8.4.1"],
   "bemerkung:heuristisches-balance-modell-fuer-die": ["13.8.7", "Bemerkung 13.8.7"],
   "bemerkung:hinreichend-aber-nicht-notwendig": ["12.1.6", "Bemerkung 12.1.6"],
-  "bemerkung:hoeher-ist-nicht-automatisch-besser": ["10.8.5", "Bemerkung 10.8.5"],
+  "bemerkung:hoeher-ist-nicht-automatisch-besser": ["10.8.6", "Bemerkung 10.8.6"],
   "bemerkung:hoehere-ableitungen-wie-die-definition-zu-lesen-ist": ["10.7.2", "Bemerkung 10.7.2"],
   "bemerkung:ideale-situationen-fuer-die-svd": ["6.4.15", "Bemerkung 6.4.15"],
   "bemerkung:inneres-und-aeusseres-produkt": ["9.3.2", "Bemerkung 9.3.2"],
@@ -1349,7 +1353,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:warum-interpolation-das-rauschen-erbt": ["13.7.9", "Bemerkung 13.7.9"],
   "bemerkung:warum-iterativ-die-lanczos-abkuerzung": ["8.2.2", "Bemerkung 8.2.2"],
   "bemerkung:warum-newton-die-kondition-nicht-spuert": ["12.4.7", "Bemerkung 12.4.7"],
-  "bemerkung:warum-statistik-und-ml-voll-davon-sind": ["10.8.13", "Bemerkung 10.8.13"],
+  "bemerkung:warum-statistik-und-ml-voll-davon-sind": ["10.8.15", "Bemerkung 10.8.15"],
   "bemerkung:warum-wir-trotzdem-mit-o-nmk-rechnen": ["5.1.1", "Bemerkung 5.1.1"],
   "bemerkung:was-daraus-folgt-und-was-nicht": ["11.5.2", "Bemerkung 11.5.2"],
   "bemerkung:was-das-in-zahlen-heisst": ["13.3.13", "Bemerkung 13.3.13"],
