@@ -57,8 +57,8 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 10b | 10-diff S104–S105 | fertig | |
 | 10c | 10-diff S106–S107 | fertig | |
 | 10d | 10-diff S108–S109, SUe | fertig | |
-| 11a | 11-konvex S111–S112 | offen | offen |
-| 11b | 11-konvex S113–S114 | offen | |
+| 11a | 11-konvex S111–S112 | fertig | offen (nach 11c) |
+| 11b | 11-konvex S113–S114 | fertig | |
 | 11c | 11-konvex S115, SUe | offen | |
 | 12a | 12-optim S121–S122 | offen | offen |
 | 12b | 12-optim S123 | offen | |

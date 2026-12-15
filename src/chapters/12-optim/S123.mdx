@@ -172,10 +172,10 @@ nirgends sonst hängen bleiben.
 :k[Fixpunktiteration]{#fixed-point-iteration .hilfreich} zu
 @eq:optimieren-heisst-gleichungen-loesen, deren Fixpunkte die stationären Punkte
 von $f$ sind. Wie bei jeder Fixpunktiteration entscheidet die Schrittweite über
-die Konvergenz (@satz:konvergenzrate-der-fixpunktiteration). Für
-$f(\bx) = \tfrac12\bx^\top\bA\bx - \bb^\top\bx$ mit symmetrischem $\bA$ ist
-$\corange{\nabla f(\bx)^\top} = \bA\bx - \bb$, und der Schritt ist die
-Richardson-Iteration aus @sec:la-misc/iterative-loeser, samt ihrer Bedingung
+die Konvergenz (@satz:konvergenzrate-der-fixpunktiteration). Auf
+$f(\bx) = \tfrac12\bx^\top\bA\bx - \bb^\top\bx$ mit Gradient
+$(\bA\bx - \bb)^\top$ ist sie die Richardson-Iteration aus
+@sec:la-misc/iterative-loeser, samt deren Bedingung
 $0 < \gamma < 2/\lambda_{\max}(\bA)$.
 :::
 
@@ -242,12 +242,12 @@ $$
 Den Buchstaben $L$ für die Krümmung wählen wir, weil dieselbe Größe im allgemeinen
 Fall als Lipschitz-Konstante (@definition:lipschitz-stetigkeit) die Schrittweite
 begrenzt. Das Verhalten hängt allein vom Betrag von
-$1 - \gamma L$ ab. In Klammern steht jeweils die Folge aus
-@beispiel:gradientenabstieg-von-hand ($L = 2$, Start $4{,}5$, Ziel $2$):
+$1 - \gamma L$ ab; die Zahlen in Klammern gehören zu
+@beispiel:gradientenabstieg-von-hand mit $L = 2$:
 
 - $0 < \gamma < 1/L$: Der Faktor liegt in $(0, 1)$, der Fehler behält sein
   Vorzeichen und schrumpft. Für sehr kleines $\gamma$ liegt er dicht an $1$, und
-  das Verfahren kommt kaum voran ($\gamma = 0{,}1$: Faktor $0{,}8$, also
+  das Verfahren kommt kaum voran ($\gamma = 0{,}1$:
   $4{,}5 \to 4 \to 3{,}6 \to 3{,}28$).
 - $\gamma = 1/L$: Der Faktor ist null, ein einziger Schritt trifft
   $\cgreen{x^\star}$ exakt; das ist der Newton-Schritt aus
@@ -255,9 +255,9 @@ $1 - \gamma L$ ab. In Klammern steht jeweils die Folge aus
 - $1/L < \gamma < 2/L$: Der Faktor ist negativ mit Betrag unter $1$; die
   Iterierten springen über das Minimum hinweg und nähern sich trotzdem.
 - $\gamma = 2/L$: Der Betrag ist genau $1$. Die Folge pendelt für immer zwischen
-  zwei Punkten ($\gamma = 1$: $4{,}5 \to -0{,}5 \to 4{,}5$).
+  zwei Punkten.
 - $\cred{\gamma > 2/L}$: Der Betrag übersteigt $1$, jeder Schritt vergrößert den
-  Fehler, das Verfahren divergiert ($\gamma = 1{,}1$: Faktor $-1{,}2$, also
+  Fehler, das Verfahren divergiert ($\gamma = 1{,}1$:
   $4{,}5 \to -1 \to 5{,}6 \to -2{,}32$). Und das, obwohl jeder einzelne Schritt
   in die richtige Richtung startet.
 
@@ -315,25 +315,27 @@ liegt weiter vom Minimum entfernt als der Startpunkt.
 ### Wie schnell ist der Gradientenabstieg?
 
 @bemerkung:zu-klein-zu-gross-gerade-richtig hat die Schrittweite an die Krümmung
-gekoppelt. Im $\R^n$ hat eine Funktion aber in verschiedenen Richtungen
-verschiedene Krümmungen, und es gibt nur ein $\gamma$.
+gekoppelt. Im $\R^n$ gibt es mehrere Krümmungen, aber nur ein $\gamma$.
 
 :::beispiel[#zwei-kruemmungen-eine-schrittweite (Zwei Krümmungen, eine Schrittweite)]
 Für $f(\bx) = \tfrac12\bigl(x_1^2 + 10\,x_2^2\bigr)$ ist
 $\corange{\nabla f(\bx)} = (x_1,\ 10\,x_2)$ und $\cgreen{\bx^\star} = \bnull$. Ein
 Schritt multipliziert $x_1$ mit $1 - \gamma$ und $x_2$ mit $1 - 10\gamma$: zwei
-Parabeln nebeneinander, mit Krümmung $1$ und $10$. Vom Start $\cblue{\bx^{(0)}} = (5, 1)^\top$ aus:
+Parabeln nebeneinander, mit Krümmung $1$ und $10$. Mit $\gamma = 0{,}18$ sind
+die Faktoren $0{,}82$ und $-0{,}8$, und vom Start $(5, 1)^\top$ aus ist
 
-| $\gamma$ | Faktoren | $\cblue{\bx^{(1)}}$ | $\cblue{\bx^{(2)}}$ | $\cblue{\bx^{(3)}}$ |
-|---|---|---|---|---|
-| $0{,}18$ | $0{,}82$ und $-0{,}8$ | $(4{,}1;\ -0{,}8)$ | $(3{,}36;\ 0{,}64)$ | $(2{,}76;\ -0{,}51)$ |
-| $\cred{0{,}25}$ | $0{,}75$ und $\cred{-1{,}5}$ | $(3{,}75;\ -1{,}5)$ | $(2{,}81;\ 2{,}25)$ | $(2{,}11;\ -3{,}38)$ |
+$$
+\cblue{\bx^{(1)}} = \begin{pmatrix} 4{,}1 \\ -0{,}8 \end{pmatrix} , \qquad
+\cblue{\bx^{(2)}} = \begin{pmatrix} 3{,}36 \\ 0{,}64 \end{pmatrix} , \qquad
+\cblue{\bx^{(3)}} = \begin{pmatrix} 2{,}76 \\ -0{,}51 \end{pmatrix} .
+$$
 
-Mit $\gamma = 0{,}18$ springt $x_2$ in jedem Schritt auf die andere Talseite,
-während $x_1$ nur um $18\,\%$ vorankommt: Der Weg läuft im Zickzack. Mit
-$0{,}25$ wäre $x_1$ schneller, aber $x_2$ divergiert. Die steile Richtung
-erzwingt $\gamma < 2/10$, und deshalb bleibt der Faktor der flachen über
-$1 - 2/10 = 0{,}8$; bei Krümmungen $1$ und $100$ wären es $0{,}98$. Über das
+$x_2$ springt in jedem Schritt auf die andere Talseite, während $x_1$ nur um
+$18\,\%$ vorankommt: Der Weg läuft im Zickzack. Mit $\cred{\gamma = 0{,}25}$
+wäre $x_1$ schneller, aber der zweite Faktor ist dann $\cred{-1{,}5}$, und $x_2$
+läuft über $-1{,}5$ und $2{,}25$ davon. Die steile Richtung erzwingt
+$\gamma < 2/10$, und deshalb bleibt der Faktor der flachen über
+$1 - 2/10 = 0{,}8$. Über das
 Tempo entscheidet das Verhältnis der größten zur kleinsten Krümmung.
 :::
 
@@ -436,10 +438,6 @@ jedem Schritt (@bemerkung:quadratische-konvergenz).
 Abstand zu $\cgreen{\bx^\star}$ sagt die Schranke nichts, und die beiden können
 weit auseinanderliegen (@bemerkung:drei-abbruchkriterien-und-ihre-grenzen).
 Außerdem setzt der Satz voraus, dass ein Minimierer existiert.
-
-Dass $\gamma \le 1/L$ verlangt wird und nicht nur $\gamma < 2/L$, heißt nicht,
-dass größere Schrittweiten divergieren (siehe $\gamma = 0{,}6$ oben); die
-Schranke deckt sie nur nicht ab.
 :::
 
 Schneller wird es, wenn die Krümmung nicht nur nach oben, sondern auch nach
@@ -460,8 +458,7 @@ kleinste vorkommende Krümmung.
 :::
 
 In @beispiel:zwei-kruemmungen-eine-schrittweite ist $\mu = 1$. Dagegen ist
-$f(x) = x^4$ strikt, aber nicht stark konvex: $f''(x) = 12x^2$ verschwindet im
-Minimum.
+$f(x) = x^4$ strikt, aber nicht stark konvex, denn $f''(0) = 0$.
 
 Ohne Ableitungen formuliert heißt dasselbe: $\bx \mapsto f(\bx) -
 \tfrac{\mu}{2}\left\|\bx\right\|^2$ ist konvex. Anschaulich steckt unter $f$ an
@@ -517,9 +514,9 @@ $$
 $$
 
 die :k[Konditionszahl]{#condition-number .hilfreich} der Matrix aus
-@sec:matrix-spur-norm/eigenschaften. In @sec:kondition-eines-linearen maß sie, wie stark
-die Lösung von $\bA\bx = \bb$ auf Fehler in $\bb$ reagiert; hier misst dieselbe
-Zahl, wie langsam der Gradientenabstieg ist. Für allgemeines $f$ wandert die
+@sec:matrix-spur-norm/eigenschaften. In @sec:kondition-eines-linearen maß sie,
+wie stark die Lösung von $\bA\bx = \bb$ auf Fehler in $\bb$ reagiert, hier
+misst sie, wie langsam der Gradientenabstieg ist. Für allgemeines $f$ wandert die
 Hesse-Matrix mit $\bx$, und $\kappa_f$ misst das Verhältnis der extremen
 Krümmungen über den ganzen Definitionsbereich hinweg.
 
@@ -532,13 +529,13 @@ $229{,}1$. Geometrisch
 heißt großes $\kappa_f$, dass die :k[Höhenlinien]{#level-sets .hilfreich} lange, schmale
 Ellipsen sind; bei einer Quadrik gilt das überall, sonst in der Nähe eines
 Minimums, wo die Hesse-Matrix positiv definit ist. In solchen Tälern läuft der
-Gradientenabstieg im Zickzack: Er bewegt sich quer zum Tal, statt es entlangzulaufen.
-
-Den Grund hat @beispiel:zwei-kruemmungen-eine-schrittweite gezeigt: Die
-Schrittweite muss sich mit $\gamma < 2/L$ nach der steilsten Richtung richten,
-und der Faktor $1 - \gamma\mu$ der flachsten bleibt deshalb über
-$1 - 2/\kappa_f$. Für beliebige Quadriken rechnet das
-@satz:gradientenabstieg-auf-einer-quadrik aus.
+Gradientenabstieg im Zickzack, und den Grund hat
+@beispiel:zwei-kruemmungen-eine-schrittweite gezeigt: Die Schrittweite muss sich
+mit $\gamma < 2/L$ nach der steilsten Richtung richten, und der Faktor
+$1 - \gamma\mu$ der flachsten bleibt deshalb über $1 - 2/\kappa_f$
+(allgemein: @satz:gradientenabstieg-auf-einer-quadrik). In der Statistik
+entsteht ein solches Tal oft allein durch die Maßeinheiten der Kovariablen
+(@bemerkung:warum-standardisieren-hilft).
 :::
 
 :::::vertiefung[Gradientenabstieg auf einer Quadrik: Fehlerzerlegung und Zahlenbeispiel]
@@ -668,8 +665,8 @@ $\kappa$ an derselben Stelle liegen.
   <CanyonWidget />
 </Schaetzfrage>
 
-Der Aufwand wächst ungefähr proportional zur Kondition. Die Voreinstellung
-zeigt den Lauf aus @beispiel:zwei-kruemmungen-eine-schrittweite. Bei $\kappa = 1$ sind
+Der Aufwand wächst ungefähr proportional zur Kondition; die Voreinstellung ist
+der Lauf aus @beispiel:zwei-kruemmungen-eine-schrittweite. Bei $\kappa = 1$ sind
 die Höhenlinien Kreise, der negative Gradient zeigt direkt auf das Minimum, und
 mit $\gamma = 1/L$ (Regler auf $0{,}5$) ist das Verfahren nach einem Schritt fertig. Bei
 $\kappa = 10$ und $\gamma = 1/L$ zeigt die Tafel den gemessenen Quotienten
@@ -679,6 +676,7 @@ das Verfahren darf schneller sein. Bei einem Anteil um $0{,}9$ entsteht das
 Zickzack; die Schranke fehlt dann, weil der Satz $\gamma \le 1/L$ voraussetzt.
 :::
 
+::::vertiefung[Kondition in der Regression: warum Standardisieren hilft]
 :::bemerkung[#warum-standardisieren-hilft (Warum Standardisieren hilft)]
 In der Statistik entsteht das schmale Tal oft allein durch Maßeinheiten. Die
 Summe der Fehlerquadrate $\left\|\by - \bX\bbeta\right\|^2$ hat die Hesse-Matrix
@@ -695,6 +693,7 @@ also die Konditionszahl $19$.
 Gradientenverfahren anpasst, standardisiert vorher oder übergibt die
 Größenordnungen der Parameter als `control = list(parscale = …)`.
 :::
+::::
 
 ### Wann hören wir auf?
 
@@ -819,10 +818,10 @@ wie immer $\corange{\bd} = -\corange{\nabla f(\bx)^\top}$.
 
 <ArmijoWidget />
 
-In der Voreinstellung ($\bx = (5, 1)^\top$, $c = 0{,}2$) ist $\varphi(0) = 15$
-und $\varphi'(0) = -50$. Bei $\gamma = 1$ liegt die Armijo-Gerade auf
-$15 - 0{,}2\cdot 50 = 5$, der Schnitt auf $\varphi(1) = 40$: verworfen. Bei
-$\gamma = 0{,}5$ liegt sie auf $10$ und der Schnitt mit $8{,}75$ darunter:
+In der Voreinstellung ($c = 0{,}2$) ist $\varphi(0) = 15$ und
+$\varphi'(0) = -50$. Bei $\gamma = 1$ liegt die Armijo-Gerade auf
+$15 - 0{,}2\cdot 50 = 5$, der Schnitt auf $40$: verworfen. Bei
+$\gamma = 0{,}5$ liegt sie auf $10$, der Schnitt mit $8{,}75$ darunter:
 angenommen, obwohl der exakte Minimierer bei $\gamma^\star = 1/3$ läge. Der
 billige Kompromiss genügt, weil ohnehin ein nächster Schritt folgt. Mit
 $c = 0{,}3$ wird die Forderung steiler, und erst nach einer zweiten Halbierung
