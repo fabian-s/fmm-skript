@@ -49,12 +49,11 @@ Diese Aufteilung ist die Bias-Varianz-Zerlegung in Rohform.
 :::
 
 :::beispiel[#kleinster-fall-mittelwert-gegen-gerade (Der kleinste Fall: Mittelwert gegen Gerade)]
-Sei $f(x) = x$, beobachtet an $x = 0, 1, 2$. Mit $K = 1$ und
-$\corange{\phi_1} = 1$ ist $\cgreen{\wh f}$ das Stichprobenmittel $\bar y$:
-Es verfehlt $f$ an den drei Stellen systematisch um $\cred{1, 0, -1}$, im
-quadratischen Mittel um $2/3$, und hat die Varianz $\sigma^2/3$. Die Gerade
-($K = 2$, $\corange{\phi_2} = x$) hat keine systematische Abweichung, aber im
-Mittel die Varianz $2\sigma^2/3$. Bei $\sigma^2 = 3$ ist die Summe
+Sei $f(x) = x$, beobachtet an $x = 0, 1, 2$. Das Stichprobenmittel $\bar y$
+($K = 1$, $\corange{\phi_1} = 1$) verfehlt $f$ dort systematisch um
+$\cred{1, 0, -1}$, im quadratischen Mittel um $2/3$, und hat die Varianz
+$\sigma^2/3$. Die Gerade ($K = 2$) hat keine systematische Abweichung, aber
+im Mittel die Varianz $2\sigma^2/3$. Bei $\sigma^2 = 3$ ist die Summe
 $2/3 + 1 = 5/3$ gegen $0 + 2 = 2$: Das zu kleine Modell schätzt $f$ genauer
 als das richtige.
 :::
@@ -259,9 +258,6 @@ sondern $3{,}91$; allein am rechten Rand $x = 2\pi$ sind es $135{,}7$.
 
 ### Der Kompromiss: mittlerer quadratischer Fehler
 
-Beide Fehlerquellen zusammen misst der *mittlere quadratische Fehler* (mean
-squared error, MSE).
-
 :::satz[#zerlegung-des-mittleren-quadratischen (Zerlegung des mittleren quadratischen Fehlers)]
 Für jedes $x$ gilt
 
@@ -326,8 +322,8 @@ g'(K) = -8 c_1 K^{-9} + \frac{c_2}{n} \overset{!}{=} 0
 K^\star = \Bigl(\frac{8 c_1}{c_2}\Bigr)^{1/9} n^{1/9} ,
 $$
 
-und dort sind beide Summanden von derselben Ordnung ($\sim$ und $\asymp$:
-gleich bis auf konstante Faktoren):
+und dort sind beide Summanden von derselben Ordnung ($\sim$, $\asymp$: gleich
+bis auf konstante Faktoren):
 
 $$
 c_1 (K^\star)^{-8} \sim n^{-8/9}, \qquad

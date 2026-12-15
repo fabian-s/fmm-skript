@@ -46,7 +46,7 @@ $$
 
 :::beispiel[#tensor-produkt-basis-zwei-mal-zwei (Der kleinste Fall: zwei mal zwei)]
 Für $p = 2$ und $K = 2$ nehmen wir je Variable $\corange{\phi_1(t)} = 1 - t$
-und $\corange{\phi_2(t)} = t$ auf $[0, 1]$. Die $2^2 = 4$ Produkte
+und $\corange{\phi_2(t)} = t$ auf $[0, 1]$. Die vier Produkte
 
 $$
 \corange{(1-x_1)(1-x_2)}, \quad \corange{x_1(1-x_2)}, \quad
@@ -59,9 +59,7 @@ $\cgreen{\wh f(0,0)}, \dots, \cgreen{\wh f(1,1)}$. An der Stelle
 $(\tfrac14, \tfrac13)$ haben die Bausteine die Werte $(\tfrac34, \tfrac14)$
 und $(\tfrac23, \tfrac13)$; die Zeile der Designmatrix ist deren
 :d[Kroneckerprodukt]{#kroneckerprodukt}
-$(\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$. Aufgespannt wird derselbe Raum
-wie von $1, x_1, x_2, x_1x_2$ (@beispiel:die-tensorproduktbasis-von-p-p), nur
-in anderer Basis.
+$(\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$.
 :::
 
 :::bemerkung[#was-kapitel-9-dazu-schon-gesagt-hat (Was das Tensorkapitel dazu schon gesagt hat)]
@@ -221,7 +219,7 @@ $n \ge 10^{(8+p)/4}$.
 
 Die dritte Spalte ist eine Orientierung, keine Stichprobenplanung, denn die
 entscheidenden Konstanten hängen am Problem: Zu jeder Zeile gehört
-$K = n^{1/(8+p)} = 10^{1/4} \approx 1{,}78$, weniger als die vier
+$K = n^{1/(8+p)} \approx 1{,}78$, weniger als die vier
 Basisfunktionen eines kubischen Splines. Ihre Botschaft steckt im
 Exponenten $(8+p)/4$: Jede weitere Variable multipliziert die nötige
 Datenmenge mit $10^{1/4} \approx 1{,}78$, bei $\delta = 10^{-4}$ sogar
@@ -289,10 +287,10 @@ einer Kovariablen nur gemeinsam mit allen anderen definiert.
 darstellen, dass die Wirkung von $x_1$ vom Wert von $x_2$ abhängt; schon
 $x_1 x_2$ ist keine Summe $f_1(x_1) + f_2(x_2)$. Wo einzelne
 Wechselwirkungen gebraucht werden, nehmen wir sie gezielt als
-Tensorprodukt-Term für zwei oder drei Variablen dazu, in `mgcv` etwa
-`gam(y ~ s(x1) + s(x2) + te(x3, x4))`.
+Tensorprodukt-Term für zwei oder drei Variablen dazu.
 
-In R ist `mgcv::gam()` die Standardimplementierung, mit automatischer Wahl
+In R ist `mgcv::gam()` die Standardimplementierung (Komponente `s(x1)`,
+Tensorprodukt-Term `te(x1, x2)`), mit automatischer Wahl
 der Glättungsparameter über die Kriterien aus @sec:bias-varianz.
 :::
 

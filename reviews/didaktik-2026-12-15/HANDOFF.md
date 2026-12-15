@@ -64,7 +64,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 12b | 12-optim S123 | fertig | |
 | 12c | 12-optim S124 | fertig | |
 | 12d | 12-optim S125–S126, SUe | fertig | |
-| 13a | 13-fa S131–S133 | läuft | offen |
+| 13a | 13-fa S131–S133 | fertig | offen |
 | 13b | 13-fa S134–S135 | läuft | |
 | 13c | 13-fa S136–S137 | läuft | |
 | 13d | 13-fa S138–S139, SUe | läuft | |

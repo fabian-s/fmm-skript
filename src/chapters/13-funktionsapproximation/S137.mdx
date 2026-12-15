@@ -148,7 +148,7 @@ Die Lösung ist $\wh\ba = (1{,}3;\ 0{,}8)^\top$, also
 $\cgreen{\wh f(x)} = 1{,}3 + 0{,}8\,x$: die Regressionsgerade der
 Einführungsstatistik. Die Residuen $(-0{,}3;\ 0{,}9;\ -0{,}9;\ 0{,}3)$
 verschwinden nicht ($\operatorname{RSS} = 1{,}8$), stehen aber senkrecht auf
-beiden Spalten.
+beiden Spalten von $\bB$.
 :::
 
 :::::vertiefung[Beweis der Kleinste-Quadrate-Darstellung]
@@ -494,12 +494,13 @@ Wie $\lambda$ gewählt wird, ist dieselbe Frage wie die nach dem richtigen $K$;
 :::
 
 :::beispiel[#strafe-an-vier-punkten (Die Strafe an vier Punkten)]
-Wir nehmen die vier Punkte aus @beispiel:vier-punkte-eine-gerade und als Basis
-die vier Hutfunktionen (@beispiel:grad-1-die-hutfunktionen) zu den Knoten
-$0, 1, 2, 3$. Dann ist $\bB = \bI$, und $a_k$ ist der Wert des Streckenzugs im
-$k$-ten Knoten. Ein Streckenzug hat keine zweite Ableitung, die sich
-integrieren ließe; *P-Splines* bestrafen deshalb die zweiten Differenzen
-benachbarter Koeffizienten, also die Knicke:
+Wie der Strafterm arbeitet, zeigen die vier Punkte aus
+@beispiel:vier-punkte-eine-gerade. Als Basis nehmen wir die vier Hutfunktionen
+(@beispiel:grad-1-die-hutfunktionen) zu den Knoten $0, 1, 2, 3$. Dann ist
+$\bB = \bI$, und $a_k$ ist der Wert des Streckenzugs im $k$-ten Knoten. Ein
+Streckenzug hat keine zweite Ableitung, die sich integrieren ließe. *P-Splines*
+(B-Splines auf gleichmäßigen Knoten) bestrafen stattdessen die zweiten
+Differenzen benachbarter Koeffizienten, hier also die Knicke:
 
 $$
 \bD = \begin{pmatrix} 1 & -2 & 1 & 0 \\ 0 & 1 & -2 & 1 \end{pmatrix},
@@ -528,7 +529,8 @@ den Abstand der Daten zu ihr.
 Die letzte Spalte misst, wie viel Freiheit dem Fit bleibt. Die angepassten
 Werte sind $\bH_\lambda \cblue{\by}$ mit
 $\bH_\lambda = \bB(\bB^\top\bB + \lambda\bP)^{-1}\bB^\top$, hier
-$(\bI + \lambda\bP)^{-1}$. $\bP$ hat die Eigenwerte $0, 0, 2, 10$, und die
+$(\bI + \lambda\bP)^{-1}$. $\bP$ hat die Eigenwerte $\mu = 0, 0, 2, 10$,
+$\bH_\lambda$ also die Eigenwerte $1/(1 + \lambda\mu)$, und die
 :k[Spur]{#trace} ist die Summe der Eigenwerte
 (@satz:spur-als-summe-der-eigenwerte):
 
