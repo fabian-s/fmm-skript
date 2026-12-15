@@ -678,11 +678,14 @@ $\bA\bq_1 \approx \cgreen{\lambda_1}\bq_1$. Die erste Spalte von
 $\cblue{\bA^{(k)}} = \bQ_k^\top\bA\bQ_k$ ist deshalb
 
 $$
-\bQ_k^\top\bA\bq_1 \approx \cgreen{\lambda_1}\,\bQ_k^\top\bq_1 = \cgreen{\lambda_1}\,\be_1 :
+\bQ_k^\top\bA\bq_1 \approx \cgreen{\lambda_1}\,\bQ_k^\top\bq_1 = \cgreen{\lambda_1}\,\be_1 ,
 $$
 
-oben der Eigenwert, darunter Nullen. Für die weiteren Spalten wiederholt sich
-das Argument im jeweils dazu senkrechten Rest.
+mit dem Eigenwert oben und Nullen darunter. Für die weiteren Spalten gilt
+Entsprechendes: Die ersten $j$ Spalten von $\bQ_k$ spannen im Grenzwert
+denselben Raum auf wie $\bv_1, \dots, \bv_j$, und $\bA$ bildet diesen Raum in
+sich ab. Deshalb verschwinden in Spalte $j$ die Einträge unterhalb der
+Diagonalen.
 :::
 
 :::bemerkung[#wogegen-die-qr-iteration-konvergiert (Wogegen die QR-Iteration konvergiert)]
