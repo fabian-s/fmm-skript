@@ -161,3 +161,36 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
 3. Streichungsprüfung Kap. 07–10 (Opus).
 4. `npm run gen:numbers`, alle Prüfungen, voller `npm run build`.
 5. Phase B, C, D wie oben beschrieben.
+
+## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
+
+**Auftrag:** Neben dem Fließtext sollen durchgehend kleine Abbildungen am Rand stehen, die das zeigen,
+wovon der Text gerade spricht. Vor allem Beispiele brauchen nach Möglichkeit ein gutes Bild. Das ist
+die nächste Iteration nach den Phasen A–D, kein Teil des laufenden Textdurchgangs.
+
+**Die beiden Musterstellen des Dozenten (Screenshots):**
+1. `11-konvexitaet/S111.mdx`, Einleitung, Absatz „Der Begriff hat zwei eng verwandte Ausprägungen …":
+   daneben gehört ein Bild der Konvexkombination (Strecke zwischen zwei Punkten, Gewichte λ und 1−λ,
+   gegen eine beliebige Linearkombination) und eines der Sehne über dem Graphen (Gleichheit bei linearer
+   Funktion, „≤" bei konvexer).
+2. `10-differentialrechnung/S107.mdx`, Beispiel „Gradient und Hesse-Matrix einer kubischen Funktion"
+   (f = x₁³/3 − x₁ + x₂²): daneben gehört ein Höhenlinienbild mit den beiden kritischen Punkten
+   (1, 0) Minimum und (−1, 0) Sattel und den beiden Probeschritten aus dem Text.
+
+**Ausgangslage:** Das Skript hat bisher keinen Baustein für Randabbildungen (keine `:::rand…`-Direktive;
+Bilder gibt es nur als Widgets in `:::interaktiv`). Der Textblock ist schmal, rechts ist bei breitem
+Fenster Platz (siehe Screenshots).
+
+**Vorgehen (Vorschlag, mit dem Dozenten abzustimmen, bevor in die Breite gearbeitet wird):**
+1. Baustein entwerfen: Direktive (Arbeitsname `:::randbild`) mit statischem, im Code erzeugtem SVG
+   (keine Rasterbilder), Farben aus der Palette der Farbmakros, gleiche Bezeichner wie im Text,
+   Bildunterschrift in einem Satz, hell und dunkel. Breites Fenster: im Rand neben dem Absatz. Schmal
+   (390 px): eingerückt zwischen den Absätzen oder einklappbar. In KONVENTIONEN.md dokumentieren;
+   Skill `explorable-widgets` für die Bildgestaltung heranziehen.
+2. Pilot an den beiden Musterstellen und zwei bis drei weiteren Beispielen, im Browser bei 1300 und
+   390 px prüfen, dem Dozenten zeigen. Erst nach seinem Einverständnis weiter.
+3. Inventar: je Kapitel alle `:::beispiel` (165 im Skript) und die einleitenden Begriffsabsätze
+   durchgehen; Liste „Bild sinnvoll: ja/nein, was es zeigt" nach `reviews/…/randbilder-<kap>.md`.
+   Kein Bild, wo ein Widget direkt daneben dasselbe zeigt oder wo es nichts Geometrisches zu zeigen gibt.
+4. Umsetzung kapitelweise, höchstens zwei Agenten gleichzeitig; jede Zahl im Bild aus dem Text oder
+   einem Prüfskript, nicht geschätzt.
