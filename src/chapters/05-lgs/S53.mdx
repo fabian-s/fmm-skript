@@ -55,8 +55,71 @@ abgeräumt.
 
 Jeder Schritt lässt sich rückgängig machen: $\bL_k^{-1}$ addiert die
 abgezogenen Vielfachen wieder und ist deshalb dieselbe Matrix mit
-umgekehrten Vorzeichen unterhalb der Diagonalen. Als Produkt unterer
-Dreiecksmatrizen ist dann auch $\bL = \bL_1^{-1} \cdots \bL_{n-1}^{-1}$ eine
+umgekehrten Vorzeichen unterhalb der Diagonalen.
+
+### Ein vollständiges Beispiel
+
+Wir rechnen im Farbcode des Kapitels: Pivots rot, Multiplikatoren blau,
+fertige $\bL$-Einträge grün.
+
+:::beispiel[#lu-zerlegung-einer-3-3-matrix (LU-Zerlegung einer 3×3-Matrix)]
+Sei
+
+$$
+\bA = \begin{pmatrix} 2 & 1 & -1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{pmatrix} .
+$$
+
+**Schritt 1:** Spalte 1 räumen. Das Pivot ist $\cred{m_{11}} = \cred{2}$,
+die Multiplikatoren nach Formel @eq:eq-5-3-1 sind
+
+$$
+\cblue{l_{21}} = \frac{4}{\cred{2}} = \cblue{2} ,
+\qquad
+\cblue{l_{31}} = \frac{-2}{\cred{2}} = \cblue{-1} .
+$$
+
+Damit ist
+
+$$
+\bL_1 = \begin{pmatrix} 1 & 0 & 0 \\ \cblue{-2} & 1 & 0 \\ \cblue{1} & 0 & 1 \end{pmatrix},
+\qquad
+\bL_1 \bA = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 8 & 1 \end{pmatrix} .
+$$
+
+**Schritt 2:** Spalte 2 räumen. Das Pivot ist jetzt $\cred{-8}$, und mit
+
+$$
+\cblue{l_{32}} = \frac{8}{\cred{-8}} = \cblue{-1} ,
+\qquad
+\bL_2 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & \cblue{1} & 1 \end{pmatrix}
+$$
+
+erreichen wir die Dreiecksform:
+
+$$
+\bL_2 \bL_1 \bA = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 0 & 3 \end{pmatrix} = \bU .
+$$
+
+**Ergebnis:** Aus $\bL_2\bL_1\bA = \bU$ folgt
+$\bA = \bL_1^{-1}\bL_2^{-1}\bU$. Im linken Faktor stehen die Multiplikatoren mit ihrem ursprünglichen
+Vorzeichen, jeder an seinem Platz:
+
+$$
+\bL = \bL_1^{-1} \bL_2^{-1}
+= \begin{pmatrix} 1 & 0 & 0 \\ \cgreen{2} & 1 & 0 \\ \cgreen{-1} & \cgreen{-1} & 1 \end{pmatrix},
+\qquad
+\bU = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 0 & 3 \end{pmatrix} .
+$$
+
+Die Probe $\bL\bU = \bA$ geht auf. Vorsicht: Für
+$\bL^{-1} = \bL_2\bL_1$ gilt das nicht, dort steht links unten $-1$ statt
+$-l_{31} = 1$.
+:::
+
+### Die Faktoren im allgemeinen Fall
+
+Was das Beispiel zeigt, gilt für jedes $n$. Als Produkt unterer
+Dreiecksmatrizen ist $\bL = \bL_1^{-1} \cdots \bL_{n-1}^{-1}$ eine
 untere Dreiecksmatrix, und zwar eine besonders einfache:
 
 :::satz[#die-gauss-elimination-liefert-eine-lu (Die Gauß-Elimination liefert eine LU-Zerlegung)]
@@ -139,62 +202,6 @@ rechte Seite: Aus $\bb$ wird $\bc = \bL_{n-1} \cdots \bL_1 \bb$, das
 gestaffelte Endsystem ist $(\bU \mid \bc)$. Mit gespeichertem $\bL$ können
 wir uns das sparen, denn die Vorwärtssubstitution $\bL\by = \bb$ liefert
 später denselben Vektor, $\by = \bL^{-1}\bb = \bc$.
-
-### Ein vollständiges Beispiel
-
-Wir rechnen im Farbcode des Kapitels: Pivots rot, Multiplikatoren blau,
-fertige $\bL$-Einträge grün.
-
-:::beispiel[#lu-zerlegung-einer-3-3-matrix (LU-Zerlegung einer 3×3-Matrix)]
-Sei
-
-$$
-\bA = \begin{pmatrix} 2 & 1 & -1 \\ 4 & -6 & 0 \\ -2 & 7 & 2 \end{pmatrix} .
-$$
-
-**Schritt 1:** Spalte 1 räumen. Das Pivot ist $\cred{m_{11}} = \cred{2}$,
-die Multiplikatoren nach Formel @eq:eq-5-3-1 sind
-
-$$
-\cblue{l_{21}} = \frac{4}{\cred{2}} = \cblue{2} ,
-\qquad
-\cblue{l_{31}} = \frac{-2}{\cred{2}} = \cblue{-1} .
-$$
-
-Damit ist
-
-$$
-\bL_1 = \begin{pmatrix} 1 & 0 & 0 \\ \cblue{-2} & 1 & 0 \\ \cblue{1} & 0 & 1 \end{pmatrix},
-\qquad
-\bL_1 \bA = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 8 & 1 \end{pmatrix} .
-$$
-
-**Schritt 2:** Spalte 2 räumen. Das Pivot ist jetzt $\cred{-8}$, und mit
-
-$$
-\cblue{l_{32}} = \frac{8}{\cred{-8}} = \cblue{-1} ,
-\qquad
-\bL_2 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & \cblue{1} & 1 \end{pmatrix}
-$$
-
-erreichen wir die Dreiecksform:
-
-$$
-\bL_2 \bL_1 \bA = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 0 & 3 \end{pmatrix} = \bU .
-$$
-
-**Ergebnis:** Die Multiplikatoren wandern mit ihrem ursprünglichen
-Vorzeichen nach $\bL$:
-
-$$
-\bL = \bL_1^{-1} \bL_2^{-1}
-= \begin{pmatrix} 1 & 0 & 0 \\ \cgreen{2} & 1 & 0 \\ \cgreen{-1} & \cgreen{-1} & 1 \end{pmatrix},
-\qquad
-\bU = \begin{pmatrix} 2 & 1 & -1 \\ 0 & -8 & 2 \\ 0 & 0 & 3 \end{pmatrix} .
-$$
-
-Die Probe $\bL\bU = \bA$ geht auf.
-:::
 
 ### Wann existiert die Zerlegung?
 
@@ -326,8 +333,9 @@ invertierbarem $\bA$ gibt es so eine Zeile immer. Dieses Umsortieren heißt
 *Pivotierung* (pivoting). Alle Vertauschungen sammeln wir in einer
 :k[Permutationsmatrix]{#permutation-matrix} $\bP$ und erhalten die
 pivotierte Zerlegung $\bP\bA = \bL\bU$ aus
-@satz:existenz-der-lu-zerlegung. Zum Lösen von $\bA\bx = \bb$ substituieren
-wir entlang $\bL\bU\bx = \bP\bb$: Die rechte Seite wird mitvertauscht, sonst
+@satz:existenz-der-lu-zerlegung. Zum Lösen multiplizieren wir auch
+$\bA\bx = \bb$ mit $\bP$ und substituieren entlang
+$\bL\bU\bx = \bP\bA\bx = \bP\bb$: Die rechte Seite wird mitvertauscht, sonst
 ändert sich nichts.
 
 Auch ein sehr kleines Pivot $\cred{m_{kk}} \approx 0$ ist gefährlich: Die
@@ -358,8 +366,9 @@ nur am Rechenweg.
 
 Was kostet die Zerlegung? Zuerst ein einzelner Schritt: Im $k$-ten Schritt
 multiplizieren wir das aktuelle System mit $\bL_k$, und die ersten $k - 1$
-Spalten der Arbeitsmatrix haben ihre Nullen unter der Diagonalen bereits
-(:k[Landau-Notation]{#big-o-notation}: @sec:algos/landau).
+Spalten der Arbeitsmatrix haben ihre Nullen unter der Diagonalen bereits.
+Wie viele Rechenoperationen braucht er
+(:k[Landau-Notation]{#big-o-notation}: @sec:algos/landau)?
 
 ::::quiz
 
@@ -445,10 +454,11 @@ $J$ läuft der Ersparnisfaktor gegen rund $n/3$.
 
 ::::quiz
 
-:::zahlfrage{loesung=2 toleranz=0}
-Ab wie vielen rechten Seiten ist die gespeicherte LU-Zerlegung im Kosten-Widget günstiger?
+:::zahlfrage{loesung=100 toleranz=1}
+Für $n = 300$ liegt die Zerlegung vor. Nach wie vielen rechten Seiten haben
+die Substitutionen zusammen so viel gekostet wie die Zerlegung selbst?
 
-Ab der zweiten rechten Seite fällt die Zerlegung nur einmal an.
+Aus $J \cdot n^2 = n^3/3$ folgt $J = n/3 = 100$.
 :::
 
 ::::

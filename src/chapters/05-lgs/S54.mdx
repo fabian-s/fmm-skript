@@ -11,14 +11,23 @@ Pivotierung stabil bleibt: die Cholesky-Zerlegung.
 
 ### SPD-Matrizen
 
-**SPD**-Matrizen sind **s**ymmetrisch und **p**ositiv **d**efinit.
-
 :::definition[#spd-matrix (SPD-Matrix)]
-Eine Matrix $\bA \in \R^{n \times n}$ heißt *SPD*, wenn
+Eine Matrix $\bA \in \R^{n \times n}$ heißt *SPD* (symmetrisch positiv definit), wenn
 
 - $\bA = \bA^\top$ gilt ($\bA$ also symmetrisch ist) und
 - $\bx^\top \bA \bx > 0$ für alle $\bx \in \R^n$ mit $\bx \neq \bnull$
   gilt ($\bA$ also *positiv definit* ist).
+:::
+
+:::beispiel[#spd-nachweis-quadratisch-ergaenzen (SPD nachweisen durch quadratisches Ergänzen)]
+Für $\bA = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$ ist
+
+$$
+\bx^\top \bA \bx = 4x_1^2 + 4x_1x_2 + 3x_2^2 = (2x_1 + x_2)^2 + 2x_2^2 .
+$$
+
+Die Summe zweier Quadrate ist nie negativ und nur für $x_2 = 0$ und
+$2x_1 + x_2 = 0$ null, also nur für $\bx = \bnull$: $\bA$ ist SPD.
 :::
 
 Verlangen wir statt der strikten Ungleichung nur
@@ -33,11 +42,12 @@ beweisen. Suchen wir eine Richtung, die den Gegenbeweis liefert.
 
 <SpdRichtung />
 
-Bei $\operatorname{diag}(1, -1)$ ist $\bx^\top\bA\bx$ strikt zwischen
-$45^\circ$ und $135^\circ$ sowie zwischen $225^\circ$ und $315^\circ$
-negativ und bei $45^\circ$, $135^\circ$, $225^\circ$ und $315^\circ$ genau
-null; jede dieser Richtungen widerlegt positive Definitheit. Bei
-$\operatorname{diag}(2, 1)$ bleibt der Wert in jeder Richtung positiv.
+Bei $\operatorname{diag}(1, -1)$ ist $\bx^\top\bA\bx = x_1^2 - x_2^2$:
+negativ, sobald $|x_2| > |x_1|$ gilt (zwischen $45^\circ$ und $135^\circ$
+sowie zwischen $225^\circ$ und $315^\circ$), und genau null auf den
+Winkelhalbierenden. Jede dieser Richtungen widerlegt positive Definitheit.
+Bei $\operatorname{diag}(2, 1)$ ist $\bx^\top\bA\bx = 2x_1^2 + x_2^2$ in
+jeder Richtung positiv.
 :::
 
 ### SPD- und PSD-Matrizen in Statistik und ML
@@ -58,9 +68,10 @@ in drei Familien auf:
    $\bX$ in der Regression: Sie bilden die linke Seite der
    :k[Normalengleichungen]{#normal-equations}
    $\bX^\top \bX \bbeta = \bX^\top \by$ für
-   *Kleinste-Quadrate*-Probleme (@sec:kq/normalengleichungen). SPD ist
-   $\bK$ genau dann, wenn $\bX$ vollen Spaltenrang hat; sonst bleibt nur
-   positive Semidefinitheit. Auch Kernel-Matrizen in Support Vector
+   *Kleinste-Quadrate*-Probleme (@sec:kq/normalengleichungen). Wegen
+   $\ba^\top \bK \ba = \|\bX\ba\|_2^2 \geq 0$ ist $\bK$ stets positiv
+   semidefinit und SPD genau dann, wenn $\bX\ba = \bnull$ nur für
+   $\ba = \bnull$ gilt, $\bX$ also vollen Spaltenrang hat. Auch Kernel-Matrizen in Support Vector
    Machines, Gauß-Prozessen und der nichtparametrischen Glättung gehören
    in diese Familie.
 3. **:k[Hesse-Matrizen]{#hessian-matrix}**
@@ -84,9 +95,11 @@ Warum lohnt sich diese Klasse für die Numerik? SPD-Matrizen garantieren:
 ### Der Zerlegungssatz
 
 Bei einer symmetrischen Matrix steckt die gesamte Information schon in
-einer Dreieckshälfte. Für SPD-Matrizen können wir die Faktoren $\bL$ und
-$\bU$ der LU-Zerlegung so wählen, dass $\bU = \bL^\top$ gilt: Die Symmetrie
-von $\bA$ vererbt sich an die Zerlegung.
+einer Dreieckshälfte. Für SPD-Matrizen lassen sich die beiden
+Dreiecksfaktoren so skalieren, dass der obere die Transponierte des unteren
+ist: Die Symmetrie von $\bA$ vererbt sich an die Zerlegung. Dafür stehen
+auf der Diagonalen von $\bL$ keine Einsen mehr, anders als bei der
+LU-Zerlegung.
 
 :::satz[#cholesky-zerlegung (Cholesky-Zerlegung)]
 Jede SPD-Matrix $\bA \in \R^{n \times n}$ lässt sich zerlegen als
@@ -256,7 +269,16 @@ Jede Gleichung enthielt genau eine neue Unbekannte; in dieser Reihenfolge
 löst sich das System Schritt für Schritt auf. Dass unter der Wurzel
 mit $3 - 1 = 2 > 0$ etwas Positives stand, garantiert
 @satz:cholesky-zerlegung für jede SPD-Matrix: Die Radikanden sind die
-Quadrate der positiven Diagonaleinträge von $\bL$.
+Quadrate der positiven Diagonaleinträge von $\bL$. Der Faktor enthält auch
+das quadratische Ergänzen aus @beispiel:spd-nachweis-quadratisch-ergaenzen,
+denn $\bx^\top\bA\bx = \|\bL^\top\bx\|_2^2 = (2x_1 + x_2)^2 + (\sqrt{2}\,x_2)^2$.
+
+Ein System $\bA\bx = \bb$ lösen wir mit dem Faktor wie in
+@algorithmus:loesen-von-ax-b-mit-der-lu-zerlegung: erst $\bL\by = \bb$
+vorwärts, dann $\bL^\top\bx = \by$ rückwärts, diesmal beide Male mit
+Division durch $l_{ii}$. Für $\bb = (6, 5)^\top$ ergibt das $y_1 = 6/2 = 3$
+und $y_2 = (5 - 1 \cdot 3)/\sqrt{2} = \sqrt{2}$, danach
+$x_2 = \sqrt{2}/\sqrt{2} = 1$ und $x_1 = (3 - 1 \cdot 1)/2 = 1$.
 
 Für allgemeines $n$ funktioniert derselbe Vergleich. Der Eintrag
 $(i,j)$ von $\bL\bL^\top$ ist
@@ -410,10 +432,10 @@ Variante hat drei nützliche Eigenschaften:
 ::::quiz
 
 :::zahlfrage{loesung=0.436 toleranz=0.01}
-Welchen Wert zeigt der Sampler für $L_{22}$, wenn wir
-$\sigma_1 = \sigma_2 = 1$ und $\rho = 0{,}9$ einstellen?
+Welchen Wert hat der Eintrag $l_{22}$ des Cholesky-Faktors für
+$\sigma_1 = \sigma_2 = 1$ und $\rho = 0{,}9$?
 
-$L_{22} = \sigma_2\sqrt{1 - \rho^2} = \sqrt{0{,}19} \approx 0{,}436$.
+$l_{22} = \sigma_2\sqrt{1 - \rho^2} = \sqrt{0{,}19} \approx 0{,}436$.
 :::
 
 :::frage{wahr}

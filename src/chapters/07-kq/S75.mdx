@@ -9,7 +9,7 @@ import { GivensWidget, HouseholderWidget, AusloeschungWidget } from "./widgets/S
 
 Sobald eine :d[QR-Zerlegung]{#qr-zerlegung .hilfreich} von $\bA$ vorliegt, schrumpft das
 :d[Kleinste-Quadrate-Problem]{#kleinste-quadrate-problem-kq-problem} auf das Dreieckssystem $\bR\,\wh{\bx} = \bc_1$ (@sec:qr).
-Offen blieb, wie wir die :k[Orthogonalmatrix]{#orthogonal-matrix .wichtig} $\bQ$ finden. Die
+Offen blieb, wie wir die :k[Orthogonalmatrix]{#orthogonal-matrix .wichtig} $\bQ$ stabil finden. Die
 Strategie kennen wir vom :k[Gauß-Verfahren]{#gaussian-elimination .hilfreich}: Wir gehen von links
 nach rechts durch die Spalten von $\bA$ und erzeugen Nullen unter der Diagonalen, diesmal
 durch Multiplikation von links mit Orthogonalmatrizen $\bQ_k$. Sie erhalten die
@@ -31,8 +31,8 @@ $$
 
 Der Wert $\alpha$ ist dabei nicht frei wählbar: Orthogonale Abbildungen erhalten Normen,
 also muss die gesamte „Länge“ des hinteren Teilvektors $(a_k, \ldots, a_n)^\top$ in der
-$k$-ten Komponente landen. Es genügt deshalb, das Problem für diesen Teilvektor zu lösen:
-Gesucht ist zu gegebenem $\ba$ ein orthogonales $\bQ$ mit
+$k$-ten Komponente landen. Es genügt deshalb, das Problem für diesen Teilvektor zu lösen,
+den wir wieder $\ba$ nennen: Gesucht ist ein orthogonales $\bQ$ mit
 
 $$
 \bQ\ba = \alpha\,\be_1 = \alpha \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \qquad \alpha = \pm\left\|\ba\right\|_2.
@@ -109,10 +109,11 @@ $$
 
 ::::
 
-Dass $\alpha = \left\|\ba\right\|_2$ herauskommt, muss so sein, denn eine
-Orthogonalmatrix erhält die Norm. Den Drehwinkel brauchen wir nicht, $c$ und $s$ ergeben
-sich direkt aus $a_1$ und $a_2$. (Gedreht wird um $-\operatorname{atan2}(a_2, a_1)$,
-also um den Polarwinkel von $\ba$ zurück auf die Achse.)
+Den Drehwinkel brauchen wir nicht, $c$ und $s$ ergeben
+sich direkt aus $a_1$ und $a_2$. Schließt $\ba$ mit der $x_1$-Achse den Winkel $\theta$
+ein, so ist $c = \cos\theta$, $s = \sin\theta$, und $\bG$ dreht um $-\theta$ zurück auf
+die Achse. Deshalb steht das Minuszeichen unten links und nicht oben rechts wie in der
+gewohnten Drehmatrix.
 
 :::beispiel[#givens-rotation-beispiel (Givens-Rotation)]
 Wir eliminieren die zweite Komponente von $\ba = (\cblue{4}, \cred{3})^\top$. Zuerst die
@@ -157,9 +158,10 @@ $$
 $$
 
 Alle übrigen Komponenten bleiben unberührt. Pro Rotation gewinnen wir aber nur eine
-Null; eine ganze Spalte räumen wir mit einer Folge von Rotationen leer. Dabei ist auf die
-Reihenfolge zu achten: Schon erzeugte Nullen dürfen die nachfolgenden Rotationen nicht
-wieder auffüllen.
+Null; eine ganze Spalte räumen wir mit einer Folge von Rotationen leer. Damit spätere
+Rotationen diese Nullen nicht wieder auffüllen, arbeiten wir die Spalten von links nach
+rechts ab und kombinieren in Spalte $k$ nur Zeilen ab der $k$-ten: In den Spalten davor
+stehen dort schon Nullen, und zwei Nullen bleiben unter jeder Rotation Nullen.
 
 :::bemerkung[#wann-givens (Wann Givens?)]
 Eine Givens-Rotation ändert nur zwei Zeilen; alle anderen Einträge der Matrix bleiben,
@@ -400,7 +402,17 @@ $\bQ_k$ ist orthogonal, lässt die ersten $k-1$ Zeilen unberührt und macht in S
 alle Einträge unter der Diagonalen zu Null. Die schon fertigen Spalten
 $1, \ldots, k-1$ bleiben dabei fertig: Unterhalb der Diagonalen stehen dort bereits
 Nullen, und $\bQ_k$ verändert nur die Zeilen $k, \ldots, m$; auf diesem Nullblock wirkt
-$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Nach $p = \min(n, m-1)$ Schritten ist
+$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Für eine $3 \times 2$-Matrix
+($\times$ steht für einen beliebigen Eintrag):
+
+$$
+\bA \xrightarrow{\ \bQ_1\ }
+\begin{pmatrix} \times & \times \\ 0 & \times \\ 0 & \times \end{pmatrix}
+\xrightarrow{\ \bQ_2\ }
+\begin{pmatrix} \times & \times \\ 0 & \times \\ 0 & 0 \end{pmatrix}.
+$$
+
+Allgemein ist nach $p = \min(n, m-1)$ Schritten
 :k[obere Dreiecksgestalt]{#triangular-matrix} erreicht:
 
 $$
@@ -415,8 +427,7 @@ anschließend $\bR\,\wh{\bx} = \bc_1$ per :k[Rücksubstitution]{#triangular-solv
 
 Für voll besetzte Matrizen ist **Householder** die Standardwahl: weniger Operationen,
 sehr gute numerische Stabilität; so arbeiten die QR-Löser gängiger Software (etwa hinter
-`lm()` in R). **Givens** lohnt sich, wenn :k[Dünnbesetztheit]{#sparse-matrix}
-(sparsity) erhalten bleiben soll oder nur einzelne Einträge zu eliminieren sind. Beide
+`lm()` in R). **Givens** lohnt sich für einzelne Nullen (@bemerkung:wann-givens). Beide
 vermeiden das Quadrieren der :k[Konditionszahl]{#condition-number}, das den Weg über die
 Normalengleichungen belastet; den Methodenvergleich zieht @sec:pseudoinverse.
 
@@ -442,13 +453,13 @@ Das ist die Arbeitsteilung: Givens fasst nur zwei Zeilen an und erhält deshalb
 (@bemerkung:wann-givens).
 :::
 
-:::frage{wahr}
-$\alpha = -\sign(a_1)\left\|\ba\right\|_2$ ist die numerisch sichere Wahl, weil dann
-$v_1$ aus einer Addition gleicher Vorzeichen entsteht.
+:::zahlfrage{loesung=8 toleranz=0.01}
+Wir spiegeln $\ba = (3, 4)^\top$ mit der numerisch sicheren Vorzeichenwahl auf die erste
+Achse. Wie groß ist die erste Komponente $v_1$ des Spiegelvektors $\bv = \ba - \alpha\,\be_1$?
 
-Dann ist $v_1 = a_1 + \sign(a_1)\left\|\ba\right\|_2$, und bei einer Addition zweier
-Zahlen gleichen Vorzeichens kann keine :k[Auslöschung]{#cancellation} auftreten
-(@bemerkung:vorzeichenwahl).
+Es ist $\left\|\ba\right\|_2 = 5$ und $a_1 > 0$, also $\alpha = -5$ und
+$v_1 = 3 - (-5) = 8$, eine Summe ohne :k[Auslöschung]{#cancellation}
+(@bemerkung:vorzeichenwahl). Mit $\alpha = +5$ wäre $v_1 = 3 - 5 = -2$ eine Differenz.
 :::
 
 ::::

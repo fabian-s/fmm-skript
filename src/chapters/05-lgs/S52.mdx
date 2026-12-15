@@ -10,8 +10,9 @@ $$
 \bA \bx = \bb .
 $$
 
-Ob Kleinste-Quadrate-Schätzer (@sec:kq/problem) oder gemischtes Modell: In
-der Statistik steht am Ende fast immer ein solches System.
+In der Statistik steht am Ende fast immer ein solches System. Der
+Kleinste-Quadrate-Schätzer der Regression etwa löst die Normalengleichungen
+$\bX^\top\bX\bbeta = \bX^\top\by$ (@sec:kq/normalengleichungen).
 
 Sinnvoll gestellt ist die Aufgabe nur, wenn es genau eine Lösung gibt. Wir
 nehmen deshalb in diesem Kapitel an, dass $\bA \in \R^{n \times n}$
@@ -28,10 +29,10 @@ sprechen gegen den Umweg über $\bA^{-1}$:
 - *Aufwand:* $\bA^{-1}$ explizit auszurechnen heißt, die $n$ Systeme
   $\bA \bz_j = \be_j$ für alle Einheitsvektoren $\be_j$ zu lösen und danach
   noch das Produkt $\bA^{-1}\bb$ zu bilden: $n$ Lösungen statt einer. Die
-  Größenordnung (@sec:algos/landau) bleibt dabei die einer einzigen
-  Elimination, weil sich deren teure Vorarbeit für alle $n$ rechten Seiten
-  wiederverwenden lässt; in der versteckten Konstanten kostet der Umweg aber
-  ein Mehrfaches.
+  Größenordnung $O(n^3)$ bleibt dabei dieselbe, weil die teure Elimination
+  nur einmal anfällt und für alle $n$ rechten Seiten wiederverwendet wird
+  (@sec:lu). Gezählt sind es aber rund $n^3$ statt $n^3/3$ Multiplikationen,
+  das Dreifache.
 - *Genauigkeit:* Bei einer schlecht konditionierten Matrix können die
   zusätzlichen Rundungen der Inversenbildung und des anschließenden
   Matrix-Vektor-Produkts den Fehler deutlich vergrößern. Einen
@@ -41,7 +42,8 @@ sprechen gegen den Umweg über $\bA^{-1}$:
   beiden Fällen die :k[Konditionszahl]{#condition-number .hilfreich} $\corange{\kappa(\bA)}$
   (@sec:matrix-spur-norm/eigenschaften und @sec:fehler/kondition).
 
-Legitim ist eine explizite Inverse, wenn sie selbst das gesuchte Objekt ist.
+Legitim ist eine explizite Inverse, wenn sie selbst das gesuchte Objekt ist,
+etwa $(\bX^\top\bX)^{-1}$ für die Standardfehler einer Regression.
 :::
 
 :::beispiel[#hilbert-matrix-inverse-vs-loesen (Hilbert-Matrix: Inverse gegen direktes Lösen)]
@@ -85,7 +87,8 @@ Ab welcher Ordnung trennen die Rundungsfehler die beiden Rechenwege sichtbar?
 
 <HilbertInverseVergleich />
 
-Ab $n = 9$ übersteigt $\kappa_\infty(\bH_n) \cdot \eps$ den Wert $10^{-4}$:
+Ab $n = 9$ übersteigt $\kappa_\infty(\bH_n) \cdot \eps$ den Wert $10^{-4}$
+(:k[Maschinengenauigkeit]{#machine-epsilon} $\eps \approx 2{,}2 \cdot 10^{-16}$):
 Von den rund 16 Dezimalstellen doppelter Genauigkeit bleiben dann höchstens
 vier. Die Kondition bestimmt, wie empfindlich beide Rechenwege sind; genauer
 als das direkte Lösen ist der Inversenweg bei keiner Ordnung.
@@ -99,8 +102,9 @@ Algebra. Es besteht aus zwei Phasen:
 
 :::algorithmus[#gauss-elimination-mit-partieller (Gauß-Elimination mit partieller Pivotierung)]
 1. Wähle in Eliminationsschritt $k$ unter den Zeilen $k,\ldots,n$ einen
-   Eintrag mit maximalem Betrag in Spalte $k$ und tausche seine Zeile nach oben.
-   Eliminiere anschließend die Einträge darunter. So entsteht aus
+   Eintrag mit maximalem Betrag in Spalte $k$ und tausche seine Zeile nach oben
+   (*partielle Pivotierung*). Dieser Eintrag ist das *Pivot* des Schritts: Mit
+   Vielfachen seiner Zeile eliminiere die Einträge darunter. So entsteht aus
    $(\bA \mid \bb)$ eine Zeilenstufenform $(\bU \mid \bc)$ mit oberer
    :k[Dreiecksmatrix]{#triangular-matrix} $\bU$.
 2. Löse das gestaffelte System
@@ -154,13 +158,6 @@ Und was kostet die zweite Phase für ein $n \times n$-System
 Wie viele Divisionen hat das voreingestellte Rückwärtseinsetzen im Widget?
 
 Eine pro Diagonalzeile, also drei.
-:::
-
-:::frage{falsch}
-Die Rückwärtssubstitution für ein $n \times n$-System hat die Komplexität $O(1)$.
-
-Konstanter Aufwand ist unmöglich: Schon um jeden Eintrag von $\bU$ einmal
-anzufassen, braucht es mit $n$ wachsende Arbeit.
 :::
 
 :::frage{falsch}

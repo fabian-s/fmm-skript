@@ -19,7 +19,9 @@ hinzufügt: durch
 :k[Rundungsfehler]{#rounding-error} in jeder
 :k[Gleitkomma]{#floating-point}-Operation, durch abgebrochene Reihen oder geschätzte
 Zwischengrößen. Er entsteht auch bei exaktem Input. Ist er „klein", nennen wir den
-Algorithmus $\wt{f}$ *stabil*.
+Algorithmus $\wt{f}$ *stabil*. Der Maßstab für „klein" ist der Folgefehler, den schon
+das Runden des Inputs erzwingt: relativ etwa $\kappa_{rel}(f, \bx) \cdot \eps$ mit der
+:k[Maschinengenauigkeit]{#machine-epsilon} $\eps$. Mehr kann kein Algorithmus leisten.
 
 ::::vertiefung[Vorwärts- und Rückwärtsstabilität, präzise]
 :::definition[#vorwaerts-und-rueckwaertsstabilitaet (Vorwärts- und Rückwärtsstabilität)]
@@ -88,9 +90,7 @@ $\alpha > 0$ die *Lernrate* (learning rate).
 
 In unseren Begriffen: Das Problem $f$ ist, das Minimum von $L$ zu finden; der
 Algorithmus $\wt{f}$ ist SGD in endlicher Genauigkeit; der algorithmische Fehler
-sammelt die Rundungs- und Schätzfehler des Gradienten über die Iterationen $k$ an. Ob
-SGD konvergiert und wogegen, hängt außer von der Lernrate auch von Annahmen an $L$, an
-die Gradientenschätzung und an den Lernratenplan ab.
+sammelt die Rundungs- und Schätzfehler des Gradienten über die Iterationen $k$ an.
 :::
 
 :::interaktiv[SGD-Demo: Lernrate und Stabilität]
@@ -135,11 +135,14 @@ $$
 $$
 :::
 
-Rechts steht der relative Fehler von $\wt{h}$ selbst, am tatsächlich übergebenen
-Input, plus der Fehler von $\wt{g}$, verstärkt durch die lokale Kondition von $h$.
-Die $o(1)$-Terme machen explizit, dass dies eine asymptotische Aussage für
-verschwindende Zwischenfehler ist, keine exakte Ungleichung für beliebig große
-Störungen.
+Links steht der relative Fehler des Endergebnisses
+$\wt{f}(\bx) = \wt{h}(\wt{g}(\bx))$ gegenüber $f(\bx) = h(\by)$. Rechts steht der
+relative Fehler von $\wt{h}$ selbst, am tatsächlich übergebenen Input, plus der Fehler
+von $\wt{g}$, verstärkt durch die lokale Kondition von $h$. Kurz: Gesamtfehler
+$\lesssim \eta_h + \kappa_{rel}(h, \by)\, \eta_g$. Die $o(1)$-Terme
+(@sec:klein-o-und-gross-o) gehen mit dem Zwischenfehler $\eta_g$ gegen null; die
+Aussage gilt also für kleine Zwischenfehler, nicht als exakte Ungleichung für beliebig
+große Störungen.
 
 ::::beweis
 
@@ -270,7 +273,8 @@ Sind $\cred{a}$ und $\cblue{b}$ *groß*, liegen aber *nah beieinander*
 ($\cred{a} \approx \cblue{b}$), dann ist $\corange{\kappa_{rel}}$ groß, und der
 letzte Schritt verstärkt *alle* vorangegangenen Fehler mit diesem Faktor. Das
 passiert bei der Varianz von Daten mit großem Mittelwert: Für
-$x_i = c + z_i$ mit Verschiebung $c$ und Varianz $1$ ist
+$x_i = c + z_i$ mit Verschiebung $c$, wobei die $z_i$ Mittelwert $0$ und Varianz $1$
+haben, ist
 $\cred{a} \approx c^2 + 1$ und $\cblue{b} \approx c^2$,
 während die Differenz (die Varianz) bei $1$ bleibt. Damit wächst
 

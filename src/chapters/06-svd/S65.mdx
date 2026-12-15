@@ -64,7 +64,7 @@ Drei Zuschnitte der Zerlegung sind gebräuchlich:
 | --- | --- | --- | --- |
 | volle SVD | $\bA = \cgreen{\bU}\corange{\bSigma}\cblue{\bV^\top}$ | $\cgreen{\bU}$ ist $m \times m$, $\cblue{\bV}$ ist $n \times n$ | exakt, alle fundamentalen Unterräume auf einmal |
 | reduzierte SVD | $\bA = \cgreen{\bU_r}\corange{\bSigma_r}\cblue{\bV_r^\top}$ | $\cgreen{\bU_r}$ ist $m \times r$, $\cblue{\bV_r}$ ist $n \times r$ | exakt, ohne die Nullblöcke |
-| truncated SVD | $\bA \approx \bA_k = \cgreen{\bU_k}\corange{\bSigma_k}\cblue{\bV_k^\top}$, $k < r$ | $\cgreen{\bU_k}$ ist $m \times k$, $\cblue{\bV_k}$ ist $n \times k$ | Approximation, Kompression |
+| abgeschnittene SVD (truncated SVD) | $\bA \approx \bA_k = \cgreen{\bU_k}\corange{\bSigma_k}\cblue{\bV_k^\top}$, $k < r$ | $\cgreen{\bU_k}$ ist $m \times k$, $\cblue{\bV_k}$ ist $n \times k$ | Approximation, Kompression |
 
 Nur die dritte Variante verliert Information, und wie viel, sagen die
 abgeschnittenen Singulärwerte; die Wahl von $k$ ist eine

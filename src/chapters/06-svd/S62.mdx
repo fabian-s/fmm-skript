@@ -86,9 +86,20 @@ Die Spalten von $\cblue{\bV}$ sind Eigenvektoren von $\bA^\top\bA$ und bilden
 eine Orthonormalbasis des $\R^n$.
 :::
 
-In der Basis aus den Spalten von $\cblue{\bV}$ skaliert $\bA^\top\bA$ also nur
-entlang der Achsen. Durch den ganzen Abschnitt begleitet uns eine kleine
-Beispielmatrix.
+Damit lösen wir das Maximierungsproblem aus @sec:motivation. Schreiben wir
+einen Einheitsvektor als $\bx = c_1\cblue{\bv_1} + \cdots + c_n\cblue{\bv_n}$
+mit $c_1^2 + \cdots + c_n^2 = 1$, so wird aus @eq:eq-6-2-1, weil die
+$\cblue{\bv_i}$ orthonormale Eigenvektoren sind,
+
+$$ {#eq-gewichtetes-mittel-der-eigenwerte}
+\left\|\bA\bx\right\|^2 = \lambda_1 c_1^2 + \cdots + \lambda_n c_n^2 ,
+$$
+
+ein gewichtetes Mittel der Eigenwerte. Am größten ist es für
+$\bx = \cblue{\bv_1}$, wenn das ganze Gewicht auf $\lambda_1$ liegt, am
+kleinsten für $\bx = \cblue{\bv_n}$.
+
+Durch den ganzen Abschnitt begleitet uns eine kleine Beispielmatrix.
 
 :::beispiel[#die-matrix-a-a-einer-3-2-matrix (Die Matrix AᵀA einer 3×2-Matrix)]
 Sei
@@ -140,34 +151,32 @@ Die Eigenwerte von $\bA^\top\bA$ sind nach @eq:eq-6-2-1 quadrierte Längen. Wer 
 Streckungsfaktoren interessiert ist, zieht deshalb die Wurzel.
 
 :::definition[#singulaerwerte (Singulärwerte)]
-Für $\bA \in \R^{m \times n}$ heißen die $q=\min(m,n)$ Zahlen
+Sei $\bA \in \R^{m \times n}$, und seien
+$\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_n \geq 0$ die Eigenwerte von
+$\bA^\top\bA$, mehrfache mehrfach aufgeführt. Die $q = \min(m,n)$ Zahlen
 
 $$
-\corange{\sigma_1}\ge\cdots\ge\corange{\sigma_q}\ge0
+\corange{\sigma_i} = \sqrt{\lambda_i} , \qquad i = 1, \dots, q ,
 $$
 
-die *Singulärwerte* (singular values) von $\bA$. Die positiven unter ihnen
-sind die Quadratwurzeln der positiven Eigenwerte von $\bA^\top\bA$; bis zur
-Länge $q$ wird die Liste mit Nullen ergänzt.
+heißen die *Singulärwerte* (singular values) von $\bA$. Sie sind absteigend
+sortiert: $\corange{\sigma_1}\ge\cdots\ge\corange{\sigma_q}\ge0$.
 :::
 
 :::bemerkung[#singulaerwerte-sind-streckungsfaktoren (Singulärwerte sind Streckungsfaktoren)]
 - $\corange{\sigma_1} = \max_{\left\|\bx\right\| = 1} \left\|\bA\bx\right\|$ ist
-  die maximale Streckung. Das ist das Maximierungsproblem aus
-  @sec:motivation: Über @eq:eq-6-2-1 maximieren wir die quadratische
-  Form von $\bA^\top\bA$, und deren größter Wert auf der Einheitssphäre ist
-  $\lambda_1$.
+  die maximale Streckung, angenommen in $\bx = \cblue{\bv_1}$
+  (@eq:gewichtetes-mittel-der-eigenwerte).
 - Falls $m\ge n$, ist $\corange{\sigma_n} = \min_{\left\|\bx\right\| = 1} \left\|\bA\bx\right\|$
   die minimale Streckung. Für $m<n$ ist dieses Minimum null, weil $\bA$ dann
-  einen nichttrivialen Kern hat; in der erweiterten Liste (letzter Punkt)
-  ist das $\sigma_n = 0$.
-- $\sigma_i = 0$ gilt genau dann, wenn $\lambda_i = 0$ ist.
-- *Konvention bei breiten Matrizen.* Für $m < n$ hat $\bA^\top\bA$ insgesamt $n$
-  Eigenwerte, darunter mindestens $n-m$ strukturell erzwungene Nullen. Als
-  Singulärwerte zählen nur die $q = \min(m,n)$ Diagonalplätze von
-  $\corange{\bSigma}$; wer alle Eigenwerte indizieren will, ergänzt
-  $\sigma_{q+1} = \cdots = \sigma_n = 0$ zu dieser *erweiterten Liste*, ohne
-  dass die Nullen weitere Diagonaleinträge wären.
+  einen nichttrivialen Kern hat.
+- *Konvention bei breiten Matrizen.* Für $m < n$ hat $\bA^\top\bA$ zwar $n$
+  Eigenwerte, aber nur die $q = m$ größten liefern Singulärwerte; die übrigen
+  $n - m$ sind zwangsläufig null. So hat $\bA = (1 \;\; 1)$ die Matrix
+  $\bA^\top\bA = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$
+  mit den Eigenwerten $2$ und $0$, aber nur den Singulärwert $\sqrt{2}$.
+  Setzen wir zusätzlich $\sigma_{q+1} = \cdots = \sigma_n = 0$, so sprechen
+  wir von der *erweiterten Liste*.
 
 Der größte Singulärwert ist damit die *Spektralnorm* $\left\|\bA\right\|_2$
 aus @sec:matrix-spur-norm/operatornormen
@@ -210,10 +219,9 @@ Richtung um $\sigma_i$ gestreckt wird. Diese Richtungen stecken bereits in
 @korollar:a-a-ist-orthogonal-diagonalisierbar.
 
 :::definition[#rechte-und-linke-singulaervektoren (Rechte und linke Singulärvektoren)]
-Sei $\bA \in \R^{m \times n}$. Für die rechten Singulärvektoren verwenden wir
-die in @bemerkung:singulaerwerte-sind-streckungsfaktoren erklärte erweiterte Liste
-$\sigma_1 \geq \cdots \geq \sigma_n \geq 0$; bei $m<n$ enthält sie die
-zusätzlichen erzwungenen Nullen.
+Sei $\bA \in \R^{m \times n}$. Wir verwenden die erweiterte Liste
+$\sigma_1 \geq \cdots \geq \sigma_n \geq 0$ aus
+@bemerkung:singulaerwerte-sind-streckungsfaktoren.
 
 - Die *rechten Singulärvektoren* $\cblue{\bv_1}, \dots, \cblue{\bv_n} \in \R^n$
   sind normierte, paarweise orthogonale Eigenvektoren von $\bA^\top\bA$:
@@ -253,6 +261,12 @@ $$
 Insbesondere sind die linken Singulärvektoren $\cgreen{\bu_1}, \dots,
 \cgreen{\bu_r}$ zu den $r$ von null verschiedenen Singulärwerten orthonormal.
 :::
+
+Damit sind die Fragen aus @beispiel:der-einheitskreis-wird-zur-ellipse
+beantwortet. Die Richtung stärkster Streckung $\cblue{\bx^*}$ ist der
+Eigenvektor $\cblue{\bv_1}$ von $\bA^\top\bA$, und die Bilder bleiben senkrecht,
+weil für $i \neq j$ gilt:
+$(\bA\cblue{\bv_i})^\top(\bA\cblue{\bv_j}) = \cblue{\bv_i}^\top\bA^\top\bA\,\cblue{\bv_j} = \lambda_j\,\cblue{\bv_i}^\top\cblue{\bv_j} = 0$.
 
 :::::vertiefung[Beweis der Orthogonalität]
 
@@ -318,9 +332,10 @@ $$
 $$
 
 Die erste Zeile heißt $(6 - 9{,}531)\,v_{11} + 4\,v_{21} = 0$, also
-$v_{21} \approx 0{,}883\,v_{11}$. Normieren wir (das Vorzeichen dürfen wir dabei
-frei wählen, siehe @bemerkung:singulaervektoren-sind-nicht-eindeutig), so ergibt sich zusammen mit dem dazu
-orthogonalen zweiten Eigenvektor
+$v_{21} \approx 0{,}883\,v_{11}$. Der Vektor $(1,\; 0{,}883)^\top$ hat die Länge
+$1{,}334$; wir teilen durch sie und wählen wie R weiter unten das negative
+Vorzeichen (@bemerkung:singulaervektoren-sind-nicht-eindeutig). Mit dem dazu
+orthogonalen zweiten Eigenvektor ergibt sich
 
 $$
 \cblue{\bv_1} \approx \begin{pmatrix} -0{,}750 \\ -0{,}662 \end{pmatrix} ,
@@ -393,9 +408,11 @@ svd(A)
 ```
 
 Die Komponente `d` enthält, auf drei Stellen gerundet, die von Hand berechneten
-Singulärwerte $3{,}087$ und $1{,}212$, die Spalten von `u` und `v` die Singulärvektoren, womöglich mit
-anderen Vorzeichen als bei uns. Numerische Bibliotheken wählen das Vorzeichen
-nach eigenen Konventionen; falsch ist deshalb keine der beiden Rechnungen.
+Singulärwerte $3{,}087$ und $1{,}212$, die Spalten von `u` und `v` die Singulärvektoren. Die zweiten
+Spalten tragen das umgekehrte Vorzeichen unserer Rechnung, in `u` und `v`
+zugleich. Numerische
+Bibliotheken wählen das Vorzeichen nach eigenen Konventionen; falsch ist
+deshalb keine der beiden Rechnungen.
 
 :::interaktiv[Die Rechnung Schritt für Schritt]
 Wie läuft dieser Weg an einer anderen Matrix, und was geht schief, wenn die
@@ -414,7 +431,10 @@ mehr, weil sie durch $\corange{\sigma_2}$ teilt.
 
 ### Fundamentale Unterräume
 
-Die Singulärvektoren liefern außerdem Basen der fundamentalen Unterräume.
+Die Singulärvektoren liefern außerdem Orthonormalbasen der fundamentalen
+Unterräume. Bei einer Designmatrix etwa zeigt ein Singulärwert null linear
+abhängige Spalten an, und der zugehörige Vektor $\cblue{\bv_i}$ enthält die
+Koeffizienten der Abhängigkeit.
 
 :::satz[#charakterisierung-der-fundamentalen (Charakterisierung der fundamentalen Unterräume)]
 Sei $\bA \in \R^{m \times n}$ mit genau $r$ von null verschiedenen
@@ -502,7 +522,8 @@ Den vierten fundamentalen Unterraum, den linken Kern
 $\operatorname{Kern}(\bA^\top)$, spannen orthonormale Vektoren
 $\cgreen{\bu_{r+1}}, \dots, \cgreen{\bu_m}$ auf, die
 $\cgreen{\bu_1}, \dots, \cgreen{\bu_r}$ zu einer Orthonormalbasis des $\R^m$
-ergänzen; das nächste Beispiel führt das vor. Damit liefert die SVD
+ergänzen, denn $\bA^\top\by = \bnull$ heißt: $\by$ steht auf allen Spalten von
+$\bA$ senkrecht. Das nächste Beispiel führt das vor. Damit liefert die SVD
 Orthonormalbasen für alle vier fundamentalen Unterräume.
 
 :::beispiel[#alle-unterraeume-einer-rang-1-matrix (Alle Unterräume einer Rang-1-Matrix)]
@@ -576,9 +597,13 @@ $$
 
 ### Der SVD-Hauptsatz
 
-Sammeln wir die rechten Singulärvektoren als
-Spalten in einer Matrix, ebenso die linken, und schreiben wir die Singulärwerte
-auf eine Diagonale, dann steht die Zerlegung da.
+Stehen die $\cblue{\bv_i}$ als Spalten in einer Matrix $\cblue{\bV}$, die
+$\cgreen{\bu_i}$ in $\cgreen{\bU}$ und die $\corange{\sigma_i}$ auf der
+Diagonalen von $\corange{\bSigma}$, so lauten die Gleichungen
+$\bA\cblue{\bv_i} = \corange{\sigma_i}\cgreen{\bu_i}$ zusammen
+$\bA\cblue{\bV} = \cgreen{\bU}\corange{\bSigma}$. Multiplikation von rechts
+mit $\cblue{\bV^\top}$ liefert wegen $\cblue{\bV}\cblue{\bV^\top} = \bI$ die
+Zerlegung.
 
 :::satz[#singulaerwertzerlegung (Singulärwertzerlegung)]
 Sei $\bA \in \R^{m \times n}$ mit $\rang(\bA) = r$. Dann existiert eine
@@ -689,6 +714,9 @@ $$
 \qquad\text{denn}\qquad
 \bA^\top \begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} .
 $$
+
+In R liefert erst `svd(A, nu = 3)` diese dritte Spalte; `svd(A)` gibt nur
+$\min(m,n)$ Spalten von $\cgreen{\bU}$ aus.
 :::
 
 ### Geometrische Interpretation
@@ -699,13 +727,14 @@ $\bx \mapsto \bA\bx = \cgreen{\bU}\corange{\bSigma}\cblue{\bV^\top}\bx$, dann
 geschieht die Abbildung in drei Etappen:
 
 1. $\cblue{\bV^\top}$: Koordinatenwechsel im $\R^n$, eine Drehung oder
-   Spiegelung auf die „optimalen" Richtungen
-   $\cblue{\bv_1}, \dots, \cblue{\bv_n}$.
+   Spiegelung, die die Richtungen $\cblue{\bv_1}, \dots, \cblue{\bv_n}$ auf die
+   Koordinatenachsen legt ($\cblue{\bV^\top}\cblue{\bv_i} = \be_i$).
 2. $\corange{\bSigma}$: Strecken entlang dieser Achsen um die Faktoren
    $\corange{\sigma_i}$, Nullsetzen der Richtungen mit $i > r$ und Übergang von
    $\R^n$ nach $\R^m$.
 3. $\cgreen{\bU}$: Koordinatenwechsel im $\R^m$, wieder eine Drehung oder
-   Spiegelung, diesmal in die Endlage.
+   Spiegelung; sie legt die Koordinatenachsen auf
+   $\cgreen{\bu_1}, \dots, \cgreen{\bu_m}$, die Endlage.
 
 Die SVD zerlegt also *jede* lineare Abbildung von $\R^n$ nach $\R^m$ in Drehen,
 Strecken, Drehen. Aus der Einheitssphäre des $\R^n$ wird dabei ein Ellipsoid mit
@@ -720,7 +749,7 @@ Welche der drei Etappen ist für die Form der Bildellipse zuständig, und welche
 nur für ihre Lage? Vier Tafeln zeigen denselben Kreis vor $\cblue{\bV^\top}$,
 danach, nach $\corange{\bSigma}$ und nach $\cgreen{\bU}$. Voreingestellt ist
 $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ aus
-@sec:matrix-spur-norm/operatornormen; drei weitere Knöpfe stellen eine
+@beispiel:der-einheitskreis-wird-zur-ellipse; drei weitere Knöpfe stellen eine
 Drehmatrix, eine Scherung und eine Matrix mit zwei gleichen Spalten ein.
 
 <SvdGeometrieExplorer />
@@ -736,16 +765,16 @@ $\corange{\sigma_2} = 0$, und aus dem Kreis wird eine Strecke.
 
 ::::quiz
 
-:::zahlfrage{loesung=2.547 toleranz=0.01}
-Der Rechner oben zeigt in Schritt 4 das Verhältnis $\corange{\sigma_1}/\corange{\sigma_2}$
-der voreingestellten Matrix. Wie groß ist es?
+:::zahlfrage{loesung=1.732 toleranz=0.01}
+Wie groß ist der größte Singulärwert von
+$\bA = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$?
 
-$\corange{3{,}087} / \corange{1{,}212} \approx 2{,}547$. Ohne Widget geht es
-auch, denn Wurzelziehen und Teilen vertauschen:
-$\sqrt{9{,}531/1{,}469} = \sqrt{6{,}488} \approx 2{,}547$. Diese Zahl ist die
-:d[Konditionszahl]{#eigenschaften-konditionszahl-einer-matrix} $\kappa_2(\bA)$ aus
-@sec:matrix-spur-norm/eigenschaften; die Bildellipse ist gut
-zweieinhalbmal so lang wie breit.
+$\corange{\sigma_1} = \sqrt{3} \approx 1{,}732$. Es ist
+$\bA^\top\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\bigr)$
+mit dem charakteristischen Polynom
+$\lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1)$. Die Eigenwerte sind $3$
+und $1$, die Singulärwerte ihre Wurzeln $\sqrt{3}$ und $1$. Wer $3$ antwortet,
+hat die Wurzel vergessen: $\lambda_1$ ist das Quadrat der größten Streckung.
 :::
 
 :::frage{wahr}

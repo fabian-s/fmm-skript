@@ -68,6 +68,9 @@ $\bP \in \R^{n \times n}$ und $c \in \R$ gilt:
 4. *Ähnlichkeitsinvariant:* $\tr(\bP\bA\bP^{-1}) = \tr(\bA)$
 5. *Transpositionsinvariant:* $\tr(\bA^\top) = \tr(\bA)$
 
+Eigenschaft 3 gilt auch für rechteckige $\bA \in \R^{m \times n}$,
+$\bB \in \R^{n \times m}$: Die Produkte $\bA\bB$ ($m \times m$) und $\bB\bA$
+($n \times n$) haben dieselbe Spur.
 :::
 
 Die Eigenschaften 1, 2 und 5 folgen direkt aus der Definition: Addition und Skalierung
@@ -94,7 +97,7 @@ $$
 = \sum_{k=1}^n \sum_{i=1}^n \cblue{b_{ki}}\,\cred{a_{ik}} = \sum_{k=1}^n (\bB\bA)_{kk} = \tr(\bB\bA)
 $$
 
-::why[endliche Summen dürfen wir vertauschen, und die Faktoren $\cred{a_{ik}}$, $\cblue{b_{ki}}$ sind Skalare, kommutieren also]
+::why[endliche Summen dürfen wir vertauschen, und die Faktoren $\cred{a_{ik}}$, $\cblue{b_{ki}}$ sind Skalare, kommutieren also. Für rechteckige Faktoren läuft $i$ bis $m$ statt bis $n$, sonst ändert sich nichts]
 :::
 
 :::schritt
@@ -217,9 +220,9 @@ $$
 :::
 
 :::bemerkung[#bemerkung-3-1-9]
-- Die Frobenius-Norm ist das Analogon zur euklidischen Vektornorm: quadrieren,
-  aufsummieren, Wurzel ziehen, über alle $m \cdot n$ Einträge. Sie ist auch für
-  rechteckige Matrizen definiert.
+- Ein Beispiel:
+  $\left\| \bigl(\begin{smallmatrix} 1 & -2 \\ 3 & 4 \end{smallmatrix}\bigr) \right\|_F = \sqrt{1 + 4 + 9 + 16} = \sqrt{30} \approx 5{,}48$.
+  Die Matrix muss nicht quadratisch sein.
 - In der Literatur heißt sie auch *Hilbert-Schmidt-Norm*.
 - Sie misst so etwas wie die „Größe" der Matrix. Ob sie misst, was wir in der
   Fehleranalyse brauchen, nämlich wie stark eine Matrix Vektoren verzerren kann,
@@ -292,11 +295,11 @@ Diagonalsumme verlangt.
 :::
 
 :::zahlfrage{loesung=4 toleranz=0.001}
-Stellen wir im Spur-Widget die Voreinstellung „defekt (Jordan)" ein. Welchen Wert zeigt die
-Summe der Eigenwerte?
+Die Matrix $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$ (im
+Spur-Widget „defekt (Jordan)") hat nur den Eigenwert $2$. Welchen Wert hat die Summe der
+Eigenwerte in @satz:spur-als-summe-der-eigenwerte?
 
-Vier. Die Voreinstellung ist $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$
-mit dem doppelten Eigenwert $2$. @satz:spur-als-summe-der-eigenwerte zählt Eigenwerte mit ihrer algebraischen
+Vier: $2$ ist doppelte Nullstelle von $(2 - \lambda)^2$. @satz:spur-als-summe-der-eigenwerte zählt Eigenwerte mit ihrer algebraischen
 Vielfachheit, die Summe ist also $2 + 2 = 4 = \tr(\bA)$ und nicht $2$. Die Matrix ist
 nicht diagonalisierbar; die Rechnung über $\bP\bD\bP^{-1}$ greift hier nicht, die
 Aussage gilt trotzdem.

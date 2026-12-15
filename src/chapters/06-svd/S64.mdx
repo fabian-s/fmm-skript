@@ -27,6 +27,11 @@ $$ {#eq-spektralnorm-und-groesster-singulaerwert}
 $$
 :::
 
+Wer die Singulärwerte kennt, muss für die Spektralnorm also kein
+Maximierungsproblem mehr lösen: Für die Matrix aus
+@beispiel:singulaerwerte-der-beispielmatrix ist
+$\left\|\bA\right\|_2 \approx \corange{3{,}087}$.
+
 ### Die SVD als Summe von Rang-1-Matrizen
 
 Multiplizieren wir $\bA = \cgreen{\bU}\corange{\bSigma}\cblue{\bV^\top}$ aus,
@@ -105,7 +110,40 @@ Bausteinen, die in der Frobeniusnorm alle gleich groß sind. Was sie
 unterscheidet, sind allein die Gewichte $\corange{\sigma_i}$: Ein großes
 $\corange{\sigma_i}$ markiert eine wichtige Richtung, ein kleines eine
 unwichtige. Weil die Singulärwerte absteigend sortiert sind, stehen die
-wichtigen Terme vorn. Das legt nahe, nur die ersten Summanden zu behalten.
+wichtigen Terme vorn.
+
+:::beispiel[#summenform-einer-2-2-matrix (Eine Matrix aus zwei Bausteinen)]
+Für
+
+$$
+\bA = \begin{pmatrix} 4 & 0 \\ 3 & 5 \end{pmatrix}
+\qquad\text{ist}\qquad
+\bA^\top\bA = \begin{pmatrix} 25 & 15 \\ 15 & 25 \end{pmatrix}
+$$
+
+mit den Eigenwerten $25 + 15 = 40$ und $25 - 15 = 10$ zu den Eigenvektoren
+$(1, 1)^\top$ und $(1, -1)^\top$. Also ist
+$\corange{\sigma_1} = \sqrt{40} \approx 6{,}32$ und
+$\corange{\sigma_2} = \sqrt{10} \approx 3{,}16$, dazu
+$\cblue{\bv_1} = \tfrac{1}{\sqrt{2}}(1, 1)^\top$,
+$\cblue{\bv_2} = \tfrac{1}{\sqrt{2}}(1, -1)^\top$ und über
+$\cgreen{\bu_i} = \bA\cblue{\bv_i}/\corange{\sigma_i}$
+die linken Singulärvektoren $\cgreen{\bu_1} = \tfrac{1}{\sqrt{5}}(1, 2)^\top$,
+$\cgreen{\bu_2} = \tfrac{1}{\sqrt{5}}(2, -1)^\top$. Ausmultipliziert lautet
+@eq:summenform-der-svd
+
+$$
+\bA
+= \corange{\sigma_1}\,\cgreen{\bu_1}\cblue{\bv_1}^\top + \corange{\sigma_2}\,\cgreen{\bu_2}\cblue{\bv_2}^\top
+= \begin{pmatrix} 2 & 2 \\ 4 & 4 \end{pmatrix} + \begin{pmatrix} 2 & -2 \\ -1 & 1 \end{pmatrix} .
+$$
+
+In beiden Bausteinen sind die Spalten Vielfache voneinander, jeder hat Rang $1$.
+Der erste hat die Frobeniusnorm $\sqrt{40}$, der zweite $\sqrt{10}$: Er wiegt
+halb so viel.
+:::
+
+Das legt nahe, nur die ersten Summanden zu behalten.
 
 ### Die beste Approximation von kleinem Rang
 
@@ -156,15 +194,29 @@ $$ {#eq-eckart-und-young-beste-approximation-von}
 $$
 :::
 
-Den Beweis lassen wir aus (vgl. Heath §3.6; MML §4.6). Eckart und Young (1936)
+Die beiden Fehlerformeln können wir ablesen. Der Rest
+$\cred{\bA - \bA_k} = \sum_{i=k+1}^{r} \corange{\sigma_i}\,\cgreen{\bu_i}\cblue{\bv_i}^\top$
+besteht aus den weggelassenen Termen und ist selbst eine Summenform, mit den
+Singulärwerten $\corange{\sigma_{k+1}} \geq \cdots \geq \corange{\sigma_r}$.
+Seine Spektralnorm ist nach @satz:spektralnorm-und-groesster-singulaerwert der
+größte davon, seine Frobeniusnorm die Wurzel aus ihrer Quadratsumme
+(@korollar:spezialfaelle-der-schatten-p-norm). Schwer ist nur die Optimalität;
+ihren Beweis lassen wir aus (vgl. Heath §3.6; MML §4.6). Eckart und Young (1936)
 haben den Fall der Frobeniusnorm behandelt, die Aussage für die Spektralnorm
 geht auf Mirsky (1960) zurück.
 
+In @beispiel:summenform-einer-2-2-matrix ist
+$\bA_1 = \bigl(\begin{smallmatrix} 2 & 2 \\ 4 & 4 \end{smallmatrix}\bigr)$, und
+der Rest
+$\cred{\bA - \bA_1} = \bigl(\begin{smallmatrix} 2 & -2 \\ -1 & 1 \end{smallmatrix}\bigr)$
+hat in beiden Normen die Größe $\corange{\sigma_2} = \sqrt{10} \approx 3{,}16$.
+Behalten wir stattdessen einfach die erste Spalte von $\bA$, also
+$\bB = \bigl(\begin{smallmatrix} 4 & 0 \\ 3 & 0 \end{smallmatrix}\bigr)$, so
+ist der Fehler in beiden Normen $5$.
+
 :::bemerkung[#was-der-satz-liefert-und-was-nicht (Was der Satz liefert und was nicht)]
-- **Der Fehler steht in den weggeworfenen Singulärwerten.** In der
-  Spektralnorm ist es der größte weggelassene Wert $\corange{\sigma_{k+1}}$,
-  in der Frobeniusnorm die Wurzel aus der Summe aller weggelassenen Quadrate.
-  Wir kennen den Approximationsfehler also, bevor wir approximieren.
+- **Der Fehler steht in den weggeworfenen Singulärwerten.** Wir kennen den
+  Approximationsfehler also, bevor wir approximieren.
 - **Beide Normen führen zum selben Minimierer.** Selbstverständlich ist das
   nicht, denn zwei verschiedene Gütemaße haben im Allgemeinen verschiedene
   Optima.
@@ -220,10 +272,14 @@ Aufwand; drei Kriterien sind gebräuchlich.
    relativen Frobeniusfehlers.
 :::
 
-Kriterium 3 hat eine Schwäche: Wenn $\corange{\sigma_1}$ die übrigen
-Singulärwerte weit überragt, ist der Energieanteil schon bei $k = 1$ nahe bei
-eins, obwohl die Approximation noch grob ist. Als alleiniges Kriterium taugt es
-deshalb wenig.
+Kriterium 3 hat eine Schwäche: Es rechnet mit Quadraten, und der
+Energieanteil sieht deshalb besser aus als der Fehler dahinter. Zu $p = 0{,}9$
+gehört ein relativer Frobeniusfehler von $\sqrt{0{,}1} \approx 32\,\%$, zu
+$p = 0{,}99$ immer noch $10\,\%$. In @beispiel:summenform-einer-2-2-matrix
+trägt $\bA_1$ schon $40/50 = 80\,\%$ der Energie, der relative Fehler beträgt
+aber $\sqrt{10/50} \approx 45\,\%$ in der Frobenius- und
+$\corange{\sigma_2}/\corange{\sigma_1} = 50\,\%$ in der Spektralnorm. Als
+alleiniges Kriterium taugt der Energieanteil deshalb wenig.
 
 In der Praxis wählt man $k$ oft am *Ellenbogen* (elbow): Tragen wir
 $\log \corange{\sigma_i}$ gegen $i$ auf, so ist das die Stelle, an der die
@@ -353,8 +409,9 @@ bekannt. In der Praxis ist die Matrix noch weit
 :k[dünner besetzt]{#sparse-matrix}: Millionen von Nutzern, Hunderttausende von
 Titeln, und pro Zeile eine Handvoll Bewertungen.
 
-Füllen wir die Lücken mit den Spaltenmitteln der bekannten Einträge, so sind
-das der Reihe nach $3{,}5$, $3$, $2{,}5$, $3{,}5$ und $4{,}5$.
+Das Verfahren unten braucht Startwerte für die Lücken. Nehmen wir dafür die
+Spaltenmittel der bekannten Einträge, so sind das der Reihe nach $3{,}5$, $3$,
+$2{,}5$, $3{,}5$ und $4{,}5$.
 :::
 
 Eine Zerlegung hilft, weil Geschmack Struktur hat: Wer zwei
@@ -514,27 +571,31 @@ symmetrischen Fall wird daraus die Spektralzerlegung mit orthogonalem $\bP$ aus
 ::::quiz
 
 :::zahlfrage{loesung=98.59 toleranz=0.2}
-Stellen wir im Rang-k-Explorer oben $k = 2$ ein. Wie viel Prozent der Energie
-$\sum_i \corange{\sigma_i}^2$ stecken dann schon in $\bA_2$?
+Das Testbild im Rang-k-Explorer oben hat
+$\corange{\sigma_1} = \corange{26{,}475}$,
+$\corange{\sigma_2} = \corange{6{,}060}$ und
+$\left\| \bA \right\|_F = 27{,}353$. Wie viel Prozent der Energie
+$\sum_i \corange{\sigma_i}^2 = \left\| \bA \right\|_F^2$ stecken schon in
+$\bA_2$?
 
-$98{,}59\,\%$. Die ersten beiden Singulärwerte des Testbilds sind
-$\corange{26{,}475}$ und $\corange{6{,}060}$, alle übrigen zusammen tragen nur
-noch den Rest bei. Trotzdem sieht die Rekonstruktion bei $k = 2$ noch sichtbar
+$(26{,}475^2 + 6{,}060^2)/27{,}353^2 \approx 98{,}59\,\%$; der Explorer zeigt
+bei $k = 2$ denselben Wert. Trotzdem sieht die Rekonstruktion bei $k = 2$ noch sichtbar
 falsch aus: Der Energie-Anteil misst Quadrate und wird deshalb schon von den
 großflächigen Helligkeiten fast ausgeschöpft, während die feinen Kanten in den
 kleinen $\corange{\sigma_i}$ stecken. Ein Kriterium allein reicht für die Wahl
 von $k$ nicht (@bemerkung:drei-kriterien-fuer-die-wahl-von-k).
 :::
 
-:::zahlfrage{loesung=1.8 toleranz=0.3}
-Halten wir im Empfehlungs-Widget Adas Bewertung für „Sternenstaub" zurück, also
-die $5$ links oben, und setzen wir $k = 2$ bei Auffüllung mit dem Filmmittel.
-Welche Vorhersage steht danach in diesem Feld?
+:::zahlfrage{loesung=2 toleranz=0.05}
+Halten wir in @beispiel:eine-duenn-besetzte-bewertungsmatrix die $5$ links oben
+zurück, im Empfehlungs-Widget ist das Adas Bewertung für „Sternenstaub". Mit
+welchem Wert füllt Schritt 1 von @algorithmus:empfehlungen-ueber-eine-rang-k
+dieses Feld, wenn wir Spaltenmittel nehmen?
 
-Rund $1{,}8$, bei einem wahren Wert von $5$. Der Grund ist Schritt 1 von
-@algorithmus:empfehlungen-ueber-eine-rang-k: Ohne Adas Bewertung sinkt das Mittel der Spalte
-„Sternenstaub" von $3{,}5$ auf $2{,}0$, und dieser selbst gesetzte Wert
-bestimmt die Vorhersage fast allein. Bei elf bekannten Bewertungen sagt das
+Mit $2$: In der ersten Spalte bleibt als einzige bekannte Bewertung die $2$
+aus der dritten Zeile, das Spaltenmittel sinkt also von $3{,}5$ auf $2{,}0$.
+Dieser selbst gesetzte Wert bestimmt die Vorhersage fast allein: Bei $k = 2$
+zeigt das Widget rund $1{,}8$, bei einem wahren Wert von $5$. Bei elf bekannten Bewertungen sagt das
 Ergebnis mehr über die Füllregel als über Ada; das ist der Einwand gegen
 das Auffüllen in Schritt 1.
 :::

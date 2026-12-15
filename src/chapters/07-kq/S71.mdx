@@ -41,7 +41,7 @@ Methode der Kleinsten Quadrate (OLS), die wir hier aus numerischer Sicht betrach
 :::definition[#kleinste-quadrate-problem-kq-problem (Kleinste-Quadrate-Problem, KQ-Problem)]
 Gegeben seien eine Matrix $\bA \in \R^{m \times n}$ und ein Vektor
 $\bb \in \R^m$. Gesucht ist ein Vektor $\wh{\bx} \in \R^n$,
-der die Norm des *Residuums* minimiert:
+der die Norm des *Residuums* $\br = \bb - \bA\bx$ minimiert:
 
 $$
 \wh{\bx} \in \argmin_{\bx \in \R^n} \left\| \bA\bx - \bb \right\|_2\,.
@@ -57,6 +57,13 @@ $$
 $$
 
 daher der Name der Methode.
+
+:::beispiel[#mittelwert-als-kq-loesung (Der Mittelwert als KQ-Lösung)]
+Wir messen dieselbe Größe $x$ dreimal: $1$, $2$ und $6$. Kein $x$ erfüllt alle drei
+Gleichungen $x = b_i$. Mit $\bA = (1, 1, 1)^\top$ und $\bb = (1, 2, 6)^\top$ minimieren
+wir $g(x) = (x-1)^2 + (x-2)^2 + (x-6)^2$. Aus $g'(x) = 6x - 18 = 0$ folgt $\wh{x} = 3$,
+der Mittelwert, mit $g(3) = 14$; der Median $2$ kommt nur auf $g(2) = 17$.
+:::
 
 :::bemerkung[#bemerkung-7-1-2]
 Hat das Gleichungssystem $\bA\bx = \bb$ eine exakte Lösung
@@ -76,25 +83,30 @@ wenn wir ein lineares Modell mit OLS an Daten anpassen, lösen wir ein KQ-Proble
 
 :::beispiel[#lineare-regression (Lineare Regression)]
 Wir wollen Immobilienpreise anhand der Wohnfläche vorhersagen. Unsere Daten sind
-$n$ Beobachtungen $(x_i, y_i)$ mit $x_i$ = Fläche in
-$m^2$ und $y_i$ = Preis in €. Als Modell wählen wir eine Gerade mit
+$m$ Beobachtungen $(x_i, y_i)$ mit $x_i$ = Fläche in
+m² und $y_i$ = Preis in €. Als Modell wählen wir eine Gerade mit
 Fehlerterm $\epsilon_i$:
 
 $$
-y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \qquad i = 1, \ldots, n.
+y_i = \beta_0 + \beta_1 x_i + \epsilon_i, \qquad i = 1, \ldots, m.
 $$
 
-In Matrixform lauten die $n$ Modellgleichungen
-$\bb \approx \bA\bbeta$ mit
+In Matrixform lauten die $m$ Modellgleichungen
+$\bA\bbeta \approx \bb$ mit
 
 $$
-\cbred{\bA} = \begin{pmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_n \end{pmatrix}, \qquad \bb = \begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{pmatrix}, \qquad \cblue{\bbeta} = \begin{pmatrix} \beta_0 \\ \beta_1 \end{pmatrix}.
+\cbred{\bA} = \begin{pmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_m \end{pmatrix}, \qquad \bb = \begin{pmatrix} y_1 \\ y_2 \\ \vdots \\ y_m \end{pmatrix}, \qquad \cblue{\bbeta} = \begin{pmatrix} \beta_0 \\ \beta_1 \end{pmatrix}.
 $$
 
-Sobald $n > 2$ Datenpunkte nicht alle exakt auf einer gemeinsamen Geraden
+Vorsicht mit den Buchstaben: Die Unbekannte heißt hier $\cblue{\bbeta}$ statt $\bx$,
+und die Flächen $x_i$ sind Daten in $\cbred{\bA}$. Die Statistik zählt meist $n$
+Beobachtungen und $p$ Parameter; wir bleiben bei $m$ Zeilen und $n$ Spalten, hier
+$n = 2$.
+
+Sobald $m > 2$ Datenpunkte nicht alle exakt auf einer gemeinsamen Geraden
 liegen (bei verrauschten Messungen praktisch immer), liegt $\bb$ nicht im
 Spaltenraum von $\cbred{\bA}$: Kein Parameterpaar
-$(\beta_0, \beta_1)$ erfüllt alle $n$ Gleichungen zugleich. Die
+$(\beta_0, \beta_1)$ erfüllt alle $m$ Gleichungen zugleich. Die
 KQ-Lösung
 
 $$
@@ -102,17 +114,14 @@ $$
 $$
 
 minimiert stattdessen die Summe der quadrierten Abweichungen
-$\sumin \left( y_i - \beta_0 - \beta_1 x_i \right)^2 = \left\| \cbred{\bA}\cblue{\bbeta} - \bb \right\|_2^2$
+$\sum_{i=1}^m \left( y_i - \beta_0 - \beta_1 x_i \right)^2 = \left\| \cbred{\bA}\cblue{\bbeta} - \bb \right\|_2^2$
 und ist damit der Kleinste-Quadrate-Schätzer (OLS) aus der Einführungsvorlesung.
 Die Lösungsformel begründen die Sätze @num:problem-normalengleichungen und @num:eindeutige-loesung-bei-vollem.
 :::
 
 KQ-Probleme stecken auch in
 *generalisierten linearen Modellen* und *additiven Modellen* (dort löst man
-iterativ gewichtete KQ-Probleme), im Training
-:k[neuronaler Netze]{#neural-network} (der quadratische
-Verlust ist ein KQ-Kriterium), in der Computer Vision (Kamerakalibrierung,
-3D-Rekonstruktion aus 2D-Bildern), im Signal Processing (De-Noising, Signalschätzung)
+iterativ gewichtete KQ-Probleme)
 und in der Geodäsie (GPS-Positionsbestimmung gleicht widersprüchliche Distanzmessungen
 aus).
 
@@ -130,7 +139,6 @@ Quadratsumme der KQ-Geraden aber nie.
 
 <h3 id="sec-7.1-geometrie">Die Geometrie: Projektion auf den Spaltenraum</h3>
 
-:::interaktiv[Die Projektion aus verschiedenen Blickrichtungen]
 Während $\bx$ alle
 Vektoren in $\R^n$ durchläuft, durchläuft $\cblue{\bA\bx}$ genau
 den :k[Spaltenraum]{#span .hilfreich}
@@ -140,9 +148,13 @@ $\bA$. Das KQ-Problem fragt daher: Welcher Punkt des Unterraums
 $\col(\bA)$ liegt am nächsten an $\bb$? Aus der linearen Algebra
 wissen wir: der Fußpunkt des Lots, also die
 :k[orthogonale Projektion]{#projection .wichtig} von $\bb$ auf
-$\col(\bA)$. Links steht die übliche Lehrbuchskizze, rechts dieselbe Konfiguration im
-Raum, drehbar. Die linke Skizze wirkt auch wegen der günstig gewählten Blickrichtung so
-plausibel.
+$\col(\bA)$.
+
+:::interaktiv[Die Projektion aus verschiedenen Blickrichtungen]
+Links steht die übliche Lehrbuchskizze, rechts dieselbe Konfiguration im
+Raum, drehbar. Die Projektion ist im Bild mit $\cgreen{\wh{\by}}$ beschriftet, im
+Text heißt sie $\cgreen{\wh{\bb}}$. Die linke Skizze wirkt auch wegen der günstig
+gewählten Blickrichtung so plausibel.
 
 <FigKQGeometrie />
 
@@ -213,11 +225,11 @@ $\cgreen{\wh{\bb}} \in \col(\bA)$), eindeutig aber nur, wenn die Spalten von $\b
 :k[linear unabhängig]{#linear-independence .hilfreich} sind.
 
 :::interaktiv[Wo genau steht das Residuum senkrecht?]
-<p className="my-2">Das kleinste mögliche KQ-Problem: $m = 2$, $n = 1$, die Matrix hat als einzige Spalte $\ba = (3, 1)^\top$, gesucht ist ein einzelner Skalar $x$, und $\col(\bA)$ ist die graue Ursprungsgerade. Für welches $x$ wird $\left\| \cpurp{\br} \right\|_2^2$ am kleinsten, und welchen Winkel bildet das Residuum dort?</p>
+<p className="my-2">Das kleinste mögliche KQ-Problem: $m = 2$, $n = 1$, die Matrix hat als einzige Spalte $\ba = (3, 1)^\top$, die rechte Seite ist $\bb = (1, 2)^\top$, gesucht ist ein einzelner Skalar $x$, und $\col(\bA)$ ist die graue Ursprungsgerade. Für welches $x$ wird $\left\| \cpurp{\br} \right\|_2^2$ am kleinsten, und welchen Winkel bildet das Residuum dort?</p>
 
 <ProjektionWidget />
 
-<p className="my-2 text-sm">An genau einer Stelle steht $\cpurp{\br}$ senkrecht auf $\col(\bA)$, und dort ist $\left\| \cpurp{\br} \right\|_2^2$ am kleinsten; links und rechts davon wird das Residuum wieder länger. Das ist @satz:kq-loesung-als-projektion als Bild.</p>
+<p className="my-2 text-sm">An genau einer Stelle, bei $x = 1/2$, steht $\cpurp{\br}$ senkrecht auf $\col(\bA)$, und dort ist $\left\| \cpurp{\br} \right\|_2^2$ am kleinsten; links und rechts davon wird das Residuum wieder länger. Das ist @satz:kq-loesung-als-projektion als Bild.</p>
 :::
 
 <h3 id="sec-7.1-normalengleichungen">Normalengleichungen und eindeutige Lösung</h3>
@@ -267,6 +279,10 @@ $$
 :::
 
 ::::
+
+Das sind $n$ Gleichungen für $n$ Unbekannte, gleich wie groß $m$ ist. Für die drei
+Messungen lauten sie $3x = 9$, im Miniaturbeispiel $10x = 5$: wieder $\wh{x} = 3$ und
+$\wh{x} = 1/2$.
 
 ::::vertiefung[Die Normalengleichungen aus der Analysis]
 :::bemerkung[#analysis-perspektive (Analysis-Perspektive)]
@@ -336,7 +352,7 @@ $\wh{\bx} = (\bA^\top\bA)^{-1}\bA^\top\bb$.
 
 Die Matrix $\bA\pinv = (\bA^\top\bA)^{-1}\bA^\top$ ist die
 :k[Pseudoinverse]{#pseudoinverse .hilfreich} aus @kap:svd, hier für den Fall
-$\rang(\bA) = n$; für quadratisches, invertierbares $\bA$ ist
+$\rang(\bA) = n$ (@eq:voller-spaltenrang-eine-geschlossene); für quadratisches, invertierbares $\bA$ ist
 $\bA\pinv = \bA^{-1}$. Wie wir $\wh{\bx}$ *numerisch* am besten berechnen (über die
 Normalengleichungen jedenfalls *nicht* immer), behandeln die Abschnitte
 @num:kq/normalengleichungen bis @num:kq/pseudoinverse; zuvor klärt Abschnitt
@@ -345,8 +361,8 @@ Normalengleichungen jedenfalls *nicht* immer), behandeln die Abschnitte
 ::::vertiefung[Rechenbeispiel mit drei Wohnungen]
 :::beispiel[#rechenbeispiel-regressionsgerade-durch (Rechenbeispiel: Regressionsgerade durch drei Punkte)]
 Drei Wohnungen wurden verkauft:
-$50\,m^2$ für $250$, $75\,m^2$ für $350$ und
-$100\,m^2$ für $500$ (Preise in Tsd. €). Mit dem Modell aus
+$50$ m² für $250$, $75$ m² für $350$ und
+$100$ m² für $500$ (Preise in Tsd. €). Mit dem Modell aus
 @beispiel:lineare-regression:
 
 $$
@@ -377,7 +393,7 @@ $$
 
 Tatsächlich gilt $\cbred{\bA}^\top \cpurp{\br} = \bnull$: Die Residuen summieren
 sich zu $(25 - 50 + 25)/3 = 0$, und ebenso ist
-$\sumin x_i r_i = (50 \cdot 25 - 75 \cdot 50 + 100 \cdot 25)/3 = 0$. Das Residuum
+$\sum_{i=1}^3 x_i r_i = (50 \cdot 25 - 75 \cdot 50 + 100 \cdot 25)/3 = 0$. Das Residuum
 steht also senkrecht auf beiden Spalten, wie @satz:problem-normalengleichungen
 verlangt.
 :::
@@ -414,12 +430,12 @@ $\bA^\top(\bb - \bA\wh{\bx}) = \bnull$ heißt, das Residuum steht senkrecht
 auf allen Spalten von $\bA$.
 :::
 
-:::frage{wahr}
-$\bb = \proj_{V} \bb + \proj_{V^\perp} \bb$ für jeden Untervektorraum
-$V \subseteq \R^m$
+:::frage{falsch}
+Ein überbestimmtes System $\bA\bx = \bb$ mit $m > n$ hat nie eine exakte Lösung.
 
-Wegen $\R^m = V \oplus V^\perp$ zerfällt jeder Vektor eindeutig in seine
-Anteile in $V$ und im orthogonalen Komplement $V^\perp$.
+Liegt $\bb$ in $\col(\bA)$, etwa weil alle Datenpunkte exakt auf einer Geraden liegen,
+ist das System lösbar. Die KQ-Lösung ist dann diese exakte Lösung, mit Residuum
+$\bnull$ (@bemerkung:bemerkung-7-1-2).
 :::
 
 :::zahlfrage{loesung=2.5 toleranz=0.05}

@@ -30,7 +30,8 @@ Das Kapitel setzt voraus:
 
 ### Diagonalisierung ist limitiert
 
-Die Eigenwertzerlegung $\bA = \bP\bD\bP^{-1}$ ist das Standardwerkzeug, um eine
+Die Eigenwertzerlegung $\bA = \bP\bD\bP^{-1}$ (in den Spalten von $\bP$ stehen
+Eigenvektoren, auf der Diagonalen von $\bD$ die Eigenwerte) ist das Standardwerkzeug, um eine
 Matrix in ihre Wirkungsrichtungen zu zerlegen. Sie ist aber in zwei Punkten eingeschränkt.
 
 Zum einen verlangt schon die Gleichung $\bA\bv = \lambda\bv$, dass $\bA\bv$ und
@@ -117,7 +118,7 @@ Bildvektors über dem Winkel auf.
 Die beiden Streckfaktoren von $\bA$ kennen wir bereits aus
 @kap:matrix-spur-norm: $\corange{2{,}288} = \sqrt{3 + \sqrt{5}}$ ist die längste
 Halbachse der Bildellipse, $\corange{0{,}874}$ die kürzeste. Am stärksten
-gestreckt wird die Richtung
+gestreckt wird die Richtung (im Widget $\cblue{\bv_1}$)
 
 $$
 \cblue{\bx^*} \approx \begin{pmatrix} 0{,}851 \\ 0{,}526 \end{pmatrix} ,
@@ -253,17 +254,6 @@ Vektor aus $\R^3$ und rechts einer aus $\R^2$. Das Produkt $\bA^\top\bA$ ist
 dagegen $(2 \times 3) \cdot (3 \times 2)$, also eine quadratische
 $2 \times 2$-Matrix. Deshalb machen wir den Umweg aus
 @satz:streckung-als-quadratische-form.
-:::
-
-:::frage{wahr}
-Jede symmetrische Matrix $\bA \in \R^{n \times n}$ lässt sich als
-$\bA = \bQ\bD\bQ^\top$ mit orthogonalem $\bQ$ und reeller Diagonalmatrix $\bD$
-schreiben.
-
-Das ist der :k[Spektralsatz]{#spectral-theorem}. Mehr sichert
-die Symmetrie nicht: Die Eigenwerte dürfen negativ oder null sein, und
-verschieden müssen sie auch nicht sein, wie $\bI$ mit dem $n$-fachen Eigenwert
-$1$ zeigt.
 :::
 
 :::frage{falsch}

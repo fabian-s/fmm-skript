@@ -113,10 +113,19 @@ wir $\|\bx\|\ne0$ und $\|f(\bx)\|\ne0$ voraus.
 
 :::bemerkung[#wie-lesen-wir-das (Wie lesen wir das?)]
 
-- Der Limes superior läuft über alle Richtungen, aus denen Störungen gegen
-  null gehen: $\kappa$ ist der größte Verstärkungsfaktor *im Grenzfall*
-  verschwindender Störungen. Konditionszahlen sind also lokale Größen; sie
-  hängen vom Problem $f$ und von der Stelle $\bx$ ab.
+- Der Bruch ist der Verstärkungsfaktor einer einzelnen Störung $\bh$. Der Limes
+  superior nimmt davon das :k[Supremum]{#supremum} über alle Störungen mit
+  $\|\bh\| \le r$, in allen Richtungen, und lässt dann $r \to 0$ gehen: $\kappa$ ist
+  der größte Verstärkungsfaktor *im Grenzfall* verschwindender Störungen. Für kleine
+  Inputfehler gilt damit die Faustformel
+
+  $$
+  \frac{\|f(\wt{\bx})-f(\bx)\|}{\|f(\bx)\|}
+  \;\lesssim\; \kappa_{rel}(f,\bx) \cdot \frac{\|\wt{\bx}-\bx\|}{\|\bx\|}.
+  $$
+
+- Konditionszahlen sind lokale Größen: Sie hängen vom Problem $f$ und von der
+  Stelle $\bx$ ab.
 
 - Meist ist $\kappa_{rel}$ die relevantere Größe: Gleitkommarechnung
   erzeugt *relative* Fehler (@sec:fehlermasse), und relative Fehler
@@ -270,7 +279,29 @@ fehlerbehaftete Input ist. Als Problem geschrieben:
 $f(\bx) = \bA^{-1} \bx = \by$; die
 :k[Inverse]{#matrix-inverse} bezeichnet hier nur die Lösungsabbildung
 und ist keine Empfehlung, sie auszurechnen. Wie empfindlich reagiert die
-Lösung $\by$ auf Störungen von $\bx$? Die Antwort führt auf
+Lösung $\by$ auf Störungen von $\bx$? In der Statistik stellt sich die Frage etwa
+bei den :k[Normalgleichungen]{#normal-equations} der Regression: Sind zwei Regressoren
+hoch korreliert, ist eine Zeile der Matrix fast ein Vielfaches der anderen, wie im
+folgenden System.
+
+:::beispiel[#lgs-kleine-stoerung-grosse-wirkung (Kleine Störung, große Wirkung)]
+Das System
+
+$$
+\begin{pmatrix} 1 & 1 \\ 1 & 1{,}05 \end{pmatrix} \by = \begin{pmatrix} 2 \\ 2{,}05 \end{pmatrix}
+$$
+
+hat die Lösung $\by = (1;\ 1)^\top$. Ändern wir die zweite Komponente der rechten
+Seite von $2{,}05$ auf $2{,}10$, ist die Lösung $\wt{\by} = (0;\ 2)^\top$
+(Probe: $0 + 2 = 2$ und $0 + 1{,}05 \cdot 2 = 2{,}10$). In der euklidischen Norm
+beträgt der relative Inputfehler $0{,}05 / \|(2;\ 2{,}05)^\top\|_2 \approx 1{,}7\,\%$,
+der relative Outputfehler $\|(-1;\ 1)^\top\|_2 / \|(1;\ 1)^\top\|_2 = 100\,\%$: eine
+Verstärkung um den Faktor $57$. Geometrisch beschreiben die beiden Gleichungen zwei
+fast parallele Geraden. Verschieben wir eine davon ein wenig, wandert der Schnittpunkt
+weit.
+:::
+
+Wie groß kann dieser Faktor werden? Die Antwort gibt
 die :d[*Konditionszahl der Matrix*]{#eigenschaften-konditionszahl-einer-matrix}
 $\kappa(\bA) = \left\| \bA \right\| \left\| \bA^{-1} \right\|$
 aus @sec:matrix-spur-norm/eigenschaften.
@@ -361,11 +392,11 @@ und für welche nicht?
 <LgsKonditionWidget />
 
 Beide Tafeln zeigen dieselbe Störung, einmal vor und einmal nach dem Lösen. In der
-Voreinstellung ($\bA = \begin{pmatrix} 1 & 1 \\ 1 & 1{,}05 \end{pmatrix}$,
-$\bx = (2;\ 2{,}05)^\top$, also $\by = (1;\ 1)^\top$) schöpft
+Voreinstellung (das System aus @beispiel:lgs-kleine-stoerung-grosse-wirkung) schöpft
 $\kappa_{rel}(f, \bx) \approx 82{,}0$ die Schranke
 $\corange{\kappa(\bA)} \approx 82{,}0$ zu 99,99 % aus: Aus 5 % Inputfehler werden
-410 % Outputfehler, aus dem kleinen roten Kreis links wird die lange Nadel rechts. Ziehen wir
+410 % Outputfehler, aus dem kleinen roten Kreis links wird die lange Nadel rechts. Die
+Störung aus dem Beispiel (Faktor $57$) war also noch nicht die ungünstigste. Ziehen wir
 $\bx$ dagegen in Richtung $(1;\ -1)^\top$, fällt
 $\kappa_{rel}$ auf $1$, obwohl die Matrix dieselbe bleibt.
 :::

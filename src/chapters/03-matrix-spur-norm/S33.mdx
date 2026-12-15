@@ -49,9 +49,15 @@ $c\,\bx$ mit $c \neq 0$, kürzt sich $|c|$ heraus.
 
 ::::
 
+Für eine Diagonalmatrix können wir das Maximum direkt ausrechnen. Für
+$\bD = \diag(3, 1)$ und $\left\|\bx\right\|_2 = 1$, also $x_1^2 + x_2^2 = 1$, ist
+$\left\|\bD\bx\right\|_2^2 = 9x_1^2 + x_2^2 = 1 + 8x_1^2$. Am größten wird das für
+$\bx = \pm\be_1$, also ist $\left\|\bD\right\|_2 = 3$.
+
 Geometrisch: In der euklidischen Norm ($p = 2$) bilden die Einheitsvektoren des $\R^2$
-den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse, und die
-Operatornorm ist deren längste Halbachse.
+den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse (bei $\bD$:
+Halbachsen $3$ und $1$), und die Operatornorm ist deren längste Halbachse. Sonst liegt
+die Ellipse schräg, und wir brauchen eine Formel.
 
 :::beispiel[#visualisierung (Visualisierung)]
 Betrachten wir
@@ -65,7 +71,7 @@ $$
 
 Die :k[Eigenwerte]{#eigenvalue-eigenvector} sind die
 Nullstellen des charakteristischen Polynoms
-$\lambda^2 - 6\lambda + 4$, also
+$\lambda^2 - 6\lambda + 4$ (:d[Spur]{#spur} $6$, Determinante $8 - 4 = 4$), also
 $\lambda_{1,2} = 3 \pm \sqrt{5}$, und damit
 
 $$
@@ -85,9 +91,7 @@ sqrt(eigen(AtA)$values)
 
 Der größte Wert ist die Operatornorm: Kein Einheitsvektor wird um mehr als den
 Faktor $2{,}29$ gestreckt. Der kleinere Wert $0{,}874$ ist
-die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung. In
-@beispiel:beispiel-3-4-6 berechnen wir aus denselben Eigenwerten die Schattennormen
-dieser Matrix.
+die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung.
 :::
 
 :::interaktiv[Wie schwankt der Streckfaktor, wenn der Vektor um den Einheitskreis wandert?]
@@ -138,7 +142,10 @@ $$
 
 Die $1$-Norm einer Matrix ist also die größte betragsmäßige Spaltensumme, die
 $\infty$-Norm die größte betragsmäßige Zeilensumme; beide lassen sich ohne
-Eigenwertrechnung ablesen. Als Eselsbrücke: Die $1$ steht senkrecht wie eine Spalte, das
+Eigenwertrechnung ablesen. Warum Spalten? $\bA\bx$ mischt die Spalten von $\bA$ mit
+den Gewichten $x_j$, und bei $\left\|\bx\right\|_1 = 1$ wird die Mischung am längsten,
+wenn das ganze Gewicht auf der Spalte mit der größten Betragssumme liegt. Als
+Eselsbrücke: Die $1$ steht senkrecht wie eine Spalte, das
 Symbol $\infty$ liegt waagrecht wie eine Zeile. Die Spektralnorm ist teurer zu
 berechnen, passt dafür aber zur euklidischen Geometrie: Sie ist die längste Halbachse der
 Bildellipse aus @beispiel:visualisierung. Ihre Formel beweisen wir in
@@ -201,6 +208,12 @@ $$
 $$
 :::
 
+Der Eintrag $(i, j)$ von $\bQ^\top\bQ$ ist das Skalarprodukt der Spalten $i$ und $j$:
+Einsen auf der Diagonale heißen Länge $1$, Nullen daneben paarweise senkrecht. Beispiele
+sind die Drehung um $90^\circ$,
+$\bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, und die
+Permutationsmatrix $\bA_2$ aus @beispiel:gleiche-frobenius-norm-voellig.
+
 :::bemerkung[#operatornormen-eigenschaften-von-orthogonalmatrizen (Eigenschaften von Orthogonalmatrizen)]
 - Geometrisch beschreibt $\bQ$ eine
   :k[Rotation]{#rotation-matrix} und/oder
@@ -224,11 +237,8 @@ $$
   also $|\lambda| = 1$.
 - Mit $\bQ$ ist auch $\bQ^{-1} = \bQ^\top$ orthogonal
   (denn $(\bQ^\top)^\top\bQ^\top = \bQ\bQ^\top = \bI$), hat
-  also ebenfalls Spektralnorm 1. Für die
-  :k[Konditionszahl]{#condition-number .hilfreich} folgt
-  $\kappa_2(\bQ) = \left\| \bQ \right\|_2 \left\| \bQ^{-1} \right\|_2 = 1$:
-  Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verstärkt relative Störungen in der
-  $2$-Norm nicht. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
+  also ebenfalls Spektralnorm 1. Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verlängert
+  keinen Fehlervektor. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
   wichtigsten Werkzeugen der numerischen linearen Algebra
   (mehr dazu bei der QR-Zerlegung in @kap:kq).
 - Produkte bleiben orthogonal: Sind $\bQ_1, \dots, \bQ_k$
@@ -242,7 +252,7 @@ $$
 ### Spektralnorm und Spektralzerlegung :id[spektralnorm-und-spektralzerlegung]
 
 Die Formel $\left\| \bA \right\|_2 = \sqrt{\lambda_{\max}(\bA^\top\bA)}$ beruht auf
-der Spektralzerlegung $\bA^\top\bA = \bP\bLambda\bP^\top$: Als
+der :k[Spektralzerlegung]{#spectral-theorem} $\bA^\top\bA = \bP\bLambda\bP^\top$: Als
 :k[symmetrische]{#symmetric-matrix .hilfreich} Matrix hat $\bA^\top\bA$ eine *orthogonale*
 Eigenvektormatrix $\bP$. Die Eigenwerte von $\bA^\top\bA$ sind nichtnegativ, denn
 $\bx^\top\bA^\top\bA\bx = \left\| \bA\bx \right\|_2^2 \geq 0$
@@ -342,7 +352,7 @@ $$
 $$
 
 Das charakteristische Polynom ist
-$\lambda^2 - 14\lambda + 36$ (:d[Spur]{#spur} 14, Determinante
+$\lambda^2 - 14\lambda + 36$ (Spur 14, Determinante
 $4 \cdot 10 - 2 \cdot 2 = 36$), mit Nullstellen
 $\lambda_{1,2} = 7 \pm \sqrt{13}$. Also
 

@@ -30,7 +30,9 @@ aus vier Anlässen:
   über Matrixnormen definiert.
 
 Zur Auffrischung: Für Vektoren kennen wir neben der
-:k[euklidischen Norm]{#euclidean-norm} $\|\bx\|_2$ die ganze Familie der $p$-Normen.
+:k[euklidischen Norm]{#euclidean-norm} $\|\bx\|_2$ die ganze Familie der $p$-Normen
+$\|\bx\|_p = \left(\sum_i |x_i|^p\right)^{1/p}$, darunter die Betragssumme
+$\|\bx\|_1 = \sum_i |x_i|$ und den Grenzfall $\|\bx\|_\infty = \max_i |x_i|$.
 Vergleichen lassen sie sich am besten über ihre Einheitskugeln
 $\{\bx : \|\bx\|_p = 1\}$: Raute, Kreis, Quadrat.
 
@@ -40,8 +42,9 @@ Was haben diese Formen mit der *Zahl* $\|\bx\|_p$ zu tun?
 <S32NormBallWidget />
 
 Die Norm eines Vektors ist der Faktor, mit dem wir die Einheitskugel aufblasen müssen,
-damit ihr Rand durch die Spitze von $\bx$ läuft. Für $p \ge 1$ ist die Kugel konvex;
-das ist die Dreiecksungleichung in geometrischer Gestalt.
+damit ihr Rand durch die Spitze von $\bx$ läuft. Für $p \ge 1$ ist die Kugel
+:k[konvex]{#convexity}; das ist die Dreiecksungleichung in geometrischer
+Gestalt.
 :::
 
 ### Die Axiome :id[die-axiome]
@@ -162,6 +165,11 @@ Vektornormen:
   $$
   \cpurp{\left\| \bA \right\|_M} = \left\| \vec(\bA) \right\|_\infty = \max_{i,j} \left| a_{ij} \right|
   $$
+
+Für $\bA = \bigl(\begin{smallmatrix} 1 & -2 \\ 3 & 4 \end{smallmatrix}\bigr)$:
+$\cblue{\left\|\bA\right\|_F} = \sqrt{30} \approx 5{,}48$,
+$\corange{\left\|\bA\right\|_S} = 1 + 2 + 3 + 4 = 10$,
+$\cpurp{\left\|\bA\right\|_M} = 4$.
 :::
 
 :::interaktiv[Frobenius-, Summen- und Maximumsnorm: was sehen sie, was nicht?]
@@ -177,9 +185,8 @@ eine singuläre Matrix). Wir brauchen also Normen, die die *Abbildung* messen.
 
 ### Was elementweise Normen nicht sehen :id[was-elementweise-normen-nicht-sehen]
 
-Die Vektorisierungsnormen sind leicht zu berechnen und erfüllen alle Axiome. Sie
-behandeln die Matrix aber wie einen langen Vektor, und jede Umordnung der Einträge lässt
-die Norm unverändert. Eine Matrix repräsentiert jedoch die
+Die Vektorisierungsnormen sind leicht zu berechnen und erfüllen alle Axiome. Eine Matrix
+repräsentiert jedoch die
 :k[lineare Abbildung]{#linear-transformation} $\bx \mapsto \bA\bx$, und von dieser
 Abbildung wissen die elementweisen Normen nichts. Die Frobenius-Norm etwa misst nur die
 Summe der quadrierten Bildlängen der Einheitsvektoren ($\bA\be_j$ ist die $j$-te Spalte

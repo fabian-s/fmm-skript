@@ -175,6 +175,10 @@ $$
 $$
 \left\| \bA \right\|_{S,1} = \cred{\sigma_1} + \cblue{\sigma_2} = \sqrt{10} \approx 3{,}162.
 $$
+
+Die glatte Wurzel kommt aus
+$(\cred{\sigma_1} + \cblue{\sigma_2})^2 = \cred{\lambda_1} + \cblue{\lambda_2} + 2\sqrt{\cred{\lambda_1}\cblue{\lambda_2}} = 6 + 2\sqrt{4}$
+mit $\cred{\lambda_1}\cblue{\lambda_2} = \det(\bA^\top\bA) = 4$.
 :::
 
 ### Unitäre Invarianz :id[unitaere-invarianz]
@@ -183,7 +187,7 @@ Multiplizieren wir eine Matrix mit einer :k[Orthogonalmatrix]{#orthogonal-matrix
 etwa einer Drehung, dann ändern sich ihre Einträge und mit ihnen Summen- und
 Maximumsnorm. Die Streckungsfaktoren bleiben aber dieselben, nur die Richtungen
 rotieren. Schattennormen hängen allein von den Streckungsfaktoren ab und ändern sich
-deshalb nicht:
+deshalb nicht („unitär" heißt das komplexe Gegenstück zu „orthogonal"):
 
 :::satz[#unitaere-invarianz (Unitäre Invarianz)]
 Seien $\bP \in \R^{m \times m}$ und $\bQ \in \R^{n \times n}$
