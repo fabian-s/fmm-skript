@@ -67,7 +67,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 13a | 13-fa S131–S133 | läuft | offen |
 | 13b | 13-fa S134–S135 | läuft | |
 | 13c | 13-fa S136–S137 | läuft | |
-| 13d | 13-fa S138–S139, SUe | offen | |
+| 13d | 13-fa S138–S139, SUe | läuft | |
 
 Phase B, C, D: offen.
 
@@ -124,3 +124,9 @@ Phase B, C, D: offen.
   Vorlage unten neu starten, vorhandene Teil-Edits per
   `git diff 5f4ff9f -- <datei>` ansehen lassen), dann 12c, 12d, 13a–13d,
   Gegenprüfungen 10–13, danach Phase B–D.
+
+- 2026-12-15, später Abend: Kap. 10 und 11 gegengeprüft und gepusht. 12c fertig. Laufend: 12d, 13a–13d
+  (Autoren) sowie zwei Streichungsprüfungen für Kap. 02–06 und 07–10 (Berichte
+  `streichungen-02-06.md`, `streichungen-07-10.md`; holen budgetbedingt gestrichenen Altbestand zurück,
+  Haupttext darf dafür bis +6 % wachsen). Danach: Gegenprüfung Kap. 12 und 13, voller `npm run build`,
+  dann Phasen B–D.

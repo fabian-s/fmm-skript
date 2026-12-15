@@ -277,9 +277,8 @@ $\bb_5$ und $\bb_6$ nur noch $5{,}5^\circ$, und $\bb_9$ und $\bb_{10}$
 nur $2{,}7^\circ$.
 
 Fast parallele Spalten heißen: fast :k[linear abhängig]{#linear-independence},
-also eine Matrix, die einer singulären nahe kommt. Wie stark sich relative
-Fehler in $\cblue{\by}$ dann schlimmstenfalls auf die Koeffizienten $\ba$
-übertragen, misst die
+also eine Matrix, die einer singulären nahe kommt. Wie stark sich Fehler
+in $\cblue{\by}$ schlimmstenfalls auf $\ba$ übertragen, misst die
 :k[Konditionszahl]{#condition-number .hilfreich} $\kappa(\bB)$
 (@sec:fehler/kondition), und sie wächst hier sehr schnell.
 :::
@@ -419,8 +418,9 @@ Die Polynome $\ell_j$ heißen *Lagrange-Grundpolynome*, und @satz:wie-sich-eine-
 Der Ausschlag einer Datenänderung ist überall dort groß, wo $|\ell_j|$ groß
 ist. Im kleinsten Fall, den Stellen $0, 1, 2$, ist $\ell_2(x) = x(2 - x)$:
 Heben wir den mittleren Wert um $\cred{\delta}$ an, kommt bei $x = 0{,}5$
-noch $0{,}75\,\cred{\delta}$ an; verstärkt wird noch nichts. Rechnen wir für $n = 10$ gleichmäßig verteilte Stellen in $[0, 1]$
-und heben den fünften Wert bei $x_5 = 4/9 \approx 0{,}444$ um
+noch $0{,}75\,\cred{\delta}$ an; verstärkt wird noch nichts. Rechnen wir
+das für $n = 10$ gleichmäßig verteilte Stellen in $[0, 1]$
+aus und heben den fünften Wert bei $x_5 = 4/9 \approx 0{,}444$ um
 $\cred{\delta} = 0{,}1$ an, so verschiebt sich der Interpolant um bis zu
 $\cred{0{,}40}$, das Vierfache der Störung. Erreicht wird dieses Maximum bei
 $x \approx 0{,}035$, also am *anderen Ende* des Intervalls. Der größte solche
@@ -542,9 +542,9 @@ Chebyshev-Knoten bleibt die Kurve dort ruhig, sobald $n$ nicht zu klein ist.
 Die zweite Tafel trägt die Fehlerkurven beider Familien übereinander; sie erscheint erst nach dem Auflösen.
 :::
 
-Existenz und Eindeutigkeit sind damit geklärt, und die drei Probleme haben
-drei verschiedene Ursachen. Die schlechte Kondition liegt an der Monombasis;
-eine orthogonale Basis behebt sie, ohne den Interpolanten zu ändern. Das
+Existenz und Eindeutigkeit sind damit geklärt; die drei Probleme haben
+verschiedene Ursachen. Die schlechte Kondition liegt an der Monombasis;
+eine orthogonale Basis entschärft sie, ohne den Interpolanten zu ändern. Das
 Runge-Phänomen liegt an den gleichmäßig verteilten Knoten, nicht an der
 Basis. Nur die Fernwirkung einer Datenänderung liegt am Ansatzraum selbst und
 bleibt bei jeder Knotenwahl. Der Rest des Kapitels nimmt deshalb statt eines

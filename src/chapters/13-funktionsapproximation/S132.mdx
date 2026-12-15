@@ -34,9 +34,9 @@ $$
 ist $\Fcal$ ein :k[Vektorraum]{#vector-space} über $\R$.
 :::
 
-Ein Vektor im $\R^3$ hat drei Einträge $v_1, v_2, v_3$; eine Funktion hat zu
-jedem $x \in [a, b]$ einen „Eintrag" $f(x)$, und gerechnet wird in beiden
-Fällen eintragsweise. Nachzurechnen ist daran wenig: Assoziativität, Kommutativität
+Ein Vektor im $\R^3$ hat drei Einträge; eine Funktion hat zu jedem
+$x \in [a, b]$ einen „Eintrag" $f(x)$, und gerechnet wird beide Male
+eintragsweise. Nachzurechnen ist daran wenig: Assoziativität, Kommutativität
 und die Distributivgesetze erbt $\Fcal$ punktweise von $\R$, die Nullfunktion
 $x \mapsto 0$ ist das neutrale Element, und $-f$ ist das Inverse zu $f$.
 Anders als der $\R^n$ ist $\Fcal$ aber unendlichdimensional, und deshalb
@@ -169,9 +169,6 @@ Zweifelsfall nach.
 
 ### Der Ansatz und sein Gleichungssystem
 
-Gesucht ist jetzt nicht mehr eine Funktion, sondern ein Vektor aus $K$
-Zahlen.
-
 :::algorithmus[#interpolation-durch-basisdarstellung (Interpolation durch Basisdarstellung)]
 Gegeben seien Daten $(x_i, \cblue{y_i})$, $i = 1, \dots, n$, mit paarweise
 verschiedenen $x_i$.
@@ -231,7 +228,7 @@ kombinieren. In der Regression heißt $\bB$ *Designmatrix* (@sec:glaettung).
 - Für $n > K$ gibt es in der Regel keinen exakten Interpolanten, und wir
   minimieren stattdessen die Summe der quadrierten Residuen
   $\|\cblue{\by} - \bB\ba\|_2^2$, also
-  :k[Kleinste Quadrate]{#linear-least-squares} (@kap:kq); mit den beiden
+  :k[Kleinste Quadrate]{#linear-least-squares} (@kap:kq); mit den
   Spalten $1$ und $x$ ist das die Regressionsgerade. Das ist der
   Übergang zur Glättung. Für $n < K$ ist das Problem unterbestimmt.
 :::
