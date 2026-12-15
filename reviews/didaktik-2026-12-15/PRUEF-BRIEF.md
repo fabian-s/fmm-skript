@@ -43,6 +43,14 @@ umgebenden Text der aktuellen Datei:
    Passagen, dann Redundanz im Umfeld, bis die Grenze hält. Nichts
    streichen, was einen echten Befund behebt.
 
+6. **Gestrichene Selbsttestfragen zurückholen.** Mit dem Original
+   vergleichen (`git show 5f4ff9f:<datei>`): Jede Frage, die die Autoren
+   gestrichen oder ersetzt haben, ohne dass sie falsch, mehrdeutig oder nur
+   am Widget ablesbar war, kommt wortgleich zurück (die neue Frage darf
+   zusätzlich bleiben, wenn sie gut ist). Viele Fragen stammen von den
+   Quizfolien und sind Kernstoff. Wörter in Selbsttest-Blöcken dürfen das
+   Budget um bis zu einen Prozentpunkt überziehen.
+
 Mängel selbst beheben, chirurgisch, nur in den MDX-Dateien des Kapitels und
 den zugehörigen DID12-Prüfskripten (kein TSX, keine Registry, nichts unter
 `src/lib` oder `src/concepts`, keine `*.generated.*`). Kein git außer

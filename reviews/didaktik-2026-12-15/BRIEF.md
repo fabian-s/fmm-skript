@@ -147,6 +147,11 @@ September um 15 % gekürzt. Blast es nicht wieder auf.**
 - Jede Änderung muss einen Befund aus §2 beheben. Kein Umformulieren aus
   Geschmack: Der Stil ist vom Dozenten abgenommen. Absätze ohne Befund
   bleiben wortgleich.
+- **Selbsttestfragen nie fürs Budget streichen.** Viele stammen von den
+  Quizfolien der Vorlesung und sind Kernstoff. Ersetzen oder ändern nur,
+  wenn eine Frage falsch, mehrdeutig oder nur am Widget ablesbar ist; die
+  alte Frage dann im Bericht wörtlich zitieren. Neue Fragen zusätzlich
+  sind erlaubt, wenn das Budget reicht.
 - Kern/Zusatz-Einteilung (Haupttext gegen `:::vertiefung`) nicht ändern;
   die Folien, die das entscheiden, liegen hier nicht vor. Neues, das über
   den Kern hinausgeht, kommt in eine vorhandene oder neue Vertiefung.
