@@ -604,6 +604,18 @@ allerdings nicht (@bemerkung:was-der-satz-liefert-und-was-nicht).
 :::
 
 :::frage{falsch}
+Für $\bA = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$
+ist $\bigl(\begin{smallmatrix} 2{,}5 & 0 \\ 0 & 2{,}5 \end{smallmatrix}\bigr)$
+die beste Rang-1-Approximation.
+
+Diese Matrix hat Rang $2$, ist also nicht zugelassen. Die Singulärwerte
+von $\bA$ sind $\corange{\sigma_1} = 3$ und $\corange{\sigma_2} = 2$, die beste
+Rang-1-Approximation ist
+$\bA_1 = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$, und
+der Fehler beträgt $\cred{\left\| \bA - \bA_1 \right\|_2} = \corange{\sigma_2} = 2$.
+:::
+
+:::frage{falsch}
 Trägt $\bA_k$ schon $90\,\%$ der Energie, so beträgt der relative Fehler in
 der Frobeniusnorm $10\,\%$.
 

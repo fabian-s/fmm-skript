@@ -45,7 +45,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 03 | 03-matrix-spur-norm/* | fertig | fertig (03-pruefung.md) |
 | 04 | 04-fehler/* | fertig | fertig (04-05-pruefung.md) |
 | 05 | 05-lgs/* | fertig | fertig (04-05-pruefung.md) |
-| 06a | 06-svd S61–S62 | fertig | läuft |
+| 06a | 06-svd S61–S62 | fertig | fertig (06-pruefung.md) |
 | 06b | 06-svd S63–S65, SUe | fertig | |
 | 07a | 07-kq S71–S73 | fertig | läuft |
 | 07b | 07-kq S74–S76, SUe | fertig | |
@@ -105,3 +105,8 @@ Phase B, C, D: offen.
   Haupttext bei +7,1 % (über Budget, muss der Prüfer straffen).
   Nach dem Reset werden die abgebrochenen Agenten fortgesetzt, mit
   höchstens ~5 gleichzeitig.
+- Regel seit ~15:00 UTC (BRIEF §3, PRUEF-BRIEF Punkt 6): Selbsttestfragen
+  werden nicht fürs Budget gestrichen. Scherben 06–09 liefen noch ohne diese
+  Regel; die Prüfer holen dort gestrichene Fragen zurück (06: Frage zu
+  diag(2,5; 2,5) in S64 vom Orchestrator wieder eingesetzt; S61-Frage zum
+  Spektralsatz blieb gestrichen, reine Wiedergabe).
