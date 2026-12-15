@@ -47,11 +47,11 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 05 | 05-lgs/* | fertig | fertig (04-05-pruefung.md) |
 | 06a | 06-svd S61–S62 | fertig | fertig (06-pruefung.md) |
 | 06b | 06-svd S63–S65, SUe | fertig | |
-| 07a | 07-kq S71–S73 | fertig | läuft |
+| 07a | 07-kq S71–S73 | fertig | fertig (07-pruefung.md) |
 | 07b | 07-kq S74–S76, SUe | fertig | |
 | 08a | 08-la-misc S81–S82 | fertig | fertig (08-pruefung.md) |
 | 08b | 08-la-misc S83–S85, SUe | fertig | |
-| 09a | 09-tensoren S91–S93 | fertig | läuft |
+| 09a | 09-tensoren S91–S93 | fertig | fertig (09-pruefung.md) |
 | 09b | 09-tensoren S94–S95 | fertig | |
 | 10a | 10-diff S101–S103 | offen | offen |
 | 10b | 10-diff S104–S105 | offen | |

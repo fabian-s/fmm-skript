@@ -370,6 +370,23 @@ Bei vollem Spaltenrang hat das KQ-Problem genau eine Lösung
 mit $\corange{\kappa_2(\bA)}^2$, bei QR nur mit $\corange{\kappa_2(\bA)}$.
 :::
 
+:::frage{wahr}
+$\bR$ ist deshalb eine obere Dreiecksmatrix, weil die $k$-te Spalte von $\bA$ nur die
+ersten $k$ Orthonormalvektoren braucht.
+
+Das ist die Struktur des Verfahrens: $\bq_k$ entsteht erst aus $\ba_k$, kann also in
+$\ba_1, \dots, \ba_{k-1}$ gar nicht vorkommen. Alle Einträge unterhalb der Diagonalen
+sind deshalb null.
+:::
+
+:::frage{falsch}
+Klassisches und modifiziertes Gram-Schmidt rechnen mathematisch Verschiedenes aus.
+
+In exakter Arithmetik liefern beide dasselbe $\bQ$ und dasselbe $\bR$; sie unterscheiden
+sich nur in der Reihenfolge der Operationen. Erst in Gleitkommaarithmetik trennen sich die
+Wege, und zwar um den Faktor $\corange{\kappa_2(\bA)}$ im Fehler.
+:::
+
 :::zahlfrage{loesung=5 toleranz=0.01}
 Für ein KQ-Problem mit $m = 4$ und $n = 2$ liefert die QR-Zerlegung
 $\bQ^\top\bb = (7, 1, 3, 4)^\top$. Wie groß

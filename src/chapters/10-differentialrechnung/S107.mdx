@@ -89,8 +89,7 @@ wie gewohnt iterativ aus, Stufe für Stufe.
 Argument, wenn die übrigen festgehalten werden (@sec:tensoren/multilinear). Für
 $f\colon \R^n \to \R$ braucht $\cgreen{D^1_{\bx} f}$ einen Zeilenvektor mit $n$ Zahlen,
 $\cgreen{D^2_{\bx} f}$ eine Matrix mit $n^2$ Zahlen, $\cgreen{D^3_{\bx} f}$ einen
-:k[Tensor]{#tensor} dritter Stufe mit $n^3$ Zahlen. Die Stufe wächst mit $j$, und ab
-$j = 3$ verlassen wir die Matrixsprache (@sec:tensoren/tensoren).
+:k[Tensor]{#tensor} dritter Stufe mit $n^3$ Zahlen.
 :::
 
 :::vertiefung[Feinheiten der Definition: Umgebung, Operatornorm und Beschränktheit]
@@ -129,10 +128,19 @@ $$
 $$
 :::
 
-Für alles Weitere verlangen wir mehr als die Existenz dieser Einträge, nämlich
-$f \in \Ccal^2$: Alle zweiten partiellen Ableitungen existieren und sind stetig. Dann ist
-die Hesse-Matrix symmetrisch, und die Formeln für $\cgreen{D^2_{\bx} f}$ weiter unten
-brauchen das bereits.
+Für den Eintrag $(i,j)$ leiten wir erst nach $x_j$ ab und das Ergebnis nach $x_i$; Zeile
+$i$ ist also die Ableitung des Gradienten nach $x_i$. Für
+$\cblue{f(\bx)} = x_1^2 + 3x_1x_2 + 2x_2^2$ aus @sec:gradient mit
+$\corange{\nabla f(\bx)} = (2x_1 + 3x_2,\ 3x_1 + 4x_2)$ ergibt das
+
+$$
+\corange{\bH_f(\bx)} = \begin{pmatrix} 2 & 3 \\ 3 & 4 \end{pmatrix} .
+$$
+
+Die $3$ entsteht auf zwei Wegen, als $\partial(3x_1 + 4x_2)/\partial x_1$
+und als $\partial(2x_1 + 3x_2)/\partial x_2$. Zufall ist das nicht, sobald
+$f \in \Ccal^2$ ist, also alle zweiten partiellen Ableitungen existieren und stetig sind.
+Das verlangen wir ab jetzt.
 
 :::satz[#satz-von-schwarz (Satz von Schwarz)]
 Seien $S \subseteq \R^n$ offen und $f\colon S \to \R$ zweimal stetig differenzierbar
@@ -225,8 +233,7 @@ Statt aller $n^2$ Einträge müssen wir nur die
 $n(n+1)/2$ Einträge auf und über der Diagonalen berechnen und speichern. Für $n = 100$ sind
 das $5050$ statt $10\,000$ Zahlen, für $n = 1000$ schon $500\,500$ statt einer Million.
 Das ist etwas *mehr* als die Hälfte, nicht
-weniger, denn $n(n+1)/2 = n^2/2 + n/2$. Der Quotient fällt mit wachsendem $n$ von $0{,}75$
-bei $n = 2$ auf $0{,}5005$ bei $n = 1000$.
+weniger, denn $n(n+1)/2 = n^2/2 + n/2$.
 
 Die Symmetrie zahlt sich auch beim Lösen von Systemen mit $\corange{\bH_f}$ aus: Ist
 $\corange{\bH_f}$ zusätzlich positiv definit, wie oft in der Nähe eines Minimums, so
@@ -333,8 +340,11 @@ $\bh_1^\top \corange{\bH_f(\bx)}\bh$. Mit $\bh_2 := \bh$ steht die Behauptung da
 Die Formel $\cgreen{D^2_{\bx} f(\bh_1, \bh_2)} = \bh_1^\top \corange{\bH_f(\bx)}\bh_2$ ist
 in beiden Argumenten linear, also eine bilineare Abbildung im Sinne von
 @definition:beschraenkte-bilineare-abbildung. Für $\bh_1 = \bh_2 = \bh$ wird daraus die
-:k[quadratische Form]{#quadratic-form .hilfreich} $\bh^\top \corange{\bH_f(\bx)}\bh$, und die
-misst die Krümmung von $f$ in Richtung $\bh$.
+:k[quadratische Form]{#quadratic-form .hilfreich} $\bh^\top \corange{\bH_f(\bx)}\bh$. Sie ist
+die Krümmung von $f$ in Richtung $\bh$: Für den Schnitt
+$\varphi(t) = \cblue{f(\bx + t\bh)}$ gibt die Kettenregel
+$\varphi'(t) = \corange{\nabla f(\bx + t\bh)}\bh$, und nochmaliges Ableiten
+$\varphi''(0) = \bh^\top \corange{\bH_f(\bx)}\bh$.
 
 :::beispiel[#gradient-und-hesse-matrix-einer (Gradient und Hesse-Matrix einer kubischen Funktion)]
 Sei $\cblue{f(\bx)} = \tfrac{1}{3}x_1^3 - x_1 + x_2^2$. Die ersten partiellen Ableitungen
@@ -381,8 +391,7 @@ Einträgen. Für $f \in \Ccal^3$ ist er in allen drei Indizes symmetrisch.
 
 ### Krümmung, Definitheit und kritische Punkte
 
-Die Hesse-Matrix beschreibt die lokale Krümmung von $f$. Das Vorzeichenmuster ihrer
-reellen Eigenwerte entscheidet über die Art des kritischen Punktes.
+Die Hesse-Matrix beschreibt die lokale Krümmung von $f$.
 
 :::satz[#hesse-kriterium-fuer-kritische-punkte (Hesse-Kriterium für kritische Punkte)]
 Seien $S \subseteq \R^n$ offen, $f \in \Ccal^2(S)$ und $\bx^* \in S$ ein kritischer Punkt,
@@ -400,6 +409,20 @@ also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt:
    kleinerem Funktionswert.
 :::
 
+Alle drei Fälle lassen sich an den Eigenwerten ablesen. In einer Orthonormalbasis aus
+Eigenvektoren $\bv_i$ von $\corange{\bH_f(\bx^*)}$ (Spektralsatz) ist für
+$\bh = \sum_i c_i\bv_i$
+
+$$
+\bh^\top \corange{\bH_f(\bx^*)}\,\bh = \sum_{i=1}^n \corange{\lambda_i}\,c_i^2 ,
+$$
+
+und positiv definit heißt: alle Eigenwerte positiv. Für $n = 2$ hilft die Determinante
+$\corange{\lambda_1\lambda_2}$: Bei der Matrix
+$\bigl(\begin{smallmatrix} 2 & 3 \\ 3 & 4\end{smallmatrix}\bigr)$ von oben ist sie
+$-1 < 0$, die Eigenwerte haben verschiedene Vorzeichen, und der Nullpunkt ist der Sattel
+aus @sec:gradient.
+
 Den Beweis liefert die Taylorentwicklung zweiter Ordnung aus @sec:taylor: In einem
 kritischen Punkt fällt der lineare Term weg, und es bleibt
 
@@ -411,7 +434,8 @@ $$
 
 Ist $\corange{\bH_f(\bx^*)}$ positiv definit mit kleinstem Eigenwert
 $\corange{\lambda_{\min}} > 0$, so ist der Krümmungsterm mindestens
-$\tfrac{1}{2}\corange{\lambda_{\min}}\left\|\bh\right\|^2$, während der rote Rest schneller
+$\tfrac{1}{2}\corange{\lambda_{\min}}\left\|\bh\right\|^2$ (wegen
+$\sum_i c_i^2 = \left\|\bh\right\|^2$), während der rote Rest schneller
 als $\left\|\bh\right\|^2$ verschwindet. Für hinreichend kleine $\bh \neq \bnull$ gewinnt
 also die Krümmung, und $\cblue{f(\bx^*+\bh)} > \cblue{f(\bx^*)}$. Bei einem indefiniten
 $\corange{\bH_f(\bx^*)}$ führen wir dasselbe Argument entlang der beiden Eigenrichtungen zu
@@ -460,8 +484,9 @@ Hauptachse ist der zugehörige Eigenwert, denn
 $\cblue{f(t\bv_i)} = \tfrac{1}{2}\corange{\lambda_i}t^2$. Die lange Halbachse gehört
 deshalb zum *kleinen* Eigenwert (Niveau $4$: Halbachsen $2$ und $1$). Der Regler
 $\varphi$ dreht Höhenlinien und Hauptachsen gemeinsam und lässt die Eigenwerte
-unverändert. Schieben wir einen Eigenwert unter null, so werden aus den Ellipsen
-Hyperbeln und aus dem Niveau $0$ ein Geradenkreuz: der Sattel aus
+unverändert. Steht ein Eigenwert genau auf null, so werden aus den Ellipsen Parallelen.
+Schieben wir ihn unter null, so werden daraus Hyperbeln und aus dem Niveau $0$ ein
+Geradenkreuz: der Sattel aus
 @satz:hesse-kriterium-fuer-kritische-punkte(3), wie im Gradientenfeld-Widget von
 @sec:gradient mit den Eigenwerten $6{,}162$ und $-0{,}162$.
 :::
@@ -591,8 +616,8 @@ mehr Information, kleinere Varianz, präzisere Schätzung.
 
 :::::vertiefung[Fisher-Information im Bernoulli-Modell und Cramér-Rao-Schranke]
 
-Unter den Regularitätsbedingungen aus @definition:fisher-informationsmatrix ist die
-erwartete Score-Funktion null, und es gilt außerdem
+Unter den Regularitätsbedingungen aus @definition:fisher-informationsmatrix ist der
+Erwartungswert des Gradienten $\corange{\nabla\ell(\btheta)}$ null, und es gilt außerdem
 $\corange{\bI(\btheta)}=\E[\corange{\nabla\ell(\btheta)}^\top\corange{\nabla\ell(\btheta)}]$.
 
 :::beispiel[#fisher-information-im-bernoulli-modell (Fisher-Information im Bernoulli-Modell)]
@@ -836,12 +861,11 @@ keine Verteilungsaussage über reale Verlustlandschaften.
 :::
 
 :::zahlfrage{loesung=0 toleranz=0.001}
-Stellen wir im Definitheits-Widget die Voreinstellung „Rinne (halbdefinit)" ein. Welchen
-Wert hat dort $\det \corange{\bH}$?
+Die Voreinstellung „Rinne (halbdefinit)" des Definitheits-Widgets setzt die Eigenwerte
+$\corange{\lambda} = (3, 0)$. Welchen Wert hat dort $\det \corange{\bH}$?
 
-Null. Die Voreinstellung setzt $\corange{\lambda} = (3, 0)$, und wegen
-$\det\corange{\bH} = \corange{\lambda_1}\corange{\lambda_2}$ ist die Determinante damit
-null, die Matrix also singulär. Im Bild wird das zu Parallelen statt Ellipsen: Entlang der
+Null. Wegen $\det\corange{\bH} = \corange{\lambda_1}\corange{\lambda_2}$ ist die
+Determinante null, die Matrix also singulär. Im Bild wird das zu Parallelen statt Ellipsen: Entlang der
 Hauptachse zum Eigenwert $0$ bleibt $\cblue{f}$ konstant, statt eines isolierten kritischen
 Punktes liegt dort eine ganze Gerade davon. @satz:hesse-kriterium-fuer-kritische-punkte greift in diesem Fall nicht mehr
 (@bemerkung:wenn-die-hesse-matrix-nichts-entscheidet).
