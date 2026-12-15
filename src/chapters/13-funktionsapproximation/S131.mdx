@@ -95,6 +95,10 @@ $\cblue{y_i}-\cgreen{\wh{f}(x_i)}$ sind dagegen aus den Daten berechenbare
 Abweichungen und nicht mit den unbeobachteten Fehlern gleichzusetzen.
 :::
 
+Den Spezialfall $f(x) = \beta_0 + \beta_1 x$ kennen wir aus der
+Einführungsstatistik als einfache lineare Regression; hier darf $f$ eine
+beliebige glatte Funktion sein.
+
 :::bemerkung[#daten-oder-funktion (Daten oder Funktion?)]
 Die Interpolationsbedingung wird mal als
 $f(x_i) = \cgreen{\wh{f}(x_i)}$ geschrieben, mal als
@@ -318,7 +322,7 @@ und verschiedene $c$ liefern verschiedene Funktionen.
 :::
 
 :::frage{falsch}
-Aus $\cgreen{\wh{f}(x_i)} = \cblue{y_i}$ für $i = 1, \dots, n$ folgt
+Aus $\cgreen{\wh{f}(x_i)} = \cblue{y_i} = f(x_i)$ für $i = 1, \dots, n$ folgt
 $\left\|f - \cgreen{\wh{f}}\right\| \approx 0$.
 
 Die Interpolationsbedingung sagt über die Stellen zwischen den Stützstellen

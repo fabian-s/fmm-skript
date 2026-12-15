@@ -59,8 +59,8 @@ $$
 Das Widget zeigt das Problem vom Anfang des Abschnitts, $f(x, y) = x^2 + y^2$ auf
 der Geraden $x + y = 1$, mit den beiden Gradienten als orange Pfeile an einem
 verschiebbaren Punkt. Bevor wir ziehen: An wie vielen Stellen der Geraden liegen
-die Pfeile parallel? Die Knöpfe für die beiden Ungleichungen brauchen wir erst im
-nächsten Unterabschnitt.
+die Pfeile parallel? Die beiden Ungleichungs-Knöpfe brauchen wir erst im nächsten
+Unterabschnitt.
 
 <LagrangeGeometrie />
 
@@ -140,8 +140,8 @@ $\corange{\nabla g} = (1, 1)$, und das Vorzeichen von $\lambda^\star$ ist
 negativ.
 
 Ob dort ein Minimum liegt, sagt die notwendige Bedingung nicht. Hier zeigt es
-Einsetzen: $f(x, 1 - x) = 2x^2 - 2x + 1$ ist eine nach
-oben geöffnete Parabel mit Scheitel $x = \tfrac12$.
+Einsetzen: $f(x, 1 - x) = 2x^2 - 2x + 1$ ist eine nach oben geöffnete Parabel mit
+Scheitel $x = \tfrac12$.
 :::
 
 Ohne die Unabhängigkeitsbedingung gilt der Satz nicht. Minimieren wir
@@ -154,6 +154,28 @@ die Stationaritätsgleichung.
 
 Hinreichende Bedingungen sind feiner (zweite Ableitungen der
 Lagrange-Funktion auf dem Tangentialraum); dazu Heath, Ch. 6.2.3.
+
+:::vertiefung[Restringierte ML-Schätzung: Anteile, die sich zu eins summieren]
+Fallen $n$ unabhängige Beobachtungen in $K$ Klassen, $n_k > 0$ davon in Klasse $k$,
+so ist die negative :k[Log-Likelihood]{#likelihood} der Klassenwahrscheinlichkeiten
+bis auf eine Konstante $-\sum_k n_k \log p_k$, zu minimieren unter
+$\cred{\sum_k p_k - 1 = 0}$. Ohne die Nebenbedingung gäbe es kein Minimum, denn
+jedes größere $p_k$ senkt den Wert. Die Lagrange-Funktion
+
+$$
+\Lcal(\bp, \lambda) = -\sum_{k=1}^{K} n_k \log p_k
++ \lambda\Bigl(\cred{\sum_{k=1}^{K} p_k - 1}\Bigr)
+$$
+
+hat die partiellen Ableitungen $\partial \Lcal / \partial p_k = -n_k/p_k + \lambda$.
+Null gesetzt geben sie $p_k = n_k/\lambda$, und die Nebenbedingung liefert
+$\lambda^\star = \sum_k n_k = n$. Der Schätzer ist also die relative Häufigkeit
+$\cgreen{\wh p_k = n_k/n}$; für die Zählungen $(3, 5, 2)$ ist
+$\wh{\bp} = (0{,}3;\ 0{,}5;\ 0{,}2)$ mit $\lambda^\star = 10$. Die Bedingungen
+$p_k \ge 0$ haben wir weggelassen, die Lösung erfüllt sie von selbst. Weil die
+Zielfunktion konvex und die Nebenbedingung affin ist, liegt dort das globale
+Minimum (@satz:kkt-und-konvexitaet).
+:::
 
 ### Ungleichungen: die KKT-Bedingungen
 
@@ -231,25 +253,25 @@ parallelen Pfeilen $\mu = -1 < 0$; stattdessen gewinnt das unbeschränkte Minimu
 $(0;\, 0)$ mit $\mu = 0$.
 
 :::vertiefung[Was der Multiplikator misst: der Preis der Nebenbedingung]
-Der Multiplikator ist mehr als eine Hilfsgröße. In @beispiel:eine-box-beschraenkung
-lockern wir die obere Schranke von $2$ auf $2{,}1$: Das Optimum rückt nach
+Was bedeutet der Zahlenwert $\mu_2 = 2$ in @beispiel:eine-box-beschraenkung? Lockern
+wir die obere Schranke von $2$ auf $2{,}1$, so rückt das Optimum nach
 $x^\star = 2{,}1$, und der Zielwert fällt von $1$ auf $0{,}9^2 = 0{,}81$, also um
-$0{,}19 \approx \mu_2 \cdot 0{,}1$. Allgemein ist für die Schranke $x \le u$ der
-optimale Wert $f^\star(u) = (u - 3)^2$ mit Ableitung $2(u - 3) = -2 = -\mu_2$ bei
-$u = 2$. Der Multiplikator gibt an, um wie viel der optimale Zielwert je Einheit
-sinkt, um die wir die Nebenbedingung lockern. In der Ökonomie heißt er deshalb
-*Schattenpreis* (shadow price) der Nebenbedingung.
+$0{,}19 \approx \mu_2 \cdot 0{,}1$. Allgemein hat die Schranke $x \le u$ mit
+$u < 3$ den optimalen Wert $f^\star(u) = (u - 3)^2$ mit Ableitung
+$2(u - 3) = -\mu_2$. Der Multiplikator gibt also an, um wie viel der optimale
+Zielwert je Einheit sinkt, um die wir die Nebenbedingung lockern. In der Ökonomie
+heißt er deshalb *Schattenpreis* (shadow price).
 
-Daran lassen sich zwei Aussagen des Satzes ablesen. Lockern kann den optimalen
-Wert nie verschlechtern, also ist $\mu_j \ge 0$. Und eine inaktive Schranke zu
-lockern bringt nichts, also ist ihr Preis $\mu_j = 0$: Das ist die
-Komplementarität.
+An dieser Lesart lassen sich zwei KKT-Bedingungen ablesen. Lockern kann den
+optimalen Wert nie verschlechtern, also ist $\mu_j \ge 0$. Eine inaktive Schranke
+zu lockern bringt nichts, also ist ihr Preis null: die Komplementarität.
 
-Bei Gleichungen gilt dieselbe Lesart mit freiem Vorzeichen. Ersetzen wir in
-@beispiel:minimieren-auf-einer-geraden die Nebenbedingung durch $x + y = b$, so ist
-$x^\star = y^\star = b/2$, $\lambda^\star = -b$ und $f^\star(b) = b^2/2$, also
-$\tfrac{d}{db} f^\star(b) = b = -\lambda^\star$. Bei $b = 1$ kostet es Zielwert,
-die rechte Seite zu erhöhen, und senkt ihn, sie zu verkleinern.
+Bei Gleichungen gilt dasselbe mit freiem Vorzeichen. Mit $\cred{x + y = b}$ in
+@beispiel:minimieren-auf-einer-geraden ist $x^\star = y^\star = b/2$,
+$\lambda^\star = -b$ und $f^\star(b) = b^2/2$, also
+$\tfrac{d}{db} f^\star(b) = b = -\lambda^\star$. Und für Ridge
+(@beispiel:kkt-stationaritaet-fuer-ridge) ist der Strafparameter der Preis, zu dem
+zusätzliches Budget $c$ die Residuenquadratsumme senkt.
 :::
 
 ### Anwendung: Ridge und Lasso als beschränkte Optimierung
@@ -309,9 +331,9 @@ Nebenbedingung, so liegt die Lösung dort, wo die um ihn herum wachsende
 Ellipse den Bereich zuerst berührt. Einen Kreis trifft sie fast immer in
 einem glatten Randpunkt, an dem beide Koordinaten von null verschieden sind.
 Die Raute hat ihre Ecken auf den Achsen, und dort trifft die Ellipse häufig
-zuerst auf; dann ist eine Koordinate exakt null. Der Grund: Am glatten
-Rand muss die Abstiegsrichtung genau die eine Normale treffen, in der Ecke genügt
-jede Richtung zwischen den Normalen der beiden anstoßenden Kanten. Dieser Ecken-Fall ist der
+zuerst auf; dann ist eine Koordinate exakt null. Der Grund: Am glatten Rand muss
+die Abstiegsrichtung genau die eine Normale treffen, in der Ecke genügt jede
+Richtung zwischen den Normalen der beiden anstoßenden Kanten. Dieser Ecken-Fall ist der
 geometrische Grund für die Sparsity des Lasso. Formal steckt dahinter das Subdifferential der Betragsfunktion
 (@definition:subgradient-und-subdifferential): An den Ecken ist
 $\|\bbeta\|_1$ nicht differenzierbar, die KKT-Stationarität gilt dort nur mit
@@ -346,14 +368,35 @@ $\|\wh{\bbeta}\|_1 = 2{,}5$. Beide Male erzwingt die Komplementarität aus
 @satz:karush-kuhn-tucker-bedingungen dann $\mu = 0$.
 :::
 
+:::vertiefung[Die Eckenschwelle des Widgets nachgerechnet]
+Das Widget rechnet mit dem Verlust
+$f(\bbeta) = (\bbeta - \wh{\bbeta})^\top \bA\, (\bbeta - \wh{\bbeta})$,
+$\bA = \begin{pmatrix} 2 & 0{,}6 \\ 0{,}6 & 1 \end{pmatrix}$, um den
+Kleinste-Quadrate-Punkt $\wh{\bbeta} = (1{,}6;\ 0{,}9)^\top$; dessen Normen sind
+die beiden Schwellen $1{,}8358$ und $2{,}5$. In der Ecke $\bbeta = (r;\ 0)^\top$ ist die
+Abstiegsrichtung
+
+$$
+-\corange{\nabla f(\bbeta)}^\top = 2\bA\,(\wh{\bbeta} - \bbeta)
+= \begin{pmatrix} 7{,}48 - 4r \\ 3{,}72 - 1{,}2r \end{pmatrix} .
+$$
+
+Die beiden Kanten, die in dieser Ecke zusammenstoßen, haben die Normalen
+$(1;\ 1)$ und $(1;\ -1)$. Zwischen ihnen liegt ein Vektor, wenn seine zweite
+Koordinate im Betrag höchstens so groß ist wie die erste:
+$3{,}72 - 1{,}2r \le 7{,}48 - 4r$, also $r \le 3{,}76/2{,}8 = 1{,}3429$. Bis zu
+diesem Radius hält die Ecke die Abstiegsrichtung auf. Darüber geht es längs der
+Kante $\beta_1 + \beta_2 = r$ weiter bergab, und die Lösung verlässt die Ecke.
+:::
+
 :::satz[#kkt-und-konvexitaet (KKT und Konvexität)]
 Sind $f$ und alle $h_j$ konvex und alle $g_i$ affin, so ist jeder zulässige
 Punkt $\cgreen{\bx^\star}$, der die KKT-Bedingungen erfüllt, ein globales
 Minimum.
 :::
 
-Diese Richtung braucht keine Regularitätsbedingung (lineare Unabhängigkeit); die umgekehrte aus
-@satz:karush-kuhn-tucker-bedingungen braucht sie auch bei konvexen Problemen.
+Diese Richtung braucht keine Regularitätsbedingung (lineare Unabhängigkeit); die
+umgekehrte aus @satz:karush-kuhn-tucker-bedingungen braucht sie auch bei konvexen Problemen.
 
 :::vertiefung[Beweis und Grenzen von KKT bei konvexen Problemen]
 *Beweis.* Mit festen $\lambda_i^\star$ und $\mu_j^\star \ge 0$ ist
