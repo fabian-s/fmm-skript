@@ -1,11 +1,11 @@
 /**
  * Didaktik-Durchgang 2026-12-15, Kapitel 9 (src/chapters/09-tensoren/S94.mdx, S95.mdx).
  * Prüft die neuen bzw. geänderten Zahlen:
- *  1. S94: spaltenweise Zerlegung (1 2; 3 4) = (1,3)^T e_1^T + (2,4)^T e_2^T.
+ *  1. Nicht im Text (Bericht 09b.md, Befund 6): spaltenweise Zerlegung (1 2; 3 4) = (1,3)^T e_1^T + (2,4)^T e_2^T.
  *  2. S94: f = 2 + 3x − y + 5xy hat die Koeffizientenmatrix (2 −1; 3 5) vom Rang 2;
  *     (1 + 2x)(3 − y) = 3 + 6x − y − 2xy hat (3 −1; 6 −2) = (1,2)^T (3,−1), Rang 1.
  *  3. S94: Steigung in x-Richtung 3 + 5y, also 3 bei y = 0 und 8 bei y = 1.
- *  4. S94: Gitterwerte F = B C B^T auf {0,1}² sind (2 1; 5 9), und
+ *  4. Nicht im Text (Bericht 09b.md, Befund 13): Gitterwerte F = B C B^T auf {0,1}² sind (2 1; 5 9), und
  *     vec(F) = (B kron B) vec(C).
  *  5. S94: R^2 x R^3 hat 5 Koordinaten, R^2 ⊗ R^3 die Dimension 6;
  *     (2v) w^T = v (2w)^T.
@@ -13,7 +13,7 @@
  *  7. S95: zeilenweise Stapelung: (A kron B^T) vec_z(X) = vec_z(AXB) = (5,17,2,8);
  *     Zeilen 1 und 3 von (B^T kron A) vec(X) sind 5 und 17.
  *  8. S95: Operatoren I kron A (blockdiagonal) und B^T kron I im Beispiel.
- *  9. S95: vec(A S A^T) = (A kron A) vec(S); (I − A kron A) vec(S) = vec(Q)
+ *  9. Nicht im Text, Vorschlag im Bericht 09b.md §5: vec(A S A^T) = (A kron A) vec(S); (I − A kron A) vec(S) = vec(Q)
  *     löst S = A S A^T + Q.
  */
 import assert from "node:assert/strict";
