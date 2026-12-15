@@ -178,7 +178,7 @@ vertauschen mit dem Ableiten. Determinante und Inverse sind nicht linear, deshal
 ihre Formeln zusätzliche Faktoren. Für $n = 1$ sind beide alte Bekannte:
 @eq:identitaeten-fuer-skalar-zu-matrix-2 wird zu $f \cdot f^{-1} f' = f'$ und
 @eq:identitaeten-fuer-skalar-zu-matrix-3 zur Kehrwertregel $(1/f)' = -f'/f^2$. Im Matrixfall
-dürfen wir die beiden $\bF^{-1}$ aber nicht zu $\bF^{-2}$ zusammenziehen, denn Matrizen
+dürfen wir die beiden $\bF^{-1}$ nicht zu $\bF^{-2}$ zusammenziehen, denn Matrizen
 vertauschen im Allgemeinen nicht: $\corange{\partial \bF(x)/\partial x}$ steht in der Mitte.
 
 ::::vertiefung[Die Jacobi-Formel an einem Diagonalbeispiel nachgerechnet]
@@ -254,7 +254,7 @@ sich gegen das $\det(\bSigma)$ aus @eq:identitaeten-fuer-skalar-zu-matrix-2.
 ::::vertiefung[Beide Formeln an der Korrelationsmatrix, und woher die Reihenfolge kommt]
 
 An $\bSigma(\rho)$ vom Anfang des Abschnitts lässt sich die Formel für die Log-Determinante
-von Hand prüfen. Direkt ist $\det\bigl(\bSigma(\rho)\bigr) = 1 - \rho^2$, also
+von Hand prüfen (für $\left|\rho\right| < 1$, sonst ist $\bSigma(\rho)$ nicht invertierbar). Direkt ist $\det\bigl(\bSigma(\rho)\bigr) = 1 - \rho^2$, also
 $\partial \log(1 - \rho^2)/\partial \rho = -2\rho/(1 - \rho^2)$. Für die Formel brauchen wir
 
 $$
@@ -302,7 +302,7 @@ jeder Eintrag anders von $x$ abhängt (einer gar nicht), und eine Drehmatrix.
 <IdentitaetenSkalarMatrix />
 
 Spur- und Determinantenzeile stimmen über den ganzen Reglerbereich überein, bis auf weniger
-als $10^{-9}$. Die beiden Tafeln zur Inversen decken sich ebenfalls, außer dicht an $x = 0$:
+als $10^{-9}$. Die beiden Tafeln zur Inversen decken sich, außer dicht an $x = 0$:
 Dort werden die Einträge von $\bF^{-1}$ riesig und der Differenzenquotient ungenau, die
 Formel bleibt richtig. Die Drehmatrix hat die
 konstante Determinante $1$, also muss $\tr[\bF^{-1}\, \partial \bF/\partial x]$

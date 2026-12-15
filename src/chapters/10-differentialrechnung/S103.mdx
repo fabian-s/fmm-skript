@@ -239,8 +239,8 @@ und zwar exakt für jedes $\bh$, ohne Restterm. Die lineare Näherung @eq:eq-10-
 ist hier keine Näherung, sondern eine Identität.
 :::
 
-Das Residuum $\bA\bx - \bb$ vom Anfang des Abschnitts hat also die Jacobimatrix $\bA$:
-Der lineare Teil liefert sie nach (3), die Konstante $\bb$ trägt nach (1) nichts bei.
+Das Residuum $\bA\bx - \bb$ vom Anfang des Abschnitts hat also die Jacobimatrix $\bA$;
+die Konstante $\bb$ trägt nach (1) nichts bei.
 Zusammen mit der Kettenregel lassen sich aus den vier Bausteinen fast alle Ableitungen
 dieses Kapitels zusammensetzen.
 
@@ -341,8 +341,7 @@ $\left\|\cred{r(\bh)}\right\| / \left\|\bh\right\|$ fällt also mit, wie @eq:eq-
 verlangt. Bei der Voreinstellung „linear" ist der Restterm exakt null
 (@korollar:lineare-abbildungen-sind-ihre-eigene), und das Flächenverhältnis stimmt für
 jedes $h$ mit $\left|\det \corange{\bJ_f(\bx_0)}\right|$ überein. Beim „Quadrieren" an der
-Stelle $\bx_0 = (1;\ 0{,}5)^\top$ nähert es sich dem Flächenfaktor erst für kleines $h$ und
-ist bei $h = 0{,}075$ auf drei Stellen richtig. Beim „Wirbel" ist
+Stelle $\bx_0 = (1;\ 0{,}5)^\top$ nähert es sich dem Flächenfaktor erst für kleines $h$. Beim „Wirbel" ist
 $\det \corange{\bJ_f(\bx)} = 1$ an jeder Stelle: Die Fläche bleibt erhalten, und trotzdem
 verbiegt sich das Gitter kräftig.
 :::
@@ -470,9 +469,8 @@ $$
 An einer Schaltstelle mit $(\bW_k\bz_{k-1})_i = 0$ hat die $i$-te Ausgabekomponente
 einen Knick, sofern die $i$-te Zeile von $\bW_k$ nicht der Nullvektor ist (etwa für
 $\bz = (1;\ 1)^\top$ mit $\bW\bz = (0;\ 3)^\top$); dort ist der Layer nicht
-differenzierbar (@bemerkung:wenn-es-keine-eindeutige-tangente-gibt). Bei einer Nullzeile
-ist die Komponente dagegen konstant null und damit differenzierbar. In der Praxis wird an
-einem echten Knick meist per Verabredung die Ableitung null verwendet.
+differenzierbar (@bemerkung:wenn-es-keine-eindeutige-tangente-gibt). In der Praxis wird
+dort meist per Verabredung die Ableitung null verwendet.
 :::
 
 :::::vertiefung[Aufwand der Jacobi-Kette und Backpropagation]
@@ -600,7 +598,7 @@ Dort hat $\max(0, \cdot)$ einen Knick, links und rechts ergeben sich
 verschiedene Steigungen (@bemerkung:wenn-es-keine-eindeutige-tangente-gibt). Formel @eq:jacobimatrix-eines-relu-layers gilt deshalb nur
 abseits echter Schalthyperebenen; in der Praxis wird dort meist die Ableitung
 null verwendet. Bei einer Nullzeile wäre die Komponente dagegen konstant null
-und differenzierbar (@beispiel:jacobimatrix-eines-relu-layers).
+und differenzierbar.
 :::
 
 :::zahlfrage{loesung=5 toleranz=0,05}

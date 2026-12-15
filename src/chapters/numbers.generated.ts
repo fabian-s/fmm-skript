@@ -129,6 +129,7 @@ export type NumKey =
   | "beispiel:katastrophale-ausloeschung"
   | "beispiel:kehrwert-nahe-null"
   | "beispiel:kettenregel-fuer-die-beispielfunktion"
+  | "beispiel:kettenregel-kurve-dann-feld"
   | "beispiel:kkt-stationaritaet-fuer-ridge"
   | "beispiel:kleinste-quadrate-und-ridge"
   | "beispiel:komplexitaet-matrixmultiplikation"
@@ -1080,8 +1081,8 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:givens-rotation-beispiel": ["7.5.3", "Beispiel 7.5.3"],
   "beispiel:gleiche-frobenius-norm-voellig": ["3.2.6", "Beispiel 3.2.6"],
   "beispiel:grad-1-die-hutfunktionen": ["13.4.11", "Beispiel 13.4.11"],
-  "beispiel:gradient-der-euklidischen-norm": ["10.6.11", "Beispiel 10.6.11"],
-  "beispiel:gradient-des-logistischen-verlusts": ["10.6.9", "Beispiel 10.6.9"],
+  "beispiel:gradient-der-euklidischen-norm": ["10.6.12", "Beispiel 10.6.12"],
+  "beispiel:gradient-des-logistischen-verlusts": ["10.6.10", "Beispiel 10.6.10"],
   "beispiel:gradient-einer-linearen-funktion": ["10.2.8", "Beispiel 10.2.8"],
   "beispiel:gradient-einer-quadratischen-form": ["10.6.5", "Beispiel 10.6.5"],
   "beispiel:gradient-einer-quadratischen-funktion": ["10.2.4", "Beispiel 10.2.4"],
@@ -1098,6 +1099,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:katastrophale-ausloeschung": ["2.1.3", "Beispiel 2.1.3"],
   "beispiel:kehrwert-nahe-null": ["4.2.1", "Beispiel 4.2.1"],
   "beispiel:kettenregel-fuer-die-beispielfunktion": ["12.6.3", "Beispiel 12.6.3"],
+  "beispiel:kettenregel-kurve-dann-feld": ["10.6.9", "Beispiel 10.6.9"],
   "beispiel:kkt-stationaritaet-fuer-ridge": ["12.5.10", "Beispiel 12.5.10"],
   "beispiel:kleinste-quadrate-und-ridge": ["11.3.16", "Beispiel 11.3.16"],
   "beispiel:komplexitaet-matrixmultiplikation": ["1.1.2", "Beispiel 1.1.2"],
@@ -1241,7 +1243,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:extrempunkt-zu-sein-ist-keine": ["11.1.8", "Bemerkung 11.1.8"],
   "bemerkung:falsche-konvergenz-und-keiner-warnt": ["12.6.2", "Bemerkung 12.6.2"],
   "bemerkung:faustregel-mit-der-einschraenkung-aus": ["4.4.1", "Bemerkung 4.4.1"],
-  "bemerkung:fehler-mal-merkmal": ["10.6.10", "Bemerkung 10.6.10"],
+  "bemerkung:fehler-mal-merkmal": ["10.6.11", "Bemerkung 10.6.11"],
   "bemerkung:fehlermasse-verwendete-vorkenntnisse": ["4.1.1", "Bemerkung 4.1.1"],
   "bemerkung:fixpunktform": ["8.3.5", "Bemerkung 8.3.5"],
   "bemerkung:fuenf-spezialfaelle-derselben-aussage": ["10.5.6", "Bemerkung 10.5.6"],

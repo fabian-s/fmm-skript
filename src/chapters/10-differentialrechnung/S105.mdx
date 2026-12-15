@@ -145,13 +145,12 @@ ohne Sprünge noch keine Differenzierbarkeit, denn Knicke sind mit Stetigkeit ve
 (differenzierbar) liegt vollständig im blauen (stetig), das ist
 @satz:stetigkeit-aus-differenzierbarkeit. Im Ring dazwischen liegt die Betragsfunktion aus
 @beispiel:die-betragsfunktion-am-nullpunkt, und weil er nicht leer ist, gilt die Umkehrung
-nicht; ganz außen steht die Sprungfunktion $H$ ($0$ für $x < 0$, $1$ für $x \ge 0$), die
-in $0$ nicht einmal stetig ist.*
+nicht; ganz außen steht die Sprungfunktion $H$, die in $0$ nicht einmal stetig ist.*
 
 Lässt sich $f$ in $\bx$ bis auf einen Rest $o(\left\|\bh\right\|)$ durch eine lineare
 Abbildung ersetzen, so muss der Graph unter einer starken Lupe aussehen wie eine Gerade. Bei
 welcher der drei Funktionen $x^2$, $\left|x\right|$ und $\sqrt{\left|x\right|}$ passiert
-das an der Stelle $0$?
+das?
 
 :::interaktiv[Lokale Linearität unter der Lupe]
 Wir ziehen ein quadratisches Fenster um $x_0$ zusammen, beide Achsen gleich stark, also ein
@@ -163,7 +162,7 @@ Fensterränder abweicht, in Vielfachen der halben Fensterbreite $w$.
 Nur bei $x^2$ fällt die Abweichung an der Stelle $0$ mit jeder Halbierung des Fensters,
 wie es der Rest $o(\left\|\bh\right\|)$ verlangt. Beim Betrag bleibt sie auf jeder Stufe
 bei $1$, der Knick sieht unter jeder Lupe gleich aus; bei $\sqrt{\left|x\right|}$ wächst sie
-sogar wie $1/\sqrt{w}$, weil der Graph in $0$ senkrecht einmündet. Verschieben wir $x_0$ von der $0$ weg, so wird auch der Betrag lokal linear: Die
+wie $1/\sqrt{w}$, weil der Graph in $0$ senkrecht einmündet. Verschieben wir $x_0$ von der $0$ weg, so wird auch der Betrag lokal linear: Die
 Ausnahme liegt an der Stelle, nicht an der Funktion.
 :::
 
@@ -172,8 +171,8 @@ Ausnahme liegt an der Stelle, nicht an der Funktion.
 Die zweite allgemeine Eigenschaft betrifft nicht eine einzelne Funktion, sondern die
 Zuordnung $f \mapsto \cgreen{D_{\bx} f}$ selbst. Sie ist verträglich mit Summen und mit
 Vielfachen; deshalb dürfen wir Summen von Bausteinen Summand für Summand ableiten. So ist
-der Gradient einer Log-:k[Likelihood]{#likelihood}, die über die Beobachtungen summiert,
-die Summe der Gradienten der einzelnen Beobachtungen.
+der Gradient einer Log-:k[Likelihood]{#likelihood}, einer Summe über die Beobachtungen,
+die Summe der Einzelgradienten.
 
 :::satz[#linearitaet-der-ableitungsoperation (Linearität der Ableitungsoperation)]
 Seien $\D$ und $\E$ normierte Vektorräume und $f, g\colon \D \to \E$ in $\bx \in \D$

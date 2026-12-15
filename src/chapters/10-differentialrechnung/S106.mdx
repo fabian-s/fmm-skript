@@ -68,8 +68,7 @@ Beweis des folgenden Satzes braucht @eq:beschraenkte-bilineare-abbildung für de
 Kreuzterm.
 :::
 
-Die Regel selbst sieht aus wie die aus der Schule: Je ein Faktor wird abgeleitet,
-der andere bleibt stehen.
+Die Regel selbst sieht aus wie die aus der Schule.
 
 :::satz[#produktregel (Produktregel)]
 Seien $\D$, $\E_1$, $\E_2$ und $\mathbb{B}$ normierte Vektorräume,
@@ -84,10 +83,6 @@ $$ {#eq-produktregel}
 + \inner{\cblue{f(\bx)},\, \cgreen{D_{\bx} g(\bh)}} .
 $$
 :::
-
-Die Beweisidee zeigt schon das Produkt zweier Tangenten im Eindimensionalen:
-$(f + f'h)(g + g'h) = fg + (f'g + fg')h + f'g'h^2$. Der in $h$ lineare Term ist die
-Ableitung, der Kreuzterm mit $h^2$ ist $\cred{o(\left|h\right|)}$.
 
 ::::beweis
 
@@ -221,9 +216,9 @@ b(\bx) = \cblue{f(\bx)^\top g(\bx)}
 + \cblue{f(\bx)^\top}\corange{\bJ_g(\bx)} .
 $$
 
-Denn mit $\cgreen{D_{\bx} f(\bh)} = \corange{\bJ_f(\bx)}\bh$ wird @eq:produktregel zu
-$(\bJ_f\bh)^\top g + f^\top\bJ_g\bh = (g^\top\bJ_f + f^\top\bJ_g)\bh$; die Zahl
-$(\bJ_f\bh)^\top g$ dürfen wir transponieren. Die Formate passen: $1 \times m$ mal
+Denn mit $\cgreen{D_{\bx} f(\bh)} = \corange{\bJ_f(\bx)}\bh$ steht in @eq:produktregel
+$(\bJ_f\bh)^\top g + f^\top\bJ_g\bh$, und die Zahl $(\bJ_f\bh)^\top g$ ist gleich ihrer
+Transponierten $g^\top\bJ_f\bh$. Die Formate passen: $1 \times m$ mal
 $m \times n$ ergibt $1 \times n$, das Format eines :d[Gradienten]{#gradient} auf dem
 $\R^n$.
 
@@ -485,8 +480,8 @@ hier mit der Richtung $\bH = \partial\bF(x)/\partial x$.
 
 :::beispiel[#kettenregel-kurve-dann-feld (Formate und Reihenfolge an einem kleinen Fall)]
 Seien $f\colon \R \to \R^2$, $f(t) = (t,\ t^2)^\top$, und $g\colon \R^2 \to \R$,
-$g(\by) = y_1y_2$ mit $\corange{\bJ_g(\by)} = (y_2,\ y_1)$. Direkt gerechnet ist
-$(g \circ f)(t) = t^3$ mit Ableitung $3t^2$. Die dritte Bauform gibt dasselbe:
+$g(\by) = y_1y_2$ mit $\corange{\bJ_g(\by)} = (y_2,\ y_1)$. Dann ist
+$(g \circ f)(t) = t^3$ mit Ableitung $3t^2$, und die dritte Bauform gibt dasselbe:
 
 $$
 \corange{\bJ_g\bigl(f(t)\bigr)}\,\corange{\bJ_f(t)}
@@ -495,9 +490,9 @@ $$
 = t^2 + 2t^2 = 3t^2 .
 $$
 
-Das Matrixprodukt summiert die Beiträge der beiden Wege, auf denen $t$ das Ergebnis
-erreicht, über $y_1$ und über $y_2$. In vertauschter Reihenfolge wäre das Produkt auch
-definiert, aber eine $2 \times 2$-Matrix und keine Zahl.
+Das Matrixprodukt summiert die Beiträge der beiden Wege von $t$ zum Ergebnis, über
+$y_1$ und über $y_2$. In vertauschter Reihenfolge wäre es auch definiert, aber eine
+$2 \times 2$-Matrix und keine Zahl.
 :::
 
 Die zweite Voreinstellung des folgenden Widgets, $h(x) = \sqrt{x^2}$, ist ein
