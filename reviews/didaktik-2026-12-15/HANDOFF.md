@@ -1,0 +1,98 @@
+# HANDOFF: Didaktik-Durchgang 2026-12-15
+
+Stand wird nach jedem abgeschlossenen Schritt aktualisiert. Wer hier
+weitermacht: diese Datei lesen, dann `BRIEF.md`, dann beim ersten Posten mit
+Status „offen" weitermachen.
+
+- Branch: `claude/festive-allen-y8kkxk` (alles gepusht, was hier als „fertig" steht)
+- Ausgangs-Commit: `5f4ff9f` (Wortzahlen dagegen: `node reviews/didaktik-2026-12-15/zaehlen.mjs`)
+- Auftrag: Fehler und Stolperstellen finden, Didaktik von Text, Beispielen und
+  Widgets auf Lehrbuchniveau heben; Zielleserin 2./3. Semester mit je EINER
+  Vorlesung LinAlg und Analysis. Dozent ist abwesend, es wird autonom gearbeitet.
+- Die Foliensätze und alten Klausuren liegen in dieser Umgebung NICHT vor.
+  Deshalb bleibt die Kern/Vertiefung-Einteilung unangetastet.
+
+## Ablauf
+
+**Phase A (Text und Beispiele, nur MDX).** Je Scherbe (siehe Tabelle) ein
+Agent nach `BRIEF.md`: Befundliste, Edits, Bericht `<scherbe>.md` in diesem
+Ordner. Danach vom Orchestrator: Prüfungen (`npm run build`,
+`npm run verify:numbers`, `node scripts/lese-prioritaet.mjs pruefe`), Commit
+„Didaktik Kap. N: …", Push.
+
+**Phase A-V (Gegenprüfung).** Je Kapitel ein unabhängiger Prüfer, der den Diff
+des Kapitels gegen `5f4ff9f` Zeile für Zeile auf Fachfehler, erfundene
+Inhalte, Stilbrüche und Regelverstöße prüft, Zahlen nachrechnet und Mängel
+selbst behebt. Bericht `<kapitel>-pruefung.md`. Eigener Commit.
+
+**Phase B (Widgets, TSX + Browser).** Je Kapitel ein Agent, der die
+„Widget-Befunde für Phase B" aus den Scherbenberichten abarbeitet, jedes
+geänderte Widget im Browser (Playwright, 1300 px und 390 px, mit Interaktion)
+prüft. Dev-Server je Agent auf eigenem Port; höchstens 3–4 gleichzeitig.
+
+**Phase C (Konzept-Pop-ups).** `src/concepts/*.mdx` gegen dieselbe Leserin
+prüfen, dazu die in Phase A gemeldeten Pop-up-Befunde.
+
+**Phase D (Abschluss).** Kapitelübergreifende Konsistenz (Notation,
+Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
+`ZUSAMMENFASSUNG.md` sammeln, `npm run build`, PDF-Bau nur falls verlangt.
+
+## Scherben Phase A
+
+| Scherbe | Dateien | A (Text) | A-V (Prüfung) |
+| --- | --- | --- | --- |
+| 01-02 | 01-intro/*, 02-algos/* | offen | offen |
+| 03 | 03-matrix-spur-norm/* | offen | offen |
+| 04 | 04-fehler/* | offen | offen |
+| 05 | 05-lgs/* | offen | offen |
+| 06a | 06-svd S61–S62 | offen | offen |
+| 06b | 06-svd S63–S65, SUe | offen | |
+| 07a | 07-kq S71–S73 | offen | offen |
+| 07b | 07-kq S74–S76, SUe | offen | |
+| 08a | 08-la-misc S81–S82 | offen | offen |
+| 08b | 08-la-misc S83–S85, SUe | offen | |
+| 09a | 09-tensoren S91–S93 | offen | offen |
+| 09b | 09-tensoren S94–S95 | offen | |
+| 10a | 10-diff S101–S103 | offen | offen |
+| 10b | 10-diff S104–S105 | offen | |
+| 10c | 10-diff S106–S107 | offen | |
+| 10d | 10-diff S108–S109, SUe | offen | |
+| 11a | 11-konvex S111–S112 | offen | offen |
+| 11b | 11-konvex S113–S114 | offen | |
+| 11c | 11-konvex S115, SUe | offen | |
+| 12a | 12-optim S121–S122 | offen | offen |
+| 12b | 12-optim S123 | offen | |
+| 12c | 12-optim S124 | offen | |
+| 12d | 12-optim S125–S126, SUe | offen | |
+| 13a | 13-fa S131–S133 | offen | offen |
+| 13b | 13-fa S134–S135 | offen | |
+| 13c | 13-fa S136–S137 | offen | |
+| 13d | 13-fa S138–S139, SUe | offen | |
+
+Phase B, C, D: offen.
+
+## Protokoll
+
+- 2026-12-15: Brief, Zählskript, Handoff angelegt. Ausgangsstand: `npm run build`
+  grün, 124 Prüfskripte grün, lese-prioritaet ohne Verstöße.
+
+## Wiederaufnahme nach Abbruch
+
+1. `git status` und `git log --oneline | head`: Uncommittete Änderungen in
+   `src/chapters/<kap>/` stammen von einem unterbrochenen Agenten. Wenn zur
+   Scherbe ein Bericht in diesem Ordner liegt, war der Agent (fast) fertig:
+   Prüfungen laufen lassen und committen. Sonst Diff ansehen; brauchbar →
+   prüfen und committen, sonst `git checkout -- <dateien>` und Scherbe neu.
+2. `npm ci` (frischer Container), dann `npm run build` als Ausgangsprüfung.
+3. Nächste Scherbe mit Status „offen" starten (Auftragstext: siehe
+   „Agenten-Auftrag" unten).
+
+## Agenten-Auftrag (Vorlage Phase A)
+
+> Du arbeitest am öffentlichen deutschsprachigen Vorlesungsskript in
+> /home/user/fmm-skript. Lies zuerst vollständig
+> reviews/didaktik-2026-12-15/BRIEF.md und befolge ihn. Deine Scherbe: <X>,
+> Dateien: <…> (nur diese bearbeiten). Bericht nach
+> reviews/didaktik-2026-12-15/<X>.md. Antworte am Ende mit einer
+> Kurzfassung: wichtigste Befunde, was geändert wurde, was offen ist,
+> Ergebnis der Prüfungen.
