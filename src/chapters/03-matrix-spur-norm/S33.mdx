@@ -49,14 +49,14 @@ $c\,\bx$ mit $c \neq 0$, kürzt sich $|c|$ heraus.
 
 ::::
 
-Für eine Diagonalmatrix können wir das Maximum direkt ausrechnen. Für
-$\bD = \diag(3, 1)$ und $\left\|\bx\right\|_2 = 1$, also $x_1^2 + x_2^2 = 1$, ist
-$\left\|\bD\bx\right\|_2^2 = 9x_1^2 + x_2^2 = 1 + 8x_1^2$. Am größten wird das für
-$\bx = \pm\be_1$, also ist $\left\|\bD\right\|_2 = 3$.
+Für $\bD = \diag(3, 1)$ können wir das Maximum direkt ausrechnen: Für einen
+Einheitsvektor ($x_1^2 + x_2^2 = 1$) ist
+$\left\|\bD\bx\right\|_2^2 = 9x_1^2 + x_2^2 = 1 + 8x_1^2$, am größten für
+$\bx = \pm\be_1$. Also ist $\left\|\bD\right\|_2 = 3$.
 
 Geometrisch: In der euklidischen Norm ($p = 2$) bilden die Einheitsvektoren des $\R^2$
 den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse (bei $\bD$:
-Halbachsen $3$ und $1$), und die Operatornorm ist deren längste Halbachse. Sonst liegt
+Halbachsen $3$ und $1$), und die Operatornorm ist deren längste Halbachse. Meist liegt
 die Ellipse schräg, und wir brauchen eine Formel.
 
 :::beispiel[#visualisierung (Visualisierung)]
@@ -112,8 +112,7 @@ den Koordinatenachsen; welche Richtung es ist, klärt
 
 ### Die wichtigsten Operatornormen :id[die-wichtigsten-operatornormen]
 
-Jede $p$-Norm
-$\left\| \bv \right\|_p = \left( \sum_i |v_i|^p \right)^{1/p}$
+Jede $p$-Norm (@sec:matrixnormen)
 induziert ihre eigene Operatornorm. Drei Fälle sind so wichtig, dass sie eigene
 Namen tragen, und für zwei davon gibt es einfache Formeln:
 
@@ -238,7 +237,8 @@ Permutationsmatrix $\bA_2$ aus @beispiel:gleiche-frobenius-norm-voellig.
 - Mit $\bQ$ ist auch $\bQ^{-1} = \bQ^\top$ orthogonal
   (denn $(\bQ^\top)^\top\bQ^\top = \bQ\bQ^\top = \bI$), hat
   also ebenfalls Spektralnorm 1. Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verlängert
-  keinen Fehlervektor. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
+  keinen Fehlervektor (mit der Konditionszahl aus @sec:eigenschaften:
+  $\kappa_2(\bQ) = 1$). Stabil implementierte orthogonale Transformationen gehören deshalb zu den
   wichtigsten Werkzeugen der numerischen linearen Algebra
   (mehr dazu bei der QR-Zerlegung in @kap:kq).
 - Produkte bleiben orthogonal: Sind $\bQ_1, \dots, \bQ_k$

@@ -96,3 +96,12 @@ Phase B, C, D: offen.
 > reviews/didaktik-2026-12-15/<X>.md. Antworte am Ende mit einer
 > Kurzfassung: wichtigste Befunde, was geändert wurde, was offen ist,
 > Ergebnis der Prüfungen.
+- 2026-12-15 ~14:20 UTC: Nutzungslimit hat alle laufenden Agenten abgebrochen.
+  Stand beim Abbruch: Phase A fertig für 01-02, 03, 04, 05, 06a/b, 07a/b.
+  Mitten in der Arbeit (Teil-Edits committet, UNGEPRÜFT, Bericht teils
+  unvollständig): 08a, 08b, 09a, 09b; kaum begonnen: 10a, 10b, 10c.
+  Gegenprüfungen 03, 04-05, 06, 07 abgebrochen (03 und 04-05 hatten schon
+  Edits gemacht; 04-05-pruefung.md liegt teilweise vor). Kap. 8 liegt beim
+  Haupttext bei +7,1 % (über Budget, muss der Prüfer straffen).
+  Nach dem Reset werden die abgebrochenen Agenten fortgesetzt, mit
+  höchstens ~5 gleichzeitig.
