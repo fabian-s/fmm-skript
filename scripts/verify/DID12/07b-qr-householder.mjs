@@ -53,6 +53,13 @@ const L = [[Math.sqrt(3), 0], [2 * Math.sqrt(3), Math.sqrt(2)]];
 close(R11, L[0][0]); close(R12, L[1][0]); close(R22, L[1][1]);
 // RᵀR = AᵀA = (3 6; 6 14)
 close(R11 * R11, 3); close(R11 * R12, 6); close(R12 * R12 + R22 * R22, 14);
+// c1 = y aus der Vorwärtssubstitution L y = Aᵀb = (10, 23) in S73, d. h. Aᵀb = Rᵀc1
+{
+  const y1 = 10 / L[0][0];
+  const y2 = (23 - L[1][0] * y1) / L[1][1];
+  close(c1[0], y1); close(c1[1], y2);
+  close(dot(a1, b), R11 * c1[0]); close(dot(a2, b), R12 * c1[0] + R22 * c1[1]);
+}
 
 // ---- S74: Selbsttest Gram-Schmidt-Widget
 close(2.2 * Math.sin((8 * Math.PI) / 180), 0.306, 5e-4);

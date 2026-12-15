@@ -89,10 +89,10 @@ $\cgreen{\bB^\top} \kron \cblue{\bA}$ hat das Format $nm \times qp$, passend zu
 $\vec(\bX) \in \R^{pq}$ und $\vec(\cblue{\bA}\bX\cgreen{\bB}) \in \R^{mn}$.
 :::
 
-Das Produkt $\cblue{\bA}\bX$ multipliziert jede
-Spalte von $\bX$ einzeln mit $\cblue{\bA}$, deshalb ist $\bI_q \kron \cblue{\bA}$
-blockdiagonal (@beispiel:i-n-k-s-ist-blockdiagonal). $\bX\cgreen{\bB}$ mischt
-dagegen ganze Spalten, gewichtet mit den Einträgen von $\cgreen{\bB}$.
+Der Operator $\bI_q \kron \cblue{\bA}$ ist blockdiagonal
+(@beispiel:i-n-k-s-ist-blockdiagonal), denn $\cblue{\bA}\bX$ multipliziert jede
+Spalte von $\bX$ einzeln mit $\cblue{\bA}$. $\bX\cgreen{\bB}$ mischt dagegen
+ganze Spalten, gewichtet mit den Einträgen von $\cgreen{\bB}$.
 
 :::::vertiefung[Der vec-Trick, blockweise nachgerechnet]
 ::::beweis
@@ -305,6 +305,17 @@ $\vec(\bX) = (1, 2, 3, 4)^\top$.
 Das wäre zeilenweise gelesen. Gestapelt wird spaltenweise, also ist
 $\vec(\bX) = (1, 3, 2, 4)^\top$. Mit der zeilenweisen Lesart gilt
 @eq:vektorisierung-eines-matrixprodukts nicht.
+:::
+
+:::frage{falsch}
+Für $\bv \in \R^m$ und $\bw \in \R^n$ hat das äußere Produkt
+$\bv \otimes \bw$ stets den Rang $1$.
+
+@satz:eigenschaften-des-aeusseren-produkts setzt $\bv \neq \bnull$ und
+$\bw \neq \bnull$ voraus, und diese Voraussetzung ist nötig: Ist einer der
+beiden Vektoren der Nullvektor, so sind nach @eq:aeusseres-produkt alle Einträge
+$v_i w_j$ gleich null, das Produkt ist die Nullmatrix und hat den Rang $0$. Andernfalls stimmt die Aussage, denn dann
+spannt $\bv$ allein den Spaltenraum auf.
 :::
 
 :::frage{wahr}

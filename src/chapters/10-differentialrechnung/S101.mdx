@@ -198,10 +198,8 @@ mit $\cgreen{f'(x)} = \cgreen{a}$.
 Aussage (3) ist die Fassung, die wir im ganzen Kapitel benutzen: *die
 Funktion, ihre lineare Näherung, und ein Rest, der schneller verschwindet als
 $h$.* Für $f(x) = x^2$ an der Stelle $x = 1$ mit $f'(1) = 2$ heißt das
-$\cblue{1{,}1^2} = \cblue{1} + \cgreen{2 \cdot 0{,}1} + \cred{0{,}01}$ und
-$\cblue{1{,}01^2} = \cblue{1} + \cgreen{2 \cdot 0{,}01} + \cred{0{,}0001}$:
-Ein Zehntel des Schritts lässt vom Rest nur ein Hundertstel. Die Farben
-behalten wir bei: blau die Funktion und ihre Werte, grün die
+$\cblue{1{,}1^2} = \cblue{1} + \cgreen{2 \cdot 0{,}1} + \cred{0{,}01}$, und bei
+$h = 0{,}01$ ist der Rest nur noch $\cred{0{,}0001}$. Die Farben behalten wir bei: blau die Funktion und ihre Werte, grün die
 lineare Approximation, rot der Restterm.
 
 :::bemerkung[#was-hier-eigentlich-linear-ist (Was hier linear ist)]
@@ -303,10 +301,6 @@ Räumen ist jede lineare Abbildung beschränkt, die Forderung ist dort also
 automatisch erfüllt; im Unendlichdimensionalen ist sie eine echte
 Zusatzbedingung und gleichbedeutend mit Stetigkeit.
 
-*Linear in $h$, beliebig in $x$.* Die Abbildung $h \mapsto \cgreen{D_x f(h)}$
-ist linear, so wie in @bemerkung:was-hier-eigentlich-linear-ist. Wie $\cgreen{D_x f}$ von $x$ abhängt,
-schreibt die Definition in keiner Weise vor.
-
 *Der eindimensionale Fall.* Für $f\colon \R \to \R$ ist
 $\cgreen{D_x f(h)} = \cgreen{f'(x) h}$, und @eq:frechet-ableitung wird zu
 Aussage (3) aus @satz:ableitung-als-lineare-approximation. Beschränkt ist diese Abbildung, sobald
@@ -357,9 +351,8 @@ $\cgreen{D_x f(h)} = \cgreen{2xh}$. Das passt zur Schulableitung: Nach
 @bemerkung:linearisierung-wie-die-definition-zu-lesen-ist ist $\cgreen{D_x f(h)} = \cgreen{f'(x) h}$, und aus
 $\cgreen{f'(x) h} = \cgreen{2x \cdot h}$ lesen wir $\cgreen{f'(x)} = \cgreen{2x}$ ab.
 
-Das $\forall$ in der Schranke gehört zum $h$, nicht zum $x$: $M = 2\left|x\right|$
-hängt von $x$ ab und wächst über jede Grenze, ein gemeinsames $M$ für alle $x$
-gibt es nicht. Beschränktheit gilt also bei festem $x$ für alle $h$.
+Die Schranke gilt bei festem $x$ für alle $h$. Ein gemeinsames $M$ für alle $x$
+gibt es nicht, denn $2\left|x\right|$ wächst über jede Grenze.
 :::
 
 ### Selbsttest

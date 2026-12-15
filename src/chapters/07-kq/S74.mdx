@@ -222,8 +222,8 @@ $\bq_k$ durch :k[Rundungsfehler]{#rounding-error .hilfreich} ihre Orthogonalitä
 Verlust wächst mit $\corange{\kappa_2(\bA)}^2$. Das *modifizierte Gram-Schmidt-Verfahren* (MGS)
 ändert in @eq:gram-schmidt-schritt nur eines: Es berechnet $R_{jk}$ nicht als
 $\bq_j^\top\ba_k$ aus der Originalspalte, sondern als $\bq_j^\top\bv$ aus dem Rest $\bv$, der
-von $\ba_k$ nach Abzug der Anteile längs $\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Bei zwei Spalten ist das dasselbe, der Unterschied
-zeigt sich erst ab der dritten. In exakter Arithmetik ändert das nichts, in
+von $\ba_k$ nach Abzug der Anteile längs $\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Der Unterschied
+zeigt sich erst ab der dritten Spalte. In exakter Arithmetik ändert das nichts, in
 Gleitkommaarithmetik wächst der Verlust dann nur noch mit $\corange{\kappa_2(\bA)}$.
 
 ::::vertiefung[Numerische Stabilität der Gram-Schmidt-Varianten]
@@ -315,10 +315,10 @@ $\min_{\bx}\|\bA\bx - \bb\|_2 = \left\|\cblue{\bc_2}\right\|_2$. Invertierbar is
 $\bQ^\top$ ändert den Rang nicht; den rangdefizienten Fall behandelt @sec:pseudoinverse.
 
 :::beispiel[#regressionsgerade-ueber-qr (Regressionsgerade über die QR-Zerlegung)]
-Wir lösen das KQ-Problem aus @beispiel:beispiel-7-3-6 noch einmal, diesmal ohne
-$\bA^\top\bA$. Die Spalten sind $\ba_1 = (1, 1, 1)^\top$ und $\ba_2 = (1, 2, 3)^\top$, die
-rechte Seite ist $\bb = (2, 3, 5)^\top$. Gram-Schmidt nach @eq:gram-schmidt-schritt:
-$R_{11} = \|\ba_1\|_2 = \sqrt{3}$ und $\bq_1 = \tfrac{1}{\sqrt{3}}(1, 1, 1)^\top$; dann
+Wir lösen das KQ-Problem aus @beispiel:beispiel-7-3-6 noch einmal ohne
+$\bA^\top\bA$, mit den Spalten $\ba_1 = (1, 1, 1)^\top$, $\ba_2 = (1, 2, 3)^\top$ und
+$\bb = (2, 3, 5)^\top$. Gram-Schmidt nach @eq:gram-schmidt-schritt:
+$R_{11} = \sqrt{3}$ und $\bq_1 = \tfrac{1}{\sqrt{3}}(1, 1, 1)^\top$; dann
 $R_{12} = \bq_1^\top\ba_2 = 2\sqrt{3}$,
 $\wt{\bq}_2 = \ba_2 - 2\,(1, 1, 1)^\top = (-1, 0, 1)^\top$, also $R_{22} = \sqrt{2}$
 und $\bq_2 = \tfrac{1}{\sqrt{2}}(-1, 0, 1)^\top$. Senkrecht auf beiden steht
@@ -329,7 +329,7 @@ $$
 $$
 
 Die ersten beiden Einträge bilden $\bc_1$, der dritte ist $\cblue{\bc_2}$.
-Rückwärtseinsetzen in $\bR\wh{\bx} = \bc_1$, von unten:
+Rückwärtseinsetzen in $\bR\wh{\bx} = \bc_1$:
 
 $$
 \wh{x}_2 = \frac{3/\sqrt{2}}{\sqrt{2}} = \frac{3}{2}, \qquad \wh{x}_1 = \frac{10/\sqrt{3} - 2\sqrt{3} \cdot \tfrac{3}{2}}{\sqrt{3}} = \frac{1}{3}.
@@ -366,7 +366,7 @@ exakter Rechnung verschiedene Vektoren.
 
 Bei vollem Spaltenrang hat das KQ-Problem genau eine Lösung
 (@satz:eindeutige-loesung-bei-vollem), und beide Wege liefern sie, wie in
-@beispiel:regressionsgerade-ueber-qr. Der Unterschied entsteht erst durch Rundungsfehler: Bei den Normalengleichungen wachsen sie
+@beispiel:regressionsgerade-ueber-qr. Verschieden sind erst die Rundungsfehler: Bei den Normalengleichungen wachsen sie
 mit $\corange{\kappa_2(\bA)}^2$, bei QR nur mit $\corange{\kappa_2(\bA)}$.
 :::
 
@@ -376,8 +376,7 @@ $\bQ^\top\bb = (7, 1, 3, 4)^\top$. Wie groß
 ist die minimale Residuumsnorm $\min_{\bx}\|\bA\bx - \bb\|_2$?
 
 Die letzten $m - n = 2$ Einträge bilden $\cblue{\bc_2} = (3, 4)^\top$, und das Minimum ist
-$\left\|\cblue{\bc_2}\right\|_2 = 5$ (@satz:kq-loesung-ueber-die-qr-zerlegung). $\wh{\bx}$
-brauchen wir dafür nicht.
+$\left\|\cblue{\bc_2}\right\|_2 = 5$ (@satz:kq-loesung-ueber-die-qr-zerlegung).
 :::
 
 ::::

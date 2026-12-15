@@ -228,8 +228,8 @@ die Vektorisierung aus @sec:zusammenfassung.
 :::
 
 :::interaktiv[Ein Stufe-3-Tensor, Scheibe für Scheibe]
-Was bleibt von einem Stufe-3-Tensor $(T_{i,j,k})$ übrig, wenn wir den dritten Index
-festhalten? Er heißt hier und im Widget $k$ und ist nicht die Stufe.
+Was bleibt von einem Stufe-3-Tensor $(T_{i,j,k})$ übrig, wenn wir den dritten
+Index $k$ festhalten? Hier ist $k$ nicht die Stufe.
 
 <TensorScheibenViewer />
 
@@ -239,8 +239,8 @@ Tensors. Der Tensor ist der Stapel dieser Scheiben.
 
 ### Anwendungen: Bilder, Stapel, Feature-Maps
 
-In der Statistik sind Tensoren höherer Stufe zuerst Kontingenztafeln mit mehr
-als zwei Merkmalen; R nennt sie `array`. Der Datensatz `Titanic` kreuzt Klasse,
+Kontingenztafeln mit mehr als zwei Merkmalen sind Tensoren höherer Stufe; R
+nennt sie `array`. Der Datensatz `Titanic` kreuzt Klasse,
 Geschlecht, Altersgruppe und Überleben: `dim(Titanic)` liefert `4 2 2 2`, also
 Stufe $4$ mit $32$ Einträgen, und `Titanic[1, 1, 2, 1]` zählt die $118$
 erwachsenen Männer der ersten Klasse, die nicht überlebten.
@@ -400,6 +400,14 @@ Einträge um den Faktor $4/3$ (@beispiel:feature-maps-eine-abbildung-von-tensore
 ### Selbsttest
 
 ::::quiz
+
+:::zahlfrage{loesung=64 toleranz=0}
+Wie viele Einträge zeigt der Zahlen-Stapel des Widgets bei vier Scheiben einer
+$4\times4$-Matrix?
+
+Die zusätzliche Indexposition multipliziert die Zahl der Einträge mit der Zahl
+der Scheiben.
+:::
 
 :::frage{wahr}
 Setzen wir im Darstellungssatz $k = 1$, so ist die Koeffizientenansammlung eine

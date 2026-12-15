@@ -34,7 +34,7 @@ zufällige Vektoren dagegen mit hoher Wahrscheinlichkeit fast senkrecht
 aufeinander. Für unabhängige, standardnormalverteilte $\bs_1, \bs_2 \in \R^n$
 hat der Kosinus des Winkels zwischen ihnen den Erwartungswert $0$ und die
 Varianz $1/n$. Seine Streuung schrumpft also wie $1/\sqrt{n}$ und beträgt bei
-$n = 10\,000$ nur noch $0{,}01$: In hohen Dimensionen drängt sich der Winkel
+$n = 10\,000$ nur $0{,}01$: In hohen Dimensionen drängt sich der Winkel
 um $90^\circ$ zusammen, zufällige Richtungen sind praktisch
 :k[orthogonal]{#orthogonality}.
 
@@ -141,6 +141,10 @@ $$
 \E\left[\left\|\bS\bx\right\|^2\right] = \left\|\bx\right\|^2 .
 $$
 
+Orthonormal sind die Zeilen nicht:
+$\E\left[\left\|\bs_i\right\|^2\right] = n/m$, bei $n = 10\,000$, $m = 50$
+also $200$.
+
 :::definition[#sketching-matrix-und-skizze (Sketching-Matrix und Skizze)]
 Sei $m < n$. Eine Zufallsmatrix $\bS \in \R^{m \times n}$ heißt
 *Sketching-Matrix* (sketching matrix), und für $\bx \in \R^n$ heißt
@@ -192,7 +196,7 @@ c(angle(x, y), angle(Sx, Sy))
 #> [1] 0.728 0.735
 ```
 
-Die Einträge sind wie oben unabhängig $\Ncal(0, 1/m)$-verteilt. Für diesen Seed weicht der Abstand um rund
+Für diesen Seed weicht der Abstand um rund
 $3\,\%$ ab, der Winkel um rund $1\,\%$, obwohl $99{,}5\,\%$ der
 Dimensionen wegfallen.
 
@@ -263,7 +267,7 @@ stimmt; die zweite begrenzt die
 Streuung um dieses Mittel. Mit Wahrscheinlichkeit $1 - \delta$ liegt das
 Längenquadrat dann um höchstens den Anteil $\corange{\eps}$ daneben.
 $\corange{\eps}$ fällt wie $1/\sqrt{m}$, und die Dimension $n$ kommt in der
-Schranke nicht vor.
+Schranke höchstens über $K$ vor.
 
 :::::vertiefung[Beweis des Einbettungssatzes]
 

@@ -105,7 +105,8 @@ heißt $\cblue{f(\bx+\bh)} \to \cblue{f(\bx)}$, und das ist die Stetigkeit von $
 ### Stetig, aber nicht differenzierbar
 
 @satz:stetigkeit-aus-differenzierbarkeit hat eine Richtung. Die andere ist falsch, und das Gegenbeispiel ist
-der Betrag.
+der Betrag. Er ist kein Exot: Als absoluter Verlust $\left|y - \wh{y}\right|$ und als
+Strafterm des Lasso (@sec:optim/beschraenkt) steht er in statistischen Zielfunktionen.
 
 :::beispiel[#die-betragsfunktion-am-nullpunkt (Die Betragsfunktion am Nullpunkt)]
 Sei $f\colon \R \to \R$ mit $\cblue{f(x)} = \left|x\right|$, betrachtet an der Stelle
@@ -144,23 +145,25 @@ ohne Sprünge noch keine Differenzierbarkeit, denn Knicke sind mit Stetigkeit ve
 (differenzierbar) liegt vollständig im blauen (stetig), das ist
 @satz:stetigkeit-aus-differenzierbarkeit. Im Ring dazwischen liegt die Betragsfunktion aus
 @beispiel:die-betragsfunktion-am-nullpunkt, und weil er nicht leer ist, gilt die Umkehrung
-nicht; ganz außen steht die Sprungfunktion $H$, die in $0$ nicht einmal stetig ist.*
+nicht; ganz außen steht die Sprungfunktion $H$ ($0$ für $x < 0$, $1$ für $x \ge 0$), die
+in $0$ nicht einmal stetig ist.*
 
 Lässt sich $f$ in $\bx$ bis auf einen Rest $o(\left\|\bh\right\|)$ durch eine lineare
 Abbildung ersetzen, so muss der Graph unter einer starken Lupe aussehen wie eine Gerade. Bei
-welcher der drei Funktionen im Widget passiert das?
+welcher der drei Funktionen $x^2$, $\left|x\right|$ und $\sqrt{\left|x\right|}$ passiert
+das an der Stelle $0$?
 
 :::interaktiv[Lokale Linearität unter der Lupe]
 Wir ziehen ein quadratisches Fenster um $x_0$ zusammen, beide Achsen gleich stark, also ein
 echter Zoom. Gemessen wird, wie weit die Kurve im Fenster von der Geraden durch die beiden
-Fensterränder abweicht.
+Fensterränder abweicht, in Vielfachen der halben Fensterbreite $w$.
 
 <ZoomSchaetzung />
 
-Nur bei einer der drei Funktionen fällt die Abweichung an der Stelle $0$ mit jeder
-Halbierung des Fensters, wie es der Rest $o(\left\|\bh\right\|)$ verlangt. Die anderen beiden
-zeigen zwei Bauformen von Nichtdifferenzierbarkeit, und keine verträgt sich mit einer
-Geraden. Verschieben wir $x_0$ von der $0$ weg, so wird auch der Betrag lokal linear: Die
+Nur bei $x^2$ fällt die Abweichung an der Stelle $0$ mit jeder Halbierung des Fensters,
+wie es der Rest $o(\left\|\bh\right\|)$ verlangt. Beim Betrag bleibt sie auf jeder Stufe
+bei $1$, der Knick sieht unter jeder Lupe gleich aus; bei $\sqrt{\left|x\right|}$ wächst sie
+sogar wie $1/\sqrt{w}$, weil der Graph in $0$ senkrecht einmündet. Verschieben wir $x_0$ von der $0$ weg, so wird auch der Betrag lokal linear: Die
 Ausnahme liegt an der Stelle, nicht an der Funktion.
 :::
 
@@ -168,7 +171,9 @@ Ausnahme liegt an der Stelle, nicht an der Funktion.
 
 Die zweite allgemeine Eigenschaft betrifft nicht eine einzelne Funktion, sondern die
 Zuordnung $f \mapsto \cgreen{D_{\bx} f}$ selbst. Sie ist verträglich mit Summen und mit
-Vielfachen; deshalb dürfen wir Summen von Bausteinen Summand für Summand ableiten.
+Vielfachen; deshalb dürfen wir Summen von Bausteinen Summand für Summand ableiten. So ist
+der Gradient einer Log-:k[Likelihood]{#likelihood}, die über die Beobachtungen summiert,
+die Summe der Gradienten der einzelnen Beobachtungen.
 
 :::satz[#linearitaet-der-ableitungsoperation (Linearität der Ableitungsoperation)]
 Seien $\D$ und $\E$ normierte Vektorräume und $f, g\colon \D \to \E$ in $\bx \in \D$
@@ -305,9 +310,9 @@ Funktionen an der jeweiligen Stelle differenzierbar).
    (@definition:ableitung-einer-matrixwertigen-funktion in @sec:matrixableitungen).
 
    $$
-   \corange{\frac{\partial \left[c_1 F(x) + c_2 G(x)\right]}{\partial x}}
-   = c_1 \corange{\frac{\partial F(x)}{\partial x}}
-   + c_2 \corange{\frac{\partial G(x)}{\partial x}}
+   \corange{\frac{\partial \left[c_1 \bF(x) + c_2 \bG(x)\right]}{\partial x}}
+   = c_1 \corange{\frac{\partial \bF(x)}{\partial x}}
+   + c_2 \corange{\frac{\partial \bG(x)}{\partial x}}
    $$
 
 5. $\D = \R^{m \times n}$, $\E = \R$: die Ableitung nach einer Matrix

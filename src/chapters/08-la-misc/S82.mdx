@@ -87,7 +87,7 @@ Potenziteration auf dem kleinen Netz.
 <PagerankDemo />
 
 Auf $a$ und $c$ zeigen je zwei Links, auf $b$ und $d$ nur einer, und dieses
-Verhältnis findet die Iteration hier wieder. Die Probe für Seite $a$:
+Verhältnis findet die Iteration wieder. Probe für Seite $a$:
 $x_a = x_c/2 + x_d = 1/6 + 1/6 = 1/3$. Der Score ist trotzdem keine Zählung
 von Links, sondern ein Fixpunkt: Er hängt davon ab, wie viel die verweisenden
 Seiten selbst wert sind.
@@ -119,7 +119,8 @@ $$
 Die Projektionen der Beobachtungen auf eine Richtung $\bv$ mit
 $\left\|\bv\right\| = 1$ stehen im Vektor $\bX\bv$, ihre Varianz ist
 $\tfrac{1}{n-1}\left\|\bX\bv\right\|^2 = \bv^\top\bSigma\bv$. In der
-orthonormalen Eigenbasis des symmetrischen $\bSigma$, also mit
+orthonormalen Eigenbasis des symmetrischen $\bSigma$ mit Eigenwerten
+$\lambda_1 \geq \dots \geq \lambda_p$, also mit
 $\bv = \sum_i c_i\bv_i$ und $\sum_i c_i^2 = 1$, wird daraus
 $\sum_i \lambda_i c_i^2 \leq \lambda_1$, mit Gleichheit für $\bv = \bv_1$.
 

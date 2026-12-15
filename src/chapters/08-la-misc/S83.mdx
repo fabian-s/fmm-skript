@@ -89,7 +89,7 @@ $$
 \approx \begin{pmatrix} \cgreen{0{,}091} \\ \cgreen{0{,}636} \end{pmatrix} .
 $$
 
-Wir iterieren mit $\gamma = 0{,}25$ und starten in
+Wir iterieren mit $\bC = \gamma\bI_2$, $\gamma = 0{,}25$, und starten in
 $\cblue{\bx^{(0)}} = (0, 0)^\top$.
 
 **Schritt 1:**
@@ -280,7 +280,7 @@ symmetrisch, und bei symmetrischen Matrizen ist die Spektralnorm der größte
 Eigenwertbetrag. Aus
 $\bA\bv = \lambda\bv$ folgt $(\bI - \gamma\bA)\bv = (1 - \gamma\lambda)\bv$:
 Aus den Eigenwerten $\tfrac{1}{2}(7 \pm \sqrt{5}) \approx 4{,}618$ und
-$2{,}382$ von $\bA$ werden so die Eigenwerte $1 - 0{,}25 \cdot 4{,}618 =
+$2{,}382$ von $\bA$ werden die Eigenwerte $1 - 0{,}25 \cdot 4{,}618 =
 -0{,}155$ und $1 - 0{,}25 \cdot 2{,}382 = 0{,}405$, also
 
 $$
@@ -312,6 +312,12 @@ $|1 - 0{,}125 \cdot 4{,}618| = 0{,}42$ und
 $|1 - 0{,}125 \cdot 2{,}382| = 0{,}70$, also $0{,}70$ statt $0{,}405$: Den
 Fehleranteil zum kleinen Eigenwert dämpft ein so kurzer Schritt kaum.
 :::
+
+:::frage{wahr}
+Zeigt das Richardson-Widget für eine Schrittweite eine Rate $\rho>1$, dann erfüllt diese Wahl die Konvergenzvoraussetzung von @satz:konvergenz-der-korrekturiteration nicht.
+
+Die Kontraktionsschranke verlangt $\rho<1$.
+:::
 ::::
 
 ### Selbsttest: Was kostet ein Schritt?
@@ -321,6 +327,13 @@ Gesucht ist die kleinste Ordnung, die stimmt; zur
 :k[Landau-Notation]{#big-o-notation} siehe @sec:algos/landau.
 
 ::::quiz
+
+:::frage{falsch}
+Mit $\bC = \gamma\bI_n$ kostet ein Iterationsschritt $O(1)$ Operationen.
+
+Schon das Ergebnis hat $n$ Komponenten, und jede muss geschrieben werden. Unter
+$O(n)$ geht es also gar nicht.
+:::
 
 :::frage{falsch}
 Mit $\bC = \gamma\bI_n$ kostet ein Iterationsschritt $O(n)$ Operationen.
@@ -384,6 +397,15 @@ Das wäre die Schrittzahl bei einem Fehler, der nur wie $1/k$ fällt. Hier fäll
 er wie $\corange{\rho}^{\,k}$, und das ist ungleich schneller: Für
 $\eps = 10^{-6}$ stünden hier eine Million Schritte statt der 15, die für das
 System aus @beispiel:richardson-iteration genügen.
+:::
+
+:::frage{falsch}
+Für $\left\|\cblue{\bx^{(k)}} - \cgreen{\bx}\right\| \le \eps$ brauchen wir
+$k = O(1/\eps^k)$ Schritte.
+
+Das kann schon formal nicht stimmen, denn $k$ steht auf beiden Seiten. Eine
+Schranke für $k$ darf nur von $\eps$, $\corange{\rho}$ und dem Startfehler
+abhängen.
 :::
 
 ::::

@@ -109,8 +109,7 @@ $$
 
 ::::
 
-Den Drehwinkel brauchen wir nicht, $c$ und $s$ ergeben
-sich direkt aus $a_1$ und $a_2$. Ist $\theta$ der Winkel von der $x_1$-Achse zu $\ba$,
+Einen Drehwinkel brauchen wir dafür nicht. Ist $\theta$ der Winkel von der $x_1$-Achse zu $\ba$,
 so ist $c = \cos\theta$, $s = \sin\theta$, und $\bG$ dreht um $-\theta$ zurück auf
 die Achse. Deshalb steht das Minuszeichen unten links und nicht oben rechts wie in der
 gewohnten Drehmatrix.
@@ -159,9 +158,9 @@ $$
 
 Alle übrigen Komponenten bleiben unberührt. Pro Rotation gewinnen wir aber nur eine
 Null; eine ganze Spalte räumen wir mit einer Folge von Rotationen leer. Damit spätere
-Rotationen diese Nullen nicht wieder auffüllen, arbeiten wir die Spalten von links nach
-rechts ab und kombinieren in Spalte $k$ nur Zeilen ab der $k$-ten: In den Spalten davor
-stehen dort schon Nullen, und zwei Nullen bleiben unter jeder Rotation Nullen.
+Rotationen diese Nullen nicht wieder auffüllen, gehen wir spaltenweise von links nach
+rechts vor und kombinieren in Spalte $k$ nur Zeilen ab der $k$-ten: Links davon stehen
+dort schon Nullen, und zwei Nullen bleiben unter jeder Rotation Nullen.
 
 :::bemerkung[#wann-givens (Wann Givens?)]
 Eine Givens-Rotation ändert nur zwei Zeilen; alle anderen Einträge der Matrix bleiben,
@@ -402,8 +401,8 @@ $\bQ_k$ ist orthogonal, lässt die ersten $k-1$ Zeilen unberührt und macht in S
 alle Einträge unter der Diagonalen zu Null. Die schon fertigen Spalten
 $1, \ldots, k-1$ bleiben dabei fertig: Unterhalb der Diagonalen stehen dort bereits
 Nullen, und $\bQ_k$ verändert nur die Zeilen $k, \ldots, m$; auf diesem Nullblock wirkt
-$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Für eine $3 \times 2$-Matrix sieht das
-so aus ($\times$ steht für einen beliebigen Eintrag):
+$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Für eine $3 \times 2$-Matrix
+($\times$: beliebiger Eintrag):
 
 $$
 \bA \xrightarrow{\ \bQ_1\ }

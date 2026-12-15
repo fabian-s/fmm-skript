@@ -24,8 +24,7 @@ $$ {#eq-aeusseres-produkt}
 $$
 
 also die Matrix mit den Einträgen
-$(\cblue{\bv} \otimes \cgreen{\bw})_{ij} = \corange{v_i w_j}$. In R:
-`outer(v, w)` oder kurz `v %o% w`.
+$(\cblue{\bv} \otimes \cgreen{\bw})_{ij} = \corange{v_i w_j}$.
 :::
 
 :::bemerkung[#inneres-und-aeusseres-produkt (Inneres und äußeres Produkt)]
@@ -106,9 +105,8 @@ verschieden, und sei $\bM = \cblue{\bv} \otimes \cgreen{\bw}$. Dann gilt:
 
 Zur Probe mit $\bM$ aus @beispiel:aeusseres-produkt-zweier-vektoren: Für
 $\bx = (1, 1, 0)^\top$ ist $\inner{\cgreen{\bw}, \bx} = -2 + 3 = 1$ und
-$\bM\bx = (1, 2)^\top = 1 \cdot \cblue{\bv}$. Für $\bx = (3, 2, 0)^\top$ ist
-$\inner{\cgreen{\bw}, \bx} = -6 + 6 = 0$, und tatsächlich ist
-$\bM\bx = (-6 + 6,\, -12 + 12)^\top = \bnull$.
+$\bM\bx = (1, 2)^\top = \cblue{\bv}$. Für $\bx = (3, 2, 0)^\top$ ist
+$\inner{\cgreen{\bw}, \bx} = -6 + 6 = 0$ und $\bM\bx = \bnull$.
 
 :::::vertiefung[Beweis der Eigenschaften des äußeren Produkts]
 
@@ -230,10 +228,10 @@ $$
 $$
 
 wobei die Zeilen von $\bQ$, $\bK$ und $\bV$ Anfragen (queries), Schlüssel (keys)
-und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; die
-Funktion $\softmax$ macht aus jeder Zeile positive Gewichte mit Summe $1$. Nach
-der Regel von eben ist der Faktor $\bQ\bK^\top$ eine Summe von $d_k$ äußeren
-Produkten, eines je Spalte von $\bQ$ und $\bK$.
+und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; $\softmax$
+macht aus jeder Zeile positive Gewichte mit Summe $1$. Nach
+der Regel von eben ist $\bQ\bK^\top$ eine Summe von $d_k$ äußeren Produkten,
+eines je Spalte.
 
 :::vertiefung[Empirische Kovarianz und Attention]
 Für jede einzelne Realisierung mit $\bx \neq \bmu$ ist $(\bx - \bmu) \otimes (\bx - \bmu)$ nach
@@ -532,10 +530,9 @@ beginnt mit $\cgreen{3} \cdot \cblue{2}$.
 :::
 
 :::interaktiv[Kroneckerprodukte selbst ausrechnen]
-Der Rechner zeigt $\cgreen{\bB^\top} \kron \cblue{\bA}$ für zwei
-$2 \times 2$-Matrizen in Blockdarstellung. Diese Kombination brauchen wir in
-@sec:zusammenfassung wieder; was die Auswertung über $\vec(\bX)$ sagt, gehört
-dorthin. Was ändert sich, wenn wir die Faktoren vertauschen?
+Der Rechner zeigt $\cgreen{\bB^\top} \kron \cblue{\bA}$ in Blockdarstellung;
+diese Kombination und das $\vec(\bX)$ der Auswertung erklärt erst
+@sec:zusammenfassung. Was ändert sich, wenn wir die Faktoren vertauschen?
 
 <KroneckerRechner />
 
@@ -801,6 +798,16 @@ Transponieren zieht in beide Faktoren hinein, ohne ihre Reihenfolge zu
 vertauschen; die Indexformel @eq:zwei-bedeutungen-zwei-zeichen zeigt es unmittelbar
 (@bemerkung:transponieren-und-reihenfolge). Anders als beim Matrixprodukt mit
 $(\bA\bB)^\top = \bB^\top\bA^\top$ dreht sich die Reihenfolge nicht um.
+:::
+
+:::frage{wahr}
+Die Matrix $\bI_n \kron \bS$ mit $\bS \in \R^{p \times p}$ ist
+blockdiagonal mit $n$ Kopien von $\bS$.
+
+Der Block an der Stelle $(i,j)$ ist $\delta_{ij}\bS$, außerhalb der Diagonalen
+steht also die Nullmatrix (@beispiel:i-n-k-s-ist-blockdiagonal). In der umgekehrten Reihenfolge
+entsteht dagegen $\bS \kron \bI_n$, dessen Einträge über die ganze Matrix
+verteilt sind (@beispiel:s-k-i-n-verteilt-die-eintraege).
 :::
 
 :::zahlfrage{loesung=265 toleranz=0}

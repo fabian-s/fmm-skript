@@ -75,6 +75,21 @@ stecken bereits darin.
   einer Kurve $t \mapsto \bz(t)$ nach ihrem Parameter.
 :::
 
+:::beispiel[#jacobimatrix-drei-mal-zwei (Eine 3×2-Jacobimatrix)]
+Für $f\colon \R^2 \to \R^3$ mit $\cblue{f(\bx)} = (x_1x_2,\ x_1 + x_2,\ x_1^2)^\top$
+schreiben wir die Gradienten der drei Komponenten untereinander:
+
+$$
+\corange{\bJ_f(\bx)} = \begin{pmatrix} x_2 & x_1 \\ 1 & 1 \\ 2x_1 & 0 \end{pmatrix}
+\in \R^{3 \times 2} .
+$$
+
+Drei Ausgaben geben drei Zeilen, zwei Eingaben zwei Spalten. In $\bx = (1, 2)^\top$ sagt
+@eq:eq-10-3-1 für $\bh = (0{,}1;\ 0)^\top$ die Änderung
+$\cgreen{\bJ_f(\bx)\bh} = \cgreen{(0{,}2;\ 0{,}1;\ 0{,}2)^\top}$ voraus; tatsächlich ist
+$\cblue{f(\bx + \bh)} - \cblue{f(\bx)} = (0{,}2;\ 0{,}1;\ 0{,}21)^\top$.
+:::
+
 Gleichung @eq:eq-10-3-1 lässt sich auch rückwärts lesen. Finden wir auf irgendeinem
 Weg eine Matrix, die $f$ bis auf einen $\cred{o(\left\|\bh\right\|)}$-Rest
 beschreibt, so ist das bereits die Jacobimatrix.
@@ -224,6 +239,8 @@ und zwar exakt für jedes $\bh$, ohne Restterm. Die lineare Näherung @eq:eq-10-
 ist hier keine Näherung, sondern eine Identität.
 :::
 
+Das Residuum $\bA\bx - \bb$ vom Anfang des Abschnitts hat also die Jacobimatrix $\bA$:
+Der lineare Teil liefert sie nach (3), die Konstante $\bb$ trägt nach (1) nichts bei.
 Zusammen mit der Kettenregel lassen sich aus den vier Bausteinen fast alle Ableitungen
 dieses Kapitels zusammensetzen.
 
@@ -247,8 +264,8 @@ $$
 \corange{\bJ_f(\bx)} = \begin{pmatrix} 2x_1 & -2x_2 \\ 2x_2 & 2x_1 \end{pmatrix} .
 $$
 
-Wer die Ebene als komplexe Zahlenebene liest, erkennt darin die Abbildung
-$z \mapsto z^2$. An der Stelle $\bx_0 = (1;\ 0{,}5)^\top$ ist
+Die erste Zeile ist der Gradient von $x_1^2 - x_2^2$, die zweite der von $2x_1x_2$.
+An der Stelle $\bx_0 = (1;\ 0{,}5)^\top$ ist
 
 $$
 \cblue{f(\bx_0)} = \begin{pmatrix} 0{,}75 \\ 1 \end{pmatrix} ,
@@ -257,7 +274,7 @@ $$
 $$
 
 Der Restterm ist hier $\cred{r(\bh)} = \cblue{f(\bh)}$, seine Länge also exakt
-$\left\|\bh\right\|^2$: Ein Zehntel Schrittweite kostet ein Hundertstel Fehler.
+$\left\|\bh\right\|^2$ (Rechnung in der Vertiefung): Ein Zehntel Schrittweite kostet ein Hundertstel Fehler.
 :::
 
 ::::vertiefung[Der exakte Restterm und die Jacobi-Determinante als Flächenfaktor]
@@ -351,7 +368,9 @@ Die Formate passen: Rechts steht eine $p \times m$-Matrix
 mal eine $m \times n$-Matrix, das Produkt ist $p \times n$, und das
 verlangt @definition:jacobimatrix für eine Abbildung von $\R^n$ nach $\R^p$. Der Satz
 ist die Koordinatenfassung der allgemeinen Kettenregel, @satz:kettenregel in
-@sec:produkt-kettenregel; dort steht auch der Beweis.
+@sec:produkt-kettenregel; dort steht auch der Beweis. Für $n = m = p = 1$ ist er die
+bekannte Regel $(f \circ g)'(x) = f'(g(x))\,g'(x)$; jetzt zählt die Reihenfolge der
+Faktoren, die zuerst ausgeführte Abbildung $g$ steht rechts.
 
 ### Anwendung: Backpropagation
 
@@ -364,14 +383,13 @@ $$
 = (f_K \circ \cdots \circ f_2 \circ f_1)(\bx) .
 $$
 
-Jede Schicht $f_k$ hat eigene Parameter $\btheta_k$, also Gewichte und
-Biases, und rechnet typischerweise
+Jede Schicht $f_k$ hat eigene Parameter, aufgereiht zu einem Vektor $\btheta_k$, und
+rechnet typischerweise
 $f_k(\bz_{k-1}) = \sigma_k\bigl(\bW_k(\btheta_k)\,\bz_{k-1}\bigr)$ mit einer
-Gewichtsmatrix $\bW_k$ und einer komponentenweise wirkenden
-Aktivierungsfunktion $\sigma_k$. Eine
+Gewichtsmatrix $\bW_k$, deren Einträge aus $\btheta_k$ stammen, und einer komponentenweise
+wirkenden Aktivierungsfunktion $\sigma_k$. Eine
 :k[Verlustfunktion]{#objective-function} $L(\wh{\by},\by)$ misst anhand des
-Zielwerts $\by$, wie gut die Vorhersagen sind; in der folgenden Formel hängt sie
-bei festem $\wh{\by}$ nicht noch einmal direkt von den Parametern ab. Zum
+Zielwerts $\by$, wie gut die Vorhersagen sind. Zum
 Trainieren brauchen wir für jede Schicht die
 Ableitung $\partial L / \partial \btheta_k$, denn die verlangt der
 :k[Gradientenabstieg]{#gradient-descent .hilfreich} aus @algorithmus:gradient-gradientenabstieg.
@@ -586,22 +604,22 @@ und differenzierbar (@beispiel:jacobimatrix-eines-relu-layers).
 :::
 
 :::zahlfrage{loesung=5 toleranz=0,05}
-Im Linearisierungs-Widget: Wir wählen die Voreinstellung „Quadrieren" und lassen $\bx_0$ auf
-$(1;\ 0{,}5)^\top$ stehen. Welchen Wert zeigt $\det \bJ_f(\bx_0)$?
+Wie groß ist $\det \bJ_f(\bx_0)$ für das Quadrieren aus @beispiel:quadrieren-in-der-ebene
+an der Stelle $\bx_0 = (1;\ 0{,}5)^\top$?
 
 $\bJ_f(\bx) = \bigl(\begin{smallmatrix} 2x_1 & -2x_2 \\ 2x_2 & 2x_1\end{smallmatrix}\bigr)$
 hat die Determinante $4(x_1^2 + x_2^2)$, an der Stelle $(1;\ 0{,}5)^\top$ also $5$
-(@beispiel:quadrieren-in-der-ebene). Dasselbe steht als Grenzwert des
-Flächenverhältnisses im Verdikt.
+(@beispiel:quadrieren-in-der-ebene). Das Linearisierungs-Widget zeigt denselben Wert in
+der Voreinstellung „Quadrieren" als Grenzwert des Flächenverhältnisses.
 :::
 
 :::zahlfrage{loesung=4 toleranz=0,5}
-Um welchen Faktor fällt der Restterm $\left\|r(\bh)\right\|$ im Linearisierungs-Widget,
-wenn wir mit dem Knopf „h halbieren" die Kantenlänge des Fensters halbieren?
+Um welchen Faktor fällt beim Quadrieren aus @beispiel:quadrieren-in-der-ebene die Länge
+$\left\|r(\bh)\right\|$ des Restterms, wenn wir $\bh$ halbieren?
 
-Der Restterm fällt wie $\left\|\bh\right\|^2$, also auf ein Viertel. Bei der
-Voreinstellung „Quadrieren" ist das exakt so, bei den anderen krummen Abbildungen bis auf
-Terme höherer Ordnung.
+Dort ist $\left\|r(\bh)\right\| = \left\|\bh\right\|^2$, der Restterm fällt also auf ein
+Viertel. Im Linearisierungs-Widget (Knopf „h halbieren") ist das bei der Voreinstellung
+„Quadrieren" exakt so, bei den anderen krummen Abbildungen bis auf Terme höherer Ordnung.
 :::
 
 ::::
