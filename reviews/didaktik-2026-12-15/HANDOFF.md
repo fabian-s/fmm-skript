@@ -45,7 +45,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 03 | 03-matrix-spur-norm/* | fertig | läuft |
 | 04 | 04-fehler/* | fertig | läuft |
 | 05 | 05-lgs/* | fertig | läuft |
-| 06a | 06-svd S61–S62 | offen | offen |
+| 06a | 06-svd S61–S62 | fertig | offen (nach 06b) |
 | 06b | 06-svd S63–S65, SUe | offen | |
 | 07a | 07-kq S71–S73 | offen | offen |
 | 07b | 07-kq S74–S76, SUe | offen | |

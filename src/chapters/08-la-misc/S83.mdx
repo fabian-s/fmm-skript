@@ -130,7 +130,9 @@ $$
 \;\to\; \cred{0{,}033} \;\to\; \cred{0{,}013} \;\to\; \cdots
 $$
 
-PLACEHOLDER_EX_CLOSE
+Von Schritt zu Schritt fällt der Fehler auf das $0{,}33$-, $0{,}39$-,
+$0{,}40$- und $0{,}40$-fache: Der Faktor pendelt sich bei $0{,}4$ ein. Woher
+kommt diese Zahl, und hätte jedes andere $\gamma$ auch funktioniert?
 :::
 
 ### Die Iteration und ihr Konvergenzsatz
@@ -163,7 +165,16 @@ Ergebnis des vorigen Schritts. Die Matrix $\bB$ heißt *Iterationsmatrix*; sie
 allein entscheidet, ob die Folge zusammenläuft.
 :::
 
-Es braucht nur eine Bedingung an $\bB$.
+Warum $\bB$ allein? Die Lösung $\cgreen{\bx}$ hat das Residuum null, die
+Vorschrift lässt sie also stehen: $\cgreen{\bx} = \bB\,\cgreen{\bx} + \bC\bb$.
+Ziehen wir das von @eq:fixpunktform ab, so fällt $\bC\bb$ heraus:
+
+$$
+\cblue{\bx^{(k)}} - \cgreen{\bx} = \bB\bigl(\cblue{\bx^{(k-1)}} - \cgreen{\bx}\bigr) .
+$$
+
+Jeder Schritt multipliziert den Fehler mit $\bB$. Er schrumpft sicher, wenn
+$\bB$ jeden Vektor verkürzt, und das misst die Spektralnorm.
 
 :::satz[#konvergenz-der-korrekturiteration (Konvergenz der Korrekturiteration)]
 Sei $\cgreen{\bx}$ die eindeutige Lösung von $\bA\bx = \bb$. Gilt für die
@@ -265,44 +276,56 @@ Geraden mit Steigung $\log \corange{\rho}$.
 
 ### Die Rate im Beispiel
 
-PLACEHOLDER_THEORY
-Vergleich mit der Theorie: Die Iterationsmatrix
-$\bI - \gamma\bA$ ist symmetrisch, ihre Norm also der größte Eigenwertbetrag.
+Für @beispiel:richardson-iteration können wir $\corange{\rho}$ ausrechnen. Die
+Iterationsmatrix $\bI - \gamma\bA$ ist symmetrisch, und bei symmetrischen
+Matrizen ist die Spektralnorm der größte Eigenwertbetrag. Aus
+$\bA\bv = \lambda\bv$ folgt $(\bI - \gamma\bA)\bv = (1 - \gamma\lambda)\bv$.
 Aus den Eigenwerten $\tfrac{1}{2}(7 \pm \sqrt{5}) \approx 4{,}618$ und
-$2{,}382$ von $\bA$ werden die Eigenwerte $1 - 0{,}25 \cdot 4{,}618 =
+$2{,}382$ von $\bA$ werden so die Eigenwerte $1 - 0{,}25 \cdot 4{,}618 =
 -0{,}155$ und $1 - 0{,}25 \cdot 2{,}382 = 0{,}405$, also
 
 $$
 \corange{\rho} = \left\|\bI - \gamma\bA\right\|_2 \approx \corange{0{,}405} .
 $$
 
-Der Fehler sollte demnach je Schritt etwa auf das
-$0{,}405$-fache fallen, das heißt um den Faktor $1/0{,}405 \approx 2{,}5$
-sinken. Die beobachteten Quotienten $0{,}33$, $0{,}39$, $0{,}40$, $0{,}40$
-bestätigen das und nähern sich von unten der Vorhersage an.
+Der Satz erlaubt je Schritt höchstens das $0{,}405$-fache. Die beobachteten
+Quotienten $0{,}33$, $0{,}39$, $0{,}40$, $0{,}40$ bleiben darunter und nähern
+sich der Schranke von unten.
 
 :::interaktiv[Richardson Schritt für Schritt, mit einstellbarem γ]
-Ab welcher Schrittweite divergiert diese Iteration? Schätzen wir die Grenze,
-bevor wir den Verlauf ansehen.
+Ab welcher Schrittweite divergiert diese Iteration? Aus den beiden Eigenwerten
+von $\bA$ lässt sich die Grenze ausrechnen. Schätzen wir sie, bevor wir den
+Verlauf ansehen.
 
 <RichardsonSchaetzfrage />
 
-Die Auflösung markiert die Grenze der Konvergenz: Darunter fällt der Fehler
-nach @satz:konvergenz-der-korrekturiteration geometrisch, darüber verfehlt die
-Iterationsmatrix die Kontraktionsbedingung $\corange{\rho} < 1$.
+Die Grenze liegt bei $\gamma^* = 2/\lambda_{\max} \approx 0{,}433$. Für
+größere $\gamma$ ist $1 - \gamma\lambda_{\max} < -1$: Der Fehleranteil in
+Richtung des zugehörigen Eigenvektors wechselt in jedem Schritt das Vorzeichen
+und wächst. Die zulässige Schrittweite bestimmt also der größte Eigenwert von
+$\bA$. Am schnellsten ist die Iteration bei
+$\gamma = 2/(\lambda_{\min} + \lambda_{\max}) = 2/7 \approx 0{,}286$, wo beide
+Beträge $|1 - \gamma\lambda|$ gleich groß sind:
+$\corange{\rho} = \sqrt{5}/7 \approx \corange{0{,}319}$.
 :::
 
 ::::quiz
-:::frage{wahr}
-Zeigt das Richardson-Widget für eine Schrittweite eine Rate $\rho>1$, dann erfüllt diese Wahl die Konvergenzvoraussetzung von @satz:konvergenz-der-korrekturiteration nicht.
+:::frage{falsch}
+Halbieren wir im Beispiel die Schrittweite von $\gamma = 0{,}25$ auf
+$0{,}125$, so konvergiert die Iteration schneller, weil kleinere Schritte
+vorsichtiger sind.
 
-Die Kontraktionsschranke verlangt $\rho<1$.
+Sie konvergiert weiterhin, aber langsamer. Die Rate ist jetzt der größere der
+Beträge $|1 - 0{,}125 \cdot 4{,}618| = 0{,}42$ und
+$|1 - 0{,}125 \cdot 2{,}382| = 0{,}70$, also $0{,}70$ statt $0{,}405$: Den
+Fehleranteil zum kleinen Eigenwert dämpft ein so kurzer Schritt kaum noch.
 :::
 ::::
 
 ### Selbsttest: Was kostet ein Schritt?
 
-Wie teuer ist ein Schritt mit $\bC = \gamma\bI_n$? Zur
+Wie teuer ist ein Schritt mit $\bC = \gamma\bI_n$ bei dichter Matrix $\bA$?
+Gesucht ist die kleinste Ordnung, die stimmt; zur
 :k[Landau-Notation]{#big-o-notation} siehe @sec:algos/landau.
 
 ::::quiz
@@ -440,7 +463,7 @@ $k = O(\log(1/\eps))$.
 
 ::::
 
-Für @beispiel:richardson-iteration weiter unten ist
+Für @beispiel:richardson-iteration ist
 $\corange{\rho} \approx \corange{0{,}405}$ und
 $\cred{e_0} \approx \cred{0{,}643}$; @eq:zahl-der-iterationen verlangt dann
 $8$ Schritte für $\eps = 10^{-3}$, $15$ für $\eps = 10^{-6}$ und $23$ für
@@ -468,7 +491,7 @@ grobe, billige Näherungen der Inversen.
 Für eine dichte Matrix kosten alle drei pro Schritt $O(n^2)$; Konvergenz
 braucht jeweils zusätzliche Voraussetzungen.
 
-1. *Richardson-Iteration:* $\bC = \gamma\bI_n$. Ist $\bA$ SPD, so garantiert
+1. *Richardson-Iteration:* $\bC = \gamma\bI_n$. Ist $\bA$ :d[SPD]{#spd-matrix}, so garantiert
    $0<\gamma<2/\lambda_{\max}(\bA)$ Konvergenz. Für eine beliebige Matrix
    existiert nicht notwendig ein geeignetes positives $\gamma$.
 2. *Jacobi-Iteration:*
@@ -478,8 +501,9 @@ braucht jeweils zusätzliche Voraussetzungen.
    Residuumskomponente durch das zugehörige Diagonalelement, zusätzlicher
    Aufwand $n$ Divisionen. Konvergenz gilt, wenn der
    :k[Spektralradius]{#spectral-radius .hilfreich} der Iterationsmatrix kleiner als $1$
-   ist; strikte Diagonaldominanz ist eine
-   verbreitete hinreichende Bedingung.
+   ist. Hinreichend dafür ist *strikte Diagonaldominanz*: In jeder Zeile ist
+   der Betrag des Diagonaleintrags größer als die Summe der Beträge aller
+   übrigen Einträge.
 3. *Gauss-Seidel-Iteration:* $\bC^{-1}$ ist das untere
    :k[Dreieck]{#triangular-matrix} von $\bA$, also die Diagonale samt allem
    darunter. Invertiert wird nichts: Die Korrektur
@@ -540,8 +564,8 @@ Zusammen sind das $O(n^2\log(\cred{e_0}/\eps))$ Operationen für einen Fehler
 unter $\eps$, gegenüber $O(n^3)$ für eine LU- oder QR-Zerlegung. Das gilt
 allerdings nur, solange $\corange{\rho}\le\rho_0<1$ unabhängig von der
 Problemgröße bleibt. Nähert sich $\corange{\rho}$ mit wachsendem $n$ der $1$,
-so wächst auch die Iterationszahl; Präkonditionierung soll das
-verhindern. Bei dünnbesetztem $\bA$ kostet ein Schritt nur
+so wächst auch die Iterationszahl; ein besseres $\bC$ zu finden, das dies
+verhindert, heißt *Präkonditionierung*. Bei dünnbesetztem $\bA$ kostet ein Schritt nur
 $O(\operatorname{nnz}(\bA))$; umgekehrt können auch direkte Löser bei Band-
 oder anderer Struktur deutlich billiger als $O(n^3)$ sein.
 :::

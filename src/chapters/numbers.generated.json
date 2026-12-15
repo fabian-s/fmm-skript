@@ -2100,16 +2100,16 @@
    "anchor": "env-die-drei-leeren-felder"
   },
   "die-drei-wahlen-an-einem-2-2-system": {
-   "num": "8.3.9",
+   "num": "8.3.10",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 405,
+   "line": 499,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Die drei Wahlen an einem 2×2-System",
-   "label": "8.3.9 (Die drei Wahlen an einem 2×2-System)",
+   "label": "8.3.10 (Die drei Wahlen an einem 2×2-System)",
    "anchor": "env-die-drei-wahlen-an-einem-2-2-system"
   },
   "die-dritte-ableitung-ist-ein-tensor": {
@@ -2659,16 +2659,16 @@
    "anchor": "env-drei-faktoren"
   },
   "drei-klassische-wahlen-von-c": {
-   "num": "8.3.8",
+   "num": "8.3.9",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 373,
+   "line": 467,
    "legacy": false,
    "kind": "Algorithmus",
    "directive": "algorithmus",
    "name": "Drei klassische Wahlen von C",
-   "label": "8.3.8 (Drei klassische Wahlen von C)",
+   "label": "8.3.9 (Drei klassische Wahlen von C)",
    "anchor": "env-drei-klassische-wahlen-von-c"
   },
   "drei-kriterien-fuer-die-wahl-von-k": {
@@ -3556,16 +3556,16 @@
    "anchor": "env-fisher-informationsmatrix"
   },
   "fixpunktform": {
-   "num": "8.3.4",
+   "num": "8.3.5",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 96,
+   "line": 153,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Fixpunktform",
-   "label": "8.3.4 (Fixpunktform)",
+   "label": "8.3.5 (Fixpunktform)",
    "anchor": "env-fixpunktform"
   },
   "fixpunktiteration-erster-ordnung": {
@@ -3790,16 +3790,16 @@
    "anchor": "env-generalisierte-kreuzvalidierung"
   },
   "gesamtaufwand": {
-   "num": "8.3.10",
+   "num": "8.3.11",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 442,
+   "line": 536,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Gesamtaufwand",
-   "label": "8.3.10 (Gesamtaufwand)",
+   "label": "8.3.11 (Gesamtaufwand)",
    "anchor": "env-gesamtaufwand"
   },
   "gestalt-aller-interpolanten": {
@@ -4921,16 +4921,16 @@
    "anchor": "env-konditionszahlen-eine-groessenordnung"
   },
   "konvergenz-der-korrekturiteration": {
-   "num": "8.3.5",
+   "num": "8.3.6",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 111,
+   "line": 168,
    "legacy": false,
    "kind": "Satz",
    "directive": "satz",
    "name": "Konvergenz der Korrekturiteration",
-   "label": "8.3.5 (Konvergenz der Korrekturiteration)",
+   "label": "8.3.6 (Konvergenz der Korrekturiteration)",
    "anchor": "env-konvergenz-der-korrekturiteration"
   },
   "konvergenz-der-potenzmethode": {
@@ -5168,16 +5168,16 @@
    "anchor": "env-konvexkombinationen-zweier-vektoren"
   },
   "korrekturiteration": {
-   "num": "8.3.3",
+   "num": "8.3.4",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 81,
+   "line": 138,
    "legacy": false,
    "kind": "Definition",
    "directive": "definition",
    "name": "Korrekturiteration",
-   "label": "8.3.3 (Korrekturiteration)",
+   "label": "8.3.4 (Korrekturiteration)",
    "anchor": "env-korrekturiteration"
   },
   "kovarianz-unter-dem-cholesky-faktor": {
@@ -6650,16 +6650,16 @@
    "anchor": "env-residuum"
   },
   "richardson-iteration": {
-   "num": "8.3.11",
+   "num": "8.3.3",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 457,
+   "line": 81,
    "legacy": false,
    "kind": "Beispiel",
    "directive": "beispiel",
    "name": "Richardson-Iteration",
-   "label": "8.3.11 (Richardson-Iteration)",
+   "label": "8.3.3 (Richardson-Iteration)",
    "anchor": "env-richardson-iteration"
   },
   "richtung-des-staerksten-anstiegs": {
@@ -8695,7 +8695,7 @@
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 546,
+   "line": 552,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -9029,16 +9029,16 @@
    "anchor": "env-zaehlen-ist-konvention-die-ordnung-nicht"
   },
   "zahl-der-iterationen": {
-   "num": "8.3.6",
+   "num": "8.3.7",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 301,
+   "line": 395,
    "legacy": false,
    "kind": "Korollar",
    "directive": "korollar",
    "name": "Zahl der Iterationen",
-   "label": "8.3.6 (Zahl der Iterationen)",
+   "label": "8.3.7 (Zahl der Iterationen)",
    "anchor": "env-zahl-der-iterationen"
   },
   "zehn-basisfunktionen-je-variable": {
@@ -9224,16 +9224,16 @@
    "anchor": "env-zwei-algorithmen-fuer-die-varianz"
   },
   "zwei-anforderungen-an-c": {
-   "num": "8.3.7",
+   "num": "8.3.8",
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 358,
+   "line": 452,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
    "name": "Zwei Anforderungen an C",
-   "label": "8.3.7 (Zwei Anforderungen an C)",
+   "label": "8.3.8 (Zwei Anforderungen an C)",
    "anchor": "env-zwei-anforderungen-an-c"
   },
   "zwei-ansatzraeume": {
@@ -9913,7 +9913,7 @@
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 99,
+   "line": 156,
    "legacy": false,
    "anchor": "eq-fixpunktform"
   },
@@ -10192,7 +10192,7 @@
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 121,
+   "line": 178,
    "legacy": false,
    "anchor": "eq-konvergenz-der-korrekturiteration"
   },
@@ -10255,7 +10255,7 @@
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 86,
+   "line": 143,
    "legacy": false,
    "anchor": "eq-korrekturiteration"
   },
@@ -10687,7 +10687,7 @@
    "chapter": "08-la-misc",
    "section": "8.3",
    "file": "src/chapters/08-la-misc/S83.mdx",
-   "line": 307,
+   "line": 401,
    "legacy": false,
    "anchor": "eq-zahl-der-iterationen"
   },

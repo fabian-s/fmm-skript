@@ -27,17 +27,21 @@ $$
 ein :k[Eigenwertproblem]{#eigenvalue-eigenvector} zum Eigenwert $1$.
 
 :::bemerkung[#warum-ausgerechnet-der-eigenwert-1 (Warum ausgerechnet der Eigenwert 1?)]
-Hat jede Seite mindestens einen ausgehenden Link, so summiert sich jede
-Spalte von $\bA$ zu $1$: Eine Seite verteilt ihren ganzen Score und behält
+Hat jede Seite mindestens einen ausgehenden Link, so sind alle Einträge von
+$\bA$ nichtnegativ und jede Spalte summiert sich zu $1$: Eine Seite verteilt ihren ganzen Score und behält
 nichts zurück. Solche Matrizen heißen *spaltenstochastisch*, und für sie ist
 $1$ der betragsgrößte Eigenwert; der zugehörige Eigenvektor lässt sich
 nichtnegativ wählen und taugt damit erst als Score-Verteilung.
 
 Für die Potenzmethode reicht das noch nicht: @satz:konvergenz-der-potenzmethode
-verlangt einen *einfachen* betragsgrößten Eigenwert, und das ist beim rohen
-Web-Graphen aus zwei Gründen nicht gegeben. Seiten ohne ausgehende Links
-liefern gar keine Spaltensumme $1$, und zerfällt das Netz in mehrere Teile, so
-gehören zu jedem Teil eigene Eigenvektoren zum Eigenwert $1$. Leere Spalten
+verlangt einen *einfachen* betragsgrößten Eigenwert, der von allen übrigen
+betragsmäßig getrennt ist, und das ist beim rohen Web-Graphen nicht gegeben.
+Seiten ohne ausgehende Links liefern gar keine Spaltensumme $1$. Zerfällt das
+Netz in mehrere Teile, so gehören zu jedem Teil eigene Eigenvektoren zum
+Eigenwert $1$. Und schon zwei Seiten, die nur aufeinander verlinken, haben
+$\bA = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ mit den
+Eigenwerten $1$ und $-1$: Die Iteration tauscht ihre beiden Scores endlos hin
+und her. Leere Spalten
 füllen wir deshalb gleichverteilt auf: Wer nirgendwohin verlinkt, gibt seinen
 Score an alle weiter. Gegen die restlichen Eigenwerte vom Betrag $1$ hilft ein
 *Dämpfungsfaktor* $\alpha$ mit $0 < \alpha < 1$, mit dem wir zu
@@ -80,22 +84,41 @@ $\corange{0{,}85}^{50} \approx 3 \cdot 10^{-4}$. Insgesamt $O(n)$ statt
 $O(n^3)$: Erst das macht die Websuche in dieser Größe möglich.
 
 :::interaktiv[PageRank auf einem Vier-Seiten-Netz]
-Welche Seite erhält langfristig den größten Score? Verfolgen wir die
-Potenziteration auf dem kleinen Netz.
+Das Netz hat die sechs Links $a \to b$, $a \to c$, $b \to c$, $c \to a$,
+$c \to d$ und $d \to a$. Seite $a$ verlinkt auf zwei Seiten und gibt jeder die
+Hälfte ihres Scores, $d$ gibt alles an $a$. Spalte für Spalte ist das
+
+$$
+\bA = \begin{pmatrix}
+0 & 0 & 1/2 & 1 \\
+1/2 & 0 & 0 & 0 \\
+1/2 & 1 & 0 & 0 \\
+0 & 0 & 1/2 & 0
+\end{pmatrix} .
+$$
+
+Welche Scores erwarten wir für die vier Seiten? Verfolgen wir die
+Potenziteration, gestartet in der Gleichverteilung.
 
 <PagerankDemo />
 
-Auf $a$ und $c$ zeigen je zwei Links, auf $b$ und $d$ nur einer, und dieses
-Verhältnis findet die Iteration wieder. Der Score ist trotzdem keine Zählung
-von Links, sondern ein Fixpunkt: Er hängt davon ab, wie viel die verweisenden
-Seiten selbst wert sind.
+Die Iteration läuft gegen $\cgreen{\bx} = (1/3,\ 1/6,\ 1/3,\ 1/6)^\top$. Die
+erste Zeile von $\bx = \bA\bx$ bestätigt das: $x_a = x_c/2 + x_d = 1/6 + 1/6 =
+1/3$. Auf $a$ und $c$ zeigen je zwei Links, auf $b$ und $d$ nur einer, und in
+diesem kleinen Netz findet die Iteration gerade dieses Verhältnis wieder. Im
+Allgemeinen ist der Score aber keine Zählung von Links, sondern ein Fixpunkt:
+Er hängt davon ab, wie viel die verweisenden Seiten selbst wert sind.
 :::
 
 ::::quiz
 :::frage{wahr}
-Im PageRank-Widget bleibt die Summe der vier Scores bei jedem Schritt gleich.
+Ist $\bA$ spaltenstochastisch, so haben $\bx$ und $\bA\bx$ für jeden Vektor
+$\bx$ dieselbe Summe der Einträge.
 
-Die Linkmatrix ist spaltenstochastisch, daher erhält die Iteration die Summe.
+Die Einträge von $\bA\bx$ summieren sich zu
+$\sum_i \sum_j a_{ij}x_j = \sum_j \bigl(\sum_i a_{ij}\bigr)x_j = \sum_j x_j$,
+weil jede Spaltensumme $1$ ist. Deshalb kommt das PageRank-Widget ohne
+Normieren aus: Die vier Scores summieren sich in jedem Schritt zu $1$.
 :::
 ::::
 
@@ -111,9 +134,20 @@ $$
 \bSigma = \frac{1}{n-1}\,\bX^\top\bX \in \R^{p \times p} .
 $$
 
-Ihre Eigenvektoren sind die *Hauptrichtungen* oder *Loading-Vektoren* in
-$\R^p$; die zugehörigen Eigenwerte geben an, wie viel Varianz jede Richtung
-erklärt. Die eigentlichen Hauptkomponenten-*Scores* der Beobachtungen sind
+Projizieren wir die Beobachtungen auf eine Richtung $\bv$ mit
+$\left\|\bv\right\| = 1$, so stehen die $n$ projizierten Werte im Vektor
+$\bX\bv$, und ihre Stichprobenvarianz ist
+$\tfrac{1}{n-1}\left\|\bX\bv\right\|^2 = \bv^\top\bSigma\bv$, der
+Rayleigh-Quotient aus @bemerkung:zwei-schaetzungen-fuer-den-eigenwert. Weil
+$\bSigma$ symmetrisch ist, gibt es eine Orthonormalbasis aus Eigenvektoren
+$\bv_1, \dots, \bv_p$ zu Eigenwerten $\lambda_1 \geq \dots \geq \lambda_p$. Mit
+$\bv = \sum_i c_i\bv_i$ und $\sum_i c_i^2 = 1$ wird die Varianz zu
+$\sum_i \lambda_i c_i^2 \leq \lambda_1$, mit Gleichheit für
+$\bv = \cgreen{\bv_1}$.
+
+Die Eigenvektoren von $\bSigma$ sind deshalb die *Hauptrichtungen* oder
+*Loading-Vektoren* in $\R^p$, und der Eigenwert $\lambda_j$ ist die Varianz
+der Daten in Richtung $\bv_j$. Die eigentlichen Hauptkomponenten-*Scores* der Beobachtungen sind
 $\bX\bv_j$. In der Praxis rechnen wir schneller direkt mit der
 Singulärwertzerlegung von $\bX$ (@sec:svd/singulaerwerte), ohne
 $\bX^\top\bX$ je zu bilden; warum das auch numerisch klüger ist, steht in
@@ -132,12 +166,18 @@ senkrecht dazu.
 :::
 
 ::::quiz
-:::zahlfrage{loesung=4.43 toleranz=0.05}
-Stellen wir im PCA-Widget die blaue Richtung auf die grün gestrichelte Achse:
-Wie groß ist die dort angezeigte maximale Projektionsvarianz ungefähr?
+:::zahlfrage{loesung=6 toleranz=0.01}
+Eine Kovarianzmatrix sei
+$\bSigma = \bigl(\begin{smallmatrix} 5 & 2 \\ 2 & 2 \end{smallmatrix}\bigr)$.
+Wie groß ist die größte Varianz, die eine Projektion auf eine Richtung $\bv$
+mit $\left\|\bv\right\| = 1$ erreichen kann?
 
-Die Anzeige erreicht dort den ersten Eigenwert von $\bSigma$, also ungefähr
-$4{,}43$. In jeder anderen Richtung ist $\bv^\top\bSigma\bv$ kleiner.
+Gesucht ist der größte Eigenwert. Aus
+$\det(\bSigma - \lambda\bI) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)$
+folgt $\lambda_1 = 6$, erreicht in Richtung $\bv_1 = (2, 1)^\top/\sqrt{5}$. Das
+ist mehr als die Varianz $5$ der ersten Variablen allein und $6/7 \approx
+86\,\%$ der Gesamtvarianz $\tr(\bSigma) = 7$. Im Widget ist der entsprechende
+Wert $\lambda_1 \approx 4{,}44$.
 :::
 ::::
 
@@ -146,8 +186,10 @@ Moderne Anwendungen haben $p = 10^4$ bis $10^6$ Variablen (Gen-Expression,
 Bildanalyse), gebraucht werden aber meist nur die $k \ll p$ größten
 Eigenwerte. Gezielt diese approximiert die Lanczos-Iteration
 (@bemerkung:welche-zielgestalt-welches-verfahren). Arbeitet sie direkt mit
-$\bX$, kostet ein Matrix-Vektor-Paar $O(\operatorname{nnz}(\bX))$; hinzu kommen
-Orthogonalisierung und eine Iterationszahl, die von Spektrallücken und
+$\bX$, kostet ein Schritt die beiden Produkte $\bX\bv$ und $\bX^\top\bu$,
+zusammen $O(\operatorname{nnz}(\bX))$ Operationen, wobei $\operatorname{nnz}$
+die Einträge ungleich null zählt. Hinzu kommen Orthogonalisierung und eine
+Iterationszahl, die von den Abständen zwischen den Eigenwerten und der
 Toleranz abhängt, sodass sich kein pauschaler Beschleunigungsfaktor wie $p/k$
 angeben lässt. $\bSigma$ selbst stellen wir dabei gar nicht erst auf: Bei
 $p = 100\,000$ hätte sie $10^{10}$ Einträge, in doppelter Genauigkeit rund
@@ -157,7 +199,7 @@ oder `irlba::svdr()` (iterativ und probabilistisch, siehe @sec:sketching).
 
 ### Approximative SVD in der Praxis
 
-Wie groß der Unterschied ist, zeigt ein Experiment: eine
+Wie viel das Iterieren spart, zeigt ein Experiment: eine
 :k[Rang-k-Approximation]{#low-rank-approximation} an einem Graustufen-Foto
 (2468 × 3289 Pixel), einmal mit der vollen SVD und zweimal iterativ mit
 `irlba`:
@@ -226,7 +268,7 @@ dem Approximationsfehler keine Rolle. Hier steht rund $10^{-4}$ gegen $0{,}13$.
 | (shifted) QR | einmalig $O(n^3)$; danach $O(n^2)$ je Hessenberg-Sweep | alle Eigenwerte | $n$ Eigenwerte |
 | Lanczos | $O(m\operatorname{nnz}(\bA)+nm^2)$ für $m$ Schritte mit voller Reorthogonalisierung | wenige Extremal-Eigenwerte, *sparse* $\bA$ | bis zu $m \ll n$ Eigenpaare |
 
-Dabei zählt $\operatorname{nnz}(\cdot)$ die Nicht-Null-Einträge. Die
+Die
 Potenzmethode konvergiert mit der Rate $\corange{|\lambda_2/\lambda_1|}$, die
 QR-Iteration mit Shifts oft quadratisch und am stabilsten, ohne Shifts nur
 linear (@bemerkung:wogegen-die-qr-iteration-konvergiert). Als Faustregeln:
