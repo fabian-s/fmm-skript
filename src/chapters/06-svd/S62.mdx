@@ -263,10 +263,9 @@ Insbesondere sind die linken Singulärvektoren $\cgreen{\bu_1}, \dots,
 :::
 
 Damit sind die Fragen aus @beispiel:der-einheitskreis-wird-zur-ellipse
-beantwortet. Die Richtung stärkster Streckung $\cblue{\bx^*}$ ist der
-Eigenvektor $\cblue{\bv_1}$ von $\bA^\top\bA$ zum größten Eigenwert, und die
-Bilder bleiben senkrecht,
-weil für $i \neq j$ gilt:
+beantwortet: $\cblue{\bx^*}$ ist der Eigenvektor $\cblue{\bv_1}$ von
+$\bA^\top\bA$ zum größten Eigenwert, und die Bilder bleiben senkrecht, denn
+für $i \neq j$ ist
 $(\bA\cblue{\bv_i})^\top(\bA\cblue{\bv_j}) = \cblue{\bv_i}^\top\bA^\top\bA\,\cblue{\bv_j} = \lambda_j\,\cblue{\bv_i}^\top\cblue{\bv_j} = 0$.
 
 :::::vertiefung[Beweis der Orthogonalität]
@@ -411,9 +410,8 @@ svd(A)
 Die Komponente `d` enthält, auf drei Stellen gerundet, die von Hand berechneten
 Singulärwerte $3{,}087$ und $1{,}212$, die Spalten von `u` und `v` die Singulärvektoren. Die zweiten
 Spalten tragen das umgekehrte Vorzeichen unserer Rechnung, in `u` und `v`
-zugleich. Numerische
-Bibliotheken wählen das Vorzeichen nach eigenen Konventionen; falsch ist
-deshalb keine der beiden Rechnungen.
+zugleich. Numerische Bibliotheken wählen das Vorzeichen nach eigenen
+Konventionen; falsch ist keine der beiden Rechnungen.
 
 :::interaktiv[Die Rechnung Schritt für Schritt]
 Wie läuft dieser Weg an einer anderen Matrix, und was geht schief, wenn die
@@ -434,8 +432,8 @@ mehr, weil sie durch $\corange{\sigma_2}$ teilt.
 
 Die Singulärvektoren liefern außerdem Orthonormalbasen der fundamentalen
 Unterräume. Bei einer Designmatrix etwa zeigt ein Singulärwert null linear
-abhängige Spalten an, und der zugehörige Vektor $\cblue{\bv_i}$ enthält die
-Koeffizienten der Abhängigkeit.
+abhängige Spalten an, und $\cblue{\bv_i}$ enthält die Koeffizienten der
+Abhängigkeit.
 
 :::satz[#charakterisierung-der-fundamentalen (Charakterisierung der fundamentalen Unterräume)]
 Sei $\bA \in \R^{m \times n}$ mit genau $r$ von null verschiedenen
@@ -603,9 +601,9 @@ $\cgreen{\bu_i}$ in $\cgreen{\bU}$ und die $\corange{\sigma_i}$ auf der
 Diagonalen von $\corange{\bSigma}$, so lauten die Gleichungen
 $\bA\cblue{\bv_i} = \corange{\sigma_i}\cgreen{\bu_i}$ zusammen
 $\bA\cblue{\bV} = \cgreen{\bU}\corange{\bSigma}$ (bei $\sigma_i = 0$ steht
-auf beiden Seiten $\bnull$). Multiplikation von rechts
-mit $\cblue{\bV^\top}$ liefert wegen $\cblue{\bV}\cblue{\bV^\top} = \bI$ die
-Zerlegung.
+auf beiden Seiten $\bnull$). Multiplizieren wir von rechts mit
+$\cblue{\bV^\top}$, so steht wegen $\cblue{\bV}\cblue{\bV^\top} = \bI$ die
+Zerlegung da.
 
 :::satz[#singulaerwertzerlegung (Singulärwertzerlegung)]
 Sei $\bA \in \R^{m \times n}$ mit $\rang(\bA) = r$. Dann existiert eine
@@ -718,7 +716,7 @@ $$
 $$
 
 In R liefert erst `svd(A, nu = 3)` diese dritte Spalte; `svd(A)` gibt nur
-$\min(m,n)$ Spalten von $\cgreen{\bU}$ aus.
+$\min(m,n)$ Spalten aus.
 :::
 
 ### Geometrische Interpretation
