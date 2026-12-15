@@ -411,9 +411,19 @@ $$ {#eq-taylorapproximation-fuer-vektor-zu}
 \end{aligned}
 $$
 
-Die ersten beiden Zeilen kommen mit $f \in \Ccal^1$ bzw. $f \in \Ccal^2$ aus. Mit
-Entwicklungspunkt $\bx_0$ und $\bh = \bx - \bx_0$ entsteht die Schreibweise aus
-@bemerkung:die-zweite-schreibweise.
+Mit dem Entwicklungspunkt $\bx_0$ und $\bh = \bx - \bx_0$ lautet dieselbe Aussage
+
+$$
+\begin{aligned}
+\cblue{f(\bx)}
+&= \cblue{f(\bx_0)} + \corange{\nabla f(\bx_0)}(\bx - \bx_0) + \cred{o(\left\|\bx - \bx_0\right\|)} \\
+&= \cblue{f(\bx_0)} + \corange{\nabla f(\bx_0)}(\bx - \bx_0)
+ + \tfrac{1}{2}(\bx - \bx_0)^\top \corange{\bH_f(\bx_0)}(\bx - \bx_0)
+ + \cred{o(\left\|\bx - \bx_0\right\|^2)} .
+\end{aligned}
+$$
+
+Die ersten beiden Zeilen kommen mit $f \in \Ccal^1$ bzw. $f \in \Ccal^2$ aus.
 :::
 
 Gradient und Hesse-Matrix tauchen auf, weil @satz:erste-und-zweite-ableitung-in

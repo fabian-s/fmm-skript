@@ -53,7 +53,7 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | 08b | 08-la-misc S83–S85, SUe | fertig | |
 | 09a | 09-tensoren S91–S93 | fertig | fertig (09-pruefung.md) |
 | 09b | 09-tensoren S94–S95 | fertig | |
-| 10a | 10-diff S101–S103 | fertig | Teil 1 fertig (10-pruefung-teil1.md), Teil 2 läuft |
+| 10a | 10-diff S101–S103 | fertig | fertig (10-pruefung-teil1.md, -teil2.md) |
 | 10b | 10-diff S104–S105 | fertig | |
 | 10c | 10-diff S106–S107 | fertig | |
 | 10d | 10-diff S108–S109, SUe | fertig | |
