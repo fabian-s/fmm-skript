@@ -194,7 +194,8 @@ deren Imaginärteile sich in der Summe wegheben: Die Spur bleibt reell.
 
 :::interaktiv[Was macht ein Eintrag neben der Diagonale mit Eigenwerten und Spur?]
 Verändern wir einen Eintrag *außerhalb* der Diagonale: Was macht das mit den beiden Eigenwerten, und
-was mit ihrer Summe?
+was mit ihrer Summe? Am meisten zeigt die Voreinstellung „symmetrisch": In der Startmatrix
+mit $a_{21} = 0$ bewegt $a_{12}$ die Eigenwerte nicht.
 
 <S31SpurWidget />
 
@@ -222,7 +223,6 @@ $$
 :::bemerkung[#bemerkung-3-1-9]
 - Ein Beispiel:
   $\left\| \bigl(\begin{smallmatrix} 1 & -2 \\ 3 & 4 \end{smallmatrix}\bigr) \right\|_F = \sqrt{1 + 4 + 9 + 16} = \sqrt{30} \approx 5{,}48$.
-  Die Matrix muss nicht quadratisch sein.
 - In der Literatur heißt sie auch *Hilbert-Schmidt-Norm*.
 - Sie misst so etwas wie die „Größe" der Matrix. Ob sie misst, was wir in der
   Fehleranalyse brauchen, nämlich wie stark eine Matrix Vektoren verzerren kann,
@@ -295,9 +295,8 @@ Diagonalsumme verlangt.
 :::
 
 :::zahlfrage{loesung=4 toleranz=0.001}
-Die Matrix $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$ (im
-Spur-Widget „defekt (Jordan)") hat nur den Eigenwert $2$. Welchen Wert hat die Summe der
-Eigenwerte in @satz:spur-als-summe-der-eigenwerte?
+Die Matrix $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$ hat
+nur den Eigenwert $2$. Welchen Wert hat die Summe der Eigenwerte in @satz:spur-als-summe-der-eigenwerte?
 
 Vier: $2$ ist doppelte Nullstelle von $(2 - \lambda)^2$. @satz:spur-als-summe-der-eigenwerte zählt Eigenwerte mit ihrer algebraischen
 Vielfachheit, die Summe ist also $2 + 2 = 4 = \tr(\bA)$ und nicht $2$. Die Matrix ist

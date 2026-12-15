@@ -220,9 +220,9 @@ In Gleitkommaarithmetik ist dieses *klassische* Gram-Schmidt-Verfahren instabil.
 Spalten fast :k[linear abhängig]{#linear-independence .hilfreich}, verlieren die berechneten
 $\bq_k$ durch :k[Rundungsfehler]{#rounding-error .hilfreich} ihre Orthogonalität, und dieser
 Verlust wächst mit $\corange{\kappa_2(\bA)}^2$. Das *modifizierte Gram-Schmidt-Verfahren* (MGS)
-ändert in @eq:gram-schmidt-schritt nur eines: Es berechnet $R_{jk} = \bq_j^\top \bv$ nicht aus
-der Originalspalte $\ba_k$, sondern aus dem Rest $\bv$, der nach Abzug der Anteile längs
-$\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Bei zwei Spalten ist das dasselbe, der Unterschied
+ändert in @eq:gram-schmidt-schritt nur eines: Es berechnet $R_{jk}$ nicht als
+$\bq_j^\top\ba_k$ aus der Originalspalte, sondern als $\bq_j^\top\bv$ aus dem Rest $\bv$, der
+von $\ba_k$ nach Abzug der Anteile längs $\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Bei zwei Spalten ist das dasselbe, der Unterschied
 zeigt sich erst ab der dritten. In exakter Arithmetik ändert das nichts, in
 Gleitkommaarithmetik wächst der Verlust dann nur noch mit $\corange{\kappa_2(\bA)}$.
 
@@ -350,9 +350,8 @@ rechnen also dasselbe aus, aber QR gelangt zu $\bR$, ohne $\bA^\top\bA$ zu bilde
 :::
 ::::
 
-Was noch fehlt, ist ein stabiler Weg zu $\bQ$, denn das klassische Gram-Schmidt-Verfahren
-ist numerisch instabil. In @sec:givens-householder bauen wir $\bQ$ deshalb wie beim
-Gauß-Verfahren spaltenweise aus einfachen orthogonalen Bausteinen auf:
+Was noch fehlt, ist ein stabiler Weg zu $\bQ$. In @sec:givens-householder bauen wir $\bQ$
+wie beim Gauß-Verfahren spaltenweise aus einfachen orthogonalen Bausteinen auf:
 Givens-Rotationen und Householder-Spiegelungen.
 
 ### Selbsttest
