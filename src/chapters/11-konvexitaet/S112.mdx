@@ -31,7 +31,7 @@ Nachweis und Widerlegung sind ungleich schwer. Ein einziges Paar, dessen Strecke
 widerlegt die Konvexität. Für den Nachweis dagegen müssen wir über *alle* Paare und alle
 $\lambda$ argumentieren. Das Muster ist jedes Mal dasselbe: zwei beliebige Punkte
 $\bx, \by$ der Menge und ein $\lambda \in [0,1]$ nehmen und nachrechnen, dass
-$\cgreen{\lambda\bx + (1-\lambda)\by}$ die Bedingung, die die Menge beschreibt, wieder erfüllt.
+$\cgreen{\lambda\bx + (1-\lambda)\by}$ die definierende Bedingung wieder erfüllt.
 :::
 
 :::interaktiv[Welche Mengen sind konvex?]
@@ -198,7 +198,7 @@ und $\by = (0;\ 1{,}1)^\top$ („Gegenbeispiel setzen"). Ab welchem $\lambda$
 verlässt die Strecke die Menge?
 
 Ab $\lambda \approx 0{,}380$, und sie kehrt bei $0{,}620$ zurück; dazwischen liegt sie im Loch.
-Die beiden Grenzen lösen
+Die Grenzen lösen
 $\left\|\lambda\bx + (1-\lambda)\by\right\|^2 = 1{,}1^2\left(\lambda^2 + (1-\lambda)^2\right) = 0{,}8^2$.
 Für die Widerlegung genügt ein einziges $\lambda$.
 :::
@@ -339,6 +339,11 @@ $$
 $$
 :::
 
+Die Symmetrie ist dabei wesentlich: Die :k[quadratische Form]{#quadratic-form .hilfreich}
+$\bx^\top\bA\bx$ sieht von $\bA$ nur den symmetrischen Anteil $(\bA + \bA^\top)/2$, und nur für
+symmetrische Matrizen gibt der :k[Spektralsatz]{#spectral-theorem .hilfreich} die Äquivalenz zu „alle
+:k[Eigenwerte]{#eigenvalue-eigenvector} sind nichtnegativ" her.
+
 Ein Beispiel: Für
 $\bA_b = \bigl(\begin{smallmatrix} 1 & b \\ b & 1\end{smallmatrix}\bigr)$ gibt quadratische
 Ergänzung
@@ -350,11 +355,6 @@ $$
 Für $|b| \le 1$ ist das nie negativ, also $\bA_b \succeq 0$. Für $b = 2$ dagegen liefert
 $\cred{\bx = (-2, 1)^\top}$ den Wert $\cred{-3}$: Lauter positive Einträge machen eine Matrix
 nicht positiv semidefinit.
-
-Die Symmetrie ist dabei wesentlich: Die :k[quadratische Form]{#quadratic-form .hilfreich}
-$\bx^\top\bA\bx$ sieht von $\bA$ nur den symmetrischen Anteil $(\bA + \bA^\top)/2$, und nur für
-symmetrische Matrizen gibt der :k[Spektralsatz]{#spectral-theorem .hilfreich} die Äquivalenz zu „alle
-:k[Eigenwerte]{#eigenvalue-eigenvector} sind nichtnegativ" her.
 
 :::satz[#die-positiv-semidefiniten-matrizen (Die positiv semidefiniten Matrizen bilden eine konvexe Menge)]
 $\cblue{\Pcal_n}$ ist konvex.
@@ -430,7 +430,7 @@ strikten Ungleichungen für $\bx \neq \bnull$.
 
 Statistisch heißt Konvexität: Jede Mischung $\lambda\bSigma_1 + (1-\lambda)\bSigma_2$ zweier
 Kovarianzmatrizen ist wieder eine. Schrumpfungsschätzer (shrinkage) nutzen das:
-$0{,}9\,\cred{\bSigma} + 0{,}1\,\bI = \bA_{0{,}9}$ ist positiv definit.
+Mit $\cred{\bSigma}$ von oben ist $0{,}9\,\cred{\bSigma} + 0{,}1\,\bI = \bA_{0{,}9}$ positiv definit.
 :::
 
 Für $n = 2$ besteht eine symmetrische Matrix

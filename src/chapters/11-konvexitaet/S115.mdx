@@ -19,12 +19,13 @@ $\corange{\bx^\star} \in \R^n$. Dann sind die folgenden beiden Aussagen äquival
 2. $\nabla f(\corange{\bx^\star}) = \bnull^\top$.
 :::
 
-Der Schluss von (2) auf (1) ist ein Bild. Die Tangentialebene einer konvexen Funktion verläuft
+Warum (2) genügt, zeigt ein Bild: Die Tangentialebene einer konvexen Funktion verläuft
 nie über dem Graphen (@eq:konvexe-funktionen-von-vektoren-zu). Bei verschwindendem Gradienten
 ist sie waagrecht, und der ganze Graph liegt auf oder über der Höhe $f(\corange{\bx^\star})$.
-Für den Kleinste-Quadrate-Verlust $\left\|\bA\bw - \by\right\|^2$ aus
-@beispiel:kleinste-quadrate-und-ridge wird (2) zu $\bA^\top\bA\bw = \bA^\top\by$. Weil er
-konvex ist, genügt es, diese :k[Normalengleichungen]{#normal-equations} zu lösen.
+Für den Kleinste-Quadrate-Verlust $\left\|\bA\bw - \by\right\|^2$
+(@beispiel:kleinste-quadrate-und-ridge) wird (2) zu den
+:k[Normalengleichungen]{#normal-equations} $\bA^\top\bA\bw = \bA^\top\by$. Weil er konvex
+ist, genügt es, sie zu lösen.
 
 :::::vertiefung[Beweis: Kritische Punkte konvexer Funktionen sind global]
 
@@ -118,10 +119,10 @@ Für hinreichend kleines $\lambda$ liegt $\cgreen{\bz_\lambda}$ aber in jeder vo
 Minimalität.
 :::
 
-Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Mit der Matrix
-$\bA$ aus @beispiel:kleinste-quadrate-und-ridge (zwei gleiche Spalten) und
-$\by = (1, 2, 3)^\top$ ist $\bA\bw = (w_1 + w_2)\,\by$, der Verlust also null auf der ganzen
-Geraden $w_1 + w_2 = 1$. Eine solche *Lösungsmenge* ist bei konvexen Problemen immer konvex.
+Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Hat $\bA$ wie
+in @beispiel:kleinste-quadrate-und-ridge zwei gleiche Spalten und ist $\by = (1, 2, 3)^\top$,
+so ist $\bA\bw = (w_1 + w_2)\,\by$ und der Verlust null auf der Geraden
+$w_1 + w_2 = 1$. Solche *Lösungsmengen* sind immer konvex.
 
 :::satz[#die-minimalstellen-bilden-eine-konvexe (Die Minimalstellen bilden eine konvexe Menge)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ konvex. Dann
@@ -180,7 +181,8 @@ $f(x)=x^2$ besteht aus $\{-1,1\}$ und ist nicht konvex.
 
 Eindeutigkeit liefert @satz:kritischer-punkt-und-globales-minimum nicht, weil die
 Konvexitätsungleichung Gleichheit erlaubt; geometrisch heißt das, dass der Graph auf einem
-Stück gerade verläuft. Schließen wir das aus, so folgt die Eindeutigkeit.
+Stück gerade verläuft. Schließen wir das aus, so kann es keine zwei Minimalstellen geben: Ihr
+Mittelpunkt läge echt tiefer.
 
 :::definition[#strikte-konvexitaet (Strikte Konvexität)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$. Wir nennen $f$
@@ -196,16 +198,12 @@ $$
 Gegenüber der Sehnenungleichung @eq:konvexitaet-als-ungleichung wird aus $\le$ ein
 $\cred{<}$; dafür müssen $\bx \neq \by$ und $\lambda \in (0,1)$ sein, sonst stünde links und
 rechts derselbe Wert. Die Parabel $x^2$ ist strikt konvex, der Betrag nicht: Rechts von null
-ist er eine Gerade. Hinreichend ist eine überall positiv definite Hesse-Matrix
-(@bemerkung:wo-die-voraussetzungen-stecken).
+ist er eine Gerade.
 
 :::satz[#hoechstens-eine-minimalstelle (Höchstens eine Minimalstelle)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ strikt konvex.
 Dann besitzt $f$ höchstens eine Minimalstelle.
 :::
-
-Denn zwischen zwei verschiedenen Minimalstellen läge der Mittelpunkt nach
-@eq:strikte-konvexitaet echt tiefer als beide.
 
 :::::vertiefung[Beweis der Eindeutigkeit bei strikter Konvexität]
 
@@ -247,8 +245,6 @@ Strecke konstant ist, kann also nicht strikt konvex sein.
 :::::
 
 :::bemerkung[#drei-aussagen-die-auseinanderzuhalten (Drei Aussagen, die auseinanderzuhalten sind)]
-Drei Aussagen werden leicht verwechselt:
-
 1. *Lokal ist global.* Das leistet schon gewöhnliche Konvexität, ohne jede
    :d[Differenzierbarkeit]{#frechet-ableitung} (@satz:kritischer-punkt-und-globales-minimum, @bemerkung:was-daraus-folgt-und-was-nicht).
 2. *Höchstens eine Lösung.* Dafür braucht es strikte Konvexität (@satz:hoechstens-eine-minimalstelle).
@@ -274,28 +270,32 @@ Unendliche, während der Wert gegen $0$ fällt. Schon mit den beiden Beobachtung
 $(x, y) = (1, 1)$ und $(x, y) = (-1, 0)$ und dem Modell $\pi(\beta) = 1/(1 + e^{-\beta x})$ ist
 $\ell(\beta) = \log(1 + e^{\beta}) - \beta + \log(1 + e^{-\beta})$, und dieser Wert fällt von
 $1{,}386$ bei $\beta = 0$ auf $9{,}1 \cdot 10^{-5}$ bei $\beta = 10$, bleibt aber für jedes
-endliche $\beta$ positiv. Ein Ridge-Strafterm repariert hier nicht die Eindeutigkeit, die schon
+endliche $\beta$ positiv. In R bricht `glm()` auf diesen beiden Beobachtungen bei
+$\beta \approx 23{,}6$ ab und meldet Konvergenz, weil sich der Wert kaum noch ändert; bei
+größeren trennbaren Datensätzen warnt es mit „fitted probabilities numerically 0 or 1
+occurred". Ein Ridge-Strafterm repariert hier nicht die Eindeutigkeit, die schon
 da ist, sondern die Existenz: Der Zusatz $\lambda\beta^2$ ist koerziv, und für
 $\lambda = 0{,}2$ liegt das Minimum bei $\beta = 1{,}18$.
 :::
 
 ### Optimierungslandschaften
 
-Die drei Fälle konvex, strikt konvex und nicht konvex lassen sich in einer Variablen
-nebeneinander zeichnen.
+In einer Variablen lassen sich die drei Fälle nebeneinander zeichnen. Nicht konvex ist die
+Doppelmulde $f(x) = x^4 - 3x^2 - x + 3$ aus @sec:projektion-konvexe-funktionen.
 
 :::interaktiv[Drei Landschaften nebeneinander]
-Welcher der drei Fälle vorliegt, zeigt die Menge der Minimalstellen.
+Ein Abstieg startet einmal links, einmal rechts. In welchen Tafeln endet er an
+verschiedenen Stellen, und wo schadet das?
 
 <Landschaften />
 
-Die Tafel „strikt konvex" ist der Fall von @satz:hoechstens-eine-minimalstelle: eine einzige
-Minimalstelle, die angenommen wird, weil die Parabel koerziv ist. Die Tafel „konvex, aber
-nicht strikt" hat ein flaches Stück, auf dem in @eq:strikte-konvexitaet Gleichheit steht; ihre
-Minimalstellen bilden das Intervall von $-0{,}8$ bis $0{,}8$, eine konvexe Menge wie in
-@satz:die-minimalstellen-bilden-eine-konvexe. In der Tafel „nicht konvex" gilt die Theorie
-dieses Abschnitts nicht mehr: Zwei kritische Punkte tragen positive Krümmung, nur einer von
-beiden ist global.
+In der Tafel „strikt konvex" enden beide Läufe an der einzigen Minimalstelle
+(@satz:hoechstens-eine-minimalstelle). In der Tafel „konvex, aber nicht strikt" enden sie an
+den Rändern des flachen Stücks von $-0{,}8$ bis $0{,}8$. Das schadet nicht: Der Wert ist
+derselbe, und die Minimalstellen bilden ein Intervall
+(@satz:die-minimalstellen-bilden-eine-konvexe). In der Tafel „nicht konvex" verschwindet
+$f'(x) = 4x^3 - 6x - 1$ in beiden Tälern, bei $-1{,}13$ und $1{,}30$, die Werte sind
+$1{,}93$ und $-0{,}51$. Der linke Lauf endet mit Gradient null im falschen Tal.
 :::
 
 :::::vertiefung[Ein Abstiegsverfahren auf der Doppelmulde]
@@ -324,10 +324,11 @@ Gradienten schon das Ziel.
 Im Abstiegs-Widget oben landet ein Lauf, der bei $x_0 = -0{,}16$ startet, im tiefen Tal
 rechts.
 
-Er landet dort, obwohl er weit links vom tiefen Tal beginnt. Die Grenze ist der Höcker bei
-$-0{,}1699$, und $-0{,}16$ liegt knapp rechts davon; der negative Gradient zeigt dort nach
-rechts, und die Folge läuft den Hang hinab bis $1{,}30084$. Ein Start bei $-0{,}17$ endet
-dagegen bei $-1{,}13090$. Ein Reglerschritt von $0{,}01$ entscheidet also zwischen zwei
+Er landet dort, obwohl er weit links vom tiefen Tal beginnt. Dazu genügt ein Vorzeichen:
+$f'(-0{,}16) = -0{,}056 < 0$, der erste Schritt $-\eta f'$ geht also nach rechts. Die Grenze ist
+der Höcker bei $-0{,}1699$, und $-0{,}16$ liegt knapp rechts davon; die Folge läuft den Hang
+hinab bis $1{,}30084$. Bei $-0{,}17$ ist $f'$ mit $0{,}0003$ schon positiv, und der Lauf endet
+bei $-1{,}13090$. Ein Reglerschritt von $0{,}01$ entscheidet also zwischen zwei
 Endpunkten, deren Funktionswerte um $2{,}44$ auseinanderliegen.
 :::
 
@@ -353,14 +354,12 @@ auch wenn Rechenweg, Laufzeit und Abbruchstatus vom Startwert abhängen.
   :d[Hesse-Matrix]{#hesse-matrix} $\bX^\top\bW\bX$ mit einer nichtnegativen Diagonalmatrix $\bW$, ist also stets
   konvex und bei vollem Spaltenrang und positiven Gewichten strikt konvex
   (@beispiel:logistische-regression-ist-ein-konvexes). Bei nicht-kanonischem Link ist
-  Konvexität nicht mehr automatisch; im Probit-Modell besteht sie trotzdem, weil die
-  Verteilungsfunktion der Normalverteilung log-konkav ist.
+  Konvexität nicht mehr automatisch.
 - Support Vector Machines: Die Zielfunktion $\tfrac12\left\|\bw\right\|_2^2 + C\sum_i
   \max\{0,\ 1 - y_i(\bw^\top\bx_i + b)\}$ ist konvex
   (@satz:operationen-die-konvexitaet-erhalten) und in $\bw$ strikt konvex, der Trennvektor
-  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig. Der
-  Achsenabschnitt $b$ geht nur über den stückweise linearen Hinge-Verlust ein und kann
-  mehrdeutig bleiben.
+  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig, der
+  Achsenabschnitt $b$ nicht immer.
 - Ridge-Regression,
   $\min_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2$, für
   jedes $\lambda > 0$ und jedes $\bX$ (@beispiel:kleinste-quadrate-und-ridge), ebenso das
@@ -389,8 +388,10 @@ verschiedene Implementierungen dürfen verschiedene Koeffizienten melden.
 Startwerte können dann in verschiedene Einzugsgebiete führen, und ein stationäres Ergebnis
 ist nicht notwendig global optimal.
 
-- :k[Neuronale Netze]{#neural-network}: Schon das Vertauschen zweier Neuronen einer Schicht
-  liefert andere Parameter mit demselben Verlust; das Problem ist nicht einmal identifizierbar.
+- :k[Neuronale Netze]{#neural-network}: Vertauschen wir in einer Lösung zwei Neuronen einer
+  Schicht, so entsteht eine zweite mit demselben Verlust. Bei konvexem Verlust wären nach
+  @satz:die-minimalstellen-bilden-eine-konvexe auch alle Punkte dazwischen optimal; im
+  Mittelpunkt sind beide Neuronen gleich.
 - Clusteranalyse mit $k$-means oder
   :k[Mischverteilungsmodellen]{#gaussian-mixture-model}, die in der Praxis mehrfach neu
   gestartet werden.
@@ -423,8 +424,9 @@ Zufallssuche und Bayessche Optimierung statt Abstiegsverfahren zum Einsatz.
 
 ### Nächstes Kapitel
 
-Wir wissen jetzt, wann ein lokaler Befund ein globaler ist. Wie wir überhaupt zu einem Minimum
-kommen, mit Abstiegs- und Newton-Verfahren und unter Nebenbedingungen, zeigt @kap:optim.
+Wir wissen jetzt, wann ein lokaler Befund ein globaler ist. Zu finden bleibt die Stelle
+mit $\nabla f(\bx) = \bnull^\top$; @kap:optim beginnt deshalb mit nichtlinearen Gleichungen,
+dann folgen Abstiegsverfahren und Nebenbedingungen.
 
 ### Selbsttest
 

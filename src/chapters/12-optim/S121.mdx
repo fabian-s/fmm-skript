@@ -156,10 +156,10 @@ eine um ihn wachsende :k[Niveaumenge]{#level-sets .hilfreich} des
 Kleinste-Quadrate-Verlusts die Kugel zuerst berührt. Bei $p = 1$ ist das oft
 eine Ecke auf einer Achse; deshalb setzt Lasso Koeffizienten exakt auf null
 (@sec:beschraenkt). Zu jeder penalisierten Lösung gehört ein Budget $\cred c$,
-das dieselbe Lösung liefert (@beispiel:kkt-stationaritaet-fuer-ridge). Dass im
-Strafterm die $p$-te *Potenz* der Norm steht und in der Nebenbedingung nicht,
-ändert daran nichts: $\left\|\bbeta\right\|_p \le c$ und
-$\left\|\bbeta\right\|_p^p \le c^p$ beschreiben dieselbe Menge.
+das dieselbe Lösung liefert (@beispiel:kkt-stationaritaet-fuer-ridge). Die
+$p$-te *Potenz* im Strafterm ändert daran nichts:
+$\left\|\bbeta\right\|_p \le c$ und $\left\|\bbeta\right\|_p^p \le c^p$
+beschreiben dieselbe Menge.
 :::
 
 ### Wann hat $f(x) = 0$ überhaupt eine Lösung?
@@ -283,8 +283,6 @@ $\cblue{f(2)} = 2$. Die ersten drei Durchläufe:
 | 1 | $1{,}5$ | $0{,}25 > 0$ | $[1;\ 1{,}5]$ |
 | 2 | $1{,}25$ | $-0{,}44 < 0$ | $[1{,}25;\ 1{,}5]$ |
 | 3 | $1{,}375$ | $-0{,}11 < 0$ | $[1{,}375;\ 1{,}5]$ |
-
-Die Mitte $1{,}4375$ des letzten Intervalls liegt $0{,}023$ neben $\sqrt 2$.
 
 Das $\epsilon$ im Algorithmus ist die gewünschte Genauigkeit, nicht die
 Maschinengenauigkeit aus @kap:fehler. Wie viele Schritte kostet sie?
@@ -443,7 +441,7 @@ dauert, ist das relevant.
 $f(x) - y = 0$. So berechnen viele Programmbibliotheken Quantile ohne
 geschlossene Formel: Für eine stetige, streng wachsende Verteilungsfunktion $F$
 ist das $p$-Quantil die Lösung von $F(x) - p = 0$, und
-@satz:existenz-und-eindeutigkeit-einer ist direkt anwendbar. In R liefert
+@satz:existenz-und-eindeutigkeit-einer ist direkt anwendbar. In R berechnet
 `uniroot(function(x) pnorm(x) - 0.975, c(0, 5))` so das Normalverteilungsquantil
 $1{,}96$.
 
@@ -523,8 +521,7 @@ Bruch in @eq:newton-raphson-verfahren-fuer sagt dasselbe in Zahlen: Wir teilen d
 abzubauen ist, durch die Rate, mit der die Tangente sie abbaut.
 
 Für $f(x) = x^2 - 2$ mit $\corange{f'(x)} = 2x$ und $\cblue{x^{(0)}} = 2$ ist
-$\cblue{f(2)} = 2$ und $\corange{f'(2)} = 4$, also
-$\cblue{x^{(1)}} = 2 - 2/4 = 1{,}5$ und im nächsten Schritt
+$\cblue{x^{(1)}} = 2 - 2/4 = 1{,}5$ und
 $\cblue{x^{(2)}} = 1{,}5 - 0{,}25/3 = 1{,}4167$.
 
 ::::vertiefung[Newton-Raphson einmal vollständig durchgerechnet]
@@ -554,8 +551,7 @@ $$
 
 Die letzte Spalte pendelt sich bei $1/(2\cgreen{x^\star}) = 0{,}3536$ ein. Die
 Zahl der gültigen Dezimalstellen läuft dabei über $0{,}2$, $1{,}1$, $2{,}6$,
-$5{,}7$ und $11{,}8$: Sie verdoppelt sich in jedem Schritt grob. Zum Vergleich
-brauchte die Bisektion auf demselben Intervall $20$ Schritte für sechs Stellen.
+$5{,}7$ und $11{,}8$: Sie verdoppelt sich in jedem Schritt grob.
 :::
 
 ::::
@@ -574,8 +570,8 @@ $$
 e_{k+1} \approx C \cdot e_k^2 ,
 $$
 
-mit einer Konstanten $C$, die von $f$ abhängt. Im Beispiel oben sind die
-Fehler $0{,}59$, $0{,}086$, $0{,}0025$, $2{,}1 \cdot 10^{-6}$ und
+mit einer Konstanten $C$, die von $f$ abhängt. Vom Startwert $2$ aus sind die
+Fehler im Beispiel $0{,}59$, $0{,}086$, $0{,}0025$, $2{,}1 \cdot 10^{-6}$ und
 $1{,}6 \cdot 10^{-12}$; die Schranke der Bisektion fällt in vier Schritten nur
 von $0{,}5$ auf $0{,}031$. Ist $f$ in einer Umgebung der
 Nullstelle zweimal stetig differenzierbar, so ist asymptotisch
@@ -590,7 +586,8 @@ Tangente irgendwohin zeigen, und die Iteration kann divergieren. Außerdem muss
 die Nullstelle einfach sein. Bei $f(x) = x^2$ mit der doppelten Nullstelle $0$
 lautet der Schritt $\cblue{x^{(k+1)}} = \cblue{x^{(k)}}/2$: Der Fehler halbiert
 sich nur noch, die Konvergenz ist linear. Und ein $\corange{f'(x^{(k)})} = 0$
-unterwegs macht den Schritt undefiniert. Die Bisektion hat keinen dieser Vorbehalte, braucht aber ein
+unterwegs macht den Schritt undefiniert. Die Bisektion hat keinen dieser
+Vorbehalte, braucht aber ein
 Vielfaches an Schritten; in der Praxis kombinieren wir beides: erst klammern,
 dann Newton.
 :::
@@ -675,15 +672,14 @@ gilt $g(\cgreen{\bx^\star}) = \cgreen{\bx^\star}$ genau dann, wenn
 $f(\cgreen{\bx^\star}) = \bnull$ ist. Fixpunkte von $g$ und Nullstellen von $f$
 sind dasselbe.
 
-Am Beispiel $f(x) = x^2 - 2$ mit $\cblue{x^{(0)}} = 2$ und
-$\corange{\gamma} = 0{,}25$: Es ist $\cblue{x^{(1)}} = 2 - 0{,}25 \cdot 2 = 1{,}5$,
-dann $\cblue{x^{(2)}} = 1{,}5 - 0{,}25 \cdot 0{,}25 = 1{,}4375$ und
+Für $f(x) = x^2 - 2$, $\cblue{x^{(0)}} = 2$ und $\corange{\gamma} = 0{,}25$ ist
+$\cblue{x^{(1)}} = 2 - 0{,}25 \cdot 2 = 1{,}5$, dann
+$\cblue{x^{(2)}} = 1{,}5 - 0{,}25 \cdot 0{,}25 = 1{,}4375$ und
 $\cblue{x^{(3)}} = 1{,}4209$. Die Fehler $0{,}586$, $0{,}0858$, $0{,}0233$,
 $0{,}0067$ schrumpfen zuletzt um den Faktor $0{,}29$ pro Schritt, also linear. Mit
 $\cred{\gamma = 1}$ dagegen ist $\cblue{x^{(1)}} = 2 - 2 = 0$ und
 $\cblue{x^{(2)}} = 0 - (-2) = 2$, und die Iteration pendelt für immer zwischen
-$2$ und $0$. Was die beiden Läufe unterscheidet, sagt
-@satz:konvergenzrate-der-fixpunktiteration.
+$2$ und $0$.
 
 Für affines $f(\bx) = \bA\bx - \bb$ ist @eq:fixpunktiteration-erster-ordnung das
 Richardson-Verfahren aus @sec:la-misc/iterative-loeser, und die dortige

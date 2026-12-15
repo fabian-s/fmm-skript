@@ -49,15 +49,17 @@ $$
 $$
 
 Die Werte wechseln das Vorzeichen, die Argumente bleiben dieselben. Deshalb sind die gängigen
-Bibliotheken Minimierer, und deshalb heißt die Zielfunktion der
+Bibliotheken Minimierer, in R etwa `optim()`, und deshalb heißt die Zielfunktion der
 Maximum-Likelihood-Schätzung dort in aller Regel die *negative*
 :k[Log-Likelihood]{#likelihood}. Wir formulieren im Folgenden alles für Minima.
 :::
 
 ### Die Bedingung erster Ordnung
 
-Die folgende Bedingung haben wir in @sec:nichtlineare-gleichungen schon benutzt;
-sie ist der Ausgangspunkt jedes Optimierungsverfahrens.
+Wo der Gradient nicht verschwindet, geht es in Richtung
+$-\corange{\nabla f(\bx)}^\top$ ein Stück bergab
+(@satz:richtung-des-staerksten-anstiegs), dort liegt also kein Minimum. Den
+folgenden Satz haben wir in @sec:nichtlineare-gleichungen schon benutzt.
 
 :::satz[#notwendige-bedingung-erster-ordnung (Notwendige Bedingung erster Ordnung)]
 Seien $S \subseteq \R^n$ offen, $f\colon S \to \R$ und $\cgreen{\bx^\star} \in S$
@@ -123,15 +125,15 @@ Punkt* von $f$. In @sec:differentialrechnung/hoehere-ableitungen heißt derselbe
 
 Die Bedingung erster Ordnung ist *notwendig*, nicht hinreichend: Ein
 stationärer Punkt kann
-ebenso ein Maximum oder ein Sattelpunkt sein. Außerdem gilt sie nur im
-*Inneren*. Am Rand der zulässigen Menge darf der :d[Gradient]{#gradient} im Minimum von null
+ebenso ein Maximum oder ein Sattelpunkt sein. Sie braucht außerdem die
+Ableitung: $f(x) = \left|x\right|$ hat sein Minimum im Knick bei $0$. Und sie
+gilt nur im *Inneren*. Am Rand der zulässigen Menge darf der :d[Gradient]{#gradient} im Minimum von null
 verschieden sein, so bei $f(x) = x$ auf $\Xcal = [0, 1]$ mit Minimum in $0$ und
 $f'(0) = 1$; davon handelt @sec:beschraenkt.
 
 :::bemerkung[#optimieren-heisst-gleichungen-loesen (Optimieren heißt Gleichungen lösen)]
 Gleichung @eq:notwendige-bedingung-erster-ordnung ist ein System aus $n$ Gleichungen in $n$ Unbekannten, meist
-nichtlinear. Damit sind wir wieder bei @sec:nichtlineare-gleichungen, und die
-dortigen Verfahren stehen bereit. Insbesondere ist
+nichtlinear, also ein Fall für @sec:nichtlineare-gleichungen. Insbesondere ist
 
 $$ {#eq-optimieren-heisst-gleichungen-loesen}
 \Phi(\bx) := \bx - \gamma\,\corange{\nabla f(\bx)}^\top
@@ -361,7 +363,8 @@ landet von jedem Startpunkt aus in einem einzigen Schritt exakt in
 $\cpurp{\bx^\star}$, denn $f$ ist quadratisch und seine Näherung zweiter Ordnung
 damit exakt. Der Gradientenabstieg dagegen entkommt: Mit $\gamma = 0{,}25$ steht
 er aus $(1{,}5;\, 0{,}4)$ nach acht Schritten bei $(0{,}0059;\, 10{,}25)$; die
-erste Komponente fällt gegen null, die zweite wächst.
+erste Komponente fällt gegen null, die zweite wächst. Ein Minimum findet er
+nicht: $f$ ist nach unten unbeschränkt.
 :::
 
 :::bemerkung[#was-sattelpunkte-fuer-die-verfahren (Was Sattelpunkte für die Verfahren bedeuten)]
@@ -468,10 +471,12 @@ ist $\corange{\bH_f(\bx^\star)}$ positiv semidefinit.
 :::::
 
 :::bemerkung[#warum-die-rueckrichtung-nicht-gilt (Warum die Rückrichtung nicht gilt)]
-Teil 3 lässt sich nicht umkehren: $\cred{f(x) = x^4}$ hat in $x = 0$ ein
-striktes globales Minimum, aber $f''(0) = 0$, die Hesse-Matrix
-$\corange{\bH_f(0)} = (0)$ ist also nicht positiv definit. Aus einem lokalen
-Minimum folgt nur die Semidefinitheit aus Teil 2.
+Zwischen der notwendigen Bedingung in Teil 2 und der hinreichenden in Teil 3
+bleibt eine Lücke, und keine der beiden lässt sich umkehren. Teil 3 nicht:
+$\cred{f(x) = x^4}$ hat in $x = 0$ ein striktes globales Minimum, aber
+$f''(0) = 0$, die Hesse-Matrix $\corange{\bH_f(0)} = (0)$ ist also nicht positiv
+definit. Teil 2 nicht: $\cred{f(x) = x^3}$ erfüllt $f'(0) = 0$ und
+$f''(0) = 0 \ge 0$ und hat in $0$ kein Minimum.
 @bemerkung:wenn-die-hesse-matrix-nichts-entscheidet stellt $x^4$, $-x^4$ und
 $x^3$ nebeneinander: dieselbe Hesse-Matrix im Nullpunkt, drei verschiedene
 Antworten.
