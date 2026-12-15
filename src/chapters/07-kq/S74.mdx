@@ -315,18 +315,13 @@ $\min_{\bx}\|\bA\bx - \bb\|_2 = \left\|\cblue{\bc_2}\right\|_2$ ab, ohne $\wh{\b
 einzusetzen. Invertierbar ist $\bR$ genau für $\rang(\bA) = n$, denn die Multiplikation mit
 $\bQ^\top$ ändert den Rang nicht; den rangdefizienten Fall behandelt @sec:pseudoinverse.
 
-::::vertiefung[Rechenbeispiel: die Regressionsgerade über QR]
 :::beispiel[#regressionsgerade-ueber-qr (Regressionsgerade über die QR-Zerlegung)]
-Wir legen die Gerade aus @beispiel:beispiel-7-3-6 durch $(1, 2),\ (2, 3),\ (3, 5)$ noch
-einmal, diesmal ohne $\bA^\top\bA$:
-
-$$
-\bA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \qquad \bb = \begin{pmatrix} 2 \\ 3 \\ 5 \end{pmatrix}.
-$$
-
-Gram-Schmidt nach @eq:gram-schmidt-schritt: $R_{11} = \|\ba_1\|_2 = \sqrt{3}$ und
-$\bq_1 = \tfrac{1}{\sqrt{3}}(1, 1, 1)^\top$; dann $R_{12} = \bq_1^\top\ba_2 = \tfrac{6}{\sqrt{3}} = 2\sqrt{3}$,
-$\wt{\bq}_2 = (1, 2, 3)^\top - 2\,(1, 1, 1)^\top = (-1, 0, 1)^\top$, also $R_{22} = \sqrt{2}$
+Wir lösen das KQ-Problem aus @beispiel:beispiel-7-3-6 noch einmal, diesmal ohne
+$\bA^\top\bA$. Die Spalten sind $\ba_1 = (1, 1, 1)^\top$ und $\ba_2 = (1, 2, 3)^\top$, die
+rechte Seite ist $\bb = (2, 3, 5)^\top$. Gram-Schmidt nach @eq:gram-schmidt-schritt:
+$R_{11} = \|\ba_1\|_2 = \sqrt{3}$ und $\bq_1 = \tfrac{1}{\sqrt{3}}(1, 1, 1)^\top$; dann
+$R_{12} = \bq_1^\top\ba_2 = 2\sqrt{3}$,
+$\wt{\bq}_2 = \ba_2 - 2\,(1, 1, 1)^\top = (-1, 0, 1)^\top$, also $R_{22} = \sqrt{2}$
 und $\bq_2 = \tfrac{1}{\sqrt{2}}(-1, 0, 1)^\top$. Senkrecht auf beiden steht
 $\bq_3 = \tfrac{1}{\sqrt{6}}(1, -2, 1)^\top$. Damit ist
 
@@ -334,21 +329,20 @@ $$
 \bR = \begin{pmatrix} \sqrt{3} & 2\sqrt{3} \\ 0 & \sqrt{2} \end{pmatrix}, \qquad \bQ^\top\bb = \begin{pmatrix} \bq_1^\top\bb \\ \bq_2^\top\bb \\ \bq_3^\top\bb \end{pmatrix} = \begin{pmatrix} 10/\sqrt{3} \\ 3/\sqrt{2} \\ 1/\sqrt{6} \end{pmatrix},
 $$
 
-also $\cbred{\bc_1} = \left(10/\sqrt{3},\ 3/\sqrt{2}\right)^\top$ und $\cblue{\bc_2} = 1/\sqrt{6}$.
-Rückwärtseinsetzen in $\bR\wh{\bx} = \cbred{\bc_1}$, von unten:
+also $\bc_1 = \left(10/\sqrt{3},\ 3/\sqrt{2}\right)^\top$ und $\cblue{\bc_2} = 1/\sqrt{6}$.
+Rückwärtseinsetzen in $\bR\wh{\bx} = \bc_1$, von unten:
 
 $$
-\wh{x}_2 = \frac{3/\sqrt{2}}{\sqrt{2}} = \frac{3}{2}, \qquad \wh{x}_1 = \frac{10/\sqrt{3} - 2\sqrt{3} \cdot \tfrac{3}{2}}{\sqrt{3}} = \frac{10}{3} - 3 = \frac{1}{3}.
+\wh{x}_2 = \frac{3/\sqrt{2}}{\sqrt{2}} = \frac{3}{2}, \qquad \wh{x}_1 = \frac{10/\sqrt{3} - 2\sqrt{3} \cdot \tfrac{3}{2}}{\sqrt{3}} = \frac{1}{3}.
 $$
 
-Das ist die Gerade $\wh{y} = \tfrac{1}{3} + \tfrac{3}{2}\,x$ von zuvor, und
-$\left|\cblue{\bc_2}\right| = 1/\sqrt{6} \approx 0{,}41$ ist die Norm ihres Residuums
-$\left(\tfrac{1}{6}, -\tfrac{1}{3}, \tfrac{1}{6}\right)^\top$.
-Auch $\bR$ kennen wir schon: Es ist $\bL^\top$ aus der Cholesky-Zerlegung in @beispiel:beispiel-7-3-6, denn
-$\bA^\top\bA = \bR^\top\bR$ ($\bQ$ fällt wegen $\bQ^\top\bQ = \bI$ heraus). Beide Wege
-rechnen also dasselbe aus, aber QR gelangt zu $\bR$, ohne $\bA^\top\bA$ zu bilden.
+Das ist die Gerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$ von zuvor, und
+$\left|\cblue{\bc_2}\right| = 1/\sqrt{6} \approx 0{,}41$ ist die Norm ihres Residuums.
+Auch $\bR$ und $\bc_1$ kennen wir schon: Es sind $\bL^\top$ und $\by$ aus der
+Cholesky-Rechnung dort, denn $\bA^\top\bA = \bR^\top\bR$ ($\bQ$ fällt wegen
+$\bQ^\top\bQ = \bI$ heraus). QR führt also auf dasselbe Dreieckssystem, ohne
+$\bA^\top\bA$ zu bilden.
 :::
-::::
 
 Was noch fehlt, ist ein stabiler Weg zu $\bQ$. In @sec:givens-householder bauen wir $\bQ$
 wie beim Gauß-Verfahren spaltenweise aus einfachen orthogonalen Bausteinen auf:
