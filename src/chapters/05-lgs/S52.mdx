@@ -10,7 +10,8 @@ $$
 \bA \bx = \bb .
 $$
 
-In der Statistik steht am Ende fast immer ein solches System. Der
+Ob Kleinste-Quadrate-Schätzer (@sec:kq/problem) oder gemischtes Modell: In
+der Statistik steht am Ende fast immer ein solches System. Der
 Kleinste-Quadrate-Schätzer der Regression etwa löst die Normalengleichungen
 $\bX^\top\bX\bbeta = \bX^\top\by$ (@sec:kq/normalengleichungen).
 
@@ -158,6 +159,13 @@ Und was kostet die zweite Phase für ein $n \times n$-System
 Wie viele Divisionen hat das voreingestellte Rückwärtseinsetzen im Widget?
 
 Eine pro Diagonalzeile, also drei.
+:::
+
+:::frage{falsch}
+Die Rückwärtssubstitution für ein $n \times n$-System hat die Komplexität $O(1)$.
+
+Konstanter Aufwand ist unmöglich: Schon um jeden Eintrag von $\bU$ einmal
+anzufassen, braucht es mit $n$ wachsende Arbeit.
 :::
 
 :::frage{falsch}

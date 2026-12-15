@@ -262,8 +262,8 @@ optim(c(-1, 0.5), f, gr = grad_f, method = "L-BFGS-B",
 Der BFGS-Lauf meldet dieselben `counts` wie der Lauf ohne `gr` oben, auch `par` und
 `value` unterscheiden sich erst ab der vierten Stelle. Der Gewinn steckt hier in den
 Auswertungen: `counts` zählt die Aufrufe von `f` für finite Differenzen nicht mit.
-Zählen wir sie in `f` selbst, sind es dort $163$ Aufrufe ($47$ plus je vier für
-$29$ zentrale Differenzen), hier nur $47$.
+Zählen wir sie in `f` selbst, sind es dort $163$ Aufrufe ($47 + 29 \cdot 4$,
+zentrale Differenzen), hier nur $47$.
 
 `L-BFGS-B` ist die speicherschonende BFGS-Variante aus
 @sec:newton-sgd, erweitert um Box-Nebenbedingungen

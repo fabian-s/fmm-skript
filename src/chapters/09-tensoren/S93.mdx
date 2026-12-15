@@ -229,8 +229,9 @@ $$
 
 wobei die Zeilen von $\bQ$, $\bK$ und $\bV$ Anfragen (queries), Schlüssel (keys)
 und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; $\softmax$
-macht aus jeder Zeile positive Gewichte mit Summe $1$. Nach
-der Regel von eben ist $\bQ\bK^\top$ eine Summe von $d_k$ äußeren Produkten,
+macht aus jeder Zeile positive Gewichte mit Summe $1$. Wie
+$\bU_r\bSigma_r\bV_r^\top$ in @bemerkung:die-svd-als-summe-aeusserer-produkte
+ist $\bQ\bK^\top$ nach der Regel von eben eine Summe von $d_k$ äußeren Produkten,
 eines je Spalte.
 
 :::vertiefung[Empirische Kovarianz und Attention]
@@ -483,7 +484,8 @@ in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$.
 In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
 verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
 Kroneckerprodukt und behalten $\otimes$ dem äußeren Produkt und dem
-Tensorprodukt vor.
+Tensorprodukt vor. Beim Lesen anderer Texte müssen wir die Unterscheidung selbst
+treffen.
 :::
 
 :::vertiefung[Das Kroneckerprodukt zweier Vektoren]

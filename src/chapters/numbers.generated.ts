@@ -111,6 +111,7 @@ export type NumKey =
   | "beispiel:givens-rotation-beispiel"
   | "beispiel:gleiche-frobenius-norm-voellig"
   | "beispiel:grad-1-die-hutfunktionen"
+  | "beispiel:grad-2-ein-rekursionsschritt"
   | "beispiel:gradient-der-euklidischen-norm"
   | "beispiel:gradient-des-logistischen-verlusts"
   | "beispiel:gradient-einer-linearen-funktion"
@@ -172,6 +173,7 @@ export type NumKey =
   | "beispiel:sketching-zweier-vektoren-mit-10-000"
   | "beispiel:spd-nachweis-quadratisch-ergaenzen"
   | "beispiel:stochastic-gradient-descent"
+  | "beispiel:strafe-an-vier-punkten"
   | "beispiel:summenform-einer-2-2-matrix"
   | "beispiel:sylvester-gleichung-per-vec-trick"
   | "beispiel:taylor-zweiter-ordnung-von-hand"
@@ -185,6 +187,7 @@ export type NumKey =
   | "beispiel:verletzte-assoziativitaet"
   | "beispiel:vier-interpolanten-durch-drei-punkte"
   | "beispiel:vier-konvexe-verlustfunktionen"
+  | "beispiel:vier-punkte-eine-gerade"
   | "beispiel:visualisierung"
   | "beispiel:warum-der-satz-eine-schranke-ist-und"
   | "beispiel:was-die-kriterien-in-unserem-datensatz"
@@ -1080,11 +1083,12 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:fortsetzung-die-pseudoinverse-der-rang-1": ["6.3.7", "Beispiel 6.3.7"],
   "beispiel:fortsetzung-loesen-mit-der-zerlegung": ["5.3.7", "Beispiel 5.3.7"],
   "beispiel:frechet-ableitung-von-f-x-x": ["10.1.7", "Beispiel 10.1.7"],
-  "beispiel:fuenfzig-verrauschte-punkte": ["13.7.10", "Beispiel 13.7.10"],
+  "beispiel:fuenfzig-verrauschte-punkte": ["13.7.11", "Beispiel 13.7.11"],
   "beispiel:gauss-rademacher-subsampling": ["8.4.10", "Beispiel 8.4.10"],
   "beispiel:givens-rotation-beispiel": ["7.5.3", "Beispiel 7.5.3"],
   "beispiel:gleiche-frobenius-norm-voellig": ["3.2.6", "Beispiel 3.2.6"],
   "beispiel:grad-1-die-hutfunktionen": ["13.4.11", "Beispiel 13.4.11"],
+  "beispiel:grad-2-ein-rekursionsschritt": ["13.4.12", "Beispiel 13.4.12"],
   "beispiel:gradient-der-euklidischen-norm": ["10.6.12", "Beispiel 10.6.12"],
   "beispiel:gradient-des-logistischen-verlusts": ["10.6.10", "Beispiel 10.6.10"],
   "beispiel:gradient-einer-linearen-funktion": ["10.2.8", "Beispiel 10.2.8"],
@@ -1146,6 +1150,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:sketching-zweier-vektoren-mit-10-000": ["8.4.5", "Beispiel 8.4.5"],
   "beispiel:spd-nachweis-quadratisch-ergaenzen": ["5.4.2", "Beispiel 5.4.2"],
   "beispiel:stochastic-gradient-descent": ["4.3.2", "Beispiel 4.3.2"],
+  "beispiel:strafe-an-vier-punkten": ["13.7.16", "Beispiel 13.7.16"],
   "beispiel:summenform-einer-2-2-matrix": ["6.4.3", "Beispiel 6.4.3"],
   "beispiel:sylvester-gleichung-per-vec-trick": ["9.5.5", "Beispiel 9.5.5"],
   "beispiel:taylor-zweiter-ordnung-von-hand": ["10.8.10", "Beispiel 10.8.10"],
@@ -1159,6 +1164,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:verletzte-assoziativitaet": ["2.1.4", "Beispiel 2.1.4"],
   "beispiel:vier-interpolanten-durch-drei-punkte": ["13.1.7", "Beispiel 13.1.7"],
   "beispiel:vier-konvexe-verlustfunktionen": ["12.2.7", "Beispiel 12.2.7"],
+  "beispiel:vier-punkte-eine-gerade": ["13.7.6", "Beispiel 13.7.6"],
   "beispiel:visualisierung": ["3.3.3", "Beispiel 3.3.3"],
   "beispiel:warum-der-satz-eine-schranke-ist-und": ["12.3.17", "Beispiel 12.3.17"],
   "beispiel:was-die-kriterien-in-unserem-datensatz": ["13.8.13", "Beispiel 13.8.13"],
@@ -1181,8 +1187,8 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:auch-null-ist-ein-zulaessiger": ["12.5.3", "Bemerkung 12.5.3"],
   "bemerkung:ausblick-kleinste-quadrate": ["6.3.12", "Bemerkung 6.3.12"],
   "bemerkung:ausblick-normen-als-regularisierer": ["3.6.1", "Bemerkung 3.6.1"],
-  "bemerkung:b-splines-in-r": ["13.4.12", "Bemerkung 13.4.12"],
-  "bemerkung:bandstruktur-und-aufwand": ["13.4.14", "Bemerkung 13.4.14"],
+  "bemerkung:b-splines-in-r": ["13.4.13", "Bemerkung 13.4.13"],
+  "bemerkung:bandstruktur-und-aufwand": ["13.4.15", "Bemerkung 13.4.15"],
   "bemerkung:beide-saetze-brauchen-zwei": ["12.2.6", "Bemerkung 12.2.6"],
   "bemerkung:beispiele-und-warum-die-schranke-selten": ["10.6.2", "Bemerkung 10.6.2"],
   "bemerkung:bemerkung-3-1-9": ["3.1.9", "Bemerkung 3.1.9"],
@@ -1220,7 +1226,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:die-merkregel-und-ihre-kontraposition": ["10.5.4", "Bemerkung 10.5.4"],
   "bemerkung:die-parameterzaehlung-als-gegenprobe": ["13.4.5", "Bemerkung 13.4.5"],
   "bemerkung:die-qr-iteration-ist-eine-simultane": ["8.1.13", "Bemerkung 8.1.13"],
-  "bemerkung:die-residuen-fallen-nicht-immer": ["13.7.11", "Bemerkung 13.7.11"],
+  "bemerkung:die-residuen-fallen-nicht-immer": ["13.7.12", "Bemerkung 13.7.12"],
   "bemerkung:die-svd-als-summe-aeusserer-produkte": ["9.3.5", "Bemerkung 9.3.5"],
   "bemerkung:die-zeilen-sind-gradienten": ["10.3.2", "Bemerkung 10.3.2"],
   "bemerkung:die-zweite-schreibweise": ["10.8.4", "Bemerkung 10.8.4"],
@@ -1276,7 +1282,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:komplementaritaet-bindet-oder": ["12.5.8", "Bemerkung 12.5.8"],
   "bemerkung:kondition-konditionszahl-einer-matrix": ["4.2.11", "Bemerkung 4.2.11"],
   "bemerkung:kondition-von-eigenwertproblemen": ["8.1.16", "Bemerkung 8.1.16"],
-  "bemerkung:konditionszahlen-eine-groessenordnung": ["13.4.13", "Bemerkung 13.4.13"],
+  "bemerkung:konditionszahlen-eine-groessenordnung": ["13.4.14", "Bemerkung 13.4.14"],
   "bemerkung:kovarianzmatrizen-sind-mittel-aeusserer": ["9.3.6", "Bemerkung 9.3.6"],
   "bemerkung:kovarianzmatrizen-sind-semidefinit-nicht": ["11.2.9", "Bemerkung 11.2.9"],
   "bemerkung:kreis-gegen-raute-warum-lasso-nullen": ["12.5.11", "Bemerkung 12.5.11"],
@@ -1296,7 +1302,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:operatornormen-eigenschaften-von-orthogonalmatrizen": ["3.3.6", "Bemerkung 3.3.6"],
   "bemerkung:optim-in-r-kernkonzepte-des-kapitels": ["12.6.4", "Bemerkung 12.6.4"],
   "bemerkung:optimieren-heisst-gleichungen-loesen": ["12.2.5", "Bemerkung 12.2.5"],
-  "bemerkung:penalized-splines-und-die-naehe-zu-ridge": ["13.7.14", "Bemerkung 13.7.14"],
+  "bemerkung:penalized-splines-und-die-naehe-zu-ridge": ["13.7.15", "Bemerkung 13.7.15"],
   "bemerkung:praxisrelevanz-der-hesse-matrix": ["10.7.13", "Bemerkung 10.7.13"],
   "bemerkung:quadratische-konvergenz": ["12.1.13", "Bemerkung 12.1.13"],
   "bemerkung:radiale-basisfunktionen": ["13.9.11", "Bemerkung 13.9.11"],
@@ -1331,11 +1337,11 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:voller-spaltenrang-eine-geschlossene": ["6.3.10", "Bemerkung 6.3.10"],
   "bemerkung:von-der-koeffizientenfamilie-zur-matrix": ["9.2.1", "Bemerkung 9.2.1"],
   "bemerkung:von-der-nullstelle-zum-minimum": ["12.1.14", "Bemerkung 12.1.14"],
-  "bemerkung:vorsicht-bei-den-ableitungen": ["13.4.16", "Bemerkung 13.4.16"],
+  "bemerkung:vorsicht-bei-den-ableitungen": ["13.4.17", "Bemerkung 13.4.17"],
   "bemerkung:vorsicht-konstanten": ["2.3.8", "Bemerkung 2.3.8"],
   "bemerkung:vorsicht-was-die-spur-nicht-kann": ["3.1.5", "Bemerkung 3.1.5"],
   "bemerkung:vorzeichenwahl": ["7.5.9", "Bemerkung 7.5.9"],
-  "bemerkung:wann-die-designmatrix-vollen-spaltenrang": ["13.7.7", "Bemerkung 13.7.7"],
+  "bemerkung:wann-die-designmatrix-vollen-spaltenrang": ["13.7.8", "Bemerkung 13.7.8"],
   "bemerkung:wann-die-potenzmethode-versagt": ["8.1.6", "Bemerkung 8.1.6"],
   "bemerkung:wann-givens": ["7.5.4", "Bemerkung 7.5.4"],
   "bemerkung:wann-sich-nelder-mead-lohnt": ["12.3.3", "Bemerkung 12.3.3"],
@@ -1353,7 +1359,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:warum-endlich-viele": ["11.1.6", "Bemerkung 11.1.6"],
   "bemerkung:warum-hier-die-integralform-steht": ["10.8.8", "Bemerkung 10.8.8"],
   "bemerkung:warum-in-gleichung-10-2-4-ein": ["10.2.12", "Bemerkung 10.2.12"],
-  "bemerkung:warum-interpolation-das-rauschen-erbt": ["13.7.9", "Bemerkung 13.7.9"],
+  "bemerkung:warum-interpolation-das-rauschen-erbt": ["13.7.10", "Bemerkung 13.7.10"],
   "bemerkung:warum-iterativ-die-lanczos-abkuerzung": ["8.2.2", "Bemerkung 8.2.2"],
   "bemerkung:warum-newton-die-kondition-nicht-spuert": ["12.4.7", "Bemerkung 12.4.7"],
   "bemerkung:warum-standardisieren-hilft": ["12.3.18", "Bemerkung 12.3.18"],
@@ -1367,13 +1373,13 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:was-der-satz-sagt-und-was-nicht": ["10.8.3", "Bemerkung 10.8.3"],
   "bemerkung:was-der-schritt-voraussetzt-und-wie-wir": ["12.4.2", "Bemerkung 12.4.2"],
   "bemerkung:was-der-schwung-bewirkt": ["12.4.14", "Bemerkung 12.4.14"],
-  "bemerkung:was-der-strafterm-bewirkt": ["13.7.13", "Bemerkung 13.7.13"],
+  "bemerkung:was-der-strafterm-bewirkt": ["13.7.14", "Bemerkung 13.7.14"],
   "bemerkung:was-die-ableitung-ueber-die-kondition-sagt": ["4.2.6", "Bemerkung 4.2.6"],
   "bemerkung:was-die-annahme-spart-und-was-sie-kostet": ["9.3.19", "Bemerkung 9.3.19"],
   "bemerkung:was-die-armijo-bedingung-fordert": ["12.3.21", "Bemerkung 12.3.21"],
   "bemerkung:was-die-bedingung-verlangt": ["11.2.2", "Bemerkung 11.2.2"],
   "bemerkung:was-die-faktoren-bedeuten": ["6.4.13", "Bemerkung 6.4.13"],
-  "bemerkung:was-die-lokalitaet-praktisch-bedeutet": ["13.4.17", "Bemerkung 13.4.17"],
+  "bemerkung:was-die-lokalitaet-praktisch-bedeutet": ["13.4.18", "Bemerkung 13.4.18"],
   "bemerkung:was-die-randterme-wirklich-brauchen": ["13.5.5", "Bemerkung 13.5.5"],
   "bemerkung:was-die-rate-ueber-datenmengen-sagt": ["13.9.6", "Bemerkung 13.9.6"],
   "bemerkung:was-die-reduzierte-form-spart-und-was": ["6.3.3", "Bemerkung 6.3.3"],
@@ -1401,7 +1407,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:wie-lesen-wir-das": ["4.2.3", "Bemerkung 4.2.3"],
   "bemerkung:wie-schlimm-ist-es-wirklich": ["2.5.7", "Bemerkung 2.5.7"],
   "bemerkung:wie-stark-die-flaeche-verzerrt-wird": ["10.3.9", "Bemerkung 10.3.9"],
-  "bemerkung:wie-wir-das-system-wirklich-loesen": ["13.7.6", "Bemerkung 13.7.6"],
+  "bemerkung:wie-wir-das-system-wirklich-loesen": ["13.7.7", "Bemerkung 13.7.7"],
   "bemerkung:wie-wir-die-schranke-lesen": ["13.6.4", "Bemerkung 13.6.4"],
   "bemerkung:wie-wir-die-ungleichung-lesen": ["11.3.9", "Bemerkung 11.3.9"],
   "bemerkung:wo-die-kette-aufhoert": ["10.3.12", "Bemerkung 10.3.12"],
@@ -1450,7 +1456,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "definition:gradient": ["10.2.2", "Definition 10.2.2"],
   "definition:hesse-matrix": ["10.7.3", "Definition 10.7.3"],
   "definition:householder-spiegelung-definition": ["7.5.5", "Definition 7.5.5"],
-  "definition:interpolation-und-glaettung-im": ["13.7.8", "Definition 13.7.8"],
+  "definition:interpolation-und-glaettung-im": ["13.7.9", "Definition 13.7.9"],
   "definition:interpolationsproblem": ["13.1.2", "Definition 13.1.2"],
   "definition:jacobimatrix": ["10.3.1", "Definition 10.3.1"],
   "definition:k-mal-frechet-differenzierbar": ["10.7.1", "Definition 10.7.1"],
@@ -1482,7 +1488,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "definition:operatornormen-orthogonalmatrix": ["3.3.5", "Definition 3.3.5"],
   "definition:partielle-ableitung": ["10.2.1", "Definition 10.2.1"],
   "definition:partition-und-gitterweite": ["13.6.1", "Definition 13.6.1"],
-  "definition:penalisiertes-kleinste-quadrate": ["13.7.12", "Definition 13.7.12"],
+  "definition:penalisiertes-kleinste-quadrate": ["13.7.13", "Definition 13.7.13"],
   "definition:polynom-spline-vom-grad-q": ["13.4.1", "Definition 13.4.1"],
   "definition:positiv-semidefinit": ["11.2.7", "Definition 11.2.7"],
   "definition:qr-orthogonalmatrix": ["7.4.1", "Definition 7.4.1"],
@@ -1724,7 +1730,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:eigenschaften-der-spur": ["3.1.4", "Satz 3.1.4"],
   "satz:eigenschaften-des-aeusseren-produkts": ["9.3.4", "Satz 9.3.4"],
   "satz:eigenschaften-von-a-a": ["6.2.1", "Satz 6.2.1"],
-  "satz:eigenschaften-von-splines-und-b-splines": ["13.4.15", "Satz 13.4.15"],
+  "satz:eigenschaften-von-splines-und-b-splines": ["13.4.16", "Satz 13.4.16"],
   "satz:eindeutige-loesung-bei-vollem": ["7.1.8", "Satz 7.1.8"],
   "satz:eine-mse-obergrenze-im-multivariaten": ["13.9.5", "Satz 13.9.5"],
   "satz:erste-und-zweite-ableitung-in": ["10.7.6", "Satz 10.7.6"],

@@ -120,7 +120,10 @@ Die Lösungsformel begründen die Sätze @num:problem-normalengleichungen und @n
 
 KQ-Probleme stecken auch in
 *generalisierten linearen Modellen* und *additiven Modellen* (dort löst man
-iterativ gewichtete KQ-Probleme)
+iterativ gewichtete KQ-Probleme), im Training
+:k[neuronaler Netze]{#neural-network} (der quadratische
+Verlust ist ein KQ-Kriterium), in der Computer Vision (Kamerakalibrierung,
+3D-Rekonstruktion aus 2D-Bildern), im Signal Processing (De-Noising, Signalschätzung)
 und in der Geodäsie (GPS-Positionsbestimmung gleicht widersprüchliche Distanzmessungen
 aus).
 
@@ -413,11 +416,26 @@ Spaltenrang.)
 :::
 
 :::frage{wahr}
+$\bA \bA\pinv \bb = \proj_{\col(\bA)} \bb$
+
+$\bA\bA\pinv\bb = \bA\wh{\bx} = \cgreen{\wh{\bb}}$: die KQ-Lösung
+bildet $\bb$ gerade auf seine Projektion in den Spaltenraum ab (@satz:kq-loesung-als-projektion).
+:::
+
+:::frage{wahr}
 $\br = \bb - \bA\wh{\bx} \perp \col(\bA)$
 
 Das ist die Aussage der Normalengleichungen:
 $\bA^\top(\bb - \bA\wh{\bx}) = \bnull$ heißt, das Residuum steht senkrecht
 auf allen Spalten von $\bA$.
+:::
+
+:::frage{wahr}
+$\bb = \proj_{V} \bb + \proj_{V^\perp} \bb$ für jeden Untervektorraum
+$V \subseteq \R^m$
+
+Wegen $\R^m = V \oplus V^\perp$ zerfällt jeder Vektor eindeutig in seine
+Anteile in $V$ und im orthogonalen Komplement $V^\perp$.
 :::
 
 :::frage{falsch}

@@ -90,7 +90,9 @@ $\alpha > 0$ die *Lernrate* (learning rate).
 
 In unseren Begriffen: Das Problem $f$ ist, das Minimum von $L$ zu finden; der
 Algorithmus $\wt{f}$ ist SGD in endlicher Genauigkeit; der algorithmische Fehler
-sammelt die Rundungs- und Schätzfehler des Gradienten über die Iterationen $k$ an.
+sammelt die Rundungs- und Schätzfehler des Gradienten über die Iterationen $k$ an. Ob
+SGD konvergiert und wogegen, hängt außer von der Lernrate auch von Annahmen an $L$, an
+die Gradientenschätzung und an den Lernratenplan ab.
 :::
 
 :::interaktiv[SGD-Demo: Lernrate und Stabilität]

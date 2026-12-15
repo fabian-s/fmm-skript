@@ -12,7 +12,7 @@ kommen zwei weitere Kernideen dazu:
 - *Probabilistische Methoden* ersetzen ein großes Problem durch ein kleineres,
   dessen Lösung der gesuchten mit hoher Wahrscheinlichkeit sehr nahe kommt.
 
-Die iterative Idee behandeln wir am
+An beiden wird aktiv geforscht. Die iterative Idee behandeln wir am
 Eigenwertproblem (dieser Abschnitt und @sec:anwendungen) und an linearen
 Gleichungssystemen (@sec:iterative-loeser), die probabilistische in
 @sec:sketching.
@@ -827,7 +827,9 @@ $\bA\bv_1 = \lambda_1\bv_1$ ändert die Richtung nicht.
 :::frage{wahr}
 Für $\bx^{(0)} = c\,\bv_2$ mit $c \neq 0$ versagt die Potenzmethode.
 
-Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
+Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Bei
+symmetrischem $\bA$ heißt das anschaulich: Der Startvektor steht senkrecht auf
+dem gesuchten Eigenvektor. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
 die Schätzung liefert $\lambda_2$ statt $\lambda_1$ (@bemerkung:wann-die-potenzmethode-versagt).
 :::
 

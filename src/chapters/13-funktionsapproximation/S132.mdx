@@ -4,7 +4,7 @@ import { BasisRechner } from "./widgets/S132Basisrechner";
 dieselben drei Punkte laufen eine Parabel, ein Polygonzug, ein kubisches
 Polynom und eine wellige Sinuskurve, und alle vier erfüllen die
 Interpolationsbedingungen exakt. Wir suchen den Interpolanten deshalb nur
-noch in einem kleinen, endlichdimensionalen Ansatzraum. Lassen wir etwa nur
+noch in einem kleinen, endlichdimensionalen Ansatzraum. Lassen wir nur
 Parabeln $\cgreen{\wh{f}(x)} = a_1 + a_2 x + a_3 x^2$ zu, so werden die
 Bedingungen an den Punkten $\cblue{(0, 1)}$, $\cblue{(1, 2)}$,
 $\cblue{(2, 5)}$ zu drei linearen Gleichungen für drei Zahlen:
@@ -35,7 +35,7 @@ ist $\Fcal$ ein :k[Vektorraum]{#vector-space} über $\R$.
 :::
 
 Ein Vektor im $\R^3$ hat drei Einträge; eine Funktion hat zu jedem
-$x \in [a, b]$ einen „Eintrag" $f(x)$, und gerechnet wird beide Male
+$x \in [a, b]$ einen „Eintrag" $f(x)$, und gerechnet wird jeweils
 eintragsweise. Nachzurechnen ist daran wenig: Assoziativität, Kommutativität
 und die Distributivgesetze erbt $\Fcal$ punktweise von $\R$, die Nullfunktion
 $x \mapsto 0$ ist das neutrale Element, und $-f$ ist das Inverse zu $f$.
@@ -212,9 +212,8 @@ Zeile der Gleichung ist also die $i$-te Interpolationsbedingung.
 :::bemerkung[#was-in-b-steckt-und-was-nicht (Was in B steckt und was nicht)]
 Die Matrix $\bB$ liest sich zeilenweise wie eine Datentabelle: *eine Zeile je
 Datenpunkt, eine Spalte je Basisfunktion*. Spaltenweise gelesen ist die $k$-te
-Spalte die Basisfunktion $\corange{\phi_k}$, ausgewertet an den $n$ Stellen:
-An den Stützstellen wird aus jeder Funktion ein Vektor im $\R^n$,
-und $\bB\ba = \cblue{\by}$ verlangt, $\cblue{\by}$ aus diesen Spalten zu
+Spalte die Basisfunktion $\corange{\phi_k}$, ausgewertet an den $n$
+Stützstellen: Aus jeder Funktion wird so ein Vektor im $\R^n$, und $\bB\ba = \cblue{\by}$ verlangt, $\cblue{\by}$ aus diesen Spalten zu
 kombinieren. In der Regression heißt $\bB$ *Designmatrix* (@sec:glaettung).
 
 - $\bB$ hängt nur von den Stellen $x_i$ und vom Basissystem ab, nicht von den

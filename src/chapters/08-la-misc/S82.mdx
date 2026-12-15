@@ -163,8 +163,9 @@ Eigenwerte. Gezielt diese approximiert die Lanczos-Iteration
 (@bemerkung:welche-zielgestalt-welches-verfahren). Arbeitet sie direkt mit
 $\bX$, kostet ein Schritt die Produkte $\bX\bv$ und $\bX^\top\bu$, also
 $O(\operatorname{nnz}(\bX))$ Operationen ($\operatorname{nnz}$ zählt die
-Einträge ungleich null); die Schrittzahl hängt von den Abständen zwischen den
-Eigenwerten und der Toleranz ab. $\bSigma$ selbst stellen wir dabei gar nicht erst auf: Bei
+Einträge ungleich null); hinzu kommen Orthogonalisierung und eine Schrittzahl, die von den
+Abständen zwischen den Eigenwerten und der Toleranz abhängt, sodass sich kein pauschaler
+Beschleunigungsfaktor wie $p/k$ angeben lässt. $\bSigma$ selbst stellen wir dabei gar nicht erst auf: Bei
 $p = 100\,000$ hätte sie $10^{10}$ Einträge, in doppelter Genauigkeit rund
 $80$ Gigabyte. In R übernehmen das zum Beispiel `irlba::irlba()` (iterativ)
 oder `irlba::svdr()` (iterativ und probabilistisch, siehe @sec:sketching).
@@ -206,7 +207,8 @@ kaum über $50$ liegt; auf einem Rechenkern braucht die volle SVD im Mittel rund
 `irlba` rund eine und `svdr` etwa $2{,}4$ Sekunden. An Qualität
 kostet das kaum etwas: `irlba` rechnet dieselbe Rang-50-Zerlegung bis auf eine
 einstellbare Toleranz aus, und `svdr` rechnet zufallsbasiert und bleibt, wie die
-folgende Vertiefung misst, etwas ungenauer. Zum Selbst-Ausprobieren: das Rang-k-Widget in
+folgende Vertiefung misst, etwas ungenauer. In diesem Lauf ist `irlba` auch die
+schnellere der beiden. Zum Selbst-Ausprobieren: das Rang-k-Widget in
 @sec:svd/anwendungen und die
 [Shiny-App zur Bildkompression](https://fabian-s.shinyapps.io/truncatedSVD-shiny/).
 

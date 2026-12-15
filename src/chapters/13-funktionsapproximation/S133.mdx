@@ -14,8 +14,8 @@ Konvergenz.
 ### Wie viele Nullstellen ein Polynom haben kann
 
 Können zwei verschiedene Parabeln durch dieselben drei Punkte laufen? Ihre
-Differenz wäre ein Polynom vom Grad höchstens $2$ mit drei Nullstellen. Dass
-es so etwas außer dem Nullpolynom nicht gibt, ist eine Aussage aus der Algebra.
+Differenz wäre ein Polynom vom Grad höchstens $2$ mit drei Nullstellen, aber
+nicht das Nullpolynom. Das schließt ein Satz der Algebra aus.
 
 :::satz[#fundamentalsatz-der-algebra (Fundamentalsatz der Algebra)]
 Jedes :k[Polynom]{#polynomial}
@@ -352,7 +352,7 @@ die bezüglich des diskreten Skalarprodukts $\sum_i f(x_i)\, g(x_i)$ an den
 über eine stabile Orthogonalisierung der Vandermonde-Spalten. In
 `cbind(1, poly(x, 3))` stehen dann alle Spalten senkrecht aufeinander, mit den
 Längen $\sqrt n, 1, 1, 1$. Die Konditionszahl dieser Matrix ist $\sqrt n$.
-`lm(y ~ poly(x, 3))` und `lm(y ~ x + I(x^2) + I(x^3))` liefern deshalb
+`lm(y ~ poly(x, 3))` und `lm(y ~ x + I(x^2) + I(x^3))` liefern
 dieselbe angepasste Kurve mit verschiedenen Koeffizienten: Beide
 Designmatrizen haben denselben Spaltenraum.
 :::
@@ -416,9 +416,9 @@ Polynome gleich.
 :::bemerkung[#was-das-in-zahlen-heisst (Was das in Zahlen heißt)]
 Die Polynome $\ell_j$ heißen *Lagrange-Grundpolynome*, und @satz:wie-sich-eine-datenaenderung-fortpflanzt sagt:
 Der Ausschlag einer Datenänderung ist überall dort groß, wo $|\ell_j|$ groß
-ist. Im kleinsten Fall, den Stellen $0, 1, 2$, ist $\ell_2(x) = x(2 - x)$:
+ist. Für die Stellen $0, 1, 2$ ist $\ell_2(x) = x(2 - x)$:
 Heben wir den mittleren Wert um $\cred{\delta}$ an, kommt bei $x = 0{,}5$
-noch $0{,}75\,\cred{\delta}$ an; verstärkt wird noch nichts. Rechnen wir
+davon $0{,}75\,\cred{\delta}$ an; verstärkt wird noch nichts. Rechnen wir
 das für $n = 10$ gleichmäßig verteilte Stellen in $[0, 1]$
 aus und heben den fünften Wert bei $x_5 = 4/9 \approx 0{,}444$ um
 $\cred{\delta} = 0{,}1$ an, so verschiebt sich der Interpolant um bis zu

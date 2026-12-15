@@ -86,7 +86,8 @@ Die Spalten von $\cblue{\bV}$ sind Eigenvektoren von $\bA^\top\bA$ und bilden
 eine Orthonormalbasis des $\R^n$.
 :::
 
-Damit lösen wir das Maximierungsproblem aus @sec:motivation. Schreiben wir
+In der Basis aus den Spalten von $\cblue{\bV}$ skaliert $\bA^\top\bA$ also nur
+entlang der Achsen. Damit lösen wir das Maximierungsproblem aus @sec:motivation. Schreiben wir
 einen Einheitsvektor als $\bx = c_1\cblue{\bv_1} + \cdots + c_n\cblue{\bv_n}$
 mit $c_1^2 + \cdots + c_n^2 = 1$, so wird aus @eq:eq-6-2-1, weil die
 $\cblue{\bv_i}$ orthonormale Eigenvektoren sind,
@@ -176,7 +177,8 @@ sortiert: $\corange{\sigma_1}\ge\cdots\ge\corange{\sigma_q}\ge0$.
   $\bA^\top\bA = \bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$
   mit den Eigenwerten $2$ und $0$, aber nur den Singulärwert $\sqrt{2}$.
   Setzen wir zusätzlich $\sigma_{q+1} = \cdots = \sigma_n = 0$, so sprechen
-  wir von der *erweiterten Liste*.
+  wir von der *erweiterten Liste*, ohne dass die Nullen weitere
+  Diagonaleinträge von $\corange{\bSigma}$ wären.
 
 Der größte Singulärwert ist damit die *Spektralnorm* $\left\|\bA\right\|_2$
 aus @sec:matrix-spur-norm/operatornormen

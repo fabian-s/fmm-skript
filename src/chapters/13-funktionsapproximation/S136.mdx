@@ -30,7 +30,8 @@ Teilintervall bestimmt die Gitterweite, wie fein die übrigen auch liegen.
 
 :::satz[#approximationsfehler-kubischer-splines (Approximationsfehler kubischer Splines)]
 Sei $a = \corange{x_0} < \dots < \corange{x_n} = b$ eine Partition mit
-Gitterweite $\corange{h}$, und sei $f \in \Ccal^4[a, b]$. Dann gibt es einen
+Gitterweite $\corange{h}$, und sei $f \in \Ccal^4[a, b]$, also viermal stetig
+differenzierbar. Dann gibt es einen
 kubischen Spline $\cgreen{s}$ mit Knoten
 $\corange{x_0}, \dots, \corange{x_n}$, der $f$ an allen Knoten interpoliert,
 
@@ -145,7 +146,9 @@ Polynomstücken vom Grad $q$ die Potenz $\corange{h}^{q+1}$ neben der
 $(q+1)$-ten Ableitung, für kubische Stücke also $\corange{h}^4$ neben $f^{(4)}$. Der Grad
 bleibt dabei fest, verfeinert wird nur das Gitter; die Probleme der
 Polynominterpolation hohen Grades (@sec:polynominterpolation) treten deshalb
-nicht auf.
+nicht auf. Eine weitere gültige Dezimalstelle kostet bei
+vierter Ordnung $10^{1/4} \approx 1{,}78$-mal so viele Teilintervalle, bei
+Geradenstücken $\sqrt{10} \approx 3{,}16$-mal so viele.
 
 :::::vertiefung[Beweis für Geradenstücke und das allgemeine Muster]
 Der Beweis arbeitet auf einem einzelnen Teilintervall, konstruiert eine
@@ -288,7 +291,9 @@ Faktoren bei $16{,}9$ und $16{,}3$. Der Grund ist Punkt 3 von
 auf der Breite $1/\sqrt{\alpha} \approx 0{,}16$ um die Spitze von null
 verschieden, und solange $\corange{h}$ von dieser Größenordnung ist, hängt der
 Fehler stark davon ab, wie die Knoten zur Spitze liegen; die Ordnung $4$ zeigt
-sich erst, wenn $\corange{h}$ klein gegen diese Breite ist.
+sich erst, wenn $\corange{h}$ klein gegen diese Breite ist. Der
+:k[Logarithmus]{#logarithm} zur Basis $2$ des Faktors ist der gemessene
+Exponent, in der letzten Zeile $\log_2 16{,}3 \approx 4{,}03$.
 :::
 
 :::bemerkung[#schranke-und-messung-sind-zweierlei (Schranke und gemessener Fehler)]
@@ -322,6 +327,12 @@ Im oberen Bild bleibt der Spline mit drei Knoten bei $0{,}67$; erst ab neun
 Knoten liegen Funktion und Interpolant nahezu übereinander. Im unteren Bild
 verschwindet der Fehler an jedem Knoten und bildet dazwischen Bäuche, die sich
 um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
+
+Das rechte Bild trägt Schranke und Fehler logarithmisch über der Knotenzahl
+auf, die sich je Marke verdoppelt. Ein fester Faktor je Halbierung wird so zu
+einem festen Schritt nach unten: Die gestrichelte Schranke ist eine Gerade und
+fällt je Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen, die Fehlerkurve
+läuft zuletzt fast parallel dazu.
 :::
 
 ### Was Splines stark macht
@@ -336,9 +347,8 @@ um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
 2. *Stabilität und Lokalität.* :d[B-Splines]{#erweiterte-knotenfolge-und-b-splines} haben kompakten Träger: Bei gut
    konditionierten Bandsystemen klingt die Wirkung einer Änderung an einem
    Datenpunkt mit dem Abstand typischerweise schnell ab
-   (@bemerkung:was-die-lokalitaet-praktisch-bedeutet), bei kubischer
-   Interpolation auf gleichmäßigem Gitter im Inneren um etwa den Faktor
-   $2 - \sqrt{3} \approx 0{,}27$ je Knotenabstand. Die Basis ist zudem weit besser
+   (@bemerkung:was-die-lokalitaet-praktisch-bedeutet;
+   @bemerkung:wie-wir-die-schranke-lesen, Punkt 3). Die Basis ist zudem weit besser
    konditioniert als die :d[Monombasis]{#monombasis-und-vandermonde-matrix} (@sec:polynominterpolation, Kondition in
    @sec:fehler/kondition).
 3. *Minimale Krümmung.* Unter allen Interpolanten aus $\Ccal^2$ macht der

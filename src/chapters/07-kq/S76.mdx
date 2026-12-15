@@ -166,7 +166,8 @@ Der SVD-Zugang $\wh{\bx} = \bA\pinv\bb$ vermeidet die Schwächen der
 Normalengleichungen (@sec:normalengleichungen): Er arbeitet direkt mit $\bA$ statt mit
 $\bA^\top\bA$, quadriert die :k[Konditionszahl]{#condition-number} also nicht, und
 behandelt rangdefiziente Probleme automatisch (@beispiel:rangdefizientes-kq-problem).
-Ein Vorbehalt: Die Pseudoinverse lässt nur die Richtungen weg, deren
+Außerdem *konstruiert* @eq:svd-loesung-des-kq-problems die Lösung explizit: Liegt die SVD
+vor, bleiben nur Matrix-Vektor-Produkte. Ein Vorbehalt: Die Pseudoinverse lässt nur die Richtungen weg, deren
 :d[Singulärwert]{#singulaerwerte .hilfreich} *exakt* null ist. Durch jeden positiven
 Singulärwert teilt sie, auch durch einen winzigen: Den Anteil von $\bb$ längs $\bu_i$
 verstärkt sie um den Faktor $1/\sigma_i$, bei $\sigma_i = 10^{-10}$ also samt Messfehler um

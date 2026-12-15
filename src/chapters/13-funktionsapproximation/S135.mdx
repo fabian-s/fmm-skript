@@ -44,7 +44,10 @@ Um „möglichst glatt" rechenbar zu machen, brauchen wir eine Zahl für die
 Welligkeit einer Funktion. Die :k[zweite Ableitung]{#derivative} $f''$ ist
 groß, wo sich die Steigung schnell ändert, und verschwindet genau für
 Geraden; weil nur die Stärke der Biegung zählt und nicht ihre Richtung,
-quadrieren wir sie und integrieren über das Intervall.
+quadrieren wir sie und integrieren über das Intervall. Das Vorbild ist
+mechanisch: *Spline* hieß die biegsame Leiste, die Zeichner durch feste Punkte
+spannten, und ihre Biegeenergie ist für flache Kurven etwa
+proportional zu $\int (f'')^2 \dx$.
 
 :::definition[#kruemmungsfunktional (Krümmungsfunktional)]
 Für $g \in \Ccal^2[a, b]$ heißt
@@ -58,7 +61,8 @@ das *Krümmungsfunktional* von $g$ auf $[a, b]$.
 
 $J$ ist eine :k[Zielfunktion]{#objective-function} auf einem Funktionenraum,
 und $J(g) = 0$ gilt genau für die affinen Funktionen
-$g(x) = \alpha x + \beta$. Je größer $J(g)$, desto stärker ist die Kurve gekrümmt.
+$g(x) = \alpha x + \beta$. Für $g(x) = c\,x^2$ auf $[0,1]$ ist $g'' = 2c$ und
+$J(g) = 4c^2$: Doppelte Biegung kostet das Vierfache.
 
 Streng genommen misst $J$ nicht die geometrische Krümmung
 $\kappa(x) = |g''(x)| / (1 + g'(x)^2)^{3/2}$; nur für flache Kurven mit

@@ -132,6 +132,25 @@ Element kleinster Norm. Der Vektor der angepassten Werte $\bB\wh\ba$ ist in
 beiden Fällen eindeutig.
 :::
 
+:::beispiel[#vier-punkte-eine-gerade (Vier Punkte, eine Gerade)]
+Zu den Daten $(0, 1)$, $(1, 3)$, $(2, 2)$, $(3, 4)$ und den Basisfunktionen
+$\corange{\phi_1(x)} = 1$, $\corange{\phi_2(x)} = x$ ist
+
+$$
+\bB = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix},
+\qquad
+\bB^\top\bB = \begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix},
+\qquad
+\bB^\top\cblue{\by} = \begin{pmatrix} 10 \\ 19 \end{pmatrix} .
+$$
+
+Die Normalengleichungen liefern $\wh\ba = (1{,}3;\ 0{,}8)^\top$, also
+$\cgreen{\wh f(x)} = 1{,}3 + 0{,}8\,x$: die Regressionsgerade der
+Einführungsstatistik. Die Residuen $(-0{,}3;\ 0{,}9;\ -0{,}9;\ 0{,}3)$
+verschwinden nicht ($\operatorname{RSS} = 1{,}8$), stehen aber senkrecht auf
+beiden Spalten von $\bB$.
+:::
+
 :::::vertiefung[Beweis der Kleinste-Quadrate-Darstellung]
 ::::beweis
 
@@ -385,12 +404,19 @@ Bei der Glättung über einen kleinen Ansatzraum steuert $K$ die Glattheit in
 groben Stufen, und Zahl und Lage der Knoten müssen vorab feststehen. Der zweite
 Weg aus @bemerkung:die-aufgabe-ist-so-noch-entartet lässt viele Knoten zu und
 bestraft unruhige Lösungen: Wir minimieren
-$\sum_i (\cblue{y_i} - g(x_i))^2 + \lambda \int_a^b |g''(x)|^2 \dx$ entweder
+
+$$
+\underbrace{\sum_{i=1}^{n} (\cblue{y_i} - g(x_i))^2}_{\text{Datentreue}}
+\;+\; \lambda \underbrace{\int_a^b |g''(x)|^2 \dx}_{\text{Rauheit}}
+$$
+
+entweder
 über allen $\Ccal^2$-Funktionen (*Glättungsspline*, Knoten in allen
 Datenpunkten) oder über einer großen B-Spline-Basis mit $K < n$ (*Penalized
 Splines*, die Grundlage der additiven Modelle). Der Strafterm ist das
 :d[Krümmungsfunktional]{#kruemmungsfunktional} aus @sec:minimale-kruemmung, und gesteuert wird mit
-$\lambda$ statt mit $K$.
+$\lambda \ge 0$ statt mit $K$: Kleines $\lambda$ lässt die Kurve den Punkten
+nachlaufen wie großes $K$, großes $\lambda$ drückt sie zur Regressionsgeraden.
 
 ::::vertiefung[Glättungssplines und Penalized Splines im Detail]
 
@@ -452,7 +478,8 @@ $$
 \left( \bB^\top\bB + \lambda \bP \right) \ba = \bB^\top \cblue{\by} .
 $$
 
-Mit $\bP = \bI$ steht dort die Ridge-Regression aus
+Für $\lambda = 0$ sind das die Normalengleichungen
+@eq:glaettung-ist-ein-lineares-kleinste-2. Mit $\bP = \bI$ steht dort die Ridge-Regression aus
 @sec:optim/beschraenkt, und der Effekt ist derselbe: Der
 Zuschlag macht das System auch dann eindeutig lösbar, wenn $\bB$ keinen vollen
 Spaltenrang hat. Beim Krümmungs-Strafterm ist $\bP$ allerdings nur positiv
@@ -465,6 +492,66 @@ bestraft, hier *unruhige* Funktionen.
 Wie $\lambda$ gewählt wird, ist dieselbe Frage wie die nach dem richtigen $K$;
 @sec:bias-varianz kommt darauf zurück.
 :::
+
+:::beispiel[#strafe-an-vier-punkten (Die Strafe an vier Punkten)]
+Wir nehmen die vier Punkte aus @beispiel:vier-punkte-eine-gerade und als Basis
+die vier Hutfunktionen (@beispiel:grad-1-die-hutfunktionen) zu den Knoten
+$0, 1, 2, 3$. Dann ist $\bB = \bI$, und $a_k$ ist der Wert des Streckenzugs im
+$k$-ten Knoten. Ein Streckenzug hat keine zweite Ableitung, die sich
+integrieren ließe; *P-Splines* bestrafen deshalb die zweiten Differenzen
+benachbarter Koeffizienten, also die Knicke:
+
+$$
+\bD = \begin{pmatrix} 1 & -2 & 1 & 0 \\ 0 & 1 & -2 & 1 \end{pmatrix},
+\qquad
+\bP = \bD^\top\bD = \begin{pmatrix}
+1 & -2 & 1 & 0 \\ -2 & 5 & -4 & 1 \\ 1 & -4 & 5 & -2 \\ 0 & 1 & -2 & 1
+\end{pmatrix},
+\qquad
+\ba^\top\bP\ba = \left\| \bD\ba \right\|_2^2 .
+$$
+
+Für die Daten ist $\bD\cblue{\by} = (-3;\ 3)^\top$, die Strafe also $18$;
+für Werte auf einer Geraden ist sie null. Die gestraften Normalengleichungen
+lauten hier $(\bI + \lambda\bP)\,\ba = \cblue{\by}$:
+
+| $\lambda$ | $\wh\ba$ | $\tr(\bH_\lambda)$ |
+|:---|:---|:---|
+| $0$ | $(1;\ 3;\ 2;\ 4)$ | $4$ |
+| $0{,}1$ | $(1{,}15;\ 2{,}55;\ 2{,}45;\ 3{,}85)$ | $3{,}33$ |
+| $\to \infty$ | $(1{,}3;\ 2{,}1;\ 2{,}9;\ 3{,}7)$ | $2$ |
+
+Ohne Strafe interpoliert der Streckenzug. Für $\lambda \to \infty$ bleiben die
+Werte der Regressionsgeraden $1{,}3 + 0{,}8\,x$, und $\lambda = 0{,}1$ halbiert
+den Abstand der Daten zu ihr.
+
+Die letzte Spalte misst, wie viel Freiheit dem Fit bleibt. Die angepassten
+Werte sind $\bH_\lambda \cblue{\by}$ mit
+$\bH_\lambda = \bB(\bB^\top\bB + \lambda\bP)^{-1}\bB^\top$, hier
+$(\bI + \lambda\bP)^{-1}$. $\bP$ hat die Eigenwerte $0, 0, 2, 10$, und die
+:k[Spur]{#trace} ist die Summe der Eigenwerte
+(@satz:spur-als-summe-der-eigenwerte):
+
+$$
+\tr(\bH_\lambda) = 1 + 1 + \frac{1}{1 + 2\lambda} + \frac{1}{1 + 10\lambda} .
+$$
+
+Sie fällt stetig von $4$ (ein Parameter je Punkt) auf $2$ (Achsenabschnitt und
+Steigung) und heißt *Anzahl effektiver Freiheitsgrade*
+(@bemerkung:was-die-varianzformel-erzaehlt).
+:::
+
+In R passt `smooth.spline()` einen Glättungsspline an, `mgcv::gam()` mit
+`bs = "ps"` P-Splines; $\lambda$ wählen beide aus den Daten. Für die Daten
+des R-Beispiels unten:
+
+```r
+fit <- mgcv::gam(y ~ s(x, bs = "ps", k = 20))   # 20 Koeffizienten
+sum(fit$edf)                                    # tr(H)
+#> [1] 8.21
+```
+
+Von $20$ Koeffizienten bleiben rund acht effektive Freiheitsgrade.
 
 ::::
 

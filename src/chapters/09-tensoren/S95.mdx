@@ -169,8 +169,11 @@ $$
 und das Produkt der beiden ist
 $(\corange{5}, \corange{2}, \corange{17}, \corange{8})^\top$, wie es sein muss.
 Auf die Reihenfolge kommt es an: $\cblue{\bA} \kron \cgreen{\bB^\top}$ liefert
-$(1, 17, 0, 6)^\top$. Am Format ist der Tausch nicht zu erkennen, beide
-Kroneckerprodukte sind $4 \times 4$. Richtig wäre
+$(1, 17, 0, 6)^\top$. Die Formatprobe bemerkt den Tausch nicht, denn Zeilen- und
+Spaltenzahl eines Kroneckerprodukts sind Produkte der Zeilen- bzw.
+Spaltenzahlen beider Faktoren. $\cgreen{\bB^\top} \kron \cblue{\bA}$ und
+$\cblue{\bA} \kron \cgreen{\bB^\top}$ haben deshalb stets dasselbe Format, hier
+$4 \times 4$. Richtig wäre
 $\cblue{\bA} \kron \cgreen{\bB^\top}$ bei zeilenweiser Stapelung: Aus
 $(1, 0, 2, 3)^\top$ macht es $(\corange{5}, \corange{17}, \corange{2}, \corange{8})^\top$,
 die Zeilen von $\cblue{\bA}\bX\cgreen{\bB}$ hintereinander.

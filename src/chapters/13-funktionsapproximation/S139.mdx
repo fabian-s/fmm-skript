@@ -39,9 +39,31 @@ $$
 mit dem Koeffizienten-:k[Tensor]{#tensor}
 
 $$
-\bA = \bigl(a_{j_1, \dots, j_p}\bigr)_{j_i = 1, \dots, K,\; i = 1, \dots, p}
+\bA = \bigl(a_{j_1, \dots, j_p}\bigr)_{j_r = 1, \dots, K,\; r = 1, \dots, p}
 \in \R^{K \times \cdots \times K} .
 $$
+:::
+
+:::beispiel[#tensor-produkt-basis-zwei-mal-zwei (Der kleinste Fall: zwei mal zwei)]
+Für $p = 2$ und $K = 2$ nehmen wir je Variable die beiden linearen B-Splines
+$\corange{\phi_1(t)} = 1 - t$ und $\corange{\phi_2(t)} = t$ auf $[0, 1]$.
+Die $2^2 = 4$ Produkte sind
+
+$$
+\corange{(1-x_1)(1-x_2)}, \quad \corange{x_1(1-x_2)}, \quad
+\corange{(1-x_1)\,x_2}, \quad \corange{x_1 x_2} .
+$$
+
+In jeder Ecke des Quadrats $[0,1]^2$ ist genau eines davon $1$, die anderen
+sind $0$; die Koeffizienten sind also die Eckwerte, von
+$a_{11} = \cgreen{\wh f(0,0)}$ bis $a_{22} = \cgreen{\wh f(1,1)}$. An der
+Stelle $(\tfrac14, \tfrac13)$ haben die Bausteine die Werte
+$(\tfrac34, \tfrac14)$ und $(\tfrac23, \tfrac13)$, und die Zeile der
+Designmatrix ist deren :d[Kroneckerprodukt]{#kroneckerprodukt}
+$(\tfrac23, \tfrac13) \kron (\tfrac34, \tfrac14)
+= (\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$. Aufgespannt wird derselbe
+Raum wie von $1, x_1, x_2, x_1x_2$ in @beispiel:die-tensorproduktbasis-von-p-p,
+nur in einer anderen Basis.
 :::
 
 :::bemerkung[#was-kapitel-9-dazu-schon-gesagt-hat (Was das Tensorkapitel dazu schon gesagt hat)]
@@ -200,7 +222,9 @@ $n \ge 10^{(8+p)/4}$.
 | $10$ | $n^{-8/18}$ | $10^{4{,}5} \approx 31\,623$ |
 
 Die dritte Spalte ist eine Orientierung, keine Stichprobenplanung, denn die
-entscheidenden Konstanten hängen am Problem. Ihre Botschaft steckt im
+entscheidenden Konstanten hängen am Problem: Zu jeder Zeile gehört
+$K = n^{1/(8+p)} = 10^{1/4} \approx 1{,}78$, weniger als die vier
+Basisfunktionen, die ein kubischer Spline mindestens hat. Ihre Botschaft steckt im
 Exponenten $(8+p)/4$: Jede weitere Variable multipliziert die nötige
 Datenmenge mit $10^{1/4} \approx 1{,}78$, bei $\delta = 10^{-4}$ sogar
 mit $\delta^{-1/8} \approx 3{,}16$. Der Datenbedarf wächst also
@@ -229,10 +253,10 @@ Ein *additives Regressionsmodell* setzt statt des vollen Tensorprodukts eine
 Summe univariater Funktionen an:
 
 $$ {#eq-additives-modell}
-\cgreen{\wh{f}(\bx)} = \beta_0 + \sum_{i=1}^{p} \cgreen{f_i(x_i)} ,
+\cgreen{\wh{f}(\bx)} = \beta_0 + \sum_{r=1}^{p} \cgreen{f_r(x_r)} ,
 $$
 
-wobei jede Komponente $\cgreen{f_i}$ in einem eigenen $K$-dimensionalen
+wobei jede Komponente $\cgreen{f_r}$ in einem eigenen $K$-dimensionalen
 Ansatzraum liegt, etwa dem der kubischen Splines aus
 @sec:glaettung.
 
@@ -242,7 +266,7 @@ Linkfunktion $g$:
 
 $$
 g\!\left(\E[Y\mid X=\bx]\right)
-= \beta_0 + \sum_{i=1}^p f_i(x_i).
+= \beta_0 + \sum_{r=1}^p f_r(x_r).
 $$
 
 Für Gaußfehler und den Identitätslink ergibt sich das additive Modell oben.
@@ -264,9 +288,11 @@ und lässt sich als Kurve zeichnen; beim vollen Tensorprodukt ist der Effekt
 einer Kovariablen nur gemeinsam mit allen anderen definiert.
 
 *Die Einschränkung.* Wechselwirkungen fallen weg: Ein GAM kann nicht
-darstellen, dass die Wirkung von $x_1$ vom Wert von $x_2$ abhängt. Wo einzelne
+darstellen, dass die Wirkung von $x_1$ vom Wert von $x_2$ abhängt; schon
+$x_1 x_2$ ist keine Summe $f_1(x_1) + f_2(x_2)$. Wo einzelne
 Wechselwirkungen gebraucht werden, nehmen wir sie gezielt als
-Tensorprodukt-Term für zwei oder drei Variablen dazu.
+Tensorprodukt-Term für zwei oder drei Variablen dazu, in `mgcv` etwa
+`gam(y ~ s(x1) + s(x2) + te(x3, x4))`.
 
 In R ist `mgcv::gam()` die Standardimplementierung, mit automatischer Wahl
 der Glättungsparameter über die Kriterien aus @sec:bias-varianz.
@@ -398,7 +424,7 @@ ihre Folgen.
    (@sec:minimale-kruemmung).
 6. **Approximationsordnung.** Für $f \in \Ccal^4$ ist der Fehler des
    interpolierenden kubischen Splines durch
-   $C \corange{h}^4 \max_x \left| f^{(4)}(x) \right|$ beschränkt, mit
+   $C \corange{h}^4 \max_x \left| f^{(4)}(x) \right|$ beschränkt,
    für den eingespannten Spline mit $C = 5/384$; stückweise linear liefert nur
    $\corange{h}^2$ (@sec:approximationsfehler).
 7. **Glättung statt Interpolation.** Mit einem vollrangigen kleinen
