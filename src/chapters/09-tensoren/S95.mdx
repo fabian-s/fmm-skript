@@ -89,7 +89,7 @@ $\cgreen{\bB^\top} \kron \cblue{\bA}$ hat das Format $nm \times qp$, passend zu
 $\vec(\bX) \in \R^{pq}$ und $\vec(\cblue{\bA}\bX\cgreen{\bB}) \in \R^{mn}$.
 :::
 
-Warum dieser Aufbau? $\cblue{\bA}\bX$ multipliziert jede
+Das Produkt $\cblue{\bA}\bX$ multipliziert jede
 Spalte von $\bX$ einzeln mit $\cblue{\bA}$, deshalb ist $\bI_q \kron \cblue{\bA}$
 blockdiagonal (@beispiel:i-n-k-s-ist-blockdiagonal). $\bX\cgreen{\bB}$ mischt
 dagegen ganze Spalten, gewichtet mit den Einträgen von $\cgreen{\bB}$.
@@ -177,12 +177,12 @@ die Zeilen von $\cblue{\bA}\bX\cgreen{\bB}$ hintereinander.
 :::
 
 :::interaktiv[Die Matrixgleichung als lineares System]
-Wie sieht der Operator für $\bB = \bI$ aus, wie für $\bA = \bI$? Und gibt es Einträge, bei denen auch die vertauschte Anordnung stimmt?
+Wie sieht der Operator für $\bB = \bI$ aus, wie für $\bA = \bI$? Gibt es Einträge, bei denen auch die vertauschte Anordnung stimmt?
 
 <VektorisierungMatrixgleichung />
 
 Mit $\bB = \bI$ ist der Operator blockdiagonal, mit $\bA = \bI$ besteht er aus
-Vielfachen von $\bI$. Nur $\bB^\top \kron \bA$ stimmt für jede Wahl von $\bA$,
+Blöcken $b_{kj}\bI$. Nur $\bB^\top \kron \bA$ stimmt für jede Wahl von $\bA$,
 $\bX$ und $\bB$; $\bA \kron \bB^\top$ trifft höchstens bei speziellen Faktoren
 zufällig. Aus $\bA\bX\bB = \bC$ wird so ein gewöhnliches lineares
 Gleichungssystem in $\vec(\bX)$.
