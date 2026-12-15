@@ -12,7 +12,7 @@ kommen zwei weitere Kernideen dazu:
 - *Probabilistische Methoden* ersetzen ein großes Problem durch ein kleineres,
   dessen Lösung der gesuchten mit hoher Wahrscheinlichkeit sehr nahe kommt.
 
-An beiden wird aktiv geforscht. Die iterative Idee behandeln wir am
+Die iterative Idee behandeln wir am
 Eigenwertproblem (dieser Abschnitt und @sec:anwendungen) und an linearen
 Gleichungssystemen (@sec:iterative-loeser), die probabilistische in
 @sec:sketching.
@@ -41,8 +41,7 @@ für $|p| < 1$, in
 ### Eigenwerte ohne charakteristisches Polynom
 
 Gesucht sind Paare aus Eigenwert und Eigenvektor, also $\lambda$ und
-$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. In der Statistik sind das etwa
-die Hauptrichtungen einer Kovarianzmatrix (@sec:anwendungen). Ein direktes Verfahren dafür
+$\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. Ein direktes Verfahren dafür
 kennen wir aus der linearen Algebra: die Nullstellen des charakteristischen
 Polynoms $\det(\bA - \lambda\bI) = 0$. Als Algorithmus taugt dieser Weg
 allerdings wenig.
@@ -265,11 +264,8 @@ c_2 = \bv_2^\top\bx^{(0)} = \frac{4 + 1{,}3}{\sqrt{5}} \approx 2{,}370 .
 $$
 
 Der Start liegt also fast in Richtung $\bv_2$, und $c_1$ ist knapp neunmal
-kleiner als $c_2$. Nach @eq:eq-8-1-1 ist das Verhältnis von $\bv_2$- zu
-$\bv_1$-Anteil nach $k$ Schritten
-$\tfrac{c_2}{c_1}\,\corange{(4/9)}^k \approx 8{,}83 \cdot \corange{0{,}444}^k$
-und fällt erst bei $k = 3$ unter $1$. Die Iteration muss ihren Rückstand
-aufholen:
+kleiner als $c_2$. Nach @eq:eq-8-1-1 muss die Iteration diesen Rückstand erst
+aufholen; das zeigen die ersten Schritte:
 
 $$
 \begin{array}{c|c|c|c|c}
@@ -286,8 +282,8 @@ k & \cblue{\bx^{(k)}} & \cblue{\lambda^{(k)}} & \cblue{\rho^{(k)}} & \cred{\sin 
 \end{array}
 $$
 
-Bis $k = 2$ überwiegt der $\bv_2$-Anteil, und erst ab $k = 4$ liegt die
-Iterierte im selben Quadranten wie $\cgreen{\bv_1}$. Danach schrumpft der Winkelrest in jedem
+Bis $k = 2$ überwiegt der $\bv_2$-Anteil, und erst nach vier Schritten liegt
+die Iterierte im richtigen Quadranten. Danach schrumpft der Winkelrest in jedem
 Schritt auf ungefähr das $\corange{0{,}444}$-Fache, wie
 @satz:konvergenz-der-potenzmethode vorhersagt: $0{,}151/0{,}326 \approx 0{,}46$
 und $0{,}068/0{,}151 \approx 0{,}45$. Beide Eigenwertschätzungen konvergieren
@@ -342,17 +338,16 @@ langsam. In beiden Fällen brauchen wir andere Verfahren.
 :::
 
 :::interaktiv[Die Potenzmethode Schritt für Schritt]
-Auf $\bv_2$ selbst versagt die Methode. Und knapp daneben? Bei $27^\circ$
-liegt der Start ein knappes halbes Grad neben $\bv_2$. Schätzen wir vorab, wie
+Auf $\bv_2$ selbst versagt die Methode. Und bei $27^\circ$, ein knappes halbes
+Grad daneben? Schätzen wir vorab, wie
 viele Schritte mehr als im Textbeispiel ($33^\circ$) nötig sind, bis der
 Winkelrest unter $0{,}1$ fällt.
 
 <PotenzmethodenStepper />
 
-Bei $27^\circ$ ist $c_1 = 0{,}008$ rund fünfzehnmal kleiner als im
-Textbeispiel ($0{,}112$), und trotzdem fällt der Winkelrest schon bei $k = 9$
-unter $0{,}1$ statt bei $k = 6$: Jeder Schritt macht den Faktor $9/4$ gut. Ein
-schlechter Start kostet nur wenige Schritte, denn die Rate
+Bei $27^\circ$ ist $c_1$ rund fünfzehnmal kleiner als im Textbeispiel, und
+trotzdem fällt der Winkelrest schon bei $k = 9$ unter $0{,}1$ statt bei
+$k = 6$. Ein schlechter Start kostet nur wenige Schritte: Die Rate
 $\corange{|\lambda_2/\lambda_1|}$ hängt an der Matrix, nicht am Start.
 :::
 
@@ -362,8 +357,7 @@ Eine symmetrische Matrix hat die Eigenwerte $10$, $9$ und $1$. Auf das
 Wievielfache schrumpft der Winkelrest der Potenzmethode auf Dauer pro Schritt?
 
 Es zählen die beiden *betragsgrößten* Eigenwerte:
-$\corange{|\lambda_2/\lambda_1|} = 0{,}9$. Ein tausendmal kleinerer Winkelrest
-kostet damit rund $66$ Schritte, bei der Beispielmatrix (Rate $4/9$) nur $9$.
+$\corange{|\lambda_2/\lambda_1|} = 0{,}9$, nicht $1/10$.
 :::
 ::::
 
@@ -434,9 +428,8 @@ $\tr(\bQ\bA\bQ^{-1}) = \tr(\bA\bQ^{-1}\bQ) = \tr(\bA)$.
 
 :::::
 
-Ist $\bB$ diagonal oder auch nur eine Dreiecksmatrix, stehen die Eigenwerte
-auf der Diagonalen: Die Determinante einer Dreiecksmatrix ist das Produkt
-ihrer Diagonaleinträge, also $\det(\bB - \lambda\bI) = \prod_i (b_{ii} - \lambda)$.
+Ist $\bB$ diagonal oder dreieckig, stehen die Eigenwerte auf der Diagonalen,
+denn dann ist $\det(\bB - \lambda\bI) = \prod_i (b_{ii} - \lambda)$.
 
 ::::beispiel[#diagonalisierung-durch-eine (Diagonalisierung durch eine Orthogonalmatrix)]
 Wir bleiben bei $\bA$ aus @beispiel:potenzmethode-an-einer-2-2-matrix und wählen
@@ -686,8 +679,7 @@ Ist $\bA$ zusätzlich **symmetrisch**, so ist wegen @eq:die-iterierten-sind-aehn
 $\cblue{\bA^{(k)}} = \bQ_k^\top\bA\bQ_k$ symmetrisch, und eine symmetrische
 obere Dreiecksmatrix ist diagonal. In diesem Fall gilt außerdem
 $\bA = \cgreen{\bV}\bLambda\cgreen{\bV}^\top$ mit orthogonalem $\cgreen{\bV}$
-aus Eigenvektoren, und mit $\bQ_k \to \cgreen{\bV}$ (bis auf Vorzeichen der
-Spalten) folgt
+aus Eigenvektoren, und mit $\bQ_k \to \cgreen{\bV}$ (bis auf Vorzeichen) folgt
 
 $$
 \bQ_k^\top\bA\bQ_k \longrightarrow \cgreen{\bV}^\top\bA\cgreen{\bV}
@@ -768,8 +760,8 @@ Eigenvektoren gebaut; die QR-Iteration findet sie selbst.
 Drei Matrizen stehen als Knöpfe bereit: die Beispielmatrix, die unsymmetrische
 Matrix $\bigl(\begin{smallmatrix} 2 & 3 \\ 1 & 4 \end{smallmatrix}\bigr)$ mit
 den Eigenwerten $5$ und $1$ und die Drehung aus
-@bemerkung:wogegen-die-qr-iteration-konvergiert. Überlegen wir vor dem Klicken:
-Welche wird diagonal, welche nur dreieckig, und welche am schnellsten? Rechts
+@bemerkung:wogegen-die-qr-iteration-konvergiert. Vorab:
+Welche wird diagonal, welche nur dreieckig? Rechts
 fällt der Betrag der Nebendiagonalen auf logarithmischer Skala, wo lineare
 Konvergenz als Gerade erscheint.
 
@@ -778,8 +770,7 @@ Konvergenz als Gerade erscheint.
 Die drei Eingaben zeigen die drei Fälle aus
 @bemerkung:wogegen-die-qr-iteration-konvergiert: Getrennte Beträge und Symmetrie
 führen auf eine Diagonalmatrix mit Eigenvektoren in $\bQ_k$, getrennte Beträge
-ohne Symmetrie nur auf eine Dreiecksmatrix, und zwar mit der Rate
-$\corange{1/5}$ in $15$ statt $29$ Schritten, gleiche Beträge auf Stillstand. Was
+ohne Symmetrie nur auf eine Dreiecksmatrix, gleiche Beträge auf Stillstand. Was
 die Iteration liefert, hängt an den Eigenschaften von $\bA$, nicht an der Zahl
 der Schritte.
 :::
@@ -836,9 +827,7 @@ $\bA\bv_1 = \lambda_1\bv_1$ ändert die Richtung nicht.
 :::frage{wahr}
 Für $\bx^{(0)} = c\,\bv_2$ mit $c \neq 0$ versagt die Potenzmethode.
 
-Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Bei
-symmetrischem $\bA$ heißt das anschaulich: Der Startvektor steht senkrecht auf
-dem gesuchten Eigenvektor. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
+Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
 die Schätzung liefert $\lambda_2$ statt $\lambda_1$ (@bemerkung:wann-die-potenzmethode-versagt).
 :::
 

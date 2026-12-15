@@ -231,8 +231,8 @@ $$
 
 wobei die Zeilen von $\bQ$, $\bK$ und $\bV$ Anfragen (queries), Schlüssel (keys)
 und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; die
-Funktion $\softmax$ macht aus jeder Zeile positive Gewichte mit Summe $1$. Der
-Faktor $\bQ\bK^\top$ ist nach der Regel eben eine Summe von $d_k$ äußeren
+Funktion $\softmax$ macht aus jeder Zeile positive Gewichte mit Summe $1$. Nach
+der Regel von eben ist der Faktor $\bQ\bK^\top$ eine Summe von $d_k$ äußeren
 Produkten, eines je Spalte von $\bQ$ und $\bK$.
 
 :::vertiefung[Empirische Kovarianz und Attention]
@@ -579,7 +579,7 @@ $$
 Ist $\cblue{\bS}$ symmetrisch und die Kovarianzmatrix von $p$ Messungen an
 einer Person, so ist $\cblue{\bS} \kron \cgreen{\bI_n}$ die Kovarianzmatrix
 von $n$ unabhängigen Personen, sortiert nach Messung: erst die erste Messung
-aller $n$ Personen, dann die zweite und so weiter. Gekoppelt sind nur
+aller $n$ Personen, dann die zweite. Gekoppelt sind nur
 Messungen $i$ und $j$ derselben Person, mit der Kovarianz $\cblue{s_{ij}}$.
 :::
 
@@ -600,7 +600,7 @@ mit $n$ Kopien von $\cblue{\bS} \in \R^{p \times p}$ auf der Diagonalen und
 Nullen sonst. Das sind dieselben $n$ unabhängigen Personen mit je $p$
 Messungen wie in @beispiel:s-k-i-n-verteilt-die-eintraege, jetzt sortiert nach
 Person: erst alle Messungen der ersten, dann alle der zweiten. Die Reihenfolge
-der Faktoren ist also die Reihenfolge, in der wir die Daten stapeln.
+der Faktoren legt also fest, wie die Daten sortiert sind.
 :::
 
 ### Anwendung: separierbare Kovarianz

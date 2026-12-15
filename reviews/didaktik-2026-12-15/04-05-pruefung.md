@@ -71,5 +71,5 @@ Cholesky-Lösung, Pivot-Fehler); die Assertions sind widerlegbar und decken alle
 - `npm run typecheck:mdx`: 449 Dateien geprüft, ohne Fehler (ein erster Lauf meldete eine fehlende ID aus `09-tensoren/S91.mdx`, fremder Agent, im zweiten Lauf weg).
 - `node scripts/gen-numbers.mjs --check`: keine FEHLER-Zeilen, nur „Tabelle ist nicht aktuell".
 - `npm run test:mdx`: 158/158.
-- `npm run verify:numbers`: 134 Prüfskripte erfolgreich.
+- `npm run verify:numbers`: 136 Prüfskripte erfolgreich.
 - `node scripts/lese-prioritaet.mjs pruefe`: keine Regelverstöße.

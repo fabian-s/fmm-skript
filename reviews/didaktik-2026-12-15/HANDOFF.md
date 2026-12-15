@@ -43,8 +43,8 @@ Vorwärtsverweise zwischen Kapiteln), offene „Für den Dozenten"-Punkte in
 | --- | --- | --- | --- |
 | 01-02 | 01-intro/*, 02-algos/* | fertig (57ba29f) | vom Orchestrator gegengelesen |
 | 03 | 03-matrix-spur-norm/* | fertig | läuft |
-| 04 | 04-fehler/* | fertig | läuft |
-| 05 | 05-lgs/* | fertig | läuft |
+| 04 | 04-fehler/* | fertig | fertig (04-05-pruefung.md) |
+| 05 | 05-lgs/* | fertig | fertig (04-05-pruefung.md) |
 | 06a | 06-svd S61–S62 | fertig | läuft |
 | 06b | 06-svd S63–S65, SUe | fertig | |
 | 07a | 07-kq S71–S73 | fertig | läuft |

@@ -4,12 +4,12 @@
  *  1. S83 Richardson-Beispiel A = (4 1; 1 3), b = (1, 2), γ = 0,25: Iterierte,
  *     Fehler, Quotienten 0,33 / 0,39 / 0,40 / 0,40, Rate ρ = 0,405 und die
  *     Schrittzahlen 8 / 15 / 23.
- *  2. S83 Interaktiv-Kasten: Kippgrenze γ* = 2/λ_max ≈ 0,433; beste Schrittweite
- *     γ = 2/(λ_min + λ_max) = 2/7 ≈ 0,286 mit ρ = √5/7 ≈ 0,319.
+ *  2. S83 Interaktiv-Kasten: Kippgrenze γ* = 2/λ_max ≈ 0,433. Die beste
+ *     Schrittweite 2/7 ≈ 0,286 mit ρ = √5/7 ≈ 0,319 steht nur im Bericht
+ *     (Vorschlag für Phase B), wird hier aber mitgeprüft.
  *  3. S83 Selbsttest: γ = 0,125 gibt ρ ≈ 0,70 (langsamer als γ = 0,25).
- *  4. S84: acos(0,01) weicht um rund 0,6° von 90° ab; E[(s^T x)^2] = ‖x‖²/m
- *     (Monte Carlo); Subsampling trifft e_1 bei n = 10 000, m = 50 mit rund 0,5 %;
- *     m = 6000 hängt nicht von n ab, n = 10^6 gibt Faktor 167; Zahlfrage m = 200;
+ *  4. S84: Streuung des Kosinus 1/√n = 0,01 bei n = 10 000; E[(s^T x)^2] = ‖x‖²/m
+ *     (Monte Carlo); m = 6000 hängt nicht von n ab, n = 10^6 gibt Faktor 167; Zahlfrage m = 200;
  *     Faustregel 1/√(2m) aus Var(χ²_m/m) = 2/m.
  */
 import assert from "node:assert/strict";
@@ -80,12 +80,9 @@ for (let g = 0.05; g <= 0.55; g += 0.001) assert.ok(rho(g) >= rho(gOpt) - 1e-12,
 nah(rho(0.125), 0.70, 5e-3, "rho(0,125)");
 nah(1 - 0.125 * lmin, 0.702, 5e-4, "1 - 0,125 lmin");
 assert.ok(rho(0.125) > rho(0.25));
-const schritte125 = Math.ceil(Math.log(e[0] / 1e-6) / -Math.log(rho(0.125)));
-assert.equal(schritte125, 38);
 
 // ---------- 4. Sketching ----------
-const grad = (r) => (r * 180) / Math.PI;
-nah(90 - grad(Math.acos(0.01)), 0.573, 1e-3, "Winkelabweichung bei cos = 0,01");
+nah(1 / Math.sqrt(10000), 0.01, 1e-15, "sd des Kosinus bei n = 10 000");
 
 // E[(s^T x)^2] = ||x||^2 / m für s ~ N(0, I/m): Monte Carlo mit festem Seed
 function mulberry32(a) {
@@ -116,9 +113,6 @@ const randn = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u
   nah(s1 / R / (nx2 / m), 1, 0.03, "E (s^T x)^2 = ||x||^2/m");
   nah(sS / R / nx2, 1, 0.02, "E ||Sx||^2 = ||x||^2");
 }
-
-// Subsampling trifft die eine besetzte Koordinate
-nah(1 - (1 - 1 / 10000) ** 50, 0.005, 2e-5, "Trefferwahrscheinlichkeit e_1");
 
 // m aus dem Satz hängt nicht von n ab
 const mSatz = (K, delta, eps) => K / (delta * eps * eps);

@@ -164,8 +164,8 @@ Ergebnis des vorigen Schritts. Die Matrix $\bB$ heißt *Iterationsmatrix*; sie
 allein entscheidet, ob die Folge zusammenläuft.
 :::
 
-Warum $\bB$ allein? Die Lösung $\cgreen{\bx}$ hat das Residuum null, die
-Vorschrift lässt sie also stehen: $\cgreen{\bx} = \bB\,\cgreen{\bx} + \bC\bb$.
+Die Lösung $\cgreen{\bx}$ hat das Residuum null, die Vorschrift lässt sie
+also stehen: $\cgreen{\bx} = \bB\,\cgreen{\bx} + \bC\bb$.
 Ziehen wir das von @eq:fixpunktform ab, so fällt $\bC\bb$ heraus:
 
 $$
@@ -275,10 +275,10 @@ Geraden mit Steigung $\log \corange{\rho}$.
 
 ### Die Rate im Beispiel
 
-Für @beispiel:richardson-iteration können wir $\corange{\rho}$ ausrechnen. Die
-Iterationsmatrix $\bI - \gamma\bA$ ist symmetrisch, und bei symmetrischen
-Matrizen ist die Spektralnorm der größte Eigenwertbetrag. Aus
-$\bA\bv = \lambda\bv$ folgt $(\bI - \gamma\bA)\bv = (1 - \gamma\lambda)\bv$.
+In @beispiel:richardson-iteration ist die Iterationsmatrix $\bI - \gamma\bA$
+symmetrisch, und bei symmetrischen Matrizen ist die Spektralnorm der größte
+Eigenwertbetrag. Aus
+$\bA\bv = \lambda\bv$ folgt $(\bI - \gamma\bA)\bv = (1 - \gamma\lambda)\bv$:
 Aus den Eigenwerten $\tfrac{1}{2}(7 \pm \sqrt{5}) \approx 4{,}618$ und
 $2{,}382$ von $\bA$ werden so die Eigenwerte $1 - 0{,}25 \cdot 4{,}618 =
 -0{,}155$ und $1 - 0{,}25 \cdot 2{,}382 = 0{,}405$, also
@@ -299,17 +299,13 @@ aus den Eigenwerten von $\bA$, bevor wir den Verlauf ansehen.
 Die Grenze liegt bei $\gamma^* = 2/\lambda_{\max} \approx 0{,}433$. Darüber ist
 $1 - \gamma\lambda_{\max} < -1$, und der Fehleranteil in Richtung des
 zugehörigen Eigenvektors wächst mit wechselndem Vorzeichen. Die zulässige
-Schrittweite bestimmt also der größte Eigenwert. Am schnellsten ist
-$\gamma = 2/(\lambda_{\min} + \lambda_{\max}) = 2/7 \approx 0{,}286$ mit
-$\corange{\rho} = \sqrt{5}/7 \approx \corange{0{,}319}$; dort sind beide
-Beträge $|1 - \gamma\lambda|$ gleich groß.
+Schrittweite bestimmt also der größte Eigenwert.
 :::
 
 ::::quiz
 :::frage{falsch}
 Halbieren wir im Beispiel die Schrittweite von $\gamma = 0{,}25$ auf
-$0{,}125$, so konvergiert die Iteration schneller, weil kleinere Schritte
-vorsichtiger sind.
+$0{,}125$, so konvergiert die Iteration schneller.
 
 Sie konvergiert langsamer. Die Rate ist der größere der Beträge
 $|1 - 0{,}125 \cdot 4{,}618| = 0{,}42$ und
