@@ -351,7 +351,7 @@ function Normkugeln({ vergleichZeigen }: { vergleichZeigen: boolean }) {
             <M>
               {`\\left\\| \\be_1 + \\be_2 \\right\\|_{${de(p)}} = 2^{1/${de(p)}} = ${de(Math.pow(2, 1 / p))} > 2 = \\left\\| \\be_1 \\right\\|_{${de(p)}} + \\left\\| \\be_2 \\right\\|_{${de(p)}}`}
             </M>
-            . Genau das fordert das dritte Normaxiom (für Matrizen steht es in {ref("definition:matrixnorm")},
+            . Das verletzt das dritte Normaxiom (für Matrizen steht es in {ref("definition:matrixnorm")},
             für Vektoren lautet es wörtlich gleich); die <M>{"\\,p"}</M>-Normen sind deshalb nur
             für <M>{"p \\ge 1"}</M> erklärt.
           </>

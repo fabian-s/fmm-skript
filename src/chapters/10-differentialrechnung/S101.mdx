@@ -45,9 +45,7 @@ viertelt sich der Term, wenn wir $h$ halbieren, und $g(h)/h = h$ geht gegen
 null. Dagegen ist $g(h) = 3h$ *nicht* $o(h)$: Der Term wird zwar klein, aber
 nur so schnell wie $h$, der Quotient bleibt $3$. Genauso schreiben wir
 $g(h) = o(\left|h\right|)$ und später $o(\left\|h\right\|)$, wenn der Quotient
-mit $\left|h\right|$ beziehungsweise $\left\|h\right\|$ gegen null geht; für
-reelles $h$ ist $o(\left|h\right|)$ dasselbe wie $o(h)$, denn $g(h)/h$ und
-$g(h)/\left|h\right|$ unterscheiden sich höchstens im Vorzeichen. Die
+mit $\left|h\right|$ beziehungsweise $\left\|h\right\|$ gegen null geht. Die
 Landau-Symbole haben wir in
 @sec:algos/landau für große Argumente kennengelernt, wo sie
 Rechenaufwand messen; hier läuft das Argument gegen null statt gegen unendlich,
@@ -57,7 +55,7 @@ Ableitungen und :k[Differenzierbarkeit]{#differentiability}
 kennen wir aus der Analysis für Funktionen einer reellen Variablen. Neu ist die
 *Fréchet-Ableitung*: Mit ihr leiten wir Funktionen ab, die Vektoren oder Matrizen
 als Ein- oder Ausgabe haben, etwa die Residuenquadratsumme
-$\left\|\by - \bX\bbeta\right\|_2^2$ nach dem Koeffizientenvektor $\bbeta$, und zwar in beliebigen normierten Räumen. Die
+$\left\|\by - \bX\bbeta\right\|_2^2$ nach dem Koeffizientenvektor $\bbeta$. Die
 Abschnitte @num:differentialrechnung/gradient bis @num:differentialrechnung/matrixableitungen
 behandeln diese Spezialfälle, ab @sec:stetigkeit rechnen wir mit dem neuen
 Begriff. Der Leitgedanke steht in der Überschrift dieses Abschnitts:
@@ -250,12 +248,9 @@ Approximation ist eine lokale Aussage.
 Lesen wir die Ableitung als lineare Approximation, so brauchen wir vom
 Definitionsbereich nur drei Dinge: Punkte verschieben ($x + h$), Längen messen
 (um „der Fehler wird klein" zu präzisieren) und lineare Abbildungen. Ein
-normierter Vektorraum liefert alle drei Zutaten; einem metrischen Raum ohne
-Vektorraumstruktur fehlt der lineare Teil.
+normierter Vektorraum liefert alle drei Zutaten.
 
-Die folgende Definition geht auf Maurice Fréchet zurück. Sie reicht für alle
-endlich-dimensionalen Räume und für einige unendlich-dimensionale; schwächere
-Varianten (Gateaux- und Hadamard-Ableitung) brauchen wir in diesem Kapitel nicht. In diesem Kapitel sind
+Die folgende Definition geht auf Maurice Fréchet zurück. In diesem Kapitel sind
 $\D$ und $\E$ fast immer $\R$, $\R^n$ oder ein Raum von Matrizen. Für
 $\D = \R^n$ und $\E = \R^m$ ist eine lineare Abbildung die Multiplikation mit
 einer $m \times n$-Matrix, und diese Matrix rechnen wir in den nächsten
@@ -304,10 +299,6 @@ Das $M$ darf von $x$ abhängen, aber nicht von $h$. In endlich-dimensionalen
 Räumen ist jede lineare Abbildung beschränkt, die Forderung ist dort also
 automatisch erfüllt; im Unendlichdimensionalen ist sie eine echte
 Zusatzbedingung und gleichbedeutend mit Stetigkeit.
-
-*Linear in $h$, beliebig in $x$.* Die Abbildung $h \mapsto \cgreen{D_x f(h)}$
-ist linear, so wie in @bemerkung:was-hier-eigentlich-linear-ist. Wie $\cgreen{D_x f}$ von $x$ abhängt,
-schreibt die Definition in keiner Weise vor.
 
 *Der eindimensionale Fall.* Für $f\colon \R \to \R$ ist
 $\cgreen{D_x f(h)} = \cgreen{f'(x) h}$, und @eq:frechet-ableitung wird zu

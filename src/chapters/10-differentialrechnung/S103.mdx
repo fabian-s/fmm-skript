@@ -264,8 +264,7 @@ $$
 \corange{\bJ_f(\bx)} = \begin{pmatrix} 2x_1 & -2x_2 \\ 2x_2 & 2x_1 \end{pmatrix} .
 $$
 
-Wer die Ebene als komplexe Zahlenebene liest, erkennt darin die Abbildung
-$z \mapsto z^2$. An der Stelle $\bx_0 = (1;\ 0{,}5)^\top$ ist
+An der Stelle $\bx_0 = (1;\ 0{,}5)^\top$ ist
 
 $$
 \cblue{f(\bx_0)} = \begin{pmatrix} 0{,}75 \\ 1 \end{pmatrix} ,
@@ -341,8 +340,7 @@ $\left\|\cred{r(\bh)}\right\| / \left\|\bh\right\|$ fällt also mit, wie @eq:eq-
 verlangt. Bei der Voreinstellung „linear" ist der Restterm exakt null
 (@korollar:lineare-abbildungen-sind-ihre-eigene), und das Flächenverhältnis stimmt für
 jedes $h$ mit $\left|\det \corange{\bJ_f(\bx_0)}\right|$ überein. Beim „Quadrieren" an der
-Stelle $\bx_0 = (1;\ 0{,}5)^\top$ nähert es sich dem Flächenfaktor erst für kleines $h$ und
-ist bei $h = 0{,}075$ auf drei Stellen richtig. Beim „Wirbel" ist
+Stelle $\bx_0 = (1;\ 0{,}5)^\top$ nähert es sich dem Flächenfaktor erst für kleines $h$. Beim „Wirbel" ist
 $\det \corange{\bJ_f(\bx)} = 1$ an jeder Stelle: Die Fläche bleibt erhalten, und trotzdem
 verbiegt sich das Gitter kräftig.
 :::
@@ -384,15 +382,13 @@ $$
 = (f_K \circ \cdots \circ f_2 \circ f_1)(\bx) .
 $$
 
-Jede Schicht $f_k$ hat eigene Parameter, also Gewichte und
-Biases, aufgereiht zu einem Vektor $\btheta_k$, und
+Jede Schicht $f_k$ hat eigene Parameter, aufgereiht zu einem Vektor $\btheta_k$, und
 rechnet typischerweise
 $f_k(\bz_{k-1}) = \sigma_k\bigl(\bW_k(\btheta_k)\,\bz_{k-1}\bigr)$ mit einer
 Gewichtsmatrix $\bW_k$, deren Einträge aus $\btheta_k$ stammen, und einer komponentenweise
 wirkenden Aktivierungsfunktion $\sigma_k$. Eine
 :k[Verlustfunktion]{#objective-function} $L(\wh{\by},\by)$ misst anhand des
-Zielwerts $\by$, wie gut die Vorhersagen sind; in der folgenden Formel hängt sie
-bei festem $\wh{\by}$ nicht noch einmal direkt von den Parametern ab. Zum
+Zielwerts $\by$, wie gut die Vorhersagen sind. Zum
 Trainieren brauchen wir für jede Schicht die
 Ableitung $\partial L / \partial \btheta_k$, denn die verlangt der
 :k[Gradientenabstieg]{#gradient-descent .hilfreich} aus @algorithmus:gradient-gradientenabstieg.

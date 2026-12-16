@@ -32,8 +32,7 @@ Die Einträge lesen sich so:
 - Skalar zu Matrix und Matrix zu Skalar behandelt @sec:matrixableitungen.
 - Die drei leeren Zellen lassen wir aus: Matrix nach Vektor, Vektor nach Matrix und
   Matrix nach Matrix bräuchten ein Objekt mit mindestens drei Indexpositionen, also einen
-  :k[Tensor]{#tensor} (@sec:tensoren/tensoren). @sec:zusammenfassung kommt kurz darauf
-  zurück.
+  :k[Tensor]{#tensor} (@sec:tensoren/tensoren).
 
 ### Der Gradient
 
@@ -111,8 +110,7 @@ praktischer, und zwar an zwei Stellen der nächsten Abschnitte.
 
 Die Jacobimatrix aus @sec:jacobi hat für $f\colon \R^n \to \R^m$ das Format
 $m \times n$, im Fall $m = 1$ also $\R^{1 \times n}$. In der Zeilenkonvention sind Gradient
-und Jacobimatrix damit dasselbe Objekt, und wir müssen die beiden Fälle weder unterscheiden
-noch ineinander umrechnen. In der Kettenregel stehen die Faktoren außerdem in derselben
+und Jacobimatrix damit dasselbe Objekt. In der Kettenregel stehen die Faktoren außerdem in derselben
 Reihenfolge wie die Funktionen in $f \circ g$; in der
 Spaltenkonvention kehrt sich diese Reihenfolge um und die Faktoren tragen Transponierte.
 
@@ -444,9 +442,7 @@ Das $^\top$ in @eq:gradient-gradientenabstieg ist eine Formatfrage. Die Paramete
 $\btheta^{(t)}$ bilden einen Spaltenvektor in $\R^p$, der Gradient
 $\corange{\nabla L(\btheta^{(t)})}$ nach @definition:gradient dagegen eine Zeile in
 $\R^{1 \times p}$. Eine Zeile von einer Spalte abzuziehen ist nicht definiert. Erst
-$\corange{\nabla L(\btheta^{(t)})^\top} \in \R^p$ passt zum Rest der Gleichung. Wer den
-Gradienten von vornherein als Spalte definiert, spart hier das $^\top$ und braucht es
-dafür in der Kettenregel (@bemerkung:zeilenvektor-nicht-spaltenvektor).
+$\corange{\nabla L(\btheta^{(t)})^\top} \in \R^p$ passt zum Rest der Gleichung.
 :::
 
 Die Lernrate $\alpha$ ist der einzige freie Parameter des Verfahrens. Gibt es eine beste
@@ -469,8 +465,7 @@ und über den Erfolg entscheidet allein die Rate
 $\rho(\alpha) = \max_i \left|1 - \alpha\lambda_i\right|$; am besten ist die Lernrate, bei der
 beide Eigenrichtungen gleich schnell schrumpfen. Bei zu kleinem $\alpha$ kommen die
 Iterierten kaum voran, oberhalb des Grenzfalls $\alpha = 2/\lambda_{\max}$ (eigener Knopf)
-divergieren sie. Wie eng dieser Spielraum ist, hängt an der Hesse-Matrix
-(@sec:hoehere-ableitungen); @kap:optim nimmt die Konvergenzanalyse als eigenes Thema auf.
+divergieren sie. @kap:optim nimmt die Konvergenzanalyse als eigenes Thema auf.
 :::
 
 ### Selbsttest

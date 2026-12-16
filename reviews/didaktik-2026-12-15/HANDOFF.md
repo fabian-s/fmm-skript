@@ -168,7 +168,8 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
 - Ab jetzt: **alle Agenten mit `model: "opus"`**, auch Autoren und Prüfer; höchstens **fünf**
   gleichzeitig (Dozent, 16.12., später am Tag; vorher zwei).
 - Fertig: 13b (`c1acc0f`), 13c (`4e59bcf`), Entscheidungen des Dozenten zu Kap. 13 (`b420d6f`),
-  13d (im Zwischenstand `60f99fe`; Bericht `13d.md`).
+  13d (im Zwischenstand `60f99fe`; Bericht `13d.md`), Gegenprüfung Kap. 12 (im Zwischenstand `caecf62`;
+  `12-pruefung.md`: keine Fachfehler; ohne Bildunterschriften +4,2 %, Deckel gehalten, +2 % nicht erreicht).
 - Laufend: Gegenprüfung Kap. 13 (`13-pruefung.md`), Gegenprüfung Kap. 12 (`12-pruefung.md`), Straffungsprüfung 07–10
   (`streichungen-07-10.md`), Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181),
   Phase C Pop-ups (`C-popups.md`; neue Pop-ups werden erst in Phase D im Text eingehängt).
