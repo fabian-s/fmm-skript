@@ -3,7 +3,7 @@
  * Summe σ1 u1 v1^T + σ2 u2 v2^T + … + σr ur vr^T. Jeder Baustein: Spalte u_i
  * (grün) links, Zeile v_i^T (blau) oben, ihr Produkt ein volles Rechteck vom
  * Format von A. Die Tönung einer Zelle (a, b) ist |u_a v_b|, mit σ_i/σ1
- * abgeschwächt. Vektoren und Gewichte sind frei gewählt und nur Muster:
+ * abgeschwächt; A ist mit der Summe der drei gezeigten Bausteine getönt. Vektoren und Gewichte sind frei gewählt und nur Muster:
  * es geht um die Form, keine Zahl erscheint im Bild.
  */
 import { formen } from "./_formen.mjs";
@@ -15,7 +15,7 @@ export default async function ({ figure }) {
   const k = await figure({
     w: 530,
     h: 156,
-    alt: "Formenschema: Eine Matrix A mit 5 mal 4 Zellen ist gleich sigma 1 mal u1 v1 transponiert plus sigma 2 mal u2 v2 transponiert plus Pünktchen plus sigma r mal ur vr transponiert. Jeder Summand ist ein volles Rechteck vom Format von A, gebildet aus einer grünen Spalte links und einer blauen Zeile oben; seine Zellen sind umso dunkler, je größer das Produkt der Einträge ist, und die Summanden werden von links nach rechts blasser.",
+    alt: "Formenschema: Eine Matrix A mit 5 mal 4 Zellen ist gleich sigma 1 mal u1 v1 transponiert plus sigma 2 mal u2 v2 transponiert plus Pünktchen plus sigma r mal ur vr transponiert. Jeder Summand ist ein volles Rechteck vom Format von A, gebildet aus einer grünen Spalte links und einer blauen Zeile oben; seine Zellen sind umso dunkler, je größer das Produkt der Einträge ist, und die Summanden werden von links nach rechts blasser. Die Zellen von A sind so getönt wie die Summe der drei Bausteine.",
   });
   const { C } = k;
   const top = 44; // Oberkante der Blöcke
@@ -34,8 +34,16 @@ export default async function ({ figure }) {
   ];
   const w = [1, 0.62, 0.32]; // σ_i / σ_1, fallend
 
+  // A selbst: Tönung = Summe der drei gezeigten Bausteine (auf das Maximum
+  // normiert), damit A sichtbar die Summe der Bilder rechts ist
+  const S = (a, b) => w.reduce((s, wi, i) => s + wi * U[i][a] * V[i][b], 0);
+  let Smax = 0;
+  for (let a = 0; a < m; a++) for (let b = 0; b < n; b++) Smax = Math.max(Smax, S(a, b));
   let x = 8;
-  formen(k, x, top, m, n, c, () => "voll");
+  for (let a = 0; a < m; a++)
+    for (let b = 0; b < n; b++)
+      k.rect(x + b * c, top + a * c, c, c, { color: "none", width: 0, fill: C.achse, opacity: 0.06 + 0.94 * (S(a, b) / Smax) });
+  formen(k, x, top, m, n, c, () => "leer");
   k.tex("\\bA", x + (n * c) / 2, top - 22, { anchor: "b" });
   k.tex("m \\times n", x + (n * c) / 2, top + m * c + 6, { anchor: "t", color: C.achse, size: 13 });
   x += n * c + 16;

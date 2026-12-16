@@ -2,7 +2,7 @@
 /**
  * FIG — Pilot der statischen Abbildungen (2026-12-16): Behauptungen in Bild und
  * Bildunterschrift.
- *   10-differentialrechnung/figures/kubisch-hoehenlinien
+ *   10-differentialrechnung/figures/kubisch-flaeche
  *   11-konvexitaet/figures/sehne, konvexkombination
  */
 import assert from "node:assert/strict";
@@ -60,7 +60,6 @@ near((Z[1] - Y[1]) / (X[1] - Y[1]), lam);
 
 /* erzeugte SVGs vorhanden, ohne ids und mit Alternativtext */
 for (const [kap, n] of [
-  ["10-differentialrechnung", "kubisch-hoehenlinien"],
   ["10-differentialrechnung", "kubisch-flaeche"],
   ["11-konvexitaet", "sehne"],
   ["11-konvexitaet", "konvexkombination"],

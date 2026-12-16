@@ -72,7 +72,6 @@ export type NumKey =
   | "abb:tensor-p1-basis"
   | "abb:vier-unterraeume"
   | "abb:zickzack-tal"
-  | "abb:zielgestalten"
   | "abb:zufallswinkel"
   | "algorithmus:backtracking-liniensuche-nach-armijo"
   | "algorithmus:bisektionsverfahren"
@@ -1116,7 +1115,6 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "abb:tensor-p1-basis": ["9.4.1", "Abb. 9.4.1"],
   "abb:vier-unterraeume": ["6.2.1", "Abb. 6.2.1"],
   "abb:zickzack-tal": ["12.3.2", "Abb. 12.3.2"],
-  "abb:zielgestalten": ["8.1.2", "Abb. 8.1.2"],
   "abb:zufallswinkel": ["8.4.1", "Abb. 8.4.1"],
   "algorithmus:backtracking-liniensuche-nach-armijo": ["12.3.20", "Algorithmus 12.3.20"],
   "algorithmus:bisektionsverfahren": ["12.1.7", "Algorithmus 12.1.7"],

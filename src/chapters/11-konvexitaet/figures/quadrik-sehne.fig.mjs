@@ -19,7 +19,7 @@ export default async function ({ figure }) {
   });
   const { C } = k;
   const M = [(X[0] + Y[0]) / 2, (X[1] + Y[1]) / 2];
-  const seg = Array.from({ length: 41 }, (_, i) => [Y[0] + ((X[0] - Y[0]) * i) / 40, Y[1] + ((X[1] - Y[1]) * i) / 40]);
+  const seg = Array.from({ length: 81 }, (_, i) => [Y[0] + ((X[0] - Y[0]) * i) / 80, Y[1] + ((X[1] - Y[1]) * i) / 80]);
   const proj = k.surface({
     f,
     xr: [-0.5, 1.3],
@@ -29,16 +29,19 @@ export default async function ({ figure }) {
     ny: 22,
     // Konventionen der Erklärvideos (wie kubisch-flaeche): Boden auf Höhe 0 mit
     // Höhenlinien, dieselben Linien auf der Fläche, Lote von den Graphpunkten.
-    // Die Linie 3 läuft durch f(y) und f(0,5; 1), die Linie 6 durch f(x).
+    // Die Linie 3 (nur Boden) läuft unter f(y) und f(0,5; 1), die Linie 6 durch f(x).
     grid: 0,
-    floor: { z: 0 },
-    levels: { values: [3, 4.5, 6, 7.5, 9], n: 30 },
+    // Linie 3 nur auf dem Boden: auf der Fläche lief sie wellig dicht an der Kurve entlang
+    floor: { z: 0, levels: [3, 4.5, 6, 7.5, 9] },
+    levels: { values: [4.5, 6, 7.5, 9], n: 30 },
     // Kamera (Suche im Notizordner): Sehne und Lücke ganz sichtbar, die Sehne
     // unverkürzt, Blickrichtung 40° neben den Eigenrichtungen (Achsen)
     az: -40,
     el: 50,
     rect: { x: 4, y: 2, w: k.w - 50, h: k.h - 6 },
-    curves: [{ pts: seg, color: C.text, width: 1.6 }],
+    // größerer Tiefenvorsprung: die Kurve liegt ganz auf der sichtbaren Seite,
+    // mit dem Standardwert schnitten Flächenzellen in sie hinein
+    curves: [{ pts: seg, color: C.text, width: 1.6, bias: 3 }],
     points: [
       { x: X[0], y: X[1], color: C.text },
       { x: Y[0], y: Y[1], color: C.text, drop: true },

@@ -115,6 +115,41 @@ const { semiAxes, circleImage } = await import(pathToFileURL(figPath("03-matrix-
   solve(2.05).forEach((v, i) => near(v, [1, 1][i], 1e-9));
   solve(2.1).forEach((v, i) => near(v, [0, 2][i], 1e-9));
   near(0.05 / Math.hypot(1, 1.05), 0.0345, 5e-4);
+  // Bild: Geraden, Abstand und Weg des Schnittpunkts aus dem Modul
+  const { GERADEN, ABSTAND, WEG, LUPE } = await import(pathToFileURL(figPath("04-fehler", "fast-parallele-geraden.fig.mjs")).href);
+  assert.deepEqual(
+    GERADEN.map(({ a, c }) => [...a, c]),
+    [
+      [1, 1, 2],
+      [1, 1.05, 2.05],
+      [1, 1.05, 2.1],
+    ]
+  );
+  const schnitt = (g, h) => {
+    const det = g.a[0] * h.a[1] - g.a[1] * h.a[0];
+    return [(g.c * h.a[1] - g.a[1] * h.c) / det, (g.a[0] * h.c - g.c * h.a[0]) / det];
+  };
+  const y = schnitt(GERADEN[0], GERADEN[1]);
+  const yt = schnitt(GERADEN[0], GERADEN[2]);
+  y.forEach((v, i) => near(v, [1, 1][i], 1e-9));
+  yt.forEach((v, i) => near(v, [0, 2][i], 1e-9));
+  // Abstand der parallelen Geraden (gerundet 0,034) und Weg ‖ỹ − y‖₂ = √2 ≈ 1,41
+  const abstand = (GERADEN[2].c - GERADEN[1].c) / Math.hypot(...GERADEN[1].a);
+  assert.equal(ABSTAND, "0{,}034");
+  near(abstand, 0.034, 5e-4);
+  near(Math.hypot(yt[0] - y[0], yt[1] - y[1]), Math.SQRT2, 1e-9);
+  assert.equal(WEG, "\\sqrt2 \\approx 1{,}41");
+  near(Math.SQRT2, 1.41, 5e-3);
+  // Lupe zeigt alle drei Geraden: Mitte zwischen der ersten und der verschobenen
+  const hoehe = (g) => (g.c - g.a[0] * LUPE.mitte[0]) / g.a[1];
+  assert.ok(hoehe(GERADEN[0]) < LUPE.mitte[1] && LUPE.mitte[1] < hoehe(GERADEN[2]));
+  // Bildunterschrift nennt dieselben Zahlen
+  const s42 = readFileSync(join(repo, "src/chapters/04-fehler/S42.mdx"), "utf8");
+  const cap = s42.slice(s42.indexOf(':::abbildung{bild="fast-parallele-geraden"'));
+  const capText = cap.slice(0, cap.indexOf("\n:::"));
+  for (const z of ["$0{,}034$", "$\\sqrt2 \\approx 1{,}41$", "$\\by = (1;\\ 1)$", "$\\wt{\\by} = (0;\\ 2)$", "$2{,}10$", "achtfach"])
+    assert.ok(capText.includes(z), `Bildunterschrift: ${z}`);
+  assert.equal(LUPE.faktor, 8);
 }
 
 /* erzeugte SVGs vorhanden, ohne ids und mit Alternativtext */

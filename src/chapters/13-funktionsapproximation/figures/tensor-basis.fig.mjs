@@ -1,8 +1,11 @@
 /**
  * Breites Bild zu S139, Beispiel „Der kleinste Fall: zwei mal zwei": die vier
  * Produkte φ_{j1}(x1) φ_{j2}(x2) mit φ_1(t) = 1 − t, φ_2(t) = t über [0,1]²,
- * je als Fläche. Gefüllter Punkt: die Ecke mit Wert 1; offener Punkt: die
- * Stelle (1/4, 1/3) mit den Werten 1/2, 1/6, 1/4, 1/12 aus dem Text.
+ * je als Fläche: 2 × 2 Panels, jedes an der Stelle seiner Ecke; gemeinsamer
+ * Quader `zr` (gleicher Maßstab), grauer Boden mit Höhenlinien, dieselben
+ * Höhenlinien auf der Fläche, je Panel ein Richtungskreuz x1/x2.
+ * Gefüllter Punkt mit Lot: die Ecke mit Wert 1; offener Punkt: die Stelle
+ * (1/4, 1/3), Wert daneben (1/2, 1/6, 1/4, 1/12 aus dem Text).
  * Zahlen: scripts/verify/FIG/g.mjs.
  */
 export const PRODUKTE = [
@@ -13,78 +16,98 @@ export const PRODUKTE = [
 ];
 export const PUNKT = [1 / 4, 1 / 3];
 
-// Orange zu Weiß gemischt (wie die Schattierung in lib.surface)
-const mix = (t) =>
-  "#" + [0xe6, 0x9f, 0x00].map((c) => Math.round(255 - (255 - c) * t).toString(16).padStart(2, "0")).join("");
+const ZF = -0.25; // Boden unter der Fläche (die Fläche ist 0 entlang zweier Kanten)
+// Kamera je Panel so gedreht, dass die Ecke mit Wert 1 seitlich (außen) liegt
+// und der Anstieg im Profil zu sehen ist: Ecken (0,0), (1,1) mit AZ, Ecken
+// (1,0), (0,1) mit −AZ. Gemeinsamer Quader zr: gleicher Maßstab in allen Panels.
+const AZ = -40;
+const EL = 28;
+const LEVELS = [0.25, 0.5, 0.75];
 
 export default async function ({ figure }) {
   const k = await figure({
     w: 620,
-    h: 200,
-    alt: "Vier kleine Flächen über dem Einheitsquadrat, jede eben entlang der Achsenrichtungen und verdreht wie ein Satteldach. Jede Fläche steigt in genau einer Ecke auf Höhe 1 und liegt in den drei anderen Ecken auf Höhe 0. Ein offener Punkt markiert auf jeder Fläche die Stelle (1/4, 1/3); darunter steht der Funktionswert dort: 1/2, 1/6, 1/4 und 1/12.",
+    h: 450,
+    alt: "Vier schattierte Flächen über dem Einheitsquadrat in zwei Reihen, im selben Maßstab, je über einem grauen Boden mit Höhenlinien. Jedes Bild steht an der Stelle seiner Ecke (x1 = 1 rechts, x2 = 1 oben) und ist so gedreht, dass diese Ecke außen liegt; ein kleines Pfeilkreuz zeigt die Richtungen x1 und x2. Jede Fläche ist ein verdrehtes Blatt mit geraden Rändern: Sie steigt in genau einer Ecke auf Höhe 1 (Punkt mit gestricheltem Lot auf den Boden) und liegt auf den beiden gegenüberliegenden Kanten auf Höhe 0. Ein offener Punkt markiert die Stelle (1/4, 1/3); neben jedem Bild steht der Wert dort: 1/2 unten links, 1/6 unten rechts, 1/4 oben links, 1/12 oben rechts.",
   });
   const { C } = k;
-  const pw = 155;
+  const pw = k.w / 2;
+  const ph = k.h / 2;
   PRODUKTE.forEach(({ f, tex, ecke, wert }, idx) => {
-    const x0 = idx * pw;
-    k.tex(`\\corange{${tex}}`, x0 + pw / 2, 2, { anchor: "t", size: 14 });
-    // Gemeinsame Kamera für alle vier Teilbilder: k.surface passt jede Fläche
-    // einzeln in ihr Rechteck ein, die Höhen wären dann nicht vergleichbar.
-    // Deshalb view3d mit festem Würfel [0,1]³ und eigene, grobe Facetten.
-    const { proj, depth } = k.view3d({
-      box: [[0, 1], [0, 1], [0, 1]],
-      az: -35,
-      el: 28,
-      rect: { x: x0 + 8, y: 24, w: pw - 16, h: k.h - 52 },
+    // Panel an der Stelle „seiner" Ecke: x1 = 1 rechts, x2 = 1 oben
+    const x0 = ecke[0] * pw;
+    const y0 = (1 - ecke[1]) * ph;
+    k.tex(`\\corange{${tex}}`, x0 + pw / 2, y0 + 4, { anchor: "t", size: 16 });
+    const proj = k.surface({
+      f,
+      xr: [0, 1],
+      yr: [0, 1],
+      zScale: 0.65,
+      nx: 5,
+      ny: 5,
+      zr: [ZF, 1],
+      floor: { z: ZF, levels: LEVELS },
+      grid: 0,
+      levels: { values: LEVELS, n: 10, color: "#fff" },
+      az: ecke[0] === ecke[1] ? AZ : -AZ,
+      el: EL,
+      color: C.orange,
+      rect: { x: x0 + 10, y: y0 + 28, w: pw - 20, h: ph - 32 },
+      points: [
+        { x: PUNKT[0], y: PUNKT[1], color: C.text, hollow: true, r: 4 },
+      ],
     });
-    // Grundquadrat (z = 0) als dünner Rahmen, hinter der Fläche
-    k.poly([[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => proj(a, b, 0)), { color: C.achse, width: 0.8, close: true, dash: "2 2" });
-    // Lot von der Ecke mit Wert 1: hinten vor der Fläche zeichnen (wird verdeckt), vorn danach
-    const lot = () => {
-      const [ex, ey] = proj(ecke[0], ecke[1], 1);
-      const [gx, gy] = proj(ecke[0], ecke[1], 0);
-      k.line(gx, gy, ex, ey, { color: C.achse, width: 0.8, dash: "2 2" });
-    };
-    const hinten = depth(ecke[0], ecke[1], 0) > depth(0.5, 0.5, 0);
-    if (hinten) lot();
-    const m = 6;
-    const facetten = [];
-    for (let i = 0; i < m; i++)
-      for (let j = 0; j < m; j++) {
-        const ecken = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([u, v]) => [u / m, v / m]);
-        const [xm, ym] = [(i + 0.5) / m, (j + 0.5) / m];
-        // Lambert-Schattierung wie in lib.surface (Licht von links oben vorn)
-        const h = 1e-4;
-        const fx = (f(xm + h, ym) - f(xm - h, ym)) / (2 * h);
-        const fy = (f(xm, ym + h) - f(xm, ym - h)) / (2 * h);
-        const L = [-0.4, -0.6, 0.7].map((c) => c / Math.hypot(-0.4, -0.6, 0.7));
-        const lam = Math.max(0, (-fx * L[0] - fy * L[1] + L[2]) / Math.hypot(fx, fy, 1));
-        facetten.push({ ecken, tiefe: depth(xm, ym, f(xm, ym)), t: 0.18 + 0.55 * (1 - lam) });
-      }
-    facetten.sort((p, q) => q.tiefe - p.tiefe);
-    for (const { ecken, t } of facetten) {
-      const pts = ecken.map(([a, b]) => proj(a, b, f(a, b)));
-      const farbe = mix(t);
-      k.poly(pts, { color: farbe, width: 0.6, fill: farbe, close: true });
-    }
-    // Gitterlinien je zwei Facetten
-    for (let i = 0; i <= m; i += 2) {
-      k.poly(Array.from({ length: m + 1 }, (_, j) => proj(i / m, j / m, f(i / m, j / m))), { color: C.grund, width: 0.7, opacity: 0.6 });
-      k.poly(Array.from({ length: m + 1 }, (_, j) => proj(j / m, i / m, f(j / m, i / m))), { color: C.grund, width: 0.7, opacity: 0.6 });
-    }
-    const [ex, ey] = proj(ecke[0], ecke[1], 1);
-    k.dot(ex, ey, { r: 3.6, color: C.text });
-    if (!hinten) lot();
-    if (idx === 0) {
-      // Achsenrichtungen an den vorderen Kanten des Grundquadrats
-      const [ax, ay] = proj(0.5, 0, 0);
-      const [bx, by] = proj(1, 0.5, 0);
-      k.tex("x_1", ax - 6, ay + 4, { anchor: "tr", size: 13, color: C.achse });
-      k.tex("x_2", bx + 6, by + 4, { anchor: "tl", size: 13, color: C.achse });
-    }
-    const [px, py] = proj(PUNKT[0], PUNKT[1], f(...PUNKT));
-    k.dot(px, py, { r: 3.6, color: C.text, hollow: true });
-    k.tex(wert, x0 + pw / 2, k.h - 2, { anchor: "b", size: 16 });
+    // Rand der Fläche: vier Geraden (die Fläche ist entlang der Achsen gerade).
+    // Bei dieser Kamera liegt der ganze Rand sichtbar oben auf. Die Ecke mit
+    // Wert 1 ist der äußerste Punkt des Panels: ihr Lot auf den Boden wird von
+    // nichts verdeckt und darf deshalb einfach danach gezeichnet werden.
+    k.poly([[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => proj(a, b, f(a, b))), { color: C.achse, width: 1, close: true });
+    const oben = proj(ecke[0], ecke[1], 1);
+    const unten = proj(ecke[0], ecke[1], ZF);
+    k.line(...oben, ...unten, { color: C.achse, width: 1, dash: "4 3" });
+    k.dot(...unten, { r: 2.2, color: C.achse });
+    k.dot(...oben, { r: 4.5, color: C.text });
+    // Wert an der Stelle (1/4, 1/3): kleine Legende „○ = Wert" unten außen,
+    // Richtungskreuz x1/x2 dieses Panels unten innen
+    const aussen = ecke[0] === 0;
+    const lx = aussen ? x0 + 14 : x0 + pw - 62;
+    const ly = y0 + ph - 22;
+    k.dot(lx, ly, { r: 4, color: C.text, hollow: true });
+    k.tex(`= ${wert}`, lx + 9, ly, { anchor: "l", size: 16 });
+    richtungen(proj, aussen ? x0 + pw - 52 : x0 + 52, y0 + 72);
   });
-  return k.svg();
+  // Richtungskreuz, als Ganzes (Pfeile mit Beschriftung) um (cx, cy) zentriert
+  function richtungen(proj, cx, cy) {
+    const o = proj(0, 0, 0);
+    const ds = [proj(1, 0, 0), proj(0, 1, 0)].map((p) => {
+      const d = [p[0] - o[0], p[1] - o[1]];
+      const n = Math.hypot(...d);
+      return [(d[0] / n) * 26, (d[1] / n) * 26];
+    });
+    const xs = [0, ...ds.map((d) => d[0] * 1.45)];
+    const ys = [0, ...ds.map((d) => d[1] * 1.45)];
+    const c0 = cx - (Math.min(...xs) + Math.max(...xs)) / 2;
+    const c1 = cy - (Math.min(...ys) + Math.max(...ys)) / 2;
+    ds.forEach(([dx, dy], i) => {
+      k.arrow(c0, c1, c0 + dx, c1 + dy, { color: C.achse, width: 1.2, head: 5 });
+      k.tex(`x_${i + 1}`, c0 + dx * 1.45, c1 + dy * 1.45, { anchor: "c", color: C.achse, size: 13 });
+    });
+  }
+  // Dateigröße (FIG/g: < 62 KB), ohne sichtbaren Unterschied:
+  // - Strichbreite und Linienverbindung der Flächenfacetten einmal an einer
+  //   Gruppe statt an jeder Facette (alle anderen Elemente setzen ihre
+  //   Strichbreite selbst oder haben keinen Strich);
+  // - Ecken der Facetten auf ganze Pixel (gemeinsame Ecken bleiben gemeinsam;
+  //   Linien bleiben fein, sonst werden die Höhenlinien treppig);
+  // - MathJax-Metadaten (data-mml-node, data-c) weg.
+  return k
+    .svg()
+    .replace(/ stroke-width="0.6" stroke-linejoin="round"\/>/g, "/>")
+    .replace(
+      /<path d="([^"]*)"( fill="#[0-9a-f]{6}" stroke="#[0-9a-f]{6}")/g,
+      (_, d, rest) => `<path d="${d.replace(/-?\d+\.\d+/g, (v) => String(Math.round(+v)))}"${rest}`
+    )
+    .replace(/ data-[a-z-]+="[^"]*"/g, "")
+    .replace(/(<title>[\s\S]*?<\/title>)/, '$1<g stroke-width="0.6" stroke-linejoin="round">')
+    .replace(/<\/svg>\n$/, "</g></svg>\n");
 }

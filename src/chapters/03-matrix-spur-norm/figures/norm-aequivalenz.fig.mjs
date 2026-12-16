@@ -1,6 +1,6 @@
 /**
  * Randbild zu S35 (Normenäquivalenz), n = 2: Der 2-Einheitskreis (blau) liegt
- * im ∞-Einheitsquadrat (grün), das Quadrat im Kreis vom Radius √2 (blau
+ * im ∞-Einheitsquadrat (grün), das Quadrat im Kreis vom Radius √2 (hellblau
  * gestrichelt). Berührpunkte: (±1, 0), (0, ±1) für ‖x‖∞ ≤ ‖x‖₂, die Ecken
  * (±1, ±1) für ‖x‖₂ ≤ √2 ‖x‖∞. Zahlen in scripts/verify/FIG/a.mjs.
  */
@@ -16,6 +16,8 @@ export default async function ({ figure }) {
   const cy = 95;
   const u = 56;
   const P = ([a, b]) => [cx + u * a, cy - u * b];
+  // äußerer Kreis hellblau (Okabe-Ito „sky blue“), damit er sich vom Einheitskreis abhebt
+  const HELLBLAU = "#56B4E9";
   const circle = (r) => {
     const pts = [];
     for (let i = 0; i <= 160; i++) {
@@ -27,7 +29,7 @@ export default async function ({ figure }) {
   k.line(cx - u * 1.55, cy, cx + u * 1.55, cy, { color: C.gitter, width: 1 });
   k.line(cx, cy - u * 1.55, cx, cy + u * 1.55, { color: C.gitter, width: 1 });
 
-  k.poly(circle(r2), { color: C.blau, width: 1.4, dash: "5 3", close: true });
+  k.poly(circle(r2), { color: HELLBLAU, width: 1.6, dash: "5 3", close: true });
   const sq = [
     [1, 1],
     [-1, 1],
@@ -49,6 +51,6 @@ export default async function ({ figure }) {
   const lx = 166;
   k.tex("\\|\\bx\\|_2 \\le 1", lx, 136, { anchor: "l", color: C.blau, size: 13 });
   k.tex("\\|\\bx\\|_\\infty \\le 1", lx, 156, { anchor: "l", color: C.gruen, size: 13 });
-  k.tex("\\|\\bx\\|_2 \\le \\sqrt{2}", lx, 176, { anchor: "l", color: C.blau, size: 13 });
+  k.tex("\\|\\bx\\|_2 \\le \\sqrt{2}", lx, 176, { anchor: "l", color: HELLBLAU, size: 13 });
   return k.svg();
 }

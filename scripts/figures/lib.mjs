@@ -363,7 +363,7 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
       }
       for (const c of curves) {
         const pts = c.pts.map(([x, y]) => raw(x, y, f(x, y)));
-        for (let k = 1; k < pts.length; k++) prims.push(edge(pts[k - 1], pts[k], c.color, c.width ?? 2.2, cell * 0.8));
+        for (let k = 1; k < pts.length; k++) prims.push(edge(pts[k - 1], pts[k], c.color, c.width ?? 2.2, cell * (c.bias ?? 0.8)));
       }
       for (const pt of points) {
         const r = raw(pt.x, pt.y, f(pt.x, pt.y));

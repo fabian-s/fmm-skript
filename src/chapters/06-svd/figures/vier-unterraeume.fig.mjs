@@ -78,13 +78,20 @@ export default async function ({ figure }) {
   const Lu = 1.45;
   const ends = [mul(Lu, u1), mul(-Lu, u1)];
   const [back, front] = D(ends[0]) > D(ends[1]) ? ends : [ends[1], ends[0]];
-  k.line(...P([0, 0, 0]), ...P(back), { color: C.gruen, width: 2.4 });
+  // hinter der Ebene blasser (Grün zur Hälfte mit Weiß gemischt): Grün hinter der
+  // grünen Ebene wäre sonst nicht vom vorderen Teil zu unterscheiden
+  const HINTEN = "#80CEB9";
+  k.line(...P([0, 0, 0]), ...P(back), { color: HINTEN, width: 2.4 });
+  // u1 zeigt in die hintere Hälfte: Pfeil ebenfalls vor der Ebene zeichnen,
+  // damit die Ebene ihn sichtbar verdeckt (Okklusion)
+  const u1hinten = D(u1) > D(mul(-1, u1));
+  if (u1hinten) k.arrow(...P([0, 0, 0]), ...P(u1), { color: HINTEN, width: 2, head: 8 });
 
   // Ebene span{u2, u3}
   const a = 1.05;
   const b = 0.95;
   const corners = [add(mul(a, u2), mul(b, u3)), add(mul(-a, u2), mul(b, u3)), add(mul(-a, u2), mul(-b, u3)), add(mul(a, u2), mul(-b, u3))];
-  k.poly(corners.map(P), { color: C.gruen, width: 1, fill: C.gruen, opacity: 0.16, close: true });
+  k.poly(corners.map(P), { color: C.gruen, width: 1, fill: C.gruen, opacity: 0.2, close: true });
   k.poly(corners.map(P), { color: C.gruen, width: 1, close: true });
 
   k.line(...P([0, 0, 0]), ...P(front), { color: C.gruen, width: 2.4 });
@@ -96,7 +103,7 @@ export default async function ({ figure }) {
     [u2, "\\bu_2", "br"],
     [u3, "\\bu_3", "bl"],
   ]) {
-    k.arrow(...P([0, 0, 0]), ...P(v), { color: C.gruen, width: 2, head: 8 });
+    if (!(v === u1 && u1hinten)) k.arrow(...P([0, 0, 0]), ...P(v), { color: C.gruen, width: 2, head: 8 });
     const [px, py] = P(mul(1.04, v));
     k.tex(lab, px + (anc.includes("l") ? 3 : -3), py, { anchor: anc, color: C.gruen, size: 15 });
   }

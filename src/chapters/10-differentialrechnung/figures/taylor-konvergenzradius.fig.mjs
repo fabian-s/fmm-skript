@@ -54,9 +54,13 @@ export default async function ({ figure }) {
     }
     if (seg.length) segs.push(seg);
     for (const s of segs) k.poly(s, { color: C.gruen, width: 1.8, dash: dashes[ord] });
-    // Beschriftung am rechten Austrittspunkt
-    const right = segs[segs.length - 1];
-    lab.push([ord, right[right.length - 1]]);
+    // Beschriftung am rechten Austrittspunkt; T_8 am linken, dort ist rechts
+    // daneben frei (rechts läge es zwischen den Kurven von T_8 und T_4)
+    if (ord === 8) lab.push([ord, segs[0][0]]);
+    else {
+      const right = segs[segs.length - 1];
+      lab.push([ord, right[right.length - 1]]);
+    }
   }
   k.poly(
     Array.from({ length: 201 }, (_, i) => {
@@ -68,10 +72,8 @@ export default async function ({ figure }) {
   k.tex("\\cblue{f}", sx(1.75), sy(f(1.75)) - 6, { anchor: "b", size: 15 });
   for (const [ord, [px, py]] of lab) {
     const top = py < sy(0);
-    // T_8 links neben seinem Austritt, damit es nicht auf der Kurve von T_4 liegt
-    const left = ord === 8;
-    k.tex(`\\cgreen{T_{${ord}}}`, px + (left ? -24 : 5), py + (top ? 6 : -6), {
-      anchor: (top ? "t" : "b") + (left ? "r" : "l"),
+    k.tex(`\\cgreen{T_{${ord}}}`, px + 5, py + (top ? 6 : -6), {
+      anchor: (top ? "t" : "b") + "l",
       size: 14,
       bg: true,
     });

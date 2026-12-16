@@ -4,7 +4,7 @@
  * Zahlen in Bild und Bildunterschrift, die nicht wörtlich im Text stehen.
  *   07-kq/figures: kq-theta-dreieck, kq-ausgleichsgerade, qr-formen,
  *                  gram-schmidt-beispiel, householder-spiegel, kq-rangdefizit
- *   08-la-misc/figures: potenzmethode-kreis, zielgestalten, zufallswinkel
+ *   08-la-misc/figures: potenzmethode-kreis, zufallswinkel
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -188,7 +188,6 @@ for (const [kap, n] of [
   ["07-kq", "householder-spiegel"],
   ["07-kq", "kq-rangdefizit"],
   ["08-la-misc", "potenzmethode-kreis"],
-  ["08-la-misc", "zielgestalten"],
   ["08-la-misc", "zufallswinkel"],
 ]) {
   const svg = fig(kap, `${n}.svg`);
