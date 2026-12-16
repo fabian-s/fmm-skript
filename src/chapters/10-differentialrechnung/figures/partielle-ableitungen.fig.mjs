@@ -3,13 +3,21 @@
  * über [−1, 2]² (Fenster frei gewählt) mit den beiden Schnitten durch
  * (1, 1, 6): x2 = 1 (rot, in x1-Richtung, Steigung 5) und x1 = 1 (grün, in
  * x2-Richtung, Steigung 7), je mit kurzem Tangentenstück.
- * Farben wie kubisch-flaeche. Zahlen: scripts/verify/FIG/e.mjs.
+ * Farben und Stil wie kubisch-flaeche: Boden mit Höhenlinien (die Linie 0 als
+ * Kreuz der beiden Nullgeraden), dieselben Linien auf der Fläche.
+ * Zahlen: scripts/verify/FIG/e.mjs.
  */
+// Kamera: beide Tangenten wenig verkürzt (Verhältnis ≈ 0,93), Blickrichtung
+// 44° neben den Eigenrichtungen der Hesse-Matrix (scratch-Suche)
+const AZ = -10;
+const EL = 30;
+const RECT = { x: 4, y: 4, w: 232, h: 200 };
+
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
     h: 210,
-    alt: "Schattierte Fläche, der Graph von f über dem Quadrat von −1 bis 2 in x1 und x2. Durch den markierten Punkt über (1, 1) laufen zwei Kurven auf der Fläche: rot in x1-Richtung mit einem Tangentenstück der Steigung 5, grün in x2-Richtung mit einem Tangentenstück der Steigung 7.",
+    alt: "Schattierte Fläche mit hellen Höhenlinien, der Graph von f über dem Quadrat von −1 bis 2 in x1 und x2, darunter ein grauer Boden mit denselben Höhenlinien. Durch den markierten Punkt über (1, 1) laufen zwei Kurven auf der Fläche: rot in x1-Richtung mit einem Tangentenstück der Steigung 5, grün in x2-Richtung mit einem Tangentenstück der Steigung 7.",
   });
   const { C } = k;
   const f = (a, b) => a * a + 3 * a * b + 2 * b * b;
@@ -19,12 +27,17 @@ export default async function ({ figure }) {
     xr: [-1, 2],
     yr: [-1, 2],
     zScale: 0.11,
-    nx: 18,
-    ny: 18,
-    grid: 3,
-    az: -35,
-    el: 32,
-    rect: { x: 8, y: 6, w: k.w - 16, h: k.h - 26 },
+    nx: 16,
+    ny: 16,
+    // Konventionen der Erklärvideos (wie kubisch-flaeche): Boden mit Höhenlinien,
+    // dieselben Linien auf der Fläche; Höhe 6 ist eine der Linien (ein Lot läge
+    // unter der Fläche verdeckt und entfällt)
+    grid: 0,
+    floor: { z: -4, levels: [0, 3, 6, 9, 12, 15, 18, 21] },
+    levels: { values: [3, 6, 9, 12, 15, 18, 21], n: 40 },
+    az: AZ,
+    el: EL,
+    rect: RECT,
     curves: [
       { pts: line(40, (t) => [-1 + 3 * t, 1]), color: C.rot, width: 2.2 },
       { pts: line(40, (t) => [1, -1 + 3 * t]), color: C.gruen, width: 2.2 },
@@ -41,19 +54,20 @@ export default async function ({ figure }) {
   tan(0, 1, 7, 0.7);
   const [px, py] = proj(1, 1, 6);
   k.dot(px, py, { r: 3.5, color: C.text });
-  const [rx, ry] = proj(-0.2, 1, f(-0.2, 1));
-  k.tex("\\text{Steigung } 5", rx, ry + 8, { anchor: "t", size: 13, color: C.rot, bg: true });
-  const [gx, gy] = proj(1, 1.75, f(1, 1.75));
-  k.tex("\\text{Steigung } 7", gx - 8, gy, { anchor: "r", size: 13, color: C.gruen, bg: true });
+  // Beschriftungen an den Kurvenenden, frei von Linien
+  const [rx, ry] = proj(-0.4, 1, f(-0.4, 1));
+  k.tex("\\text{Steigung } 5", rx, ry + 7, { anchor: "t", size: 13, color: C.rot });
+  const [gx, gy] = proj(1, 2, f(1, 2));
+  k.tex("\\text{Steigung } 7", gx - 6, gy, { anchor: "r", size: 13, color: C.gruen });
 
-  // Achsenkreuz unten links wie in kubisch-flaeche
+  // Achsenkreuz wie in kubisch-flaeche, hier oben links (dort ist Platz)
   const o = proj(0, 0, 0);
   const dir = (p) => {
     const d = [p[0] - o[0], p[1] - o[1]];
     const n = Math.hypot(...d);
     return [(d[0] / n) * 24, (d[1] / n) * 24];
   };
-  const [c0, c1] = [18, k.h - 16];
+  const [c0, c1] = [16, 52];
   for (const [p, lab] of [
     [proj(1, 0, 0), "x_1"],
     [proj(0, 1, 0), "x_2"],
