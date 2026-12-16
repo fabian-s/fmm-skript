@@ -122,9 +122,9 @@ export function GivensWidget() {
           const [lx, ly] = toPx(rad * 1.25 * Math.cos(tm), rad * 1.25 * Math.sin(tm));
           return (
             <g aria-hidden="true">
-              <polyline points={pts.map((q) => q.join(",")).join(" ")} fill="none" stroke={FMM_COLORS.orange} strokeWidth={1.8} />
-              <polygon points={kopf} fill={FMM_COLORS.orange} />
-              <text x={lx} y={ly} fontSize={13} fill={FMM_COLORS.orange} textAnchor="middle" dominantBaseline="middle">
+              <polyline points={pts.map((q) => q.join(",")).join(" ")} fill="none" stroke={FMM_COLORS.grau} strokeWidth={1.8} />
+              <polygon points={kopf} fill={FMM_COLORS.grau} />
+              <text x={lx} y={ly} fontSize={13} fill={FMM_COLORS.grau} textAnchor="middle" dominantBaseline="middle">
                 θ
               </text>
             </g>
