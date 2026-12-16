@@ -26,6 +26,11 @@ import { ref } from "../../numbers.generated";
  *  65 Knoten  h = 0,015625  Schranke 1,4901e-5   Fehler 3,0523e-6  Faktor 16,91
  * Die Werte sind ab 4001 Abtastpunkten auf vier Stellen stabil; das Widget
  * nimmt 8001.
+ *
+ * Konvergenztafel: x-Achse in h (1/2 … 1/64, je Marke halbiert), y-Achse
+ * log10. Die Schranke C·h⁴·M₄ ist dort eine Gerade (Steigung 4 im log-log-
+ * Sinn, je Marke ÷ 16 = 1,2 Zehnerpotenzen); deshalb keine eigene
+ * Hilfsgerade, nur die Beschriftung „÷ 16 je Marke" an der gestrichelten Linie.
  */
 
 const { gruen: GRUEN, orange: ORANGE, rot: ROT, violett: VIOLETT, grau: ACHSE, hellgrau: RAHMEN } = FMM_COLORS;
@@ -437,11 +442,20 @@ export function SplineKonvergenz({ zeigeFaktor = true }: { zeigeFaktor?: boolean
             ))}
             {KNOTENZAHLEN.map((k, i) => (
               <text key={`t${k}`} x={kx(i)} y={HK - PK.b + 14} textAnchor="middle" fontSize={9} fill={ACHSE}>
-                {k}
+                {`1/${k - 1}`}
               </text>
             ))}
             <text x={WK / 2} y={HK - 4} textAnchor="middle" fontSize={9} fill={ACHSE}>
-              Knotenzahl
+              Gitterweite h, je Marke halbiert
+            </text>
+            {/* Die Schranke C·h⁴·M₄ fällt je Halbierung von h exakt auf ein Sechzehntel */}
+            <text
+              x={(kx(2) + kx(3)) / 2 + 6}
+              y={(ky(Math.log10(zeilen[2].schranke)) + ky(Math.log10(zeilen[3].schranke))) / 2 - 4}
+              fontSize={9}
+              fill={ROT}
+            >
+              ÷ 16 je Marke
             </text>
             <path d={linie(zeilen.map((z) => z.schranke))} fill="none" stroke={ROT} strokeWidth={1.6} strokeDasharray="5 3" />
             <path d={linie(zeilen.map((z) => z.fehler))} fill="none" stroke={ROT} strokeWidth={2} />
@@ -452,7 +466,7 @@ export function SplineKonvergenz({ zeigeFaktor = true }: { zeigeFaktor?: boolean
               </g>
             ))}
             <text x={PK.l + 6} y={PK.t + 11} fontSize={9} fill={ROT}>
-              Schranke (gestrichelt), Fehler (voll)
+              Schranke C·h⁴·M₄ (gestrichelt), Fehler (voll)
             </text>
           </svg>
 

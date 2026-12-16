@@ -197,9 +197,9 @@ export function BisektionStepper() {
     status =
       `Das Startintervall [−2, 2] enthält drei Nullstellen: −1,879385, 0,347296 und 1,532089. ` +
       `Der Vorzeichenwechsel zwischen f(−2) = −1 und f(2) = 3 sagt nur, dass mindestens eine ` +
-      `darin liegt. Welche das Verfahren findet, entscheidet der erste Test: Weil f(0) = 1 ` +
-      `dasselbe Vorzeichen hat wie f(2), verwerfen wir die rechte Hälfte samt zwei Nullstellen ` +
-      `und laufen gegen die linke.`;
+      `darin liegt. Welche das Verfahren findet, entscheidet der erste Test: f(a) = f(−2) = −1 ` +
+      `und f(m) = f(0) = 1 haben verschiedene Vorzeichen, also b ← 0. Damit fällt die rechte ` +
+      `Hälfte samt zwei Nullstellen weg, und wir laufen gegen die linke.`;
   } else {
     const mm = m as number;
     status =
