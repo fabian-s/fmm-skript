@@ -438,7 +438,7 @@ export function SummenKonditionWidget() {
   const imUrsprung = p1 === 0 && p2 === 0;
   const aufAntidiagonale = !imUrsprung && p1 === -p2;
   const kappa = imUrsprung
-    ? NaN // im Ursprung ist κ_rel nach Definition 4.2.2 gar nicht erklärt
+    ? NaN // im Ursprung ist κ_rel nach @definition:konditionszahl gar nicht erklärt
     : aufAntidiagonale
       ? Infinity
       : (Math.SQRT2 * nrm) / Math.abs(summe);

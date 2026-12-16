@@ -1,5 +1,5 @@
 import { ConceptFlow, FMM_COLORS, type FlowEdge, type FlowNode } from "../../../lib";
-import { ref } from "../../numbers.generated";
+import { num, ref } from "../../numbers.generated";
 
 /**
  * Konzeptkarte für Kapitel 13 (Funktionsapproximation), übernommen aus der
@@ -16,7 +16,7 @@ const nodes: FlowNode[] = [
   {
     id: "span",
     label: ["Basis & Span"],
-    kicker: "Kap. 1",
+    kicker: `Kap. ${num("kap:intro")}`,
     x: 105,
     y: 44,
     w: 140,
@@ -27,7 +27,7 @@ const nodes: FlowNode[] = [
   {
     id: "gs",
     label: ["Gram-Schmidt / QR"],
-    kicker: "Kap. 7",
+    kicker: `Kap. ${num("kap:kq")}`,
     x: 640,
     y: 44,
     w: 165,
@@ -46,7 +46,7 @@ const nodes: FlowNode[] = [
   {
     id: "kond",
     label: ["Kondition"],
-    kicker: "Kap. 4",
+    kicker: `Kap. ${num("kap:fehler")}`,
     x: 230,
     y: 148,
     w: 120,
@@ -56,7 +56,7 @@ const nodes: FlowNode[] = [
   {
     id: "lgsn",
     label: ["Gleichungssysteme"],
-    kicker: "Kap. 5",
+    kicker: `Kap. ${num("kap:lgs")}`,
     x: 105,
     y: 248,
     w: 165,
@@ -71,7 +71,7 @@ const nodes: FlowNode[] = [
   {
     id: "kq",
     label: ["Kleinste Quadrate"],
-    kicker: "Kap. 7",
+    kicker: `Kap. ${num("kap:kq")}`,
     x: 95,
     y: 545,
     w: 160,
@@ -82,7 +82,7 @@ const nodes: FlowNode[] = [
   {
     id: "tpk9",
     label: ["TP-Basis &", "TP-Designmatrix"],
-    kicker: "Kap. 9",
+    kicker: `Kap. ${num("kap:tensoren")}`,
     x: 480,
     y: 552,
     w: 160,

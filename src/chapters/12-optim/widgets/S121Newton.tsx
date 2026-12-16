@@ -276,7 +276,7 @@ export function NewtonNullstelle() {
   } else if (b.id === "doppelt" && kk >= 1) {
     art = "warn";
     titel = "doppelte Nullstelle: nur linear";
-    text = `Hier ist auch f′(x*) = 0, die Nullstelle 0 ist doppelt. Der Schritt lautet x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾/2: Die Spalte e_k/e_{k−1} zeigt in jeder Zeile 0,5, der Fehler halbiert sich nur, wie bei der Bisektion. Der Quotient e_k/e_{k−1}² dagegen verdoppelt sich von Zeile zu Zeile und bleibt nicht beschränkt. Das ist der Vorbehalt aus ${ref("bemerkung:quadratische-konvergenz")}: Quadratisch konvergiert Newton nur gegen eine einfache Nullstelle.`;
+    text = `Hier ist auch f′(x*) = 0, die Nullstelle 0 ist doppelt. Der Schritt lautet x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾/2: Die Spalte eₖ/eₖ₋₁ zeigt in jeder Zeile 0,5, der Fehler halbiert sich nur, wie bei der Bisektion. Der Quotient eₖ/eₖ₋₁² dagegen verdoppelt sich von Zeile zu Zeile und bleibt nicht beschränkt. Das ist der Vorbehalt aus ${ref("bemerkung:quadratische-konvergenz")}: Quadratisch konvergiert Newton nur gegen eine einfache Nullstelle.`;
   } else if (Math.abs(dfx) < 1e-13) {
     art = "fail";
     titel = "die Tangente ist waagerecht";
@@ -301,7 +301,7 @@ export function NewtonNullstelle() {
     // Nicht die Reglerstellung, sondern der erste Schritt, in dem der Fehler
     // unter die Schwelle fällt: sonst zählt das Verdikt das Scrubben mit.
     titel = `am Ziel nach ${ankunft} Schritten`;
-    text = `Die Iteration steht auf der Nullstelle ${fmt(naeheste)}. Die Fehlerspalte zeigt, was ${ref("bemerkung:quadratische-konvergenz")} mit quadratischer Konvergenz meint: Der Quotient e_k/e_{k−1}² bleibt beschränkt, während e_k/e_{k−1} gegen null geht; die Zahl der richtigen Stellen verdoppelt sich also grob von Schritt zu Schritt. Bei f(x) = x² − 2 läuft dieser Quotient gegen f″/(2f′) = 0,3536. Zum Vergleich: Die Bisektion aus ${ref("satz:schrittzahl-der-bisektion")} gewinnt pro Schritt ein Bit, also rund 0,3 Dezimalstellen.`;
+    text = `Die Iteration steht auf der Nullstelle ${fmt(naeheste)}. Die Fehlerspalte zeigt, was ${ref("bemerkung:quadratische-konvergenz")} mit quadratischer Konvergenz meint: Der Quotient eₖ/eₖ₋₁² bleibt beschränkt, während eₖ/eₖ₋₁ gegen null geht; die Zahl der richtigen Stellen verdoppelt sich also grob von Schritt zu Schritt. Bei f(x) = x² − 2 läuft dieser Quotient gegen f″/(2f′) = 0,3536. Zum Vergleich: Die Bisektion aus ${ref("satz:schrittzahl-der-bisektion")} gewinnt pro Schritt ein Bit, also rund 0,3 Dezimalstellen.`;
   } else {
     art = "neutral";
     titel = `Schritt ${kk} von ${bahn.length - 1}`;
@@ -469,26 +469,26 @@ export function NewtonNullstelle() {
             narration={`x⁽${kk}⁾ = ${fmt(x, 8)}`}
           />
           <p className="font-mono text-xs">{b.formel}</p>
-          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">e_k = |x⁽ᵏ⁾ − x*|</p>
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">eₖ = |x⁽ᵏ⁾ − x*|</p>
           <div className="overflow-x-auto">
           <table className="w-full text-right font-mono text-xs">
             <thead>
               <tr className="text-slate-500 dark:text-slate-400">
-                <th className="pr-2 text-left">k</th>
-                <th className="pr-2">x⁽ᵏ⁾</th>
-                <th className="pr-2">e_k</th>
-                <th className="pr-2">e_k/e_{"{k−1}"}</th>
-                <th>e_k/e_{"{k−1}"}²</th>
+                <th className="pr-1.5 text-left">k</th>
+                <th className="pr-1.5">x⁽ᵏ⁾</th>
+                <th className="pr-1.5">eₖ</th>
+                <th className="pr-1.5">eₖ/eₖ₋₁</th>
+                <th>eₖ/eₖ₋₁²</th>
               </tr>
             </thead>
             <tbody>
               {tabelle.map((z) => (
                 <tr key={z.i}>
-                  <td className="pr-2 text-left">{z.i}</td>
-                  <td className="pr-2">{fmt(z.v, 8)}</td>
-                  <td className="pr-2">{fmtE(z.e)}</td>
+                  <td className="pr-1.5 text-left">{z.i}</td>
+                  <td className="pr-1.5">{fmt(z.v, 8)}</td>
+                  <td className="pr-1.5">{fmtE(z.e)}</td>
                   {/* Quotienten nur oberhalb des Rundungsniveaus; darunter sind sie Rauschen. */}
-                  <td className="pr-2">{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1], 4)}</td>
+                  <td className="pr-1.5">{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1], 4)}</td>
                   <td>{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1] ** 2, 4)}</td>
                 </tr>
               ))}

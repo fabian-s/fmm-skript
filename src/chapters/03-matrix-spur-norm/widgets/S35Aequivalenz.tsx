@@ -53,7 +53,7 @@ const BLAU = FMM_COLORS.blau; // sigma_2 und Frobenius-Norm
 const GRAU = FMM_COLORS.grau; // Achsen, zulässiger Bereich, Schranken
 
 const WURZEL2 = Math.SQRT2;
-const B_NORM = 1.2; // ‖B‖₂ = ‖B‖_F für B = diag(1,2; 0) aus Bemerkung 3.5.3
+const B_NORM = 1.2; // ‖B‖₂ = ‖B‖_F für B = diag(1,2; 0) aus @bemerkung:aequivalenz-ist-nicht-gleichheit
 
 const SIZE = 300;
 const PAD_L = 34;
