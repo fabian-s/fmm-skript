@@ -242,9 +242,15 @@ $$
 ::::
 :::::
 
+:::abbildung{bild="householder-spiegel"}
+Der Spiegel $\spann(\cbred{\bv})^\perp$ mit $\cbred{\bv} = \ba - \alpha\,\be_1$ halbiert den Winkel zwischen $\ba$
+und $\alpha\,\be_1$ und bildet $\ba$ darauf ab; für $\alpha = -\sign(a_1)\left\|\ba\right\|_2$ ist das das fernere der
+beiden Ziele (blass gestrichelt der Spiegel zum näheren).
+:::
+
 $\bH$ ist damit symmetrisch, orthogonal und selbstinvers: Eine Spiegelung, zweimal
 ausgeführt, ist die Identität. *Welchen* Spiegelvektor $\bv$ brauchen wir, damit $\ba$
-auf $\alpha\,\be_1$ landet? Das geometrische Bild zeigt es: Der Spiegel muss den Winkel
+auf $\alpha\,\be_1$ landet? Das geometrische Bild zeigt es (@abb:householder-spiegel): Der Spiegel muss den Winkel
 zwischen $\ba$ und dem Ziel halbieren, also muss $\bv$ in Richtung der Differenz
 $\ba - \alpha\,\be_1$ zeigen.
 
@@ -359,7 +365,7 @@ $$
 $$
 
 (mit $\sign(0) := 1$) kann das nicht passieren. Geometrisch spiegeln wir damit stets auf das Ziel, das
-*weiter* von $\ba$ entfernt liegt.
+*weiter* von $\ba$ entfernt liegt (@abb:householder-spiegel).
 :::
 
 :::interaktiv[Zwei Vorzeichen für α im Vergleich]

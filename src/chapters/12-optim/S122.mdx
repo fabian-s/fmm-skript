@@ -10,6 +10,11 @@ Netzes. Dieser Abschnitt klärt, was ein Optimum ist, welche Bedingungen dort
 gelten und warum :k[Konvexität]{#convexity} den Unterschied zwischen „irgendein
 Minimum" und „das Minimum" ausmacht.
 
+:::abbildung{bild="lokal-global"}
+$f(x) = x^3 - 3x$ auf $\Xcal = [-3, 3]$: In $x = 1$ liegt ein lokales Minimum, das globale liegt
+am Rand bei $x = -3$.
+:::
+
 :::definition[#lokales-und-globales-minimum (Lokales und globales Minimum)]
 Seien $\Xcal \subseteq \R^n$ die *zulässige Menge* (feasible set) und
 $f\colon \Xcal \to \R$ die :k[Zielfunktion]{#objective-function} (objective
@@ -30,6 +35,9 @@ Ein Punkt $\cgreen{\bx^\star} \in \Xcal$ heißt
 Gilt jeweils die strikte Ungleichung für $\bx \neq \cgreen{\bx^\star}$, so heißt das
 Minimum *strikt*.
 :::
+
+$f(x) = x^3 - 3x$ auf $\Xcal = [-3, 3]$ hat in $x = 1$ ein striktes lokales Minimum mit
+$f(1) = -2$; das globale liegt am Rand, $f(-3) = -18$ (@abb:lokal-global).
 
 In @sec:nichtlineare-gleichungen hieß die zulässige Menge $S$; hier schreiben
 wir $\Xcal$, weil $S$ in den Sätzen unten den offenen Definitionsbereich

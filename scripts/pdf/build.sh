@@ -16,6 +16,11 @@ job=fmm-skript
 cd "$root"
 node scripts/pdf/mdx-to-latex.mjs --out "$out" "$@"
 
+# Statische Abbildungen: Druckfassung (helle Farben) als SVG, dann PDF via rsvg
+mkdir -p "$out/fig"
+node --experimental-strip-types --no-warnings scripts/gen-figures.mjs --print "$out/fig" > "$out/fig/gen.log"
+Rscript -e 'for (f in Sys.glob(file.path(commandArgs(TRUE)[1], "*.svg"))) rsvg::rsvg_pdf(f, sub("[.]svg$", ".pdf", f))' "$out/fig"
+
 cd "$out"
 for pass in 1 2 3; do
   echo "xelatex Durchgang $pass …"

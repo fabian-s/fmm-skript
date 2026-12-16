@@ -6,10 +6,16 @@ import { LUKostenPlot } from "./widgets/LUKosten";
 
 Die Gauß-Elimination aus @sec:lgs verwandelt $(\bA \mid \bb)$ durch
 Zeilenoperationen in ein gestaffeltes System. Dabei zerlegt sie auch die
-Matrix selbst. Alles, was wir dabei tun, halten zwei Faktoren fest:
+Matrix selbst. Alles, was wir dabei tun, halten zwei Faktoren fest (@abb:lu-schema):
 
 - $\bL$ (*lower*) speichert sämtliche Eliminationsschritte,
 - $\bU$ (*upper*) ist die entstehende obere :k[Dreiecksmatrix]{#triangular-matrix}.
+
+:::abbildung{bild="lu-schema"}
+Formen der LU-Zerlegung für $n = 4$: $\bL$ trägt Einsen auf der Diagonalen und darunter die
+Multiplikatoren $\cgreen{l_{ik}}$, $\bU$ ist obere Dreiecksmatrix mit der Diagonalen
+$\cred{u_{ii}}$; weiß sind die Nullen.
+:::
 
 :::definition[#lu-zerlegung (LU-Zerlegung)]
 Eine Darstellung
@@ -423,8 +429,15 @@ Für invertierbares $\bA \in \R^{n \times n}$ gilt:
    derselben Matrix kostet insgesamt $O(n^3 + J n^2)$.
 :::
 
+:::abbildung{bild="lu-aktiver-block" breit}
+Die Arbeitsmatrix $(\bM \mid \br)$ vor Schritt $k$ (hier $n = 6$): Pivot $\cred{m_{kk}}$
+rot, darunter blau die Einträge, aus denen die Multiplikatoren entstehen. Neu berechnet
+wird nur der orange Block der Größe $(n-k) \times (n-k)$ samt rechter Seite, und er
+schrumpft von Schritt zu Schritt.
+:::
+
 Teil 1 folgt durch Aufsummieren der Schrittkosten aus dem Quiz, mit
-$j = n - k$:
+$j = n - k$ (@abb:lu-aktiver-block):
 
 $$
 \sum_{k=1}^{n-1} O\bigl((n-k)^2\bigr)

@@ -24,14 +24,26 @@ Interpolation aus der folgenden Bemerkung deren Scheitel direkt anspringt. Im
 Allgemeinen dürfen wir nur die Genauigkeit des voreingestellten `tol` erwarten, und das steht auf
 `.Machine$double.eps^0.25`, also auf rund $1{,}2\cdot 10^{-4}$.
 
+:::abbildung{bild="golden-section" breit}
+Drei Schritte der Golden Section Search an einer Funktion mit einer einzigen Mulde: Grau fällt
+weg, orange ist der jeweils neue Funktionswert, blau der wiederverwendete, und das Intervall
+schrumpft von $L$ über $0{,}618\,L$ auf $0{,}618^2 L$.
+:::
+
 :::bemerkung[#golden-section-search (Golden Section Search)]
 `optimize()` verwendet die *Golden Section Search*, eine Verwandte der Bisektion aus
 @sec:nichtlineare-gleichungen, die statt eines Vorzeichenwechsels ein Minimum
-einschachtelt. Zwei innere Testpunkte teilen das Intervall im Verhältnis des
-goldenen Schnitts; in jedem Schritt fällt das Teilintervall weg, das das Minimum
-nicht enthalten kann, und weil ein Testpunkt wiederverwendet wird, genügt ein
-neuer Funktionswert. So schrumpft das Intervall ohne Ableitungen pro Schritt auf
-das $0{,}618$-fache. Verlässlich ist das für *unimodale* Funktionen, die bis zu
+einschachtelt (@abb:golden-section). Auf einem Intervall $[a, b]$ der Länge $L = b - a$
+liegen zwei innere Testpunkte bei $a + (1 - \tau)L$ und $a + \tau L$ mit
+$$
+\tau = \frac{\sqrt{5} - 1}{2} \approx 0{,}618 ,
+$$
+sie teilen das Intervall also im Verhältnis des goldenen Schnitts. In jedem Schritt fällt
+das Teilintervall weg, das das Minimum nicht enthalten kann; übrig bleibt ein Intervall der
+Länge $\tau L$. Wegen $\tau^2 = 1 - \tau$ liegt der alte innere Testpunkt darin wieder an
+einer der beiden Teilungsstellen (etwa $a + (1 - \tau)L = a + \tau \cdot \tau L$), also
+genügt ein neuer Funktionswert. So schrumpft das Intervall ohne Ableitungen pro Schritt auf
+das $\tau$-fache. Verlässlich ist das für *unimodale* Funktionen, die bis zu
 einer Minimalstelle nicht ansteigen und danach nicht mehr fallen; ein eindeutiges
 :d[globales Minimum]{#lokales-und-globales-minimum} allein genügt nicht.
 

@@ -55,9 +55,13 @@ Spline vom Grad $0$ ist eine Treppenfunktion. Ab $q = 1$ ist $s$ stetig, ab
 $q = 2$ auch knickfrei.
 :::
 
+:::abbildung{bild="spline-grade" breit}
+Splines vom Grad $0$, $1$ und $3$ auf dem Gitter $\corange{0} < \corange{1} < \corange{2} < \corange{3}$: Sprünge (Stufen frei gewählt), Knicke, keine sichtbare Naht; die beiden rechten interpolieren $\cblue{(0,0)}$, $\cblue{(1,1)}$, $\cblue{(2,0)}$, $\cblue{(3,-1)}$.
+:::
+
 :::beispiel[#die-grade-0-1-und-3 (Die Grade 0, 1 und 3)]
 Auf dem Gitter $\corange{0} < \corange{1} < \corange{2} < \corange{3}$ sehen
-die drei gebräuchlichsten Grade so aus.
+die drei gebräuchlichsten Grade so aus (@abb:spline-grade).
 
 - $q = 0$: konstante Stücke, Sprünge an den Knoten erlaubt. Das ist der
   Histogramm-Fall.
@@ -273,9 +277,13 @@ abgeschnittenen Potenzen aus demselben Satz taugen dafür nicht, denn jede ist
 auf dem ganzen Stück rechts ihres Knotens von null verschieden und wird für
 großes $x$ sehr groß. Stattdessen nehmen wir die B-Splines.
 
+:::abbildung{bild="bspline-huete" breit}
+B-Splines zum Gitter $\corange{0} < \corange{1} < \corange{2}$, links vom Grad $1$ (die Hutfunktionen), rechts vom Grad $2$: Jede lebt auf höchstens $q + 1$ Teilintervallen, und ihre Summe ist überall $1$ (gestrichelt).
+:::
+
 Für $q = 1$ kennen wir sie schon: Der Streckenzug durch die Daten ist die
 Summe „Messwert mal *Hutfunktion*". Die Hutfunktion eines Knotens ist dort
-$1$, fällt linear auf $0$ an den beiden Nachbarknoten und ist sonst null. Die
+$1$, fällt linear auf $0$ an den beiden Nachbarknoten und ist sonst null (@abb:bspline-huete). Die
 Definition liefert solche Hügel für jeden Grad; je Grad werden sie ein
 Teilintervall breiter und eine Ableitung glatter.
 
@@ -536,12 +544,16 @@ nichts mehr sicher, während $\cgreen{\kappa \approx 40}$ nicht einmal zwei
 Stellen kostet (Faustregel in @sec:fehler/kondition).
 :::
 
+:::abbildung{bild="bspline-band"}
+Besetzungsmuster von $\bB$ für $n = 20$ gleichmäßige Stellen in $[0, 1]$: Die Monome füllen die Matrix (nur die Zeile zu $x = 0$ hat Nullen), die $20$ kubischen B-Splines höchstens vier Einträge je Zeile.
+:::
+
 :::bemerkung[#bandstruktur-und-aufwand (Bandstruktur und Aufwand)]
 Der zweite Vorteil ist die Struktur der Matrix. Nach @satz:die-b-splines-sind-eine-basis sind an jeder
 Stelle $x_i$ höchstens $q+1$ Basisfunktionen von null verschieden, in der
 $i$-ten Zeile von $\bB$ stehen also höchstens $q+1$ Einträge ungleich null,
 und sie stehen nebeneinander. $\bB$ ist eine
-:k[dünn besetzte]{#sparse-matrix} *Bandmatrix* mit Bandbreite ungefähr $q$.
+:k[dünn besetzte]{#sparse-matrix} *Bandmatrix* mit Bandbreite ungefähr $q$ (@abb:bspline-band).
 
 Die Elimination bearbeitet deshalb in jedem Schritt nur die höchstens $q$
 Zeilen unterhalb des Pivots, die noch im Band liegen, und in jeder nur die

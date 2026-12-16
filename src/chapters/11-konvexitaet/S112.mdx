@@ -11,6 +11,11 @@ die die Nebenbedingungen erfüllen. Ist sie konvex, so darf ein Verfahren, das z
 Punkte kennt, jeden Punkt dazwischen ausprobieren; sonst kann schon der Weg zwischen zwei guten
 Lösungen durch verbotenes Gebiet führen.
 
+:::abbildung{bild="konvexe-menge"}
+Bei einer konvexen Menge liegt die Strecke zwischen je zwei Punkten in der Menge (links); ein
+Paar, dessen Strecke herausragt, widerlegt die Konvexität (rechts).
+:::
+
 :::definition[#konvexe-menge (Konvexe Menge)]
 Sei $V$ ein :k[Vektorraum]{#vector-space}. Eine Menge $\cblue{\Xcal} \subseteq V$ heißt
 *konvex* (convex), falls für alle $\bx, \by \in \cblue{\Xcal}$ und alle $\lambda \in [0,1]$ gilt:
@@ -24,7 +29,7 @@ $$
 Der grüne Ausdruck ist die Konvexkombination zweier Punkte aus
 @sec:konvexkombinationen. Läuft $\lambda$ von $0$ nach $1$, so wandert er von $\by$ nach
 $\bx$ und durchläuft dabei die ganze Verbindungsstrecke. Konvex heißt also: Mit je zwei Punkten
-liegt auch die Strecke zwischen ihnen in der Menge. Anschaulich hat eine konvexe Menge weder
+liegt auch die Strecke zwischen ihnen in der Menge (@abb:konvexe-menge). Anschaulich hat eine konvexe Menge weder
 Einbuchtungen noch Löcher.
 
 Nachweis und Widerlegung sind ungleich schwer. Ein einziges Paar, dessen Strecke heraushängt,
@@ -225,6 +230,12 @@ Extrempunkte haben wir in @sec:konvexkombinationen über die Gewichte eingeführ
 Mengen, die nicht als Hülle einer Punktwolke gegeben sind, brauchen wir eine allgemeinere
 Fassung.
 
+:::abbildung{bild="extrempunkte" breit}
+Extrempunkte (orange): bei der Kreisscheibe jeder Randpunkt, beim Quadrat $[-1,1]^2$ und beim
+Dreieck nur die Ecken; der Randpunkt $(1, 0)^\top$ ist Mittelpunkt der grünen Strecke und
+deshalb nicht extrem.
+:::
+
 :::definition[#konvexe-mengen-extrempunkt (Extrempunkt)]
 Sei $\cblue{\Kcal} \subseteq V$ konvex. Ein Punkt $\corange{\bz} \in \cblue{\Kcal}$ heißt
 *Extrempunkt* (extreme point) von $\cblue{\Kcal}$, falls aus
@@ -239,7 +250,7 @@ stets $\bu = \bw = \corange{\bz}$ folgt.
 :::
 
 Ein Extrempunkt liegt also auf keiner Strecke, die ganz in der Menge verläuft und ihn im Inneren
-trifft.
+trifft (@abb:extrempunkte).
 
 :::vertiefung[Extrempunkte: beide Fassungen und Beispiele]
 Für endliches $\Xcal$ und $\cblue{\Kcal} = \conv(\Xcal)$ stimmt
@@ -575,6 +586,12 @@ gerade $\cblue{\Xcal_1} \oplus \cblue{\Xcal_2}$.
 Die beliebige Indexmenge beim Schnitt brauchen wir für @satz:konvexe-huelle-als-durchschnitt,
 der über *alle* konvexen Obermengen einer Menge schneidet.
 
+:::abbildung{bild="dreieck-halbebenen"}
+Das Dreieck ist der Schnitt der drei Halbräume $\cblue{\Xcal_1}$, $\cblue{\Xcal_2}$ und
+$\cblue{\Xcal_3}$; getönt ist je die zulässige Seite der Randgeraden, der Pfeil zeigt
+$\ba = (-1, 0)^\top$ für $\cblue{\Xcal_2}$.
+:::
+
 :::beispiel[#ein-dreieck-als-schnitt-dreier (Ein Dreieck als Schnitt dreier Halbräume)]
 Im $\R^2$ betrachten wir die drei Mengen
 
@@ -601,7 +618,8 @@ $$
 = \{(x,y)\colon x \ge 0,\ y \ge 0,\ x + y \le 1\} ,
 $$
 
-also das Dreieck mit den Ecken $\corange{(0,0)}$, $\corange{(1,0)}$ und $\corange{(0,1)}$.
+also das Dreieck mit den Ecken $\corange{(0,0)}$, $\corange{(1,0)}$ und $\corange{(0,1)}$
+(@abb:dreieck-halbebenen).
 
 Endliche Schnitte von Halbräumen heißen *Polyeder*, und die zulässigen
 Mengen linearer Optimierungsprobleme sind von dieser Bauart: endlich viele lineare

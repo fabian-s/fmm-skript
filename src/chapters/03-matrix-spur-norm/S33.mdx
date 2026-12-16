@@ -54,9 +54,13 @@ Einheitsvektor ($x_1^2 + x_2^2 = 1$) ist
 $\left\|\bD\bx\right\|_2^2 = 9x_1^2 + x_2^2 = 1 + 8x_1^2$, am größten für
 $\bx = \pm\be_1$. Also ist $\left\|\bD\right\|_2 = 3$.
 
+:::abbildung{bild="einheitskreis-ellipse"}
+$\bD = \diag(3, 1)$ bildet den Einheitskreis (gestrichelt) auf eine Ellipse mit Halbachsen $3$ und $1$ ab; die Operatornorm $\left\|\bD\right\|_2 = 3$ ist die längste Halbachse.
+:::
+
 Geometrisch: In der euklidischen Norm ($p = 2$) bilden die Einheitsvektoren des $\R^2$
 den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse (bei $\bD$:
-Halbachsen $3$ und $1$), und die Operatornorm ist deren längste Halbachse. Meist liegt
+Halbachsen $3$ und $1$, @abb:einheitskreis-ellipse), und die Operatornorm ist deren längste Halbachse. Meist liegt
 die Ellipse schräg, und wir brauchen eine Formel.
 
 :::beispiel[#visualisierung (Visualisierung)]
@@ -145,12 +149,17 @@ Die $1$-Norm einer Matrix ist also die größte betragsmäßige Spaltensumme, di
 $\infty$-Norm die größte betragsmäßige Zeilensumme; beide lassen sich ohne
 Eigenwertrechnung ablesen. Warum Spalten? $\bA\bx$ mischt die Spalten von $\bA$ mit
 den Gewichten $x_j$; bei $\left\|\bx\right\|_1 = 1$ wird die Mischung am längsten,
-wenn alles Gewicht auf der Spalte mit der größten Betragssumme liegt. Als
+wenn alles Gewicht auf der Spalte mit der größten Betragssumme liegt
+(@abb:operatornormen-parallelogramm). Als
 Eselsbrücke: Die $1$ steht senkrecht wie eine Spalte, das
 Symbol $\infty$ liegt waagrecht wie eine Zeile. Die Spektralnorm ist teurer zu
 berechnen, passt dafür aber zur euklidischen Geometrie: Sie ist die längste Halbachse der
 Bildellipse aus @beispiel:visualisierung. Ihre Formel beweisen wir in
 @satz:spektralnorm-und-spektralzerlegung.
+
+:::abbildung{bild="operatornormen-parallelogramm" breit}
+Für $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 3 \end{smallmatrix}\bigr)$ (Beispiel unten): Jede Norm hat ihre eigene Einheitskugel, und $\bA$ verformt jeweils diese: Für $p = 1$ (links) ist das die Raute $\left|x_1\right| + \left|x_2\right| \le 1$ (grau), nicht das Quadrat. Ihr Bild ist ein Parallelogramm mit den Spalten $\cgreen{(2, 0)^\top}$ und $\cblue{(1, 3)^\top}$ als Ecken, die größere Spaltensumme $\cblue{4}$ ist $\left\|\bA\right\|_1$. Für $p = \infty$ (rechts) ist die Einheitskugel das Quadrat; seine Ecken gehen auf Punkte mit $\infty$-Norm $3 = \left\|\bA\right\|_\infty$.
+:::
 
 :::::vertiefung[Beweis der Spaltensummenformel]
 <p className="text-sm">Wir zeigen $\left\| \bA \right\|_1 = \max_j \cgreen{c_j}$ mit den Spaltensummen $\cgreen{c_j} := \sum_{i=1}^m |a_{ij}|$ (grün). Der Fall $p = \infty$ verläuft analog und ist eine gute Übung.</p>

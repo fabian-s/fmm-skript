@@ -10,13 +10,18 @@ Abbildung, also eine Zahl, einen Vektor oder eine Matrix.
 Alle Ableitungen, die wir aus der Analysis kennen, sind Spezialfälle der Fréchet-Ableitung.
 Neu und für die Statistik wichtig sind die Fälle, in denen Skalare, Vektoren oder Matrizen
 als Eingabe oder als Ausgabe auftreten. Wir ordnen sie in einer Tabelle an, die zugleich
-die nächsten drei Abschnitte gliedert.
+die nächsten drei Abschnitte gliedert (@abb:ableitungsformate).
 
 | Eingabe ↓ / Ausgabe → | Skalar $y$ | Vektor $\by$ | Matrix $\bY$ |
 | --- | --- | --- | --- |
 | Skalar $x$ | $\dfrac{dy}{dx}$ | $\dfrac{d\by}{dx}$ | $\dfrac{d\bY}{dx}$ |
 | Vektor $\bx$ | $\dfrac{\partial y}{\partial \bx}$ | $\dfrac{\partial \by}{\partial \bx}$ | |
 | Matrix $\bX$ | $\dfrac{\partial y}{\partial \bX}$ | | |
+
+:::abbildung{bild="ableitungsformate" breit}
+Gestalt des Ableitungsobjekts (orange) je nach Format von Eingabe und Ausgabe; die drei
+leeren Zellen bräuchten einen Tensor.
+:::
 
 Die Einträge lesen sich so:
 
@@ -38,11 +43,16 @@ dafür eine einzige Zahl zurück. Wie leiten wir nach einem ganzen Bündel ab? K
 Koordinate: Wir frieren alle Variablen bis auf eine ein und leiten die übrig bleibende
 Funktion einer Variablen gewöhnlich ab.
 
+:::abbildung{bild="partielle-ableitungen"}
+Über dem Punkt $(1, 1)$ steigt $f$ in $x_1$-Richtung mit $5$ (roter Schnitt $x_2 = 1$) und
+in $x_2$-Richtung mit $7$ (grüner Schnitt $x_1 = 1$); gestrichelt die Tangenten.
+:::
+
 Nehmen wir $f(\bx) = x_1^2 + 3x_1x_2 + 2x_2^2$ an der Stelle $\bx = (1, 1)^\top$. Halten wir
 $x_2 = 1$ fest, bleibt $x_1 \mapsto x_1^2 + 3x_1 + 2$ mit der Ableitung $2x_1 + 3$, bei
 $x_1 = 1$ also $5$. Halten wir stattdessen $x_1 = 1$ fest, bleibt
 $x_2 \mapsto 1 + 3x_2 + 2x_2^2$ mit der Ableitung $3 + 4x_2$, bei $x_2 = 1$ also $7$. Der
-Graph von $f$ ist eine Fläche über der $(x_1, x_2)$-Ebene; $5$ und $7$ sind ihre
+Graph von $f$ ist eine Fläche über der $(x_1, x_2)$-Ebene (@abb:partielle-ableitungen); $5$ und $7$ sind ihre
 Steigungen über dem Punkt $(1, 1)$ in $x_1$- und in $x_2$-Richtung.
 
 :::definition[#partielle-ableitung (Partielle Ableitung)]

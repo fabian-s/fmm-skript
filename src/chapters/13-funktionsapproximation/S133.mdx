@@ -413,6 +413,10 @@ Polynome gleich.
 
 ::::
 
+:::abbildung{bild="lagrange-fernwirkung" breit}
+Verschiebung $\cred{\delta}\,\ell_j$ des Interpolanten, wenn nur ein Wert um $\cred{\delta}$ steigt, in beiden Bildern im selben Maßstab: links bei drei Stellen höchstens $\cred{\delta}$, rechts bei zehn Stellen und $\cred{\delta} = 0{,}1$ am fünften Wert bis zu $0{,}40$ nahe dem linken Rand.
+:::
+
 :::bemerkung[#was-das-in-zahlen-heisst (Was das in Zahlen heißt)]
 Die Polynome $\ell_j$ heißen *Lagrange-Grundpolynome*, und @satz:wie-sich-eine-datenaenderung-fortpflanzt sagt:
 Der Ausschlag einer Datenänderung ist überall dort groß, wo $|\ell_j|$ groß
@@ -422,7 +426,7 @@ davon $0{,}75\,\cred{\delta}$ an; verstärkt wird noch nichts. Rechnen wir
 das für $n = 10$ gleichmäßig verteilte Stellen in $[0, 1]$
 aus und heben den fünften Wert bei $x_5 = 4/9 \approx 0{,}444$ um
 $\cred{\delta} = 0{,}1$ an, so verschiebt sich der Interpolant um bis zu
-$\cred{0{,}40}$, das Vierfache der Störung. Erreicht wird dieses Maximum bei
+$\cred{0{,}40}$, das Vierfache der Störung (@abb:lagrange-fernwirkung). Erreicht wird dieses Maximum bei
 $x \approx 0{,}035$, also am *anderen Ende* des Intervalls. Der größte solche
 Verstärkungsfaktor liegt bei diesen zehn Stellen bei $4{,}03$ und gehört zu
 den beiden mittleren, $x_5$ und $x_6$.

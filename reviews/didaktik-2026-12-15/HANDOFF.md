@@ -164,6 +164,14 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
+**Stand: ERLEDIGT (16.12.2026, PR #11 in diesen Branch gemergt).** 64 statische Abbildungen in
+Kap. 3–13, vom Dozenten in zwei Runden abgenommen (Abnahmeseite mit Urteil und Kommentar je Bild).
+Werkzeug und Regeln: `KONVENTIONEN.md`, Abschnitt „Statische Abbildungen" (`:::abbildung{bild=…}`,
+Verweis `@abb:…` → „Abb. N", 3D nach den Regeln der Erklärvideos). Inventar und Auswahl:
+`reviews/randbilder-2026-12-16/`; dort liegen auch die nicht umgesetzten Vorschläge als Vorrat für
+eine spätere Runde. Jede Zahl im Bild ist in `scripts/verify/FIG/*.mjs` nachgerechnet. Der Plan
+unten ist damit überholt und bleibt nur zur Dokumentation stehen.
+
 **Auftrag:** Neben dem Fließtext sollen durchgehend kleine Abbildungen am Rand stehen, die das zeigen,
 wovon der Text gerade spricht. Vor allem Beispiele brauchen nach Möglichkeit ein gutes Bild. Das ist
 die nächste Iteration nach den Phasen A–D, kein Teil des laufenden Textdurchgangs.

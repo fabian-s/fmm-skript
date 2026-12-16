@@ -36,7 +36,13 @@ Simulation oder eines Programms, dessen Innenleben wir nicht kennen, oder sie
 hat Knicke. Dann bleibt nur, Funktionswerte zu vergleichen. Das bekannteste
 Verfahren dieser Art arbeitet mit einem *Simplex* aus $n+1$ Punkten im $\R^n$,
 einem Dreieck in der Ebene, einem Tetraeder im Raum, und ersetzt in jedem
-Schritt seine schlechteste Ecke durch eine bessere.
+Schritt seine schlechteste Ecke durch eine bessere (@abb:nelder-mead-zuege).
+
+:::abbildung{bild="nelder-mead-zuege" breit}
+Die vier Züge am Dreieck mit der schlechtesten Ecke $\bx_{(3)}$ und dem Schwerpunkt $\bc$ der
+beiden besseren: Reflexion, Expansion, die beiden möglichen Kontraktionspunkte und das Schrumpfen
+zur besten Ecke $\bx_{(1)}$.
+:::
 
 :::algorithmus[#nelder-mead-simplexverfahren (Nelder-Mead-Simplexverfahren)]
 Gegeben seien $f\colon \R^n \to \R$ und ein Startsimplex aus $n+1$ Punkten.
@@ -317,6 +323,11 @@ liegt weiter vom Minimum entfernt als der Startpunkt.
 @bemerkung:zu-klein-zu-gross-gerade-richtig hat die Schrittweite an die Krümmung
 gekoppelt. Im $\R^n$ gibt es mehrere Krümmungen, aber nur ein $\gamma$.
 
+:::abbildung{bild="zickzack-tal"}
+Gradientenabstieg mit $\gamma = 0{,}18$ auf $\tfrac12\bigl(x_1^2 + 10\,x_2^2\bigr)$ ab $(5, 1)^\top$:
+Der Weg pendelt quer zum Tal und kommt in Talrichtung nur langsam voran.
+:::
+
 :::beispiel[#zwei-kruemmungen-eine-schrittweite (Zwei Krümmungen, eine Schrittweite)]
 Für $f(\bx) = \tfrac12\bigl(x_1^2 + 10\,x_2^2\bigr)$ ist
 $\corange{\nabla f(\bx)} = (x_1,\ 10\,x_2)$ und $\cgreen{\bx^\star} = \bnull$. Ein
@@ -331,7 +342,7 @@ $$
 $$
 
 $x_2$ springt in jedem Schritt auf die andere Talseite, während $x_1$ nur um
-$18\,\%$ vorankommt: Der Weg läuft im Zickzack. Mit $\cred{\gamma = 0{,}25}$
+$18\,\%$ vorankommt: Der Weg läuft im Zickzack (@abb:zickzack-tal). Mit $\cred{\gamma = 0{,}25}$
 wäre $x_1$ schneller, aber der zweite Faktor ist dann $\cred{-1{,}5}$, und $x_2$
 läuft über $-1{,}5$ und $2{,}25$ davon. Die steile Richtung erzwingt
 $\gamma < 2/10$, und deshalb bleibt der Faktor der flachen über

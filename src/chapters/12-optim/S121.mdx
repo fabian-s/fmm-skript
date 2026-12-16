@@ -106,6 +106,12 @@ für lineare Gleichungssysteme (@sec:la-misc/iterative-loeser).
 
 ### Warum Optimierung?
 
+:::abbildung{bild="ridge-lasso-ecke"}
+Die um den Kleinste-Quadrate-Punkt $\wh{\bbeta}$ wachsende Ellipse berührt die Kreisscheibe (Ridge)
+in einem Randpunkt mit zwei Koordinaten ungleich null, die Raute (Lasso) in ihrer Ecke auf der
+$\beta_1$-Achse.
+:::
+
 :::beispiel[#optimierungsprobleme-in-statistik-und (Optimierungsprobleme in Statistik und maschinellem Lernen)]
 Ein großer Teil beider Fächer besteht daraus, ein Minimum zu suchen.
 
@@ -150,7 +156,7 @@ $$
 \quad \text{so dass} \quad \cred{\left\|\bbeta\right\|_p \le c} ,
 $$
 
-und daran lässt sich die Geometrie ablesen: Liegt der KQ-Schätzer außerhalb
+und daran lässt sich die Geometrie ablesen (@abb:ridge-lasso-ecke): Liegt der KQ-Schätzer außerhalb
 der $p$-Norm-Kugel vom Radius $\cred{c}$, so ist die Lösung der Punkt, an dem
 eine um ihn wachsende :k[Niveaumenge]{#level-sets .hilfreich} des
 Kleinste-Quadrate-Verlusts die Kugel zuerst berührt. Bei $p = 1$ ist das oft
@@ -515,8 +521,14 @@ $\left|\cblue{x^{(k+1)}} - \cblue{x^{(k)}}\right|$ unter eine vorgegebene
 Schranke fällt.
 :::
 
+:::abbildung{bild="newton-tangente"}
+Zwei Newton-Schritte für $f(x) = x^2 - 2$ ab $x^{(0)} = 2$: Die Tangente im aktuellen Graphpunkt
+trifft die $x$-Achse in der nächsten Iterierten.
+:::
+
 Geometrisch ist $\cblue{x^{(k+1)}}$ der Schnittpunkt der Tangente an $f$ im
-Punkt $\bigl(\cblue{x^{(k)}}, \cblue{f(x^{(k)})}\bigr)$ mit der $x$-Achse. Der
+Punkt $\bigl(\cblue{x^{(k)}}, \cblue{f(x^{(k)})}\bigr)$ mit der $x$-Achse
+(@abb:newton-tangente). Der
 Bruch in @eq:newton-raphson-verfahren-fuer sagt dasselbe in Zahlen: Wir teilen die Höhe, die
 abzubauen ist, durch die Rate, mit der die Tangente sie abbaut.
 

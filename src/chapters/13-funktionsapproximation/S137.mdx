@@ -391,11 +391,15 @@ neu.
 <SplineGlaettung />
 </Schaetzfrage>
 
-Am Regler durchlaufen wir die drei Regime: Die rot gezeichneten Residuen
+Am Regler durchlaufen wir die drei Regime (@abb:glaettung-regime): Die rot gezeichneten Residuen
 werden im Mittel kürzer, während die grüne Kurve immer weniger mit der violett
 gezeichneten wahren Funktion zu tun hat und von $K = 30$ an meist das
 Bildfenster verlässt. Die untere Tafel zeigt die $K$ Basisfunktionen, die mit
 wachsendem $K$ schmaler und zahlreicher werden.
+:::
+
+:::abbildung{bild="glaettung-regime" breit}
+Dieselben $50$ Punkte (blau) um $f$ (violett), angepasst mit $K = 4$, $K = 11$ und $K = 40$ kubischen B-Splines; bei $K = 40$ verlässt der Fit an den Rändern das Bildfenster.
 :::
 
 ### Der zweite Weg: strafen statt weglassen

@@ -265,6 +265,11 @@ trifft derselbe Schritt den Sattel oder das Maximum
 (@bemerkung:newton-bei-nicht-konvexen-funktionen).
 :::
 
+:::abbildung{bild="newton-tal"}
+Dasselbe Tal und derselbe Gradientenabstieg (blau) wie beim Zickzack: Der Newton-Schritt
+$\corange{\bd}$ führt vom Start direkt ins Minimum.
+:::
+
 :::bemerkung[#warum-newton-die-kondition-nicht-spuert (Kondition und Kosten des Newton-Schritts)]
 Die Schrittzahl des Gradientenabstiegs hängt an der
 :k[Konditionszahl]{#condition-number} $\kappa(\corange{\bH_f})$
@@ -273,7 +278,8 @@ $\cblue{f(\bx)} = \tfrac12\bigl(x_1^2 + 10\,x_2^2\bigr)$ aus
 @beispiel:zwei-kruemmungen-eine-schrittweite ist am Start $(5, 1)^\top$ der Gradient
 $\corange{(5,\ 10)}$ und $\corange{\bH_f} = \diag(1; 10)$, der Newton-Schritt also
 $\corange{\bd} = (-5/1,\ -10/10)^\top = (-5, -1)^\top$. Newton teilt jede
-Gradientenkomponente durch ihre eigene Krümmung und trifft $\cgreen{\bnull}$ sofort;
+Gradientenkomponente durch ihre eigene Krümmung und trifft $\cgreen{\bnull}$ sofort
+(@abb:newton-tal);
 der Gradientenabstieg hat für beide nur das eine $\corange{\gamma}$ und stand nach
 drei Schritten erst bei $(2{,}76;\ -0{,}51)^\top$. Allgemein ist der Newton-Schritt gegen
 lineare Koordinatenwechsel unempfindlich, und schlechte Kondition ist ein ungünstig

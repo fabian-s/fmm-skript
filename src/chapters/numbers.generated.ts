@@ -9,6 +9,70 @@
  * sec:<überschriften-id>, kap:<kap>. Unbekannte Schlüssel sind ein Typfehler.
  */
 export type NumKey =
+  | "abb:ableitungsformate"
+  | "abb:aeusseres-produkt"
+  | "abb:bias-varianz-faecher"
+  | "abb:box-schranke"
+  | "abb:bspline-band"
+  | "abb:bspline-huete"
+  | "abb:dreieck-halbebenen"
+  | "abb:einheitskreis-ellipse"
+  | "abb:extrempunkte"
+  | "abb:fast-parallele-geraden"
+  | "abb:glaettung-regime"
+  | "abb:golden-section"
+  | "abb:gradientenkette"
+  | "abb:gram-schmidt-beispiel"
+  | "abb:hesse-faelle"
+  | "abb:householder-spiegel"
+  | "abb:interpolanten-vier"
+  | "abb:komposition-fehler"
+  | "abb:kondition-ellipsen"
+  | "abb:kondition-mengen"
+  | "abb:konvexe-menge"
+  | "abb:konvexkombination"
+  | "abb:kq-ausgleichsgerade"
+  | "abb:kq-rangdefizit"
+  | "abb:kq-rinne"
+  | "abb:kq-theta-dreieck"
+  | "abb:kronecker-bloecke"
+  | "abb:kronecker-muster"
+  | "abb:kubisch-flaeche"
+  | "abb:lagrange-fernwirkung"
+  | "abb:lokal-global"
+  | "abb:lu-aktiver-block"
+  | "abb:lu-schema"
+  | "abb:nelder-mead-zuege"
+  | "abb:newton-parabel"
+  | "abb:newton-tal"
+  | "abb:newton-tangente"
+  | "abb:norm-aequivalenz"
+  | "abb:norm-kegel"
+  | "abb:operatornormen-parallelogramm"
+  | "abb:partielle-ableitungen"
+  | "abb:potenzmethode-kreis"
+  | "abb:produktregel-rechteck"
+  | "abb:projektion-rang1"
+  | "abb:qr-formen"
+  | "abb:quadrik-sehne"
+  | "abb:ridge-lasso-ecke"
+  | "abb:sehne"
+  | "abb:sehnenfehler"
+  | "abb:semidefinit-faelle"
+  | "abb:spd-schuessel"
+  | "abb:spline-grade"
+  | "abb:spline-parabel"
+  | "abb:stuetzgeraden"
+  | "abb:summenform"
+  | "abb:svd-formate"
+  | "abb:tangente-unter-graph"
+  | "abb:taylor-konvergenzradius"
+  | "abb:tensor-basis"
+  | "abb:tensor-gitter"
+  | "abb:tensor-p1-basis"
+  | "abb:vier-unterraeume"
+  | "abb:zickzack-tal"
+  | "abb:zufallswinkel"
   | "algorithmus:backtracking-liniensuche-nach-armijo"
   | "algorithmus:bisektionsverfahren"
   | "algorithmus:cholesky-verfahren-fuer-das-kq-problem"
@@ -988,6 +1052,70 @@ export type NumKey =
 
 /** [Nummer, Verweistext] je Schlüssel. */
 export const NUMBERS: Record<NumKey, readonly [string, string]> = {
+  "abb:ableitungsformate": ["10.2.1", "Abb. 10.2.1"],
+  "abb:aeusseres-produkt": ["9.3.1", "Abb. 9.3.1"],
+  "abb:bias-varianz-faecher": ["13.8.1", "Abb. 13.8.1"],
+  "abb:box-schranke": ["12.5.1", "Abb. 12.5.1"],
+  "abb:bspline-band": ["13.4.3", "Abb. 13.4.3"],
+  "abb:bspline-huete": ["13.4.2", "Abb. 13.4.2"],
+  "abb:dreieck-halbebenen": ["11.2.3", "Abb. 11.2.3"],
+  "abb:einheitskreis-ellipse": ["3.3.1", "Abb. 3.3.1"],
+  "abb:extrempunkte": ["11.2.2", "Abb. 11.2.2"],
+  "abb:fast-parallele-geraden": ["4.2.2", "Abb. 4.2.2"],
+  "abb:glaettung-regime": ["13.7.1", "Abb. 13.7.1"],
+  "abb:golden-section": ["12.6.1", "Abb. 12.6.1"],
+  "abb:gradientenkette": ["10.3.1", "Abb. 10.3.1"],
+  "abb:gram-schmidt-beispiel": ["7.4.2", "Abb. 7.4.2"],
+  "abb:hesse-faelle": ["10.7.2", "Abb. 10.7.2"],
+  "abb:householder-spiegel": ["7.5.1", "Abb. 7.5.1"],
+  "abb:interpolanten-vier": ["13.1.1", "Abb. 13.1.1"],
+  "abb:komposition-fehler": ["4.3.1", "Abb. 4.3.1"],
+  "abb:kondition-ellipsen": ["3.5.2", "Abb. 3.5.2"],
+  "abb:kondition-mengen": ["4.2.1", "Abb. 4.2.1"],
+  "abb:konvexe-menge": ["11.2.1", "Abb. 11.2.1"],
+  "abb:konvexkombination": ["11.1.1", "Abb. 11.1.1"],
+  "abb:kq-ausgleichsgerade": ["7.3.1", "Abb. 7.3.1"],
+  "abb:kq-rangdefizit": ["7.6.1", "Abb. 7.6.1"],
+  "abb:kq-rinne": ["11.5.1", "Abb. 11.5.1"],
+  "abb:kq-theta-dreieck": ["7.2.1", "Abb. 7.2.1"],
+  "abb:kronecker-bloecke": ["9.3.2", "Abb. 9.3.2"],
+  "abb:kronecker-muster": ["9.3.3", "Abb. 9.3.3"],
+  "abb:kubisch-flaeche": ["10.7.1", "Abb. 10.7.1"],
+  "abb:lagrange-fernwirkung": ["13.3.1", "Abb. 13.3.1"],
+  "abb:lokal-global": ["12.2.1", "Abb. 12.2.1"],
+  "abb:lu-aktiver-block": ["5.3.2", "Abb. 5.3.2"],
+  "abb:lu-schema": ["5.3.1", "Abb. 5.3.1"],
+  "abb:nelder-mead-zuege": ["12.3.1", "Abb. 12.3.1"],
+  "abb:newton-parabel": ["10.8.2", "Abb. 10.8.2"],
+  "abb:newton-tal": ["12.4.1", "Abb. 12.4.1"],
+  "abb:newton-tangente": ["12.1.2", "Abb. 12.1.2"],
+  "abb:norm-aequivalenz": ["3.5.1", "Abb. 3.5.1"],
+  "abb:norm-kegel": ["10.6.2", "Abb. 10.6.2"],
+  "abb:operatornormen-parallelogramm": ["3.3.2", "Abb. 3.3.2"],
+  "abb:partielle-ableitungen": ["10.2.2", "Abb. 10.2.2"],
+  "abb:potenzmethode-kreis": ["8.1.1", "Abb. 8.1.1"],
+  "abb:produktregel-rechteck": ["10.6.1", "Abb. 10.6.1"],
+  "abb:projektion-rang1": ["6.3.1", "Abb. 6.3.1"],
+  "abb:qr-formen": ["7.4.1", "Abb. 7.4.1"],
+  "abb:quadrik-sehne": ["11.3.1", "Abb. 11.3.1"],
+  "abb:ridge-lasso-ecke": ["12.1.1", "Abb. 12.1.1"],
+  "abb:sehne": ["11.1.2", "Abb. 11.1.2"],
+  "abb:sehnenfehler": ["13.6.1", "Abb. 13.6.1"],
+  "abb:semidefinit-faelle": ["10.7.3", "Abb. 10.7.3"],
+  "abb:spd-schuessel": ["5.4.1", "Abb. 5.4.1"],
+  "abb:spline-grade": ["13.4.1", "Abb. 13.4.1"],
+  "abb:spline-parabel": ["13.5.1", "Abb. 13.5.1"],
+  "abb:stuetzgeraden": ["11.4.2", "Abb. 11.4.2"],
+  "abb:summenform": ["6.4.1", "Abb. 6.4.1"],
+  "abb:svd-formate": ["6.2.2", "Abb. 6.2.2"],
+  "abb:tangente-unter-graph": ["11.4.1", "Abb. 11.4.1"],
+  "abb:taylor-konvergenzradius": ["10.8.1", "Abb. 10.8.1"],
+  "abb:tensor-basis": ["13.9.1", "Abb. 13.9.1"],
+  "abb:tensor-gitter": ["13.9.2", "Abb. 13.9.2"],
+  "abb:tensor-p1-basis": ["9.4.1", "Abb. 9.4.1"],
+  "abb:vier-unterraeume": ["6.2.1", "Abb. 6.2.1"],
+  "abb:zickzack-tal": ["12.3.2", "Abb. 12.3.2"],
+  "abb:zufallswinkel": ["8.4.1", "Abb. 8.4.1"],
   "algorithmus:backtracking-liniensuche-nach-armijo": ["12.3.20", "Algorithmus 12.3.20"],
   "algorithmus:bisektionsverfahren": ["12.1.7", "Algorithmus 12.1.7"],
   "algorithmus:cholesky-verfahren-fuer-das-kq-problem": ["7.3.2", "Algorithmus 7.3.2"],

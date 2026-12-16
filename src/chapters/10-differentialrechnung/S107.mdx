@@ -347,6 +347,11 @@ $\varphi(t) = \cblue{f(\bx + t\bh)}$ gibt die Kettenregel
 $\varphi'(t) = \corange{\nabla f(\bx + t\bh)}\bh$, und nochmaliges Ableiten
 $\varphi''(0) = \bh^\top \corange{\bH_f(\bx)}\bh$.
 
+:::abbildung{bild="kubisch-flaeche"}
+Graph von $f$: Auf dem roten Schnitt $x_2 = 0$ ist der Sattel $(-1, 0)$ ein Hochpunkt, auf dem
+grünen Schnitt $x_1 = -1$ ein Tiefpunkt.
+:::
+
 :::beispiel[#gradient-und-hesse-matrix-einer (Gradient und Hesse-Matrix einer kubischen Funktion)]
 Sei $\cblue{f(\bx)} = \tfrac{1}{3}x_1^3 - x_1 + x_2^2$. Die ersten partiellen Ableitungen
 sind $\partial f/\partial x_1 = x_1^2 - 1$ und $\partial f/\partial x_2 = 2x_2$, also
@@ -370,7 +375,7 @@ $$
 $$
 
 $f$ fällt dort also entlang der ersten Koordinate und steigt entlang der zweiten;
-$(-1,0)$ ist weder Minimum noch Maximum. In $(1,0)$ steigt $f$ in jede Richtung, dort
+$(-1,0)$ ist weder Minimum noch Maximum (@abb:kubisch-flaeche). In $(1,0)$ steigt $f$ in jede Richtung, dort
 liegt ein lokales Minimum mit Wert $\cblue{f(1,0)} = -2/3$.
 :::
 
@@ -392,9 +397,15 @@ Einträgen. Für $f \in \Ccal^3$ ist er in allen drei Indizes symmetrisch.
 
 ### Krümmung, Definitheit und kritische Punkte
 
+:::abbildung{bild="hesse-faelle" breit}
+Die drei Fälle für $\cblue{f(\bh)} = \tfrac{1}{2}\bh^\top\corange{\bH}\bh$ mit diagonalem
+$\corange{\bH}$: positiv definit (Minimum), negativ definit (Maximum), indefinit (Sattel);
+grün die Eigenrichtungen mit positiver, rot die mit negativer Krümmung.
+:::
+
 :::satz[#hesse-kriterium-fuer-kritische-punkte (Hesse-Kriterium für kritische Punkte)]
 Seien $S \subseteq \R^n$ offen, $f \in \Ccal^2(S)$ und $\bx^* \in S$ ein kritischer Punkt,
-also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt:
+also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt (@abb:hesse-faelle):
 
 1. Ist $\corange{\bH_f(\bx^*)}$ :k[positiv definit]{#positive-definite .hilfreich}, gilt also
    $\bh^\top \corange{\bH_f(\bx^*)}\bh > 0$ für alle $\bh \neq \bnull$, so ist $\bx^*$ ein
@@ -440,11 +451,16 @@ also die Krümmung, und $\cblue{f(\bx^*+\bh)} > \cblue{f(\bx^*)}$. Bei einem ind
 $\corange{\bH_f(\bx^*)}$ führen wir dasselbe Argument entlang der beiden Eigenrichtungen zu
 einem positiven und einem negativen Eigenwert getrennt durch.
 
+:::abbildung{bild="semidefinit-faelle" breit}
+Drei Funktionen mit $f'(0) = f''(0) = 0$ und drei verschiedenen Ausgängen: Minimum, Maximum
+und kein Extremum.
+:::
+
 :::bemerkung[#wenn-die-hesse-matrix-nichts-entscheidet (Wenn die Hesse-Matrix nichts entscheidet)]
 Die drei Fälle in @satz:hesse-kriterium-fuer-kritische-punkte decken nicht alles ab. Offen bleibt der Grenzfall, in
 dem $\corange{\bH_f(\bx^*)}$ semidefinit, aber nicht definit ist: Mindestens ein Eigenwert
 ist null, und die übrigen haben dasselbe Vorzeichen. Dann entscheidet die zweite Ableitung
-nichts. Schon in einer Variablen sehen wir das an drei Funktionen mit
+nichts. Schon in einer Variablen sehen wir das an drei Funktionen (@abb:semidefinit-faelle) mit
 $f'(0) = f''(0) = 0$:
 
 $$

@@ -340,10 +340,15 @@ Varianz $0$.
 
 ### Konvexität an der Ableitung ablesen
 
+:::abbildung{bild="tangente-unter-graph"}
+Die Tangente an die konvexe Funktion $f(x) = x^2$ in $\corange{x}$ liegt nirgends über dem
+Graphen; an der Stelle $y$ ist die Lücke $(y - x)^2$.
+:::
+
 Die Bausteine selbst mussten wir bisher aus der Definition prüfen. Mit Ableitungen geht es
 schneller, und in einer Variablen kennen wir beide Kriterien als Bild. Die
 :k[Tangente]{#tangent-line} an $f(x) = x^2$ in $\corange{x}$ liegt nirgends über dem
-Graphen, denn $y^2 - \left[x^2 + 2x(y - x)\right] = (y - x)^2 \ge 0$, und $f''(x) = 2 \ge 0$
+Graphen (@abb:tangente-unter-graph), denn $y^2 - \left[x^2 + 2x(y - x)\right] = (y - x)^2 \ge 0$, und $f''(x) = 2 \ge 0$
 heißt, dass die Steigung wächst. Der folgende Satz überträgt beides auf $n$ Variablen: Gradient
 statt $f'$, Hesse-Matrix statt $f''$.
 
@@ -676,13 +681,18 @@ Die Menge aller Subgradienten in $\corange{\bx}$ heißt *Subdifferential* und wi
 $\partial f(\corange{\bx})$ geschrieben.
 :::
 
+:::abbildung{bild="stuetzgeraden"}
+Im Knick von $\left|x\right|$ gibt es eine ganze Schar von Stützgeraden mit Steigungen
+$v \in [-1, 1]$ (grün); Geraden mit $\left|v\right| > 1$ (rot) schneiden den Graphen.
+:::
+
 Ungleichung @eq:subgradient-und-subdifferential ist @eq:konvexe-funktionen-von-vektoren-zu mit $\bv^\top$ anstelle des Gradienten. Sie sagt, dass
 die affine Funktion $\by \mapsto f(\corange{\bx}) + \bv^\top(\by - \corange{\bx})$ nirgends
 über dem Graphen von $f$ verläuft und ihn in $\corange{\bx}$ berührt. Ist $f$ konvex und in
 einem inneren Punkt $\corange{\bx}$ differenzierbar, so ist $\nabla f(\corange{\bx})^\top$ ein
 solcher Vektor, und dann ist er auch der einzige. Am Knick können dagegen viele auftreten: Für
 $f(x) = \left|x\right|$ ist $\partial f(0) = [-1, 1]$
-(@beispiel:das-subdifferential-des-betrags). Weil sie keine Ableitung brauchen, sind
+(@beispiel:das-subdifferential-des-betrags, @abb:stuetzgeraden). Weil sie keine Ableitung brauchen, sind
 Subgradienten das Werkzeug für konvexe, aber nicht differenzierbare Zielfunktionen wie das
 LASSO oder die Quantilregression.
 
