@@ -469,12 +469,14 @@ export function NewtonNullstelle() {
             narration={`x⁽${kk}⁾ = ${fmt(x, 8)}`}
           />
           <p className="font-mono text-xs">{b.formel}</p>
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">e_k = |x⁽ᵏ⁾ − x*|</p>
+          <div className="overflow-x-auto">
           <table className="w-full text-right font-mono text-xs">
             <thead>
               <tr className="text-slate-500 dark:text-slate-400">
                 <th className="pr-2 text-left">k</th>
                 <th className="pr-2">x⁽ᵏ⁾</th>
-                <th className="pr-2">e_k = |x⁽ᵏ⁾ − x*|</th>
+                <th className="pr-2">e_k</th>
                 <th className="pr-2">e_k/e_{"{k−1}"}</th>
                 <th>e_k/e_{"{k−1}"}²</th>
               </tr>
@@ -492,6 +494,7 @@ export function NewtonNullstelle() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
       <Verdikt kind={art} titel={titel}>

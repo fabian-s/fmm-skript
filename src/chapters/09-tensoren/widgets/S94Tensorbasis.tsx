@@ -4,7 +4,8 @@ import type { Sicht3D } from "../../../lib";
 
 /**
  * Einsicht: Höhenlinien und Fläche beschreiben dieselbe Tensorproduktfunktion;
- * c22 biegt die Ebene und koppelt die Steigung in x an y.
+ * c22 biegt die Ebene und koppelt die Steigung in x an y (Verdikt nennt
+ * ∂f/∂x = c₂₁ + c₂₂·y am gewählten Punkt; blaue Linie = x-Schnitt).
  * Farbrollen: x blau, y grün, ausgewählter Punkt orange, Funktionswerte violett.
  * Provenienz: Eigenbau, keine portierten Texte. Zahlen geprüft mit
  * scripts/verify/KAP09/s94-tensorbasis.mjs (2026-08-20): für
@@ -74,7 +75,7 @@ export function TensorbasisExplorer() {
 
   return (
     <div>
-      <Aufgabe>Ziehen wir den orangefarbenen Punkt und vergleichen seine Höhe in beiden Ansichten.</Aufgabe>
+      <Aufgabe>Starten wir mit „Ebene“, schieben c₂₂ auf 5 und bewegen dann den orangefarbenen Punkt in y-Richtung: Wie ändert sich die Steigung in x-Richtung (blaue Linie)?</Aufgabe>
       <div className="mt-3 grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
         <svg viewBox="0 0 280 260" width="280" height="260" className="max-w-full h-auto" role="img" aria-label="Höhenlinien und Heatmap der Tensorproduktfunktion; der orange Punkt markiert dieselbe Stelle wie in der Fläche." {...drag.svgProps}>
           {Array.from({ length: 28 }, (_, ix) => Array.from({ length: 28 }, (_, iy) => {
@@ -87,6 +88,8 @@ export function TensorbasisExplorer() {
           <line x1={HEAT.x} y1={HEAT.y + HEAT.size} x2={HEAT.x + HEAT.size} y2={HEAT.y + HEAT.size} stroke={BLAU} />
           <line x1={HEAT.x} y1={HEAT.y} x2={HEAT.x} y2={HEAT.y + HEAT.size} stroke={GRUEN} />
           <text x="139" y="250" fill={BLAU} fontSize="12" textAnchor="middle">x</text><text x="18" y="123" fill={GRUEN} fontSize="12" textAnchor="middle">y</text>
+          {/* x-Schnitt durch den Punkt: entlang dieser Linie misst die Steigung c₂₁ + c₂₂·y */}
+          <line x1={hpx(0)} y1={hpy(punkt[1])} x2={hpx(1)} y2={hpy(punkt[1])} stroke={BLAU} strokeWidth="2" strokeDasharray="5 3" />
           <DragHandle x={hpx(punkt[0])} y={hpy(punkt[1])} farbe={ORANGE} {...drag.handleProps("punkt")} />
         </svg>
         <Surface3D size={280} xDomain={[0, 1]} yDomain={[0, 1]} zDomain={zDom} surface={surface} contours={niveaus} contourColor={VIOLETT} points={[{ p: [punkt[0], punkt[1], z], color: ORANGE, label: `f = ${fmtDe(z, 2)}`, onTop: true }]} dropLines azimuth={sicht.azimuth} elevation={sicht.elevation} onViewChange={setSicht} labels={{ x: "x", y: "y", z: "f" }} ariaLabel="Dieselbe Tensorproduktfunktion als Fläche; der orange Punkt ist mit der Höhenlinientafel verknüpft." />
@@ -99,18 +102,18 @@ export function TensorbasisExplorer() {
         ))}
       </div>
       <div className="mt-3 max-w-md">
-        <Slider label="c₁₁" value={k.a} onChange={(a) => setK({ ...k, a })} min={-5} max={5} step={0.5} accent={VIOLETT} />
-        <Slider label="c₂₁" value={k.b} onChange={(b) => setK({ ...k, b })} min={-5} max={5} step={0.5} accent={VIOLETT} />
-        <Slider label="c₁₂" value={k.c} onChange={(c) => setK({ ...k, c })} min={-5} max={5} step={0.5} accent={VIOLETT} />
-        <Slider label="c₂₂" value={k.d} onChange={(d) => setK({ ...k, d })} min={-5} max={5} step={0.5} accent={VIOLETT} />
+        <Slider label="c₁₁ · 1" value={k.a} onChange={(a) => setK({ ...k, a })} min={-5} max={5} step={0.5} accent={VIOLETT} />
+        <Slider label="c₂₁ · x" value={k.b} onChange={(b) => setK({ ...k, b })} min={-5} max={5} step={0.5} accent={VIOLETT} />
+        <Slider label="c₁₂ · y" value={k.c} onChange={(c) => setK({ ...k, c })} min={-5} max={5} step={0.5} accent={VIOLETT} />
+        <Slider label="c₂₂ · xy" value={k.d} onChange={(d) => setK({ ...k, d })} min={-5} max={5} step={0.5} accent={VIOLETT} />
         <Slider label="Punkt x" value={punkt[0]} onChange={(x) => setPunkt([x, punkt[1]])} min={0} max={1} step={0.05} accent={BLAU} />
         <Slider label="Punkt y" value={punkt[1]} onChange={(y) => setPunkt([punkt[0], y])} min={0} max={1} step={0.05} accent={GRUEN} />
       </div>
       <ViewControls value={sicht} onChange={setSicht} />
       <Verdikt kind={k.d === 0 ? "ok" : "neutral"}>
         {k.d === 0
-          ? `Bei c₂₂ = 0 liegt der Punkt bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)} auf einer Ebene: Die x-Steigung ist für jedes y gleich.`
-          : `Bei c₂₂ = ${fmtDe(k.d, 1)} liegt derselbe Punkt in beiden Bildern bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)}. Ein ${k.d > 0 ? "positives" : "negatives"} c₂₂ ${k.d > 0 ? "hebt" : "senkt"} die Ecke (1, 1) gegenüber der Ebene, und die Höhenlinien krümmen sich ${k.d > 0 ? "von" : "zu"} ihr ${k.d > 0 ? "weg" : "hin"}: Genau das ist die Kopplung von x und y.`}
+          ? `Bei c₂₂ = 0 liegt der Punkt bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)} auf einer Ebene: Die Steigung in x-Richtung ist c₂₁ = ${fmtDe(k.b, 1)}, für jedes y dieselbe.`
+          : `Bei c₂₂ = ${fmtDe(k.d, 1)} liegt derselbe Punkt in beiden Bildern bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)}. Ein ${k.d > 0 ? "positives" : "negatives"} c₂₂ ${k.d > 0 ? "hebt" : "senkt"} die Ecke (1, 1) gegenüber der Ebene, und die Höhenlinien krümmen sich ${k.d > 0 ? "von" : "zu"} ihr ${k.d > 0 ? "weg" : "hin"}. Die Steigung entlang der blauen Linie ist c₂₁ + c₂₂ · y = ${fmtDe(k.b, 1)} + ${fmtDe(k.d, 1)} · ${fmtDe(punkt[1], 2)} = ${fmtDe(k.b + k.d * punkt[1], 2)}; sie hängt von y ab. Das meint Kopplung von x und y.`}
       </Verdikt>
     </div>
   );

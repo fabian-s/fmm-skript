@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Aufgabe, FMM_COLORS, Slider, Verdikt, fmtDe as fmt } from "../../../lib";
 import { W_BUTTON, W_BUTTON_AKTIV, W_MUTED } from "../../../lib/widgets/surface";
-import { ref } from "../../numbers.generated";
+import { num, ref } from "../../numbers.generated";
 
 /**
  * §10.4, erster Teil (Skalar zu Matrix): die drei Identitäten aus Satz 10.4.4
@@ -329,8 +329,8 @@ export function IdentitaetenSkalarMatrix() {
           <>
             {". "}
             F(x) ist hier singulär. Die Determinantenformel und die Inversenformel setzen
-            beide F(x)⁻¹ voraus und liefern deshalb keinen Wert; die Spur-Identität aus
-            {ref("satz:identitaeten-fuer-skalar-zu-matrix")}(1) gilt dagegen weiter, denn sie braucht nur die Linearität der Spur.
+            beide F(x)⁻¹ voraus und liefern deshalb keinen Wert; die Spur-Identität ({num("eq:identitaeten-fuer-skalar-zu-matrix")}) aus
+            {ref("satz:identitaeten-fuer-skalar-zu-matrix")} gilt dagegen weiter, denn sie braucht nur die Linearität der Spur.
           </>
         ) : schlechtKonditioniert ? (
           <>
@@ -346,13 +346,13 @@ export function IdentitaetenSkalarMatrix() {
           <>
             , tr(F⁻¹ ∂F/∂x) ={" "}
             <span className="font-mono">{fmt(spur(mul(inv2(F), Fp)), 4)}</span>. Beide Faktoren
-            zusammen ergeben die Ableitung der Determinante, wie {ref("satz:identitaeten-fuer-skalar-zu-matrix")}(2) es behauptet.
+            zusammen ergeben die Ableitung der Determinante, wie ({num("eq:identitaeten-fuer-skalar-zu-matrix-2")}) in {ref("satz:identitaeten-fuer-skalar-zu-matrix")} es behauptet.
             Die numerische Spalte kennt keine der Formeln: Wir werten F an{" "}
             <span className="font-mono">x ± 10⁻⁵</span> aus und bilden den zentralen
             Differenzenquotienten. Dass beide Spalten übereinstimmen, ist deshalb eine echte
             Probe und keine Umformung derselben Rechnung. Ein winziger Rest bleibt: in der
             Spur- und der Determinantenzeile liegt er über den ganzen Reglerbereich unter
-            10⁻⁹, meist um 10⁻¹¹, also der Abbruchfehler des Differenzenquotienten, weit unter
+            10⁻⁹, meist um 10⁻¹¹: Rundungs- und Abbruchfehler des Differenzenquotienten, weit unter
             den angezeigten Stellen.
           </>
         )}

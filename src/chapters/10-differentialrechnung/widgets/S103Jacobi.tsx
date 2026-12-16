@@ -488,8 +488,11 @@ function rechne(abb: Abbildung, x0: P2, h: number) {
   };
 }
 
+/** Start bei „Quadrieren": Damit rechnen Text, Beispiel und beide Selbsttestfragen (Phase B, 2026-12-16). */
+const START_WAHL = Math.max(0, ABBILDUNGEN.findIndex((a) => a.name === "Quadrieren"));
+
 function LinearisierungsTafeln({ aufgeloest }: { aufgeloest: boolean }) {
-  const [wahl, setWahl] = useState(0);
+  const [wahl, setWahl] = useState(START_WAHL);
   const abb = ABBILDUNGEN[wahl];
   const [x0, setX0] = useState<P2>(abb.x0);
   const [h, setH] = useState(abb.h);

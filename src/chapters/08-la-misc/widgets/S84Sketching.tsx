@@ -152,7 +152,7 @@ function fmtPct(v: number): string {
 const grad = (rad: number) => (rad * 180) / Math.PI;
 
 export function SketchingDemo() {
-  const [m, setM] = useState(25);
+  const [m, setM] = useState(50);
   // Default AN: sonst zeigt der tote Startzustand die Streuung ohne ihren Maßstab.
   const [zeigeFaustregel, setZeigeFaustregel] = useState(true);
   const { seed, neueStichprobe, setSeed } = useSeed(SEED0);
@@ -228,7 +228,9 @@ export function SketchingDemo() {
       />
       <p className="text-xs">
         <span style={{ color: RED }}>■</span> Abstand <span style={{ color: PURPLE }}>■</span>{" "}
-        Winkel {zeigeFaustregel && <><span style={{ color: ORANGE }}>▪ ▪</span> Faustregel ±1/√(2m)</>}
+        Winkel {zeigeFaustregel && <><span style={{ color: ORANGE }}>▪ ▪</span> Faustregel ±1/√(2m)</>}.
+        Alle Punkte stammen aus einer einzigen Ziehung: Für jedes m nehmen wir die ersten m Zeilen
+        derselben Sketchmatrix. Eine neue Ziehung erzeugt eine neue Kurve.
       </p>
       <div className="max-w-prose space-y-1 text-sm">
         <p className="font-mono">

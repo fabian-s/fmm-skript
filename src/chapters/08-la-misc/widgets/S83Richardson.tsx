@@ -36,6 +36,8 @@ const LMIN = (7 - Math.sqrt(5)) / 2; // ≈ 2,382
 const KMAX = 12;
 /** Kippgrenze: für γ > 2/λ_max ist ρ > 1. Lösung der Schätzfrage. */
 const GAMMA_STERN = 2 / LMAX;
+/** Schnellste Schrittweite: |1 − γλ_min| = |1 − γλ_max| ⇒ γ = 2/(λ_min + λ_max) = 2/7, ρ = √5/7 ≈ 0,319. */
+const GAMMA_OPT = 2 / (LMIN + LMAX);
 
 function residuum(x: [number, number]): [number, number] {
   return [
@@ -254,7 +256,7 @@ export function RichardsonStepper({
 
   return (
     <div className="space-y-3">
-      <Aufgabe>Wählen wir eine Schrittweite, schätzen die Kippgrenze und verfolgen dann die Fehlerkurve.</Aufgabe>
+      <Aufgabe>Nach dem Auflösen: Suchen wir mit dem Regler die Schrittweite, bei der der Fehler am schnellsten fällt, und verfolgen die Fehlerkurve.</Aufgabe>
       <Slider
         label="γ (Schrittweite)"
         value={gamma}
@@ -312,10 +314,10 @@ export function RichardsonStepper({
         </p>
         <Verdikt kind={rho < 0.999 ? "ok" : rho <= 1.001 ? "warn" : "fail"}>
           {rho < 0.999
-            ? `ρ < 1: ${ref("satz:konvergenz-der-korrekturiteration")} greift, und der Fehler fällt auf Dauer je Schritt auf etwa das ${fmt(rho, 2)}-fache.`
+            ? `ρ < 1: ${ref("satz:konvergenz-der-korrekturiteration")} greift, und der Fehler fällt auf Dauer je Schritt auf etwa das ${fmt(rho, 2)}-fache.${Math.abs(gamma - GAMMA_OPT) < 0.005 ? ` Schneller geht es nicht: Bei γ = 2/7 ≈ ${fmt(GAMMA_OPT, 3)} sind |1 − γλ_min| und |1 − γλ_max| gleich groß, ρ = √5/7 ≈ ${fmt(rhoVon(GAMMA_OPT), 3)}.` : gamma < GAMMA_OPT ? " Eine etwas größere Schrittweite wäre schneller." : " Eine etwas kleinere Schrittweite wäre schneller."}`
             : rho <= 1.001
               ? "ρ ≈ 1: der Grenzfall. Die Schranke des Satzes verspricht nichts mehr, die Iterierten kommen kaum noch voran."
-              : `ρ > 1: die Voraussetzung von ${ref("satz:konvergenz-der-korrekturiteration")} ist verletzt, und hier läuft die Iteration tatsächlich davon (auf Dauer das ${fmt(rho, 2)}-fache je Schritt).`}
+              : `ρ > 1: die Voraussetzung von ${ref("satz:konvergenz-der-korrekturiteration")} ist verletzt, und hier läuft die Iteration tatsächlich davon (auf Dauer das ${fmt(rho, 2)}-fache je Schritt; weil A symmetrisch ist, ist ρ hier die Spektralnorm von I − γA).`}
         </Verdikt>
       </div>
     </div>

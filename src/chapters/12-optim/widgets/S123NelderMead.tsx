@@ -284,10 +284,27 @@ export function NelderMeadSimplex() {
               stroke={BLAU}
               strokeWidth={1.8}
             />
-            <text x={px(schwer[0]) + 6} y={py(schwer[1]) - 5} fontSize="10" fill={BLAU}>
+            <text
+              x={px(schwer[0]) + 7}
+              y={py(schwer[1]) + 4}
+              fontSize="12"
+              fontWeight={600}
+              fill={BLAU}
+              stroke="white"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
               c
             </text>
-            <text x={px(reflex[0]) + 6} y={py(reflex[1]) + 12} fontSize="10" fill={ORANGE}>
+            <text
+              x={px(reflex[0]) + 6}
+              y={py(reflex[1]) + 13}
+              fontSize="11"
+              fill={ORANGE}
+              stroke="white"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
               x_r
             </text>
             <circle cx={px(1)} cy={py(1)} r={5} fill="none" stroke={GRUEN} strokeWidth={2} />
@@ -297,7 +314,16 @@ export function NelderMeadSimplex() {
             <text x={6} y={H - 6} fontSize="9" fill={ACHSE}>
               x₁ ∈ [−2, 2], x₂ ∈ [−1, 3]; je dunkler, desto größer f
             </text>
-            <text x={W - 6} y={14} fontSize="9" fill={ORANGE} textAnchor="end">
+            <text
+              x={W - 6}
+              y={14}
+              fontSize="10"
+              fill={ORANGE}
+              textAnchor="end"
+              stroke="white"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
               nächste Reflexion x_r = c + (c − x₍₃₎)
             </text>
             {jetzt.move === "Schrumpfen" && (

@@ -619,7 +619,7 @@ export function Taylor2DWidget({ aufgeloest = false }: { aufgeloest?: boolean })
           f(x) = {fmt(f0, 4)} an der Stelle ({fmt(x1, 2)}; {fmt(x2, 2)})
         </div>
         <div style={{ color: ORANGE }}>
-          ∇f(x) = ({fmt(g[0], 4)}, {fmt(g[1], 4)})
+          ∇f(x) = ({fmt(g[0], 4)}; {fmt(g[1], 4)})
         </div>
         <div style={{ color: ORANGE }}>
           H_f(x) = ({fmt(H[0][0], 3)}, {fmt(H[0][1], 3)}; {fmt(H[1][0], 3)}, {fmt(H[1][1], 3)}), det ={" "}

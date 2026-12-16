@@ -348,9 +348,12 @@ function Normkugeln({ vergleichZeigen }: { vergleichZeigen: boolean }) {
           <>
             Für <M>{"p < 1"}</M> beult sich die „Kugel" nach innen, und mit der Konvexität fällt die
             Dreiecksungleichung: Hier ist{" "}
+            {/* in zwei Formeln geteilt: am Stück lief sie bei 390 px aus dem Kasten */}
             <M>
-              {`\\left\\| \\be_1 + \\be_2 \\right\\|_{${de(p)}} = 2^{1/${de(p)}} = ${de(Math.pow(2, 1 / p))} > 2 = \\left\\| \\be_1 \\right\\|_{${de(p)}} + \\left\\| \\be_2 \\right\\|_{${de(p)}}`}
+              {`\\left\\| \\be_1 + \\be_2 \\right\\|_{${de(p)}} = 2^{1/${de(p)}} = ${de(Math.pow(2, 1 / p))}`}
             </M>
+            , das ist mehr als{" "}
+            <M>{`\\left\\| \\be_1 \\right\\|_{${de(p)}} + \\left\\| \\be_2 \\right\\|_{${de(p)}} = 2`}</M>
             . Das verletzt das dritte Normaxiom (für Matrizen steht es in {ref("definition:matrixnorm")},
             für Vektoren lautet es wörtlich gleich); die <M>{"\\,p"}</M>-Normen sind deshalb nur
             für <M>{"p \\ge 1"}</M> erklärt.

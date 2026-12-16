@@ -81,6 +81,7 @@ const HILFS = "#94a3b8"; // Höhenlinienschar von f
 const VIOLETT = FMM_COLORS.violett; // die gerade erreichte Höhenlinie
 const GRUEN = FMM_COLORS.gruen; // Optimum
 const ROT = FMM_COLORS.rot; // Nebenbedingung und zulässiger Bereich
+const PROJ = "#475569"; // Anteil von ∇f längs der Tangente (neutral, kein Farbrollen-Objekt)
 const ORANGE = FMM_COLORS.orange; // Gradientenpfeile
 
 const fmt = (v: number, d = 2) => fmtDe(v, d);
@@ -162,8 +163,10 @@ export function LagrangeGeometrie() {
   // Kreuzprodukt von grad f mit dem Nebenbedingungsgradienten misst die
   // Abweichung von Parallelität
   const kreuz = gf[0] * gg[1] - gf[1] * gg[0];
-  // Richtungsableitung entlang der Nebenbedingung, Richtung (1; −1)
-  const richtung = gf[0] - gf[1];
+  // Richtungsableitung entlang der Nebenbedingung in der normierten Richtung
+  // d = (1; −1)/√2 (@definition:richtungsableitung verlangt ‖d‖₂ = 1; Phase B,
+  // 2026-12-16: vorher ohne Normierung, also um √2 zu groß).
+  const richtung = (gf[0] - gf[1]) / Math.SQRT2;
   // Stationarität grad f + mult * grad NB = 0, komponentenweise aufgelöst
   const multAusX = -gf[0] / gg[0];
   const multAusY = -gf[1] / gg[1];
@@ -217,6 +220,12 @@ export function LagrangeGeometrie() {
   const pfeil = (g: [number, number]): [number, number] => [x + SKALA * g[0], y + SKALA * g[1]];
   const zielF = pfeil(gf);
   const zielG = pfeil(gg);
+  // Anteil von ∇f längs der Tangente: (∇f·d) d mit d = (1; −1)/√2
+  const zielD: [number, number] = [
+    x + (SKALA * richtung) / Math.SQRT2,
+    y - (SKALA * richtung) / Math.SQRT2,
+  ];
+  const projSichtbar = Math.abs(richtung) > 0.02;
 
   // zulässige Halbebene als Polygon im Sichtfenster
   const ecken =
@@ -237,7 +246,7 @@ export function LagrangeGeometrie() {
   let status: string;
   if (modus === "eq") {
     if (parallel) {
-      status = `Die beiden Pfeile decken sich: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) ist ein Vielfaches von ${gradText}. Beide Stationaritätsgleichungen liefern denselben Multiplikator λ = ${fmt(multAusX)}. Entlang der Geraden ändert sich f hier nicht mehr, die Richtungsableitung ist ${fmt(richtung)}. Die Höhenlinie f = ${fmt(wert)} berührt die Gerade, statt sie zu kreuzen: das ist das Optimum. Das ist genau die notwendige Bedingung von ${ref("satz:notwendige-bedingung-von-lagrange")}; das Vorzeichen von λ ist bei einer Gleichungsnebenbedingung frei.`;
+      status = `Die beiden Pfeile decken sich: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) ist ein Vielfaches von ${gradText}. Beide Stationaritätsgleichungen liefern denselben Multiplikator λ = ${fmt(multAusX)}. Entlang der Geraden ändert sich f hier nicht mehr, die Richtungsableitung ist ${fmt(richtung)}. Die Höhenlinie f = ${fmt(wert)} berührt die Gerade, statt sie zu kreuzen: das ist das Optimum. Das ist die notwendige Bedingung von ${ref("satz:notwendige-bedingung-von-lagrange")}; das Vorzeichen von λ ist bei einer Gleichungsnebenbedingung frei.`;
     } else {
       status = `∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) und ${gradText} zeigen in verschiedene Richtungen; das Kreuzprodukt beträgt ${fmt(kreuz)}. ${uneinig} Hier kann also kein Optimum liegen. ${tiefer}`;
     }
@@ -263,7 +272,8 @@ export function LagrangeGeometrie() {
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
         Grau die Höhenlinien von f(x, y) = x² + y², violett die gerade erreichte, rot die
         Nebenbedingung. Orange die beiden Gradienten: ∇f durchgezogen, der Gradient der
-        Nebenbedingung gestrichelt. Die drei Knöpfe wechseln zwischen Gleichung und den beiden
+        Nebenbedingung gestrichelt. Der dunkelgraue Pfeil ist der Anteil von ∇f längs der
+        Geraden, die Richtungsableitung ∇f·d; im Optimum verschwindet er. Die drei Knöpfe wechseln zwischen Gleichung und den beiden
         Ungleichungen; die Ablesetafel wechselt mit.
       </p>
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -315,6 +325,9 @@ export function LagrangeGeometrie() {
               </clipPath>
               <marker id="s135l-pf" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
                 <path d="M0,0 L7,3 L0,6 z" fill={ORANGE} />
+              </marker>
+              <marker id="s135l-pd" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 z" fill={PROJ} />
               </marker>
               <marker id="s135l-pg" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
                 <path d="M0,0 L7,3 L0,6 z" fill={ORANGE} opacity={0.6} />
@@ -382,6 +395,28 @@ export function LagrangeGeometrie() {
                 strokeWidth={1.8}
                 markerEnd="url(#s135l-pf)"
               />
+              {projSichtbar && (
+                <>
+                  <line
+                    x1={px(x)}
+                    y1={py(y)}
+                    x2={px(zielD[0])}
+                    y2={py(zielD[1])}
+                    stroke={PROJ}
+                    strokeWidth={1.6}
+                    markerEnd="url(#s135l-pd)"
+                  />
+                  <line
+                    x1={px(zielF[0])}
+                    y1={py(zielF[1])}
+                    x2={px(zielD[0])}
+                    y2={py(zielD[1])}
+                    stroke={PROJ}
+                    strokeWidth={0.8}
+                    strokeDasharray="2 3"
+                  />
+                </>
+              )}
               <circle cx={px(opt[0])} cy={py(opt[1])} r={8} fill="none" stroke={GRUEN} strokeWidth={2.4} />
               <DragHandle
                 x={px(x)}
@@ -453,7 +488,9 @@ export function LagrangeGeometrie() {
                 </td>
               </tr>
               <tr>
-                <td className="pr-3 align-top">∇f entlang (1; −1)</td>
+                <td className="pr-3 align-top" style={{ color: PROJ }}>
+                  ∇f·d, d = (1; −1)/√2
+                </td>
                 <td className="font-mono">{fmt(richtung)}</td>
               </tr>
               <tr>

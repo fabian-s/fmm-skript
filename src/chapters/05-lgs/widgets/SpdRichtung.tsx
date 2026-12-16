@@ -85,14 +85,14 @@ export function SpdRichtung() {
     .join(" ") + ` L${kx(360)},${ky(0)} L${kx(0)},${ky(0)} Z`;
 
   const verdikt = F.spd
-    ? `Die Kurve unten bleibt für alle Richtungen über null, ihr Minimum ist ${fmt(qMin)}. Weil (cx)ᵀA(cx) = c²·xᵀAx gilt, genügen die Einheitsvektoren: Die Matrix ist SPD, ${ref("satz:cholesky-zerlegung")} darf angewendet werden.`
+    ? `Die Kurve xᵀAx(θ) bleibt für alle Richtungen über null, ihr Minimum ist ${fmt(qMin)}. Weil (cx)ᵀA(cx) = c²·xᵀAx gilt, genügen die Einheitsvektoren: Die Matrix ist SPD, ${ref("satz:cholesky-zerlegung")} darf angewendet werden.`
     : hit
       ? fall === "pos12"
         ? "Aufgabe geschafft: xᵀAx < 0, obwohl alle Einträge der Matrix positiv sind. Positive Einträge machen eine Matrix nicht positiv definit."
         : "Aufgabe geschafft: Diese Richtung liefert xᵀAx < 0 und widerlegt positive Definitheit."
       : nullRichtung
         ? "Genau auf der Nullrichtung: xᵀAx = 0 bei x ≠ 0. Auch das widerlegt positive Definitheit, denn die Definition verlangt echt größer null. Für eine positiv semidefinite Matrix wäre dieser Grenzfall erlaubt."
-        : "Diese Richtung besteht den Test, beweist aber nichts: SPD verlangt die Ungleichung für alle Richtungen. Die Kurve unten zeigt, wo sie fällt.";
+        : "Diese Richtung besteht den Test, beweist aber nichts: SPD verlangt die Ungleichung für alle Richtungen. Die Kurve xᵀAx(θ) zeigt, wo sie fällt.";
 
   return <div>
     <Aufgabe>Wählen wir eine Matrix, die nicht SPD ist, und drehen den Einheitsvektor, bis die quadratische Form nicht mehr positiv ist.</Aufgabe>

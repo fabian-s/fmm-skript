@@ -224,7 +224,7 @@ function Tafel({
         </Verdikt>
       ) : (
         <Verdikt kind="neutral">
-          Die roten Punkte liegen auf einer Geraden, die blauen bleiben fast am Boden.
+          Die roten Punkte liegen auf einer Geraden, die blauen flachen ab und bleiben weit darunter.
           Welche Steigung die rote Gerade hat, entscheidet sich am Vergleich mit den
           gestrichelten Vorhersagen.
         </Verdikt>

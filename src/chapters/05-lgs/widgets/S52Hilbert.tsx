@@ -140,11 +140,6 @@ export function HilbertInverseVergleich() {
       ]}
       ariaLabel="Logarithmischer Verlauf von κ∞ mal ε und der beiden relativen Fehler über die Ordnungen 2 bis 11; alle drei steigen etwa geradlinig, der Fehler über die Inverse liegt über dem direkten."
     />
-    <p className="mb-2 text-xs" style={{ color: "var(--w-muted)" }}>
-      <span style={{ color: FMM_COLORS.grau }}>gestrichelt</span> κ∞ · ε,{" "}
-      <span style={{ color: FMM_COLORS.gruen }}>grün</span> relativer Fehler direkt,{" "}
-      <span style={{ color: FMM_COLORS.rot }}>rot</span> über die Inverse; Punkte beim eingestellten n.
-    </p>
     <Verdikt kind={empfindlich ? "warn" : "neutral"}>
       {empfindlich
         ? `Ab hier überschreitet κ∞ · ε den Wert 10⁻⁴ (aktuell ${sci(result.kappa * EPS)}): Von den rund 16 Dezimalstellen doppelter Genauigkeit bleiben höchstens vier. Die Matrix ist in dieser Arithmetik stark empfindlich, und der Inversenweg hat hier den ${ratio.toFixed(1).replace(".", ",")}-fachen relativen Fehler des direkten Lösens.`

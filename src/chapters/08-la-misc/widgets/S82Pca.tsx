@@ -71,6 +71,11 @@ export function PcaDirectionDemo() {
       <text x="316" y="224" textAnchor="middle" fill="var(--w-text)" fontSize="11">{fmtDe(variance, 2)}</text>
     </svg>
     <Slider label="Richtung θ" value={theta} onChange={dreh} min={-180} max={180} step={0.5} unit="°" accent={FMM_COLORS.blau} />
+    <p className="text-xs">
+      Varianz längs v: <span className="font-mono">{fmtDe(variance, 3)}</span>, senkrecht dazu:{" "}
+      <span className="font-mono">{fmtDe(varianz(vec(theta + 90)), 3)}</span>; zusammen immer{" "}
+      <span className="font-mono">{fmtDe(cov[0][0] + cov[1][1], 3)}</span> = Spur von Σ = λ₁ + λ₂.
+    </p>
     <button
       type="button"
       aria-pressed={exakt}

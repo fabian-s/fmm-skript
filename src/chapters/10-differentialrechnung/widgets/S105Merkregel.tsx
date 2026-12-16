@@ -11,7 +11,7 @@ import { FMM_COLORS } from "../../../lib";
  * und ein Umschalter hätte nur verdeckt, was ohnehin gleichzeitig sichtbar sein
  * soll. Die frühere Knopfversion (drei Fälle nacheinander) ist damit abgelöst;
  * die Interaktivität dieses Abschnitts steckt jetzt im Zoom-Widget
- * `S111Zoom.tsx`. Die Fallunterscheidung trägt der Fließtext.
+ * `S105Zoom.tsx`. Die Fallunterscheidung trägt der Fließtext.
  *
  * Eigenbau, kein portierter Code. Nichts zu rechnen: drei fest verdrahtete
  * Beispielfunktionen an der Stelle 0, keine Auswertung, kein Zufall, kein

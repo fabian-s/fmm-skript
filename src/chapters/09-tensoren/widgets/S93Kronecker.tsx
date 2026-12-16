@@ -3,11 +3,14 @@ import { Aufgabe, FMM_COLORS, MatrixDisplay, Verdikt, W_BUTTON, W_BUTTON_AKTIV }
 import { ref } from "../../numbers.generated";
 
 /**
- * Einsicht: B^T ⊗_K A ist keine Schreibvariante, sondern seine A-Blöcke sorgen
- * dafür, dass es auf die spaltenweise gestapelten Spalten von X wirkt. Die
- * Vertauschung der Faktoren ändert die Anordnung, nicht aber das Format.
+ * Einsicht: Im Kroneckerprodukt Bᵀ ⊗_K A skaliert jeder Eintrag des ersten
+ * Faktors einen ganzen Block des zweiten. Die Vertauschung der Faktoren ändert
+ * die Anordnung, nicht aber das Format. (vec(X) und der vec-Trick kommen erst
+ * in satz:vektorisierung-eines-matrixprodukts; die Verdikte setzen sie nicht
+ * voraus, Phase B 2026-12-16.)
  * Farbrollen: A blau, B^T grün, skalierte A-Blöcke orange, Umordnung rot.
- * Provenienz: Eigenbau nach Definition 9.3.12 und Satz 9.5.3.
+ * Provenienz: Eigenbau nach definition:kroneckerprodukt und
+ * satz:vektorisierung-eines-matrixprodukts.
  * Per node verifiziert: 2×2-Blockform, P(A⊗_KB)P^T=B⊗_KA und Beispielwerte in
  * scripts/verify/KAP09/kronecker-vektorisierung.mjs (2026-08-20); die drei
  * Presets als echte Fallunterscheidung (A = I, Bᵀ = I, beide voll besetzt) in
@@ -68,8 +71,17 @@ export function KroneckerRechner() {
       die Einträge von Bᵀ, wo die Blöcke von A, und was genau ändert die Vertauschung?
     </Aufgabe>
     <div className="my-3 flex flex-wrap items-start gap-4">
-      <div><div className="text-sm" style={{ color: blau }}>A</div><MatrixDisplay value={A} /></div>
-      <div><div className="text-sm" style={{ color: gruen }}>Bᵀ</div><MatrixDisplay value={transpose(B)} /></div>
+      {vertauscht ? (
+        <>
+          <div><div className="text-sm" style={{ color: blau }}>A (erster Faktor)</div><MatrixDisplay value={A} /></div>
+          <div><div className="text-sm" style={{ color: gruen }}>Bᵀ (zweiter Faktor)</div><MatrixDisplay value={transpose(B)} /></div>
+        </>
+      ) : (
+        <>
+          <div><div className="text-sm" style={{ color: gruen }}>Bᵀ (erster Faktor)</div><MatrixDisplay value={transpose(B)} /></div>
+          <div><div className="text-sm" style={{ color: blau }}>A (zweiter Faktor)</div><MatrixDisplay value={A} /></div>
+        </>
+      )}
       <div>
         <div className="text-sm" style={{ color: orange }}>{name}: vier Blöcke</div>
         <BlockMatrix factor={erster} block={K} />
@@ -87,10 +99,10 @@ export function KroneckerRechner() {
       {vertauscht
         ? "A ⊗_K Bᵀ hat ebenfalls das Format 4 × 4, ordnet die vier Produkte aber anders an. Für quadratische Faktoren ist es zu Bᵀ ⊗_K A permutationsähnlich, nicht gleich."
         : preset === 0
-          ? `Mit A = I ist jeder Block ein Vielfaches der Einheitsmatrix: Bᵀ ⊗_K I trägt die Einträge von Bᵀ als Skalare, jeder wirkt auf einen ganzen Zweierblock von vec(X). Das ist die Wirkung von B auf die Spalten, nichts weiter.`
+          ? `Mit A = I ist jeder Block ein Vielfaches der Einheitsmatrix: Bᵀ ⊗_K I setzt jeden Eintrag von Bᵀ auf die Diagonale eines Zweierblocks. Die Blockstruktur stammt ganz vom ersten Faktor.`
           : preset === 1
-            ? `Mit B = I ist Bᵀ = I, und A steht zweimal unverändert auf der Blockdiagonalen; alle übrigen Blöcke sind null. I ⊗_K A wendet also A getrennt auf jede Spalte von X an – die Spalten sprechen nicht miteinander.`
-            : `Jeder grüne Eintrag von Bᵀ skaliert einen ganzen blauen A-Block. Erst wenn beide Faktoren voll besetzt sind, mischen sich Zeilen- und Spaltenwirkung, und Bᵀ ⊗_K A bildet die gestapelten Spalten von X genau zu vec(AXB) ab, wie ${ref("satz:vektorisierung-eines-matrixprodukts")} behauptet.`}
+            ? `Mit B = I ist Bᵀ = I, und A steht zweimal unverändert auf der Blockdiagonalen; alle übrigen Blöcke sind null. I ⊗_K A ist also blockdiagonal.`
+            : `Jeder grüne Eintrag von Bᵀ skaliert einen ganzen blauen A-Block: Der Block an der Stelle (i, j) ist (Bᵀ)ᵢⱼ · A, wie in ${ref("definition:kroneckerprodukt")}. Erst hier sind auch Nebenblöcke besetzt. Wozu gerade diese Kombination dient, zeigt ${ref("satz:vektorisierung-eines-matrixprodukts")}.`}
     </Verdikt>
   </div>;
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import {
   Aufgabe,
   FMM_COLORS,
@@ -139,6 +139,7 @@ const EPS = 1e-6;
 const fmt = (v: number, d = 3) => fmtDe(v, d);
 
 export function KettenregelWidget() {
+  const clipId = `clip-${useId().replace(/:/g, "")}`;
   const [wahlId, setWahlId] = useState("potenz");
   const [x, setX] = useState(0.3);
 
@@ -284,7 +285,7 @@ export function KettenregelWidget() {
           style={{ background: "var(--w-bg)", borderColor: "var(--w-border)" }}
         >
           <defs>
-            <clipPath id="s112-kette-clip">
+            <clipPath id={clipId}>
               <rect x={PAD_L} y={0} width={W} height={H} />
             </clipPath>
           </defs>
@@ -318,7 +319,7 @@ export function KettenregelWidget() {
               </text>
             </g>
           ))}
-          <g clipPath="url(#s112-kette-clip)">
+          <g clipPath={`url(#${clipId})`}>
             {tangente && (
               <line
                 x1={tangente.x1}
