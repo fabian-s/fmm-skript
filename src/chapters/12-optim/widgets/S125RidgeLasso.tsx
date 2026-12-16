@@ -208,7 +208,7 @@ function Panel({
       <p className="mt-1 text-center font-mono text-xs">
         β⋆ = ({fmt(sol.p[0])}; {fmt(sol.p[1])})
         {inEcke ? " · Ecke!" : ""}
-        {sol.aktiv ? "" : " · NB inaktiv, μ = 0"}
+        {sol.aktiv ? "" : " · NB inaktiv, ν = 0"}
       </p>
     </div>
   );
@@ -236,15 +236,15 @@ export function RidgeLassoGeometrie() {
     titel = "beide Lösungen liegen auf dem Rand";
     text = `Über der Eckenschwelle ${fmt(ECKE_BIS, 4)} rutscht die Lasso-Lösung von der Ecke auf eine Kante der Raute: (${fmt(lasso.p[0])}; ${fmt(lasso.p[1])}) statt (r; 0). Beide Nebenbedingungen binden noch, beide Multiplikatoren sind nach ${ref("satz:karush-kuhn-tucker-bedingungen")} positiv, und die Höhenlinie berührt in beiden Tafeln den Rand. Der Sparsamkeitseffekt des Lasso ist damit weg.`;
   } else if (lasso.aktiv) {
-    // Eigener Zweig: die Ridge-Bedingung ist hier schon inaktiv (μ = 0), wie es
+    // Eigener Zweig: die Ridge-Bedingung ist hier schon inaktiv (ν = 0), wie es
     // die Ablesezeile der linken Tafel meldet — „beide binden noch" wäre falsch.
     art = "neutral";
     titel = "nur noch das Lasso-Budget bindet";
-    text = `Die Lasso-Lösung (${fmt(lasso.p[0])}; ${fmt(lasso.p[1])}) liegt auf einer Kante der Raute, ihr Multiplikator ist nach ${ref("satz:karush-kuhn-tucker-bedingungen")} positiv. Der Ridge-Kreis lässt den KQ-Schätzer dagegen schon zu: Dort ist die Nebenbedingung inaktiv, die Komplementarität erzwingt μ = 0, und die linke Tafel vermerkt das. Ein und derselbe Radius bindet also die eine Norm noch und die andere nicht mehr.`;
+    text = `Die Lasso-Lösung (${fmt(lasso.p[0])}; ${fmt(lasso.p[1])}) liegt auf einer Kante der Raute, ihr Multiplikator ist nach ${ref("satz:karush-kuhn-tucker-bedingungen")} positiv. Der Ridge-Kreis lässt den KQ-Schätzer dagegen schon zu: Dort ist die Nebenbedingung inaktiv, die Komplementarität erzwingt ν = 0, und die linke Tafel vermerkt das. Ein und derselbe Radius bindet also die eine Norm noch und die andere nicht mehr.`;
   } else {
     art = "warn";
     titel = "die Nebenbedingung ist inaktiv";
-    text = `Der Radius lässt den KQ-Schätzer selbst zu. Damit ist das Budget kein Zwang mehr: Die Lösung ist der KQ-Punkt, die Komplementarität aus ${ref("satz:karush-kuhn-tucker-bedingungen")} erzwingt μ = 0, und die Schätzung wird nicht mehr geschrumpft. Die Schwellen liegen bei ‖β̂‖₂ = ${fmt(RIDGE_INAKTIV_AB, 4)} für Ridge und ‖β̂‖₁ = ${fmt(LASSO_INAKTIV_AB, 4)} für Lasso.`;
+    text = `Der Radius lässt den KQ-Schätzer selbst zu. Damit ist das Budget kein Zwang mehr: Die Lösung ist der KQ-Punkt, die Komplementarität aus ${ref("satz:karush-kuhn-tucker-bedingungen")} erzwingt ν = 0, und die Schätzung wird nicht mehr geschrumpft. Die Schwellen liegen bei ‖β̂‖₂ = ${fmt(RIDGE_INAKTIV_AB, 4)} für Ridge und ‖β̂‖₁ = ${fmt(LASSO_INAKTIV_AB, 4)} für Lasso.`;
   }
 
   return (

@@ -17,7 +17,7 @@ $$
 \begin{aligned}
 \min_{\bx} \quad & f(\bx) && \text{(Zielfunktion)} \\
 \text{unter} \quad & \cred{g_i(\bx)} = 0, \quad i = 1, \dots, m && \text{(Gleichungen)} \\
-& \cred{h_j(\bx)} \le 0, \quad j = 1, \dots, p && \text{(Ungleichungen)} .
+& \cred{h_j(\bx)} \le 0, \quad j = 1, \dots, q && \text{(Ungleichungen)} .
 \end{aligned}
 $$
 
@@ -151,9 +151,6 @@ $\corange{\nabla g(0, 0)} = \bnull^\top$, während
 $\corange{\nabla f} = (1, 0)$ nirgends verschwindet: Kein $\lambda$ erfüllt
 die Stationaritätsgleichung.
 
-Hinreichende Bedingungen sind feiner (zweite Ableitungen der
-Lagrange-Funktion auf dem Tangentialraum); dazu Heath, Ch. 6.2.3.
-
 :::vertiefung[Restringierte ML-Schätzung: Anteile, die sich zu eins summieren]
 Fallen $n$ unabhängige Beobachtungen in $K$ Klassen, $n_k > 0$ davon in Klasse $k$,
 so ist die negative :k[Log-Likelihood]{#likelihood} der Klassenwahrscheinlichkeiten
@@ -189,21 +186,21 @@ Sei $\cgreen{\bx^\star}$ ein lokales Minimum von $f$ unter
 $\cred{g_i(\bx)} = 0$ und $\cred{h_j(\bx)} \le 0$, und seien die Gradienten
 aller Gleichungen zusammen mit denen der in $\cgreen{\bx^\star}$ aktiven
 Ungleichungen linear unabhängig. Dann existieren Multiplikatoren
-$\lambda_i, \mu_j$ mit:
+$\lambda_i, \nu_j$ mit:
 
 1. *Stationarität:*
-   $\displaystyle \nabla f(\bx^\star) + \sum_i \lambda_i \nabla g_i(\bx^\star) + \sum_j \mu_j \nabla h_j(\bx^\star) = \bnull^\top$
+   $\displaystyle \nabla f(\bx^\star) + \sum_i \lambda_i \nabla g_i(\bx^\star) + \sum_j \nu_j \nabla h_j(\bx^\star) = \bnull^\top$
 2. *Primale Zulässigkeit:* $g_i(\bx^\star) = 0$ und $h_j(\bx^\star) \le 0$
-3. *Duale Zulässigkeit:* $\mu_j \ge 0$
-4. *Komplementarität:* $\mu_j\, h_j(\bx^\star) = 0$ für alle $j$
+3. *Duale Zulässigkeit:* $\nu_j \ge 0$
+4. *Komplementarität:* $\nu_j\, h_j(\bx^\star) = 0$ für alle $j$
 :::
 
 :::bemerkung[#komplementaritaet-bindet-oder (Komplementarität: bindet oder abgeschaltet)]
 Bedingung 4 verlangt je Ungleichung, dass mindestens einer der beiden Faktoren null ist:
 
-- $h_j(\bx^\star) < 0$ (inaktiv) $\implies \mu_j = 0$: Die Nebenbedingung
+- $h_j(\bx^\star) < 0$ (inaktiv) $\implies \nu_j = 0$: Die Nebenbedingung
   trägt nichts zur Stationarität bei.
-- $\mu_j > 0 \implies h_j(\bx^\star) = 0$ (aktiv): Die Nebenbedingung bindet,
+- $\nu_j > 0 \implies h_j(\bx^\star) = 0$ (aktiv): Die Nebenbedingung bindet,
   und ihr Gradient gleicht in der Stationaritätsgleichung
   $\corange{\nabla f}$ aus.
 
@@ -211,13 +208,13 @@ Auch beide zugleich können null sein: Die Nebenbedingung ist dann aktiv, trägt
 Stationarität aber nichts bei.
 
 Anders als bei Gleichungen ist das Vorzeichen hier festgelegt:
-$\mu_j \ge 0$, denn eine Ungleichung kann nur in eine Richtung drücken.
+$\nu_j \ge 0$, denn eine Ungleichung kann nur in eine Richtung drücken.
 Die $\lambda_i$ der Gleichungen bleiben vorzeichenfrei.
 :::
 
 :::abbildung{bild="box-schranke"}
 $f(x) = (x - 3)^2$ auf $[0, 2]$: Die Abstiegsrichtung $-f'(2)$ zeigt aus der Box hinaus und wird
-von der Schranke $\cred{h_2}$ blockiert; das entspricht $\mu_2 > 0$.
+von der Schranke $\cred{h_2}$ blockiert; das entspricht $\nu_2 > 0$.
 :::
 
 :::beispiel[#eine-box-beschraenkung (Eine Box-Beschränkung)]
@@ -227,47 +224,47 @@ $\cred{h_1(x)} = -x \le 0$ und $\cred{h_2(x)} = x - 2 \le 0$.
 Mit $h_1'(x) = -1$ und $h_2'(x) = 1$ lauten die KKT-Bedingungen
 
 $$ {#eq-eine-box-beschraenkung}
-2(x^\star - 3) - \mu_1 + \mu_2 = 0, \qquad
-\mu_1, \mu_2 \ge 0, \qquad
-\mu_1 x^\star = 0, \qquad \mu_2 (x^\star - 2) = 0 .
+2(x^\star - 3) - \nu_1 + \nu_2 = 0, \qquad
+\nu_1, \nu_2 \ge 0, \qquad
+\nu_1 x^\star = 0, \qquad \nu_2 (x^\star - 2) = 0 .
 $$
 
 Das unbeschränkte Minimum $x = 3$ ist unzulässig, der Kandidat ist der rechte
-Rand: $\cgreen{x^\star = 2}$. Komplementarität erzwingt dann $\mu_1 = 0$
+Rand: $\cgreen{x^\star = 2}$. Komplementarität erzwingt dann $\nu_1 = 0$
 (denn $x^\star = 2 \neq 0$), und @eq:eine-box-beschraenkung liefert
-$2(2 - 3) + \mu_2 = 0$, also $\mu_2 = 2 > 0$. Alle vier Bedingungen sind
+$2(2 - 3) + \nu_2 = 0$, also $\nu_2 = 2 > 0$. Alle vier Bedingungen sind
 erfüllt: Die obere Schranke ist *aktiv*, die untere *inaktiv*.
 
 Die beiden anderen Kandidaten scheitern an den KKT-Bedingungen. Am
-linken Rand $x = 0$ ist $\mu_2 = 0$, und @eq:eine-box-beschraenkung verlangte dann
-$\mu_1 = 2(0 - 3) = -6 < 0$, was die duale Zulässigkeit verletzt. Im Inneren
+linken Rand $x = 0$ ist $\nu_2 = 0$, und @eq:eine-box-beschraenkung verlangte dann
+$\nu_1 = 2(0 - 3) = -6 < 0$, was die duale Zulässigkeit verletzt. Im Inneren
 wären beide Multiplikatoren null und @eq:eine-box-beschraenkung verlangte $x^\star = 3$, was
 die Box verlässt.
 
 Anschaulich zeigt die negative Ableitung $-f'(2) = 2$ nach rechts (@abb:box-schranke), Richtung
 des unbeschränkten Minimums, aber die aktive Schranke $\cred{h_2}$ blockiert
 jede weitere Bewegung. Diese blockierte Abstiegsrichtung entspricht
-$\mu_2 > 0$.
+$\nu_2 > 0$.
 :::
 
 Dasselbe in zwei Dimensionen zeigen die Ungleichungs-Knöpfe des Widgets oben. Bei
-$x + y \ge 1$ zeigen die Pfeile im Optimum gegeneinander, $\mu = 1 > 0$, und die
+$x + y \ge 1$ zeigen die Pfeile im Optimum gegeneinander, $\nu = 1 > 0$, und die
 Nebenbedingung bindet. Bei $x + y \le 1$ verlangte der einzige Randpunkt mit
-parallelen Pfeilen $\mu = -1 < 0$; stattdessen gewinnt das unbeschränkte Minimum
-$(0;\, 0)$ mit $\mu = 0$.
+parallelen Pfeilen $\nu = -1 < 0$; stattdessen gewinnt das unbeschränkte Minimum
+$(0;\, 0)$ mit $\nu = 0$.
 
 :::vertiefung[Was der Multiplikator misst: der Preis der Nebenbedingung]
-Was bedeutet der Zahlenwert $\mu_2 = 2$ in @beispiel:eine-box-beschraenkung? Lockern
+Was bedeutet der Zahlenwert $\nu_2 = 2$ in @beispiel:eine-box-beschraenkung? Lockern
 wir die obere Schranke von $2$ auf $2{,}1$, so rückt das Optimum nach
 $x^\star = 2{,}1$, und der Zielwert fällt von $1$ auf $0{,}9^2 = 0{,}81$, also um
-$0{,}19 \approx \mu_2 \cdot 0{,}1$. Allgemein hat die Schranke $x \le u$ mit
+$0{,}19 \approx \nu_2 \cdot 0{,}1$. Allgemein hat die Schranke $x \le u$ mit
 $u < 3$ den optimalen Wert $f^\star(u) = (u - 3)^2$ mit Ableitung
-$2(u - 3) = -\mu_2$. Der Multiplikator gibt also an, um wie viel der optimale
+$2(u - 3) = -\nu_2$. Der Multiplikator gibt also an, um wie viel der optimale
 Zielwert je Einheit sinkt, um die wir die Nebenbedingung lockern. In der Ökonomie
 heißt er deshalb *Schattenpreis* (shadow price).
 
 An dieser Lesart lassen sich zwei KKT-Bedingungen ablesen. Lockern kann den
-optimalen Wert nie verschlechtern, also ist $\mu_j \ge 0$. Eine inaktive Schranke
+optimalen Wert nie verschlechtern, also ist $\nu_j \ge 0$. Eine inaktive Schranke
 zu lockern bringt nichts, also ist ihr Preis null: die Komplementarität.
 
 Bei Gleichungen gilt dasselbe mit freiem Vorzeichen. Mit $\cred{x + y = b}$ in
@@ -299,7 +296,7 @@ mit $p = 2$ (Ridge) beziehungsweise $p = 1$ (Lasso).
 Für Ridge ($p = 2$) ist die Lagrange-Funktion der beschränkten Form
 
 $$
-\Lcal(\bbeta, \mu) = \|\by - \bX\bbeta\|_2^2 + \mu\,\bigl(\|\bbeta\|_2^2 - c\bigr),
+\Lcal(\bbeta, \nu) = \|\by - \bX\bbeta\|_2^2 + \nu\,\bigl(\|\bbeta\|_2^2 - c\bigr),
 $$
 
 und die Stationarität liefert mit den Gradienten aus
@@ -307,22 +304,22 @@ und die Stationarität liefert mit den Gradienten aus
 
 $$
 \nabla_{\bbeta} \Lcal^\top
-= -2\bX^\top(\by - \bX\bbeta) + 2\mu\bbeta = \bnull
+= -2\bX^\top(\by - \bX\bbeta) + 2\nu\bbeta = \bnull
 \quad\implies\quad
-\wh{\bbeta}_{\text{Ridge}} = \bigl(\bX^\top\bX + \mu\bI\bigr)^{-1}\bX^\top\by .
+\wh{\bbeta}_{\text{Ridge}} = \bigl(\bX^\top\bX + \nu\bI\bigr)^{-1}\bX^\top\by .
 $$
 
-Das ist die Ridge-Lösung, der Multiplikator $\mu$ spielt die Rolle des
+Das ist die Ridge-Lösung, der Multiplikator $\nu$ spielt die Rolle des
 Strafparameters. Zu jedem $\lambda > 0$ mit $\wh{\bbeta}(\lambda) \neq \bnull$
 gehört das bindende Budget $c = \|\wh{\bbeta}(\lambda)\|_2^2$ mit derselben Lösung
 (im Sonderfall $\wh{\bbeta}(\lambda) = \bnull$ ist $c = 0$). Umgekehrt gilt das nur,
 solange die Nebenbedingung bindet: Ist $c$ so groß, dass der
 Kleinste-Quadrate-Schätzer selbst zulässig ist, erzwingt die Komplementarität
-$\mu = 0$, und das entspricht $\lambda = 0$. Welches $c$ zu welchem $\lambda$
+$\nu = 0$, und das entspricht $\lambda = 0$. Welches $c$ zu welchem $\lambda$
 gehört, hängt von den Daten ab; eine Umrechnungsformel gibt es nicht, nur die
 Richtung: Je größer $\lambda$, desto kleiner das Budget. In R rechnet `glmnet()`
 die penalisierte Form, für ein ganzes Gitter von $\lambda$-Werten. Für
-$\mu > 0$ ist $\bX^\top\bX + \mu\bI$ symmetrisch positiv definit, das System
+$\nu > 0$ ist $\bX^\top\bX + \nu\bI$ symmetrisch positiv definit, das System
 also eindeutig lösbar (@sec:lgs/cholesky), auch wenn $\bX$ keinen vollen Rang hat.
 :::
 
@@ -368,29 +365,7 @@ auf einer Kante der Raute mit beiden Koordinaten besetzt; die Ridge-Lösung wand
 am Kreisrand entlang und wird nie exakt null. Für große $r$ wird die
 Nebenbedingung inaktiv, bei Ridge ab $\|\wh{\bbeta}\|_2 = 1{,}8358$, beim Lasso ab
 $\|\wh{\bbeta}\|_1 = 2{,}5$. Beide Male erzwingt die Komplementarität aus
-@satz:karush-kuhn-tucker-bedingungen dann $\mu = 0$.
-:::
-
-:::vertiefung[Die Eckenschwelle des Widgets nachgerechnet]
-Das Widget rechnet mit dem Verlust
-$f(\bbeta) = (\bbeta - \wh{\bbeta})^\top \bA\, (\bbeta - \wh{\bbeta})$,
-$\bA = \begin{pmatrix} 2 & 0{,}6 \\ 0{,}6 & 1 \end{pmatrix}$, um den
-Kleinste-Quadrate-Punkt $\wh{\bbeta} = (1{,}6;\ 0{,}9)^\top$; dessen Normen
-$\|\wh{\bbeta}\|_2$ und $\|\wh{\bbeta}\|_1$ sind die Schwellen $1{,}8358$ und
-$2{,}5$ von oben. In der Ecke $\bbeta = (r;\ 0)^\top$ ist die
-Abstiegsrichtung
-
-$$
--\corange{\nabla f(\bbeta)}^\top = 2\bA\,(\wh{\bbeta} - \bbeta)
-= \begin{pmatrix} 7{,}48 - 4r \\ 3{,}72 - 1{,}2r \end{pmatrix} .
-$$
-
-Die beiden Kanten, die in dieser Ecke zusammenstoßen, haben die Normalen
-$(1;\ 1)$ und $(1;\ -1)$. Zwischen ihnen liegt ein Vektor, wenn seine zweite
-Koordinate im Betrag höchstens so groß ist wie die erste:
-$3{,}72 - 1{,}2r \le 7{,}48 - 4r$, also $r \le 3{,}76/2{,}8 = 1{,}3429$. Bis zu
-diesem Radius hält die Ecke die Abstiegsrichtung auf. Darüber geht es längs der
-Kante $\beta_1 + \beta_2 = r$ weiter bergab, und die Lösung verlässt die Ecke.
+@satz:karush-kuhn-tucker-bedingungen dann $\nu = 0$.
 :::
 
 :::satz[#kkt-und-konvexitaet (KKT und Konvexität)]
@@ -403,24 +378,24 @@ Diese Richtung braucht keine Regularitätsbedingung (lineare Unabhängigkeit); d
 umgekehrte aus @satz:karush-kuhn-tucker-bedingungen braucht sie auch bei konvexen Problemen.
 
 :::vertiefung[Beweis und Grenzen von KKT bei konvexen Problemen]
-*Beweis.* Mit festen $\lambda_i^\star$ und $\mu_j^\star \ge 0$ ist
-$\Lcal(\cdot, \blambda^\star, \bmu^\star)$ konvex, die Stationarität macht
+*Beweis.* Mit festen $\lambda_i^\star$ und $\nu_j^\star \ge 0$ ist
+$\Lcal(\cdot, \blambda^\star, \bnu^\star)$ konvex, die Stationarität macht
 $\cgreen{\bx^\star}$ zu ihrem Minimierer, und für jedes zulässige $\bx$ gilt
 
 $$
-f(\bx) \;\ge\; \Lcal(\bx, \blambda^\star, \bmu^\star)
-\;\ge\; \Lcal(\bx^\star, \blambda^\star, \bmu^\star) \;=\; f(\bx^\star) .
+f(\bx) \;\ge\; \Lcal(\bx, \blambda^\star, \bnu^\star)
+\;\ge\; \Lcal(\bx^\star, \blambda^\star, \bnu^\star) \;=\; f(\bx^\star) .
 $$
 
 Die erste Ungleichung nutzt $g_i(\bx) = 0$, $h_j(\bx) \le 0$ und
-$\mu_j^\star \ge 0$, die letzte Gleichheit die Komplementarität.
+$\nu_j^\star \ge 0$, die letzte Gleichheit die Komplementarität.
 
 *Die Umkehrung.* Die beiden Richtungen sind nicht symmetrisch, und die verbreitete
 Kurzformel „im konvexen Fall sind die KKT-Bedingungen notwendig *und* hinreichend"
 unterschlägt das. Bei $\min x$ unter $\cred{h(x)} = x^2 \le 0$ sind Ziel und
 Nebenbedingung konvex, der einzige zulässige Punkt $\cgreen{x^\star = 0}$ ist
-das Optimum, und trotzdem erfüllt kein $\mu \ge 0$ die Stationarität
-$1 + \mu \cdot 2x^\star = 0$: Wegen $x^\star = 0$ steht links immer $1$.
+das Optimum, und trotzdem erfüllt kein $\nu \ge 0$ die Stationarität
+$1 + \nu \cdot 2x^\star = 0$: Wegen $x^\star = 0$ steht links immer $1$.
 :::
 
 Viele statistische Probleme sind konvex: Kleinste Quadrate, Ridge, Lasso, die
@@ -458,11 +433,11 @@ Stationarität gilt mit $\lambda^\star = 0$.
 :::frage{falsch}
 Ist eine Ungleichung im Optimum aktiv, so ist ihr Multiplikator positiv.
 
-Die Komplementarität $\mu_j\, \cred{h_j(\bx^\star)} = 0$ ist auch dann
+Die Komplementarität $\nu_j\, \cred{h_j(\bx^\star)} = 0$ ist auch dann
 erfüllt, wenn beide Faktoren null sind. Bei $\min x^2$ unter
 $\cred{h(x)} = x \le 0$ ist $\cgreen{x^\star = 0}$, die Ungleichung also
-aktiv, und die Stationarität $2x^\star + \mu = 0$ liefert trotzdem
-$\mu = 0$. Nur die andere Richtung trägt: inaktiv erzwingt $\mu_j = 0$.
+aktiv, und die Stationarität $2x^\star + \nu = 0$ liefert trotzdem
+$\nu = 0$. Nur die andere Richtung trägt: inaktiv erzwingt $\nu_j = 0$.
 :::
 
 :::frage{wahr}
@@ -472,7 +447,7 @@ beschränkte Form mit derselben Lösung.
 
 Wir lösen die penalisierte Form und setzen $c := \|\wh{\bbeta}(\lambda)\|_2^2$.
 Dann ist $\wh{\bbeta}(\lambda)$ zulässig, die Nebenbedingung aktiv, und mit
-$\mu = \lambda$ sind alle KKT-Bedingungen erfüllt; @satz:kkt-und-konvexitaet macht daraus
+$\nu = \lambda$ sind alle KKT-Bedingungen erfüllt; @satz:kkt-und-konvexitaet macht daraus
 das globale Optimum. Für $\bX$ und $\by$ aus @beispiel:ridge-regression
 (@sec:differentialrechnung/produkt-kettenregel) und $\lambda = 1{,}5$ ist
 das $\wh{\bbeta} = (0{,}341;\, 0{,}578)$ mit $c = 0{,}450$. Die Umkehrung
@@ -486,7 +461,7 @@ KKT-Bedingungen.
 @satz:kkt-und-konvexitaet trägt nur die andere Richtung; für die notwendige braucht
 es auch bei konvexen Problemen eine Regularitätsbedingung. Bei $\min x$ unter
 $\cred{h(x)} = x^2 \le 0$ ist $\cgreen{x^\star = 0}$ das Optimum, aber die
-Stationarität $1 + \mu \cdot 2x^\star = 0$ scheitert an jedem $\mu \ge 0$.
+Stationarität $1 + \nu \cdot 2x^\star = 0$ scheitert an jedem $\nu \ge 0$.
 :::
 
 :::frage{wahr}

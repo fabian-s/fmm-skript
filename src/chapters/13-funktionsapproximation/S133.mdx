@@ -317,18 +317,30 @@ Ansatzraums. Nach @sec:basisdarstellung ändert ein Basiswechsel den
 Interpolanten nicht, nur die Koeffizienten und den Rechenweg. Wählen wir
 Basisfunktionen, die sich weniger ähneln, wird die Basismatrix besser
 konditioniert. Klassisch sind dafür die *orthogonalen Polynome*
-(Legendre, Chebyshev, Hermite), die bezüglich eines Skalarprodukts von
-Funktionen :k[orthogonal]{#orthogonality} sind. Die :k[Chebyshev-Polynome]{#chebyshev-polynomials .hilfreich} $T_k$
+(Legendre, Tschebyscheff, Hermite), die bezüglich eines Skalarprodukts von
+Funktionen :k[orthogonal]{#orthogonality} sind. Die :k[Tschebyscheff-Polynome]{#chebyshev-polynomials .hilfreich} $T_k$
 sind auf $[-1, 1]$ zu Hause. Bilden wir die gleichmäßig verteilten Stellen
 von oben mit $x \mapsto 2x - 1$ dorthin ab und nehmen dann die
-Chebyshev-Polynome als Basis, so sinkt $\kappa_2$ auf $2{,}2$ statt
+Tschebyscheff-Polynome als Basis, so sinkt $\kappa_2$ auf $2{,}2$ statt
 $6{,}9 \cdot 10^2$ bei $n = 5$ und auf $4{,}8 \cdot 10^3$ statt
 $1{,}1 \cdot 10^{16}$ bei $n = 20$, ein Gewinn von zwölf Zehnerpotenzen.
 Knapp acht davon bringt schon das Verschieben allein (Monome auf $[-1, 1]$:
-$2{,}7 \cdot 10^8$), den Rest der Wechsel zu Chebyshev. Ohne die Abbildung
+$2{,}7 \cdot 10^8$), den Rest der Wechsel zu Tschebyscheff. Ohne die Abbildung
 hilft er dagegen kaum: Werten wir $T_k(x)$ direkt an den Stellen in $[0, 1]$
 aus, steht bei $n = 20$ noch $\kappa_2 \approx 9{,}3 \cdot 10^{15}$.
 
+In `R` ersetzt `poly(x, 3)` die Spalten `cbind(x, x^2, x^3)` durch Spalten,
+die bezüglich des diskreten Skalarprodukts $\sum_i f(x_i)\, g(x_i)$ an den
+*gegebenen* Stellen orthonormal sind; berechnet werden sie
+über eine stabile Orthogonalisierung der Vandermonde-Spalten. In
+`cbind(1, poly(x, 3))` stehen dann alle Spalten senkrecht aufeinander, mit den
+Längen $\sqrt n, 1, 1, 1$. Die Konditionszahl dieser Matrix ist $\sqrt n$.
+`lm(y ~ poly(x, 3))` und `lm(y ~ x + I(x^2) + I(x^3))` liefern
+dieselbe angepasste Kurve mit verschiedenen Koeffizienten: Beide
+Designmatrizen haben denselben Spaltenraum.
+:::
+
+:::vertiefung[Orthogonale Polynome aus dem Gram-Schmidt-Verfahren]
 Das einfachste :k[Skalarprodukt]{#inner-product-functions} von Funktionen
 auf $[-1, 1]$ ist $\langle f, g \rangle = \int_{-1}^{1} f(x)\, g(x) \dx$, das Gegenstück zu
 $\bx^\top\by$ im $\R^n$. Mit ihm läuft das
@@ -343,18 +355,8 @@ p_2(x) = x^2 - \frac{\langle x^2, 1 \rangle}{\langle 1, 1 \rangle} \cdot 1 -
 $$
 
 bis auf einen Faktor das Legendre-Polynom $P_2(x) = \tfrac{1}{2}(3x^2 - 1)$.
-Legendre-, Chebyshev- und Hermite-Polynome entstehen so aus verschiedenen
+Legendre-, Tschebyscheff- und Hermite-Polynome entstehen so aus verschiedenen
 Skalarprodukten, also verschiedenen Gewichtsfunktionen und Intervallen.
-
-In `R` ersetzt `poly(x, 3)` die Spalten `cbind(x, x^2, x^3)` durch Spalten,
-die bezüglich des diskreten Skalarprodukts $\sum_i f(x_i)\, g(x_i)$ an den
-*gegebenen* Stellen orthonormal sind; berechnet werden sie
-über eine stabile Orthogonalisierung der Vandermonde-Spalten. In
-`cbind(1, poly(x, 3))` stehen dann alle Spalten senkrecht aufeinander, mit den
-Längen $\sqrt n, 1, 1, 1$. Die Konditionszahl dieser Matrix ist $\sqrt n$.
-`lm(y ~ poly(x, 3))` und `lm(y ~ x + I(x^2) + I(x^3))` liefern
-dieselbe angepasste Kurve mit verschiedenen Koeffizienten: Beide
-Designmatrizen haben denselben Spaltenraum.
 :::
 
 :::interaktiv[Die Monombasis und ihre Kondition]
@@ -372,7 +374,7 @@ $T_k(2x-1)$, also wieder Basen desselben Ansatzraums.
 
 Beide Monom-Kurven sind im logarithmischen Bild ungefähr Geraden, ihre
 Konditionszahl wächst also exponentiell in $n$. Verschieben auf $[-1, 1]$
-drückt nur die Steigung, Chebyshev drückt sie deutlich stärker.
+drückt nur die Steigung, Tschebyscheff drückt sie deutlich stärker.
 :::
 
 ### Problem 2: Stabilität und Lokalität
@@ -446,7 +448,7 @@ Interpolant um höchstens $\Lambda_n \cdot \cred{\delta}$ mit
 $\Lambda_n = \max_x \sum_{j=1}^n |\ell_j(x)|$, und diese Schranke wird bei
 passend gewählten Vorzeichen auch angenommen. Für gleichmäßig verteilte
 Stellen wächst diese Zahl schnell, nämlich auf $2{,}2$ bei $n = 5$, $17{,}9$ bei $n = 10$,
-$283$ bei $n = 15$ und $5890$ bei $n = 20$. Für die Chebyshev-Knoten, die uns
+$283$ bei $n = 15$ und $5890$ bei $n = 20$. Für die Tschebyscheff-Knoten, die uns
 gleich wieder begegnen, bleibt sie im selben Bereich zwischen $2{,}0$ und
 $2{,}9$.
 :::
@@ -499,20 +501,20 @@ nicht. Die letzte Spalte zeigt, wo das Problem liegt: Das
 Fehlermaximum wandert mit wachsendem $n$ immer näher an die Ränder $\pm 1$.
 :::
 
-::::vertiefung[Chebyshev-Knoten als Gegenmittel]
+::::vertiefung[Tschebyscheff-Knoten als Gegenmittel]
 :::bemerkung[#ein-ausweg-die-knoten-anders-legen (Ein Ausweg: die Knoten anders legen)]
 An der Basis liegt es nicht, denn zu gegebenen Knoten ist das Polynom nach
 @satz:existenz-und-eindeutigkeit-der eindeutig, gleich in welcher Basis wir es
 aufschreiben. Es liegt an den *Knoten*: Legen wir sie an den Rändern dichter, statt sie gleichmäßig zu
 verteilen, verschwindet das Problem. Die übliche Wahl sind die
-*Chebyshev-Knoten*
+*Tschebyscheff-Knoten*
 
 $$
 \cblue{x_i} = \cos\!\left(\frac{(2i-1)\pi}{2n}\right),
 \qquad i = 1, \dots, n,
 $$
 
-die Nullstellen des $n$-ten Chebyshev-Polynoms. Für Runges Funktion sinkt der
+die Nullstellen des $n$-ten Tschebyscheff-Polynoms. Für Runges Funktion sinkt der
 größte Fehler damit auf $0{,}047$ bei $n = 15$ und $0{,}038$ bei $n = 20$,
 gegen $7{,}2$ und $8{,}6$ oben, und er fällt weiter: $0{,}015$ bei $n = 21$,
 dem Ende des Reglerbereichs im Widget unten. Dieser Gewinn ist allerdings
@@ -522,7 +524,7 @@ etwas besser ab.
 :::
 ::::
 
-Knoten, die zu den Rändern hin dichter liegen (*Chebyshev-Knoten*,
+Knoten, die zu den Rändern hin dichter liegen (*Tschebyscheff-Knoten*,
 @bemerkung:ein-ausweg-die-knoten-anders-legen), vermeiden das Runge-Phänomen,
 setzen aber voraus, dass wir die Stellen frei wählen dürfen.
 Bei gemessenen Daten
@@ -540,9 +542,9 @@ Wann wird der Fehler zum ersten Mal größer als die Funktion selbst?
   children={({ aufgeloest }) => <RungeExplorer zeigeFehlerkurve={aufgeloest} />}
 />
 
-Die Knöpfe wählen zwischen äquidistanten und Chebyshev-Knoten: Mit
+Die Knöpfe wählen zwischen äquidistanten und Tschebyscheff-Knoten: Mit
 äquidistanten Knoten wachsen die Ausschläge an den Rändern, mit
-Chebyshev-Knoten bleibt die Kurve dort ruhig, sobald $n$ nicht zu klein ist.
+Tschebyscheff-Knoten bleibt die Kurve dort ruhig, sobald $n$ nicht zu klein ist.
 Die zweite Tafel trägt die Fehlerkurven beider Familien übereinander; sie erscheint erst nach dem Auflösen.
 :::
 
@@ -608,7 +610,7 @@ setzt das Wachstum durch, mit $7{,}2$ bei $n = 15$ und $8{,}6$ bei $n = 20$.
 :::
 
 :::frage{falsch}
-Wechseln wir von der Monombasis zu den Chebyshev-Polynomen, so verschwindet
+Wechseln wir von der Monombasis zu den Tschebyscheff-Polynomen, so verschwindet
 bei gleichmäßig verteilten Knoten auch das Runge-Phänomen.
 
 Der Basiswechsel bessert die Kondition des Gleichungssystems, mehr nicht.
@@ -633,5 +635,5 @@ und am stärksten fern von $x_j$ (@bemerkung:was-das-in-zahlen-heisst).
 
 *Vertiefung: Heath, Scientific Computing, §7.3.1 (Monombasis und
 Vandermonde-Matrix), §7.3.4 (orthogonale Polynome) und §7.3.5 (Interpolation
-stetiger Funktionen mit Runge-Phänomen und Chebyshev-Knoten); die
+stetiger Funktionen mit Runge-Phänomen und Tschebyscheff-Knoten); die
 Lagrange-Grundpolynome aus @satz:wie-sich-eine-datenaenderung-fortpflanzt stehen dort in §7.3.2.*

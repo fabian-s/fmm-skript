@@ -1,8 +1,8 @@
 /**
  * Randbild zu S115, Absatz „Eindeutig muss die Minimalstelle … nicht sein":
  * Kleinste-Quadrate-Verlust mit zwei gleichen Spalten,
- * A = (1 1; 2 2; 3 3), y = (1, 2, 3)ᵀ: f(w) = ‖Aw − y‖² = 14 (w₁ + w₂ − 1)².
- * Am Boden der Rinne die Gerade w₁ + w₂ = 1 mit Wert 0 (orange); (0,0) und
+ * X = (1 1; 2 2; 3 3), y = (1, 2, 3)ᵀ: f(β) = ‖y − Xβ‖₂² = 14 (β₁ + β₂ − 1)².
+ * Am Boden der Rinne die Gerade β₁ + β₂ = 1 mit Wert 0 (orange); (0,0) und
  * (1,1) gleich hoch (Wert 14), beide auf der roten Höhenlinie f = 14; darunter
  * der Boden mit den Höhenlinien und das Lot von (0,0) (Konventionen der
  * Erklärvideos, wie kubisch-flaeche). Prüfung: scripts/verify/FIG/d.mjs.
@@ -25,7 +25,7 @@ export default async function ({ figure }) {
   const k = await figure({
     w: 240,
     h: 200,
-    alt: "Fläche über der w1-w2-Ebene in Form einer geraden Rinne über einem grauen Boden mit parallelen Höhenlinien. Ihr Boden ist die orange Gerade w1 + w2 = 1 mit Höhe 0. Die Punkte über (0, 0) und (1, 1) liegen beiderseits der Rinne gleich hoch, in Höhe 14, jeder auf einer roten Höhenlinie längs der Rinne; vom vorderen Punkt führt ein gestricheltes Lot zum Boden.",
+    alt: "Fläche über der β1-β2-Ebene in Form einer geraden Rinne über einem grauen Boden mit parallelen Höhenlinien. Ihr Boden ist die orange Gerade β1 + β2 = 1 mit Höhe 0. Die Punkte über (0, 0) und (1, 1) liegen beiderseits der Rinne gleich hoch, in Höhe 14, jeder auf einer roten Höhenlinie längs der Rinne; vom vorderen Punkt führt ein gestricheltes Lot zum Boden.",
   });
   const { C } = k;
   // Koordinaten längs (u) und quer (s) zur Rinne:
@@ -65,11 +65,11 @@ export default async function ({ figure }) {
   k.tex("f(1,1) = 14", bx + 6, by - 2, { anchor: "bl", size: 14, color: C.rot });
   // links über dem hinteren Ende der Nulllinie (dort ist frei)
   const [cx, cy] = proj(-1, 0, 0);
-  k.tex("w_1 + w_2 = 1", cx + 14, cy - 8, { anchor: "b", size: 14, color: C.orange });
+  k.tex("\\beta_1 + \\beta_2 = 1", cx + 14, cy - 8, { anchor: "b", size: 14, color: C.orange });
   // Punkte obenauf (der vordere liegt sonst halb unter dem Rand der Vorderwand)
   k.dot(ax, ay, { r: 4, color: C.rot });
   k.dot(bx, by, { r: 4, color: C.rot });
-  // Achsenkreuz unten links: Richtungen von w1 und w2
+  // Achsenkreuz unten links: Richtungen von β1 und β2
   const o = P(0, 0, 0);
   const dir = (p) => {
     const d = [p[0] - o[0], p[1] - o[1]];
@@ -78,8 +78,8 @@ export default async function ({ figure }) {
   };
   const [c0, c1] = [30, k.h - 16];
   for (const [p, lab] of [
-    [P(1, 0, 0), "w_1"],
-    [P(0, 1, 0), "w_2"],
+    [P(1, 0, 0), "\\beta_1"],
+    [P(0, 1, 0), "\\beta_2"],
   ]) {
     const [dx, dy] = dir(p);
     k.arrow(c0, c1, c0 + dx, c1 + dy, { color: C.achse, width: 1.2, head: 5 });

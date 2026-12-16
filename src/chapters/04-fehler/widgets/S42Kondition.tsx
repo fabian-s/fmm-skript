@@ -163,7 +163,7 @@ function KehrwertTafel({ aufgeloest }: { aufgeloest: boolean }) {
       ({fmtPct(relIn)}); die Verstärkung liegt bei {fmtDe(amp, 2)}. Das passt zu {ref("beispiel:der-kehrwert-aufgeloest")}: Für
       kleine <M>{"\\eps/x"}</M> ist der Kehrwert relativ gemessen harmlos,{" "}
       <M>{"\\kappa_{rel} = 1"}</M>, und das gilt an <em>jeder</em> Stelle{" "}
-      <M>{"x > 0"}</M>, auch bei <M>{"x = 10^{-17}"}</M>.
+      <M>{"x > 0"}</M>, auch bei <M>{"x = 0{,}01"}</M>.
     </Verdikt>
   ) : (
     <Verdikt kind="warn" titel="Der Faktor x/|x + ε| schlägt zu.">
@@ -371,7 +371,7 @@ export function KehrwertWidget() {
           <M>{"|x + \\eps| = x/10 = 0{,}06"}</M>, also <M>{"\\eps = -0{,}54"}</M>: 90 % der
           Strecke von <M>{"x"}</M> zur Polstelle. Die Voreinstellung{" "}
           <M>{"\\eps = -0{,}45"}</M> liefert zum Vergleich die Verstärkung <M>{"4"}</M>. Bei{" "}
-          <M>{"x = 10^{-17}"}</M> wie in {ref("beispiel:kehrwert-nahe-null")} passiert dasselbe,
+          <M>{"x = 0{,}01"}</M> wie in {ref("beispiel:kehrwert-nahe-null")} passiert dasselbe,
           nur auf einer anderen Skala: Es zählt allein das Verhältnis <M>{"\\eps / x"}</M>.
         </p>
       }

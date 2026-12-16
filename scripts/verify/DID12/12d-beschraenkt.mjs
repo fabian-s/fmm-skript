@@ -79,7 +79,7 @@ const rund = (v, d) => Number(v.toFixed(d));
   assert.ok(nll([0.6, 0.5, 0.2]) < best);
 }
 
-// --- S125, Vertiefung Eckenschwelle des Ridge/Lasso-Widgets --------------------
+// --- S125, Eckenschwelle des Ridge/Lasso-Widgets (Vertiefung gestrichen, 27 b; Zahlen in Widget und Schätzfrage) ---
 {
   const A = [[2, 0.6], [0.6, 1]], kq = [1.6, 0.9];
   const f = (q) => {

@@ -548,6 +548,7 @@ export type NumKey =
   | "definition:interpolationsproblem"
   | "definition:jacobimatrix"
   | "definition:k-mal-frechet-differenzierbar"
+  | "definition:kegel"
   | "definition:kleinste-quadrate-problem-kq-problem"
   | "definition:komplexitaet"
   | "definition:konditionszahl"
@@ -1148,7 +1149,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:algorithmenarten-in-ml-und-statistik": ["2.2.4", "Beispiel 2.2.4"],
   "beispiel:alle-unterraeume-einer-rang-1-matrix": ["6.2.12", "Beispiel 6.2.12"],
   "beispiel:aufgabe-kondition-der-summe": ["4.2.12", "Beispiel 4.2.12"],
-  "beispiel:auswahl-unter-einer-budgetschranke": ["11.2.14", "Beispiel 11.2.14"],
+  "beispiel:auswahl-unter-einer-budgetschranke": ["11.2.15", "Beispiel 11.2.15"],
   "beispiel:basisdarstellung-konkret": ["13.2.10", "Beispiel 13.2.10"],
   "beispiel:beispiel-2-3-6": ["2.3.6", "Beispiel 2.3.6"],
   "beispiel:beispiel-2-4-3": ["2.4.2", "Beispiel 2.4.2"],
@@ -1193,7 +1194,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "beispiel:drei-punkte-auf-einer-geraden": ["13.3.7", "Beispiel 13.3.7"],
   "beispiel:drei-punkte-zwei-interpolanten": ["13.5.8", "Beispiel 13.5.8"],
   "beispiel:ein-bild-mit-659-512-pixeln": ["6.4.9", "Beispiel 6.4.9"],
-  "beispiel:ein-dreieck-als-schnitt-dreier": ["11.2.11", "Beispiel 11.2.11"],
+  "beispiel:ein-dreieck-als-schnitt-dreier": ["11.2.12", "Beispiel 11.2.12"],
   "beispiel:ein-farbbild-als-tensor-der-stufe-3": ["9.2.7", "Beispiel 9.2.7"],
   "beispiel:ein-schlecht-konditioniertes-problem": ["1.1.1", "Beispiel 1.1.1"],
   "beispiel:ein-stapel-bilder-als-tensor-der-stufe-4": ["9.2.8", "Beispiel 9.2.8"],
@@ -1414,7 +1415,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:kondition-von-eigenwertproblemen": ["8.1.16", "Bemerkung 8.1.16"],
   "bemerkung:konditionszahlen-eine-groessenordnung": ["13.4.13", "Bemerkung 13.4.13"],
   "bemerkung:kovarianzmatrizen-sind-mittel-aeusserer": ["9.3.6", "Bemerkung 9.3.6"],
-  "bemerkung:kovarianzmatrizen-sind-semidefinit-nicht": ["11.2.9", "Bemerkung 11.2.9"],
+  "bemerkung:kovarianzmatrizen-sind-semidefinit-nicht": ["11.2.10", "Bemerkung 11.2.10"],
   "bemerkung:kreis-gegen-raute-warum-lasso-nullen": ["12.5.11", "Bemerkung 12.5.11"],
   "bemerkung:kronecker-designmatrix-tensorprodukt-splines": ["9.4.13", "Bemerkung 9.4.13"],
   "bemerkung:linearisierung-wie-die-definition-zu-lesen-ist": ["10.1.6", "Bemerkung 10.1.6"],
@@ -1498,7 +1499,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "bemerkung:was-daraus-folgt-und-was-nicht": ["11.5.2", "Bemerkung 11.5.2"],
   "bemerkung:was-das-in-zahlen-heisst": ["13.3.13", "Bemerkung 13.3.13"],
   "bemerkung:was-der-produktbau-bedeutet": ["9.4.11", "Bemerkung 9.4.11"],
-  "bemerkung:was-der-satz-leistet-und-was-nicht": ["11.2.15", "Bemerkung 11.2.15"],
+  "bemerkung:was-der-satz-leistet-und-was-nicht": ["11.2.16", "Bemerkung 11.2.16"],
   "bemerkung:was-der-satz-liefert-und-was-nicht": ["6.4.6", "Bemerkung 6.4.6"],
   "bemerkung:was-der-satz-sagt-und-was-nicht": ["10.8.3", "Bemerkung 10.8.3"],
   "bemerkung:was-der-schritt-voraussetzt-und-wie-wir": ["12.4.2", "Bemerkung 12.4.2"],
@@ -1590,6 +1591,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "definition:interpolationsproblem": ["13.1.2", "Definition 13.1.2"],
   "definition:jacobimatrix": ["10.3.1", "Definition 10.3.1"],
   "definition:k-mal-frechet-differenzierbar": ["10.7.1", "Definition 10.7.1"],
+  "definition:kegel": ["11.2.9", "Definition 11.2.9"],
   "definition:kleinste-quadrate-problem-kq-problem": ["7.1.1", "Definition 7.1.1"],
   "definition:komplexitaet": ["2.3.5", "Definition 2.3.5"],
   "definition:konditionszahl": ["4.2.2", "Definition 4.2.2"],
@@ -1904,11 +1906,11 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:konvergenzrate-bei-starker-konvexitaet": ["12.3.14", "Satz 12.3.14"],
   "satz:konvergenzrate-der-fixpunktiteration": ["12.1.16", "Satz 12.1.16"],
   "satz:konvexe-funktionen-von-vektoren-zu": ["11.4.9", "Satz 11.4.9"],
-  "satz:konvexe-huelle-als-durchschnitt": ["11.2.12", "Satz 11.2.12"],
+  "satz:konvexe-huelle-als-durchschnitt": ["11.2.13", "Satz 11.2.13"],
   "satz:konvexe-mengen-enthalten-alle": ["11.2.3", "Satz 11.2.3"],
   "satz:konvexitaet-als-ungleichung": ["11.3.8", "Satz 11.3.8"],
   "satz:konvexitaet-und-positive-semidefinitheit": ["10.7.11", "Satz 10.7.11"],
-  "satz:konvexitaetserhaltung": ["11.2.10", "Satz 11.2.10"],
+  "satz:konvexitaetserhaltung": ["11.2.11", "Satz 11.2.11"],
   "satz:konvexkombinationen-zweier-vektoren": ["11.1.4", "Satz 11.1.4"],
   "satz:kovarianz-unter-dem-cholesky-faktor": ["5.4.5", "Satz 5.4.5"],
   "satz:kq-loesung-als-projektion": ["7.1.5", "Satz 7.1.5"],
@@ -1916,7 +1918,7 @@ export const NUMBERS: Record<NumKey, readonly [string, string]> = {
   "satz:kriterium-des-stumpfen-winkels": ["11.3.3", "Satz 11.3.3"],
   "satz:kritischer-punkt-und-globales-minimum": ["11.5.1", "Satz 11.5.1"],
   "satz:kubische-splines-haben-minimale": ["13.5.4", "Satz 13.5.4"],
-  "satz:lineare-ziele-und-extrempunkte": ["11.2.13", "Satz 11.2.13"],
+  "satz:lineare-ziele-und-extrempunkte": ["11.2.14", "Satz 11.2.14"],
   "satz:linearitaet-der-ableitungsoperation": ["10.5.5", "Satz 10.5.5"],
   "satz:notwendige-bedingung-erster-ordnung": ["12.2.3", "Satz 12.2.3"],
   "satz:notwendige-bedingung-von-lagrange": ["12.5.5", "Satz 12.5.5"],

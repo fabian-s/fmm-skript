@@ -82,14 +82,12 @@ in drei Familien auf:
    Kernel-Matrizen in Support Vector
    Machines, Gauß-Prozessen und der nichtparametrischen Glättung gehören
    in diese Familie.
-3. **:k[Hesse-Matrizen]{#hessian-matrix}**
-   $\bH = \bigl[\tfrac{\partial^2}{\partial x_i \partial x_j} f(\bx)\bigr]_{i,j}$:
-   In der Optimierung
+3. **:k[Hesse-Matrizen]{#hessian-matrix}**, die Matrizen der zweiten Ableitungen
+   (@sec:differentialrechnung/hoehere-ableitungen): In der Optimierung
    charakterisieren sie :k[Konvexität]{#convexity} und bilden die Grundlage
    des :k[Newton-Verfahrens]{#newtons-method} und anderer Optimierer zweiter
-   Ordnung. Ihr statistisches Gegenstück ist die Fisher-Information
-   $\E\bigl[-\tfrac{\partial^2}{\partial \theta_i \partial \theta_j} \log L(\btheta)\bigr]_{i,j}$
-   der Log-:k[Likelihood]{#likelihood}.
+   Ordnung. Ihr statistisches Gegenstück ist die Fisher-Information, gebildet aus
+   den zweiten Ableitungen der Log-:k[Likelihood]{#likelihood}.
 
 Warum lohnt sich diese Klasse für die Numerik? SPD-Matrizen garantieren:
 

@@ -784,15 +784,15 @@ const momentumSrc = lies("S124Momentum.tsx");
   nah(kreuz(0.5), 0, 1e-12, "das Kreuzprodukt verschwindet bei t = 0,5");
   nah(kreuz(1.2), 2.8, 1e-12, "bei t = 1,2 beträgt es 2,80");
   assert.equal(bisektion(kreuz, -1, 2).toFixed(6), (0.5).toFixed(6), "und nur dort");
-  // Multiplikatoren: λ = −1 (eq), μ = +1 (ge), μ = −1 (le)
+  // Multiplikatoren: λ = −1 (eq), ν = +1 (ge), ν = −1 (le)
   const gf = [2 * 0.5, 2 * 0.5];
   nah(-gf[0] / 1, -1, 1e-12, "λ* = −1 im Gleichungsmodus");
-  nah(-gf[0] / -1, 1, 1e-12, "μ = +1 im ≥-Modus, die Ungleichung bindet");
-  nah(-gf[0] / 1, -1, 1e-12, "μ = −1 im ≤-Modus, kein KKT-Punkt");
+  nah(-gf[0] / -1, 1, 1e-12, "ν = +1 im ≥-Modus, die Ungleichung bindet");
+  nah(-gf[0] / 1, -1, 1e-12, "ν = −1 im ≤-Modus, kein KKT-Punkt");
   // Der Verdikt-Zweig muss den ≤-Modus als Warnung führen (E3/D1).
   const lagrangeSrc = lies("S125Lagrange.tsx");
   assert.ok(
-    lagrangeSrc.includes("parallel, aber μ < 0: kein KKT-Punkt"),
+    lagrangeSrc.includes("parallel, aber ν < 0: kein KKT-Punkt"),
     "im ≤-Modus darf kein grünes Häkchen zu „kein KKT-Punkt“ stehen",
   );
   assert.ok(lagrangeSrc.includes("const kkt ="), "die Verdikt-Art muss aus dem Modus abgeleitet werden");

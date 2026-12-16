@@ -3,7 +3,7 @@
  * schlecht konditionieren, dass dieselbe Polynomaufgabe rechnerisch kippt.
  * FARBROLLEN: Basisfunktionen orange, schlecht konditionierte Problemzonen rot.
  * PROVENIENZ: Rechen-/SVG-Code aus heath-ch7/S73 portiert; Texte und dritte
- * Chebyshev-Vergleichsbasis sind eigene Arbeit.
+ * Tschebyscheff-Vergleichsbasis sind eigene Arbeit.
  * VERIFIZIERTE ZAHLEN: Für n=5,10,15,20 werden die dargestellten κ₂-Werte und
  * für n=10 die Winkel 32,55°, 5,47°, 2,72° unabhängig nachgerechnet.
  * Geprüft mit scripts/verify/REV29/13-funktionsapproximation-S133Monombasis.mjs
@@ -20,13 +20,13 @@ import { Aufgabe, FMM_COLORS, M, Slider, Verdikt } from "../../../lib";
  * VandermondeCondWidget). Saemtliche Texte, Beschriftungen, Statuszeilen und
  * Zahlformate sind fuer dieses Skript NEU geschrieben (App-Prosa ist
  * buchadaptiert und im oeffentlichen Repo verboten); zusaetzlich eine dritte
- * Kurve (Chebyshev-Polynome als Basis) und die Winkel-Readouts, die es in
+ * Kurve (Tschebyscheff-Polynome als Basis) und die Winkel-Readouts, die es in
  * der Quelle nicht gibt.
  *
  * Nachgerechnet (node, REV29/13-funktionsapproximation-S133Monombasis.mjs,
  * 2026-08-29; die dort benutzte einseitige Jacobi-SVD kommt ohne Inverse und
  * ohne Potenziteration aus), n aequidistante Stellen:
- *   n =  5: Monom [0,1] 6,86e2 | Monom [-1,1] 2,35e1 | Chebyshev 2,22
+ *   n =  5: Monom [0,1] 6,86e2 | Monom [-1,1] 2,35e1 | Tschebyscheff 2,22
  *   n = 10: 1,52e7 | 4,63e3 | 1,46e1
  *   n = 15: 4,03e11 | 1,10e6 | 2,26e2
  *   n = 20: 1,09e16 | 2,72e8 | 4,85e3
@@ -108,7 +108,7 @@ function spektralnorm(A: number[][]): number {
 const stellen = (n: number, a: number, b: number) =>
   Array.from({ length: n }, (_, i) => (n === 1 ? (a + b) / 2 : a + ((b - a) * i) / (n - 1)));
 
-/** Chebyshev-Polynom T_k ueber die Drei-Term-Rekursion. */
+/** Tschebyscheff-Polynom T_k ueber die Drei-Term-Rekursion. */
 function chebT(k: number, t: number): number {
   if (k === 0) return 1;
   let a = 1;
@@ -126,7 +126,7 @@ type BasisId = "monom01" | "monom11" | "cheb";
 const BASEN: { id: BasisId; name: string; kurz: string; dash: string }[] = [
   { id: "monom01", name: "Monome auf [0, 1]", kurz: "Monome [0, 1]", dash: "" },
   { id: "monom11", name: "Monome auf [−1, 1]", kurz: "Monome [−1, 1]", dash: "7 4" },
-  { id: "cheb", name: "Chebyshev-Polynome auf [−1, 1]", kurz: "Chebyshev", dash: "2 3" },
+  { id: "cheb", name: "Tschebyscheff-Polynome auf [−1, 1]", kurz: "Tschebyscheff", dash: "2 3" },
 ];
 
 function basisMatrix(id: BasisId, n: number): number[][] {
@@ -485,7 +485,7 @@ export function VandermondeKondition() {
         <M>{"\\,n \\times n"}</M>-Basismatrix <M>{"\\bB"}</M> und schätzen ihre
         Konditionszahl <M>{"\\kappa_2(\\bB)"}</M> über die explizit berechnete
         Inverse. Zur Wahl stehen die Monome auf [0, 1] sowie Monome und
-        Chebyshev-Polynome auf [−1, 1]; für die beiden letzten bilden wir die
+        Tschebyscheff-Polynome auf [−1, 1]; für die beiden letzten bilden wir die
         Stellen zuerst mit <M>{"x \\mapsto 2x-1"}</M> nach [−1, 1] ab. Die
         senkrechte Achse ist logarithmisch.
       </p>

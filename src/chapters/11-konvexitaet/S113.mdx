@@ -662,51 +662,51 @@ $\left\|\bx\right\|_2^2 = \bx^\top\bI\bx$, ist dagegen nach @satz:quadratische-f
 strikt konvex, weil $\bI$ positiv definit ist.
 
 :::beispiel[#kleinste-quadrate-und-ridge (Kleinste Quadrate und Ridge)]
-Sei $\bA \in \R^{m \times n}$ die Designmatrix und $\by \in \R^m$ der Beobachtungsvektor. Der
+Sei $\bX \in \R^{n \times p}$ die Designmatrix und $\by \in \R^n$ der Beobachtungsvektor. Der
 :k[Kleinste-Quadrate-Verlust]{#linear-least-squares} lässt sich ausmultiplizieren zu
 
 $$
-f(\bw) = \left\|\bA\bw - \by\right\|^2
-= \bw^\top\!\left(\bA^\top\bA\right)\bw - 2\by^\top\bA\bw + \left\|\by\right\|^2 ,
+f(\bbeta) = \left\|\by - \bX\bbeta\right\|_2^2
+= \bbeta^\top\!\left(\bX^\top\bX\right)\bbeta - 2\by^\top\bX\bbeta + \left\|\by\right\|_2^2 ,
 $$
 
-also zu einer quadratischen Funktion mit $\bQ = \bA^\top\bA$. Diese Matrix ist symmetrisch und
+also zu einer quadratischen Funktion mit $\bQ = \bX^\top\bX$. Diese Matrix ist symmetrisch und
 stets positiv semidefinit, denn
 
 $$
-\bw^\top\!\left(\bA^\top\bA\right)\bw = \left(\bA\bw\right)^\top\!\left(\bA\bw\right)
-= \left\|\bA\bw\right\|^2 \ge 0 .
+\bbeta^\top\!\left(\bX^\top\bX\right)\bbeta = \left(\bX\bbeta\right)^\top\!\left(\bX\bbeta\right)
+= \left\|\bX\bbeta\right\|_2^2 \ge 0 .
 $$
 
 Nach @satz:quadratische-funktionen ist der Kleinste-Quadrate-Verlust deshalb immer konvex, unabhängig von den
 Daten. Deshalb spielten lokale Minima in @kap:kq keine Rolle.
 
-Strikt konvex ist er dagegen nur bei vollem Spaltenrang. Hat $\bA$ zwei gleiche Spalten, etwa
+Strikt konvex ist er dagegen nur bei vollem Spaltenrang. Hat $\bX$ zwei gleiche Spalten, etwa
 
 $$
-\bA = \begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 3 & 3 \end{pmatrix} ,
+\bX = \begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 3 & 3 \end{pmatrix} ,
 \qquad
-\bA^\top\bA = \begin{pmatrix} 14 & 14 \\ 14 & 14 \end{pmatrix} ,
+\bX^\top\bX = \begin{pmatrix} 14 & 14 \\ 14 & 14 \end{pmatrix} ,
 $$
 
-so ist $\bd^\top(\bA^\top\bA)\bd = 0$ für $\bd = (1,-1)^\top$, und entlang dieser Richtung ist
+so ist $\bd^\top(\bX^\top\bX)\bd = 0$ für $\bd = (1,-1)^\top$, und entlang dieser Richtung ist
 $f$ konstant. Die Lösung ist dann nicht eindeutig.
 
 Hier setzt die *Ridge-Regression* an. Sie addiert einen Strafterm,
 
 $$
-f_\lambda(\bw) = \left\|\bA\bw - \by\right\|^2 + \lambda\left\|\bw\right\|^2
-= \bw^\top\!\left(\bA^\top\bA + \lambda\bI\right)\bw - 2\by^\top\bA\bw + \left\|\by\right\|^2 ,
+f_\lambda(\bbeta) = \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2
+= \bbeta^\top\!\left(\bX^\top\bX + \lambda\bI\right)\bbeta - 2\by^\top\bX\bbeta + \left\|\by\right\|_2^2 ,
 $$
 
-und für $\lambda > 0$ ist $\bA^\top\bA + \lambda\bI$ positiv definit:
-$\bw^\top(\bA^\top\bA + \lambda\bI)\bw = \left\|\bA\bw\right\|^2 + \lambda\left\|\bw\right\|^2 > 0$
-für $\bw \neq \bnull$. Nach @satz:quadratische-funktionen ist $f_\lambda$ also strikt konvex, und die Lösung ist
-eindeutig, auch bei rangdefizientem $\bA$. Die Rechnung dazu, samt :d[Gradient]{#gradient}, steht in
+und für $\lambda > 0$ ist $\bX^\top\bX + \lambda\bI$ positiv definit:
+$\bbeta^\top(\bX^\top\bX + \lambda\bI)\bbeta = \left\|\bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2 > 0$
+für $\bbeta \neq \bnull$. Nach @satz:quadratische-funktionen ist $f_\lambda$ also strikt konvex, und die Lösung ist
+eindeutig, auch bei rangdefizientem $\bX$. Die Rechnung dazu, samt :d[Gradient]{#gradient}, steht in
 @beispiel:ridge-regression.
 
 Der Strafterm hebt dabei alle Eigenwerte um $\lambda$ an und drückt so die
-:k[Konditionszahl]{#condition-number .hilfreich}: Das rangdefiziente $\bA^\top\bA$ von oben hat die
+:k[Konditionszahl]{#condition-number .hilfreich}: Das rangdefiziente $\bX^\top\bX$ von oben hat die
 Eigenwerte $28$ und $0$, $\kappa_2$ ist also unendlich; mit $\lambda = 1$ stehen dort $29$ und
 $1$, und $\kappa_2$ fällt auf $29$.
 :::

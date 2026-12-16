@@ -8,7 +8,7 @@ Statistik entstehen ohnehin aus Bausteinen: Ein Verlust wird über die Beobachtu
 ein Strafterm kommt dazu, über Klassen wird maximiert, und am Ende steht vielleicht ein
 Grenzübergang.
 
-### Vier Operationen, die Konvexität erhalten
+### Fünf Operationen, die Konvexität erhalten
 
 :::satz[#operationen-die-konvexitaet-erhalten (Operationen, die Konvexität erhalten)]
 Sei $\cblue{\Xcal} \subseteq \R^n$ konvex und seien
@@ -21,12 +21,14 @@ Funktionen auf $\cblue{\Xcal}$ konvex:
    jeder Stelle endlich ist; bei endlich vielen Funktionen ist das das Maximum
    $\max_i f_i(\bx)$;
 4. der punktweise :k[Grenzwert]{#limit} $f(\bx) = \lim_{k \to \infty} f_k(\bx)$, sofern dieser
-   Grenzwert für jedes $\bx \in \cblue{\Xcal}$ existiert.
+   Grenzwert für jedes $\bx \in \cblue{\Xcal}$ existiert;
+5. die *affine Verkettung* $g(\bz) = f_1(\bA\bz + \bb)$ mit $\bA \in \R^{n \times k}$ und
+   $\bb \in \R^n$, und zwar auf $\{\bz \in \R^k\colon \bA\bz + \bb \in \cblue{\Xcal}\}$.
 :::
 
 Die Teile (1) und (3) lösen wir unten als Übungen.
 
-:::::vertiefung[Beweise zu Skalarmultiplikation und Grenzwerten]
+:::::vertiefung[Beweise zu Skalarmultiplikation, Grenzwerten und affiner Verkettung]
 
 ::::beweis
 
@@ -71,6 +73,16 @@ Weil hier alle drei Folgen konvergieren, kämen wir auch mit den gewöhnlichen G
 aus. Der Limes superior braucht die Konvergenz aber erst in der letzten Zeile.
 
 ::why[dieselbe Kette zeigt deshalb: Ist $\limsup_k f_k$ überall endlich, so ist auch diese Funktion konvex, ganz ohne Konvergenzannahme]
+:::
+
+:::schritt
+*Zu (5).* Eine affine Abbildung erhält Konvexkombinationen,
+$\bA(\cgreen{\lambda\bz + (1-\lambda)\bw}) + \bb = \lambda(\bA\bz + \bb) + (1-\lambda)(\bA\bw + \bb)$.
+Liegen $\bA\bz + \bb$ und $\bA\bw + \bb$ in $\cblue{\Xcal}$, so wegen dessen Konvexität auch
+dieser Punkt, und die Konvexität von $f_1$ liefert
+$g(\cgreen{\lambda\bz + (1-\lambda)\bw}) \le \lambda g(\bz) + (1-\lambda) g(\bw)$.
+
+::why[wie beim affinen Bild in @satz:konvexitaetserhaltung heben sich die beiden $\bb$-Anteile wegen $\lambda + (1-\lambda) = 1$ zu einem auf]
 :::
 
 ::::
@@ -160,7 +172,7 @@ $f_i(\cgreen{\bz})$, also auch für deren Supremum $f(\cgreen{\bz})$.
 :::bemerkung[#was-die-vier-regeln-zusammen-hergeben (Was die vier Regeln zusammen hergeben)]
 Aus (1) und (2) folgt per Induktion: Jede *nichtnegative Linearkombination*
 $\sum_{i=1}^m c_i f_i$ mit $c_i \ge 0$ konvexer Funktionen ist konvex. Die konvexen Funktionen
-auf $\cblue{\Xcal}$ bilden also einen konvexen Kegel, analog zum Kegel der positiv
+auf $\cblue{\Xcal}$ bilden also einen konvexen Kegel (@definition:kegel), analog zum Kegel der positiv
 semidefiniten Matrizen aus @satz:die-positiv-semidefiniten-matrizen.
 
 Die Vorzeichenbedingung ist unverzichtbar. Für $c < 0$ dreht sich die Ungleichung, $c f_1$ ist
@@ -189,15 +201,16 @@ Die Bausteine kennen wir aus @sec:projektion-konvexe-funktionen: :k[Normen]{#nor
 Funktionen und quadratische Funktionen mit positiv semidefinitem symmetrischen Anteil sind konvex.
 
 *Ridge-Regression.* Die Zielfunktion
-$f(\bw) = \left\|\bA\bw - \by\right\|^2 + \lambda\left\|\bw\right\|^2$ ist eine Summe zweier
-konvexer Funktionen, die zweite mit dem Faktor $\lambda \ge 0$; nach den Regeln (1) und (2)
-ist sie konvex, ohne dass wir eine Ungleichung nachrechnen. Die strikte Konvexität für
+$f(\bbeta) = \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2$ ist eine Summe
+zweier konvexer Funktionen: Die erste ist die quadrierte Norm nach der affinen Abbildung
+$\bbeta \mapsto \by - \bX\bbeta$ (Regel (5)), die zweite trägt den Faktor $\lambda \ge 0$. Nach
+den Regeln (1) und (2) ist $f$ konvex, ohne dass wir eine Ungleichung nachrechnen. Die strikte Konvexität für
 $\lambda > 0$ liefern die Regeln nicht, sie kam in @beispiel:kleinste-quadrate-und-ridge aus
 der quadratischen Form.
 
-*LASSO.* Mit dem Strafterm $\lambda\left\|\bw\right\|_1$ bleibt das Argument gleich, denn auch
+*LASSO.* Mit dem Strafterm $\lambda\left\|\bbeta\right\|_1$ bleibt das Argument gleich, denn auch
 die $\ell_1$-Norm ist eine Norm. Die Zielfunktion ist also konvex, an den Stellen mit
-$w_j = 0$ aber nicht differenzierbar, und @satz:quadratische-funktionen greift nicht mehr.
+$\beta_j = 0$ aber nicht differenzierbar, und @satz:quadratische-funktionen greift nicht mehr.
 
 *Hinge-Verlust und Support Vector Machines.* Der Verlust $\ell(u) = \max\{0,\, 1 - u\}$ mit
 $u = y_i\,\bx_i^\top\bbeta$ und $y_i \in \{-1, +1\}$ ist das Maximum der affinen Funktionen
@@ -559,7 +572,7 @@ lautet $\bQ \succeq 0$.
 
 Praktisch prüfen wir so: Sieht $f$ nicht konvex aus, suchen wir ein Paar, das
 @eq:konvexitaet-als-ungleichung verletzt. Sonst zerlegen wir $f$ in Bausteine und wenden
-@satz:operationen-die-konvexitaet-erhalten an; Verkettungen gehören nicht dazu: $(x^2 - 1)^2$
+@satz:operationen-die-konvexitaet-erhalten an; Verkettungen gehören außer der affinen (5) nicht dazu: $(x^2 - 1)^2$
 ist Quadrat nach $x^2 - 1$, konvex nach konvex, und doch eine Doppelmulde. Für einen glatten Rest rechnen wir die
 Hesse-Matrix aus.
 

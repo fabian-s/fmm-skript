@@ -22,9 +22,9 @@ $\corange{\bx^\star} \in \R^n$. Dann sind die folgenden beiden Aussagen äquival
 Warum (2) genügt, zeigt ein Bild: Die Tangentialebene einer konvexen Funktion verläuft
 nie über dem Graphen (@eq:konvexe-funktionen-von-vektoren-zu). Bei verschwindendem Gradienten
 ist sie waagrecht, und der ganze Graph liegt auf oder über der Höhe $f(\corange{\bx^\star})$.
-Für den Kleinste-Quadrate-Verlust $\left\|\bA\bw - \by\right\|^2$
+Für den Kleinste-Quadrate-Verlust $\left\|\by - \bX\bbeta\right\|_2^2$
 (@beispiel:kleinste-quadrate-und-ridge) wird (2) zu den
-:k[Normalengleichungen]{#normal-equations} $\bA^\top\bA\bw = \bA^\top\by$. Weil er konvex
+:k[Normalengleichungen]{#normal-equations} $\bX^\top\bX\bbeta = \bX^\top\by$. Weil er konvex
 ist, genügt es, sie zu lösen.
 
 :::::vertiefung[Beweis: Kritische Punkte konvexer Funktionen sind global]
@@ -125,14 +125,14 @@ Minimalität.
 :::
 
 :::abbildung{bild="kq-rinne"}
-Bei zwei gleichen Spalten, beide gleich $\by$, ist der Verlust entlang der Geraden $w_1 + w_2 = 1$ null: Die
+Bei zwei gleichen Spalten, beide gleich $\by$, ist der Verlust entlang der Geraden $\beta_1 + \beta_2 = 1$ null: Die
 Minimalstelle ist nicht eindeutig, $(0, 0)$ und $(1, 1)$ liegen beiderseits gleich hoch.
 :::
 
-Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Hat $\bA$ wie
+Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Hat $\bX$ wie
 in @beispiel:kleinste-quadrate-und-ridge zwei gleiche Spalten und ist $\by = (1, 2, 3)^\top$,
-so ist $\bA\bw = (w_1 + w_2)\,\by$ und der Verlust null auf der Geraden
-$w_1 + w_2 = 1$ (@abb:kq-rinne). Solche *Lösungsmengen* sind immer konvex.
+so ist $\bX\bbeta = (\beta_1 + \beta_2)\,\by$ und der Verlust null auf der Geraden
+$\beta_1 + \beta_2 = 1$ (@abb:kq-rinne). Solche *Lösungsmengen* sind immer konvex.
 
 :::satz[#die-minimalstellen-bilden-eine-konvexe (Die Minimalstellen bilden eine konvexe Menge)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ konvex. Dann
@@ -359,27 +359,14 @@ auch wenn Rechenweg, Laufzeit und Abbruchstatus vom Startwert abhängen.
 - Kleinste Quadrate, $\min_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2$, sofern $\bX$ vollen
   *Spalten*rang hat; nur dann ist $\bX^\top\bX$ positiv definit
   (@beispiel:kleinste-quadrate-und-ridge).
-- Allgemeiner die Maximum-Likelihood-Schätzung in :k[verallgemeinerten linearen
+- Allgemeiner die Maximum-Likelihood-Schätzung in :k[generalisierten linearen
   Modellen]{#generalized-linear-model} mit kanonischem Link: Die negative Log-Likelihood hat die
   :d[Hesse-Matrix]{#hesse-matrix} $\bX^\top\bW\bX$ mit einer nichtnegativen Diagonalmatrix $\bW$, ist also stets
   konvex und bei vollem Spaltenrang und positiven Gewichten strikt konvex
-  (@beispiel:logistische-regression-ist-ein-konvexes). Bei nicht-kanonischem Link ist
-  Konvexität nicht mehr automatisch; im Probit-Modell besteht sie trotzdem, weil die
-  Verteilungsfunktion der Normalverteilung log-konkav ist.
-- Support Vector Machines: Die Zielfunktion $\tfrac12\left\|\bw\right\|_2^2 + C\sum_i
-  \max\{0,\ 1 - y_i(\bw^\top\bx_i + b)\}$ ist konvex
-  (@satz:operationen-die-konvexitaet-erhalten) und in $\bw$ strikt konvex, der Trennvektor
-  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig. Der
-  Achsenabschnitt $b$ geht nur über den stückweise linearen Hinge-Verlust ein und kann
-  mehrdeutig bleiben.
+  (@beispiel:logistische-regression-ist-ein-konvexes).
 - Ridge-Regression,
   $\min_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2$, für
-  jedes $\lambda > 0$ und jedes $\bX$ (@beispiel:kleinste-quadrate-und-ridge), ebenso das
-  *Elastic Net* mit positivem Ridge-Anteil.
-- Graphisches LASSO, die regularisierte Schätzung einer Präzisionsmatrix: Optimiert wird über
-  die positiv definiten Matrizen, eine konvexe Menge
-  (@bemerkung:kovarianzmatrizen-sind-semidefinit-nicht), und der Term $-\log\det$ ist darauf
-  strikt konvex.
+  jedes $\lambda > 0$ und jedes $\bX$ (@beispiel:kleinste-quadrate-und-ridge).
 
 *Konvexe, aber nicht strikt konvexe Probleme* haben nach @satz:die-minimalstellen-bilden-eine-konvexe eine konvexe
 Lösungsmenge, die mehr als einen Punkt enthalten darf. Jede gefundene Lösung ist global, aber
@@ -391,10 +378,6 @@ verschiedene Implementierungen dürfen verschiedene Koeffizienten melden.
   $\min_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_1$: Der
   Strafterm ist stückweise linear und damit nicht strikt konvex; bei rangdefizienter
   Designmatrix, dem Regelfall für $p > n$, überträgt sich das auf die Zielfunktion.
-- Quantilregression: Die Verlustfunktion
-  $\rho_\tau(u) = u\left(\tau - \ind\{u < 0\}\right)$ besteht aus zwei Geradenstücken und ist
-  auf keinem Intervall strikt konvex; optimiert wird mit Subgradienten oder als lineares
-  Programm.
 
 *Nicht-konvexe Probleme* können mehrere lokale Minima und Sattelpunkte haben. Verschiedene
 Startwerte können dann in verschiedene Einzugsgebiete führen, und ein stationäres Ergebnis
@@ -408,6 +391,36 @@ ist nicht notwendig global optimal.
 - Clusteranalyse mit $k$-means oder
   :k[Mischverteilungsmodellen]{#gaussian-mixture-model}, die in der Praxis mehrfach neu
   gestartet werden.
+- Matrixfaktorisierungen, etwa nichtnegative Matrixfaktorisierung: Die Zielfunktion aus
+  @sec:differentialrechnung/matrixableitungen ist in $\bU$ und in $\bV$ jeweils konvex, in
+  beiden zusammen aber nicht.
+:::
+
+:::vertiefung[Weitere Verfahren zum Nachschlagen]
+*Strikt konvex* sind außerdem:
+
+- Support Vector Machines: Die Zielfunktion $\tfrac12\left\|\bw\right\|_2^2 + C\sum_i
+  \max\{0,\ 1 - y_i(\bw^\top\bx_i + b)\}$ ist konvex
+  (@satz:operationen-die-konvexitaet-erhalten) und in $\bw$ strikt konvex, der Trennvektor
+  $\bw$ ist also mit dem Argument von @satz:hoechstens-eine-minimalstelle eindeutig. Der
+  Achsenabschnitt $b$ geht nur über den stückweise linearen Hinge-Verlust ein und kann
+  mehrdeutig bleiben.
+- Das *Elastic Net* mit positivem Ridge-Anteil.
+- Graphisches LASSO, die regularisierte Schätzung einer Präzisionsmatrix: Optimiert wird über
+  die positiv definiten Matrizen, eine konvexe Menge
+  (@bemerkung:kovarianzmatrizen-sind-semidefinit-nicht), und der Term $-\log\det$ ist darauf
+  strikt konvex.
+
+Bei GLMs mit nicht-kanonischem Link ist Konvexität nicht mehr automatisch; im Probit-Modell
+besteht sie trotzdem, weil die Verteilungsfunktion der Normalverteilung log-konkav ist.
+
+*Konvex, aber nicht strikt konvex* ist die Quantilregression: Die Verlustfunktion
+$\rho_\tau(u) = u\left(\tau - \ind\{u < 0\}\right)$ besteht aus zwei Geradenstücken und ist
+auf keinem Intervall strikt konvex; optimiert wird mit Subgradienten oder als lineares
+Programm.
+
+*Nicht konvex* sind außerdem:
+
 - Bäume und darauf aufbauende Verfahren (CART, Random Forests, XGBoost): Der Suchraum ist
   nicht kontinuierlich, optimiert wird gierig Schnitt für Schnitt.
 - Modelle mit latenten Variablen: gemischte Modelle, Strukturgleichungsmodelle,
@@ -415,10 +428,8 @@ ist nicht notwendig global optimal.
 - Variablenselektion mit $L_0$-Strafe, *Best Subset*, *Spike and Slab*: Das Zählen der
   Nicht-Null-Koeffizienten ist nicht konvex, das Problem ist kombinatorisch.
 - Dimensionsreduktion und Einbettungen: tSNE, UMAP, `word2vec`.
-- Matrixvervollständigung und Tensorzerlegungen, etwa nichtnegative Matrixfaktorisierung
-  oder dünn besetzte Hauptkomponenten: Die Zielfunktion aus
-  @sec:differentialrechnung/matrixableitungen ist in $\bU$ und in $\bV$ jeweils konvex, in
-  beiden zusammen aber nicht.
+- Matrixvervollständigung, Tensorzerlegungen und dünn besetzte Hauptkomponenten, aus demselben
+  Grund wie die Matrixfaktorisierung.
 
 Die Wahl von Hyperparametern gehört nur mit Vorbehalt in diese Liste: Die Zielfunktion, meist
 ein Kreuzvalidierungsfehler, ist oft nicht einmal stetig. Deshalb kommen dort Gittersuche,
@@ -432,7 +443,7 @@ Zufallssuche und Bayessche Optimierung statt Abstiegsverfahren zum Einsatz.
 | @num:konvexitaet/konvexkombinationen | Konvexkombinationen | Gewichte $w_i \ge 0$ mit $\sum_i w_i = 1$; zwei Punkte spannen eine Strecke auf, endlich viele die konvexe Hülle $\conv(\Xcal)$ |
 | @num:konvexitaet/konvexe-mengen | Konvexe Mengen | Mit je zwei Punkten die ganze Strecke; stabil unter Durchschnitt, kartesischem Produkt, affinen Abbildungen und Summe; der Kegel $\{\bA = \bA^\top\colon \bA \succeq 0\}$ als Beispiel |
 | @num:konvexitaet/projektion-konvexe-funktionen | Konvexe Funktionen | Konvexer Epigraph, gleichbedeutend mit $f(\cgreen{\lambda\bx + (1-\lambda)\by}) \le \lambda f(\bx) + (1-\lambda)f(\by)$; die Projektion auf eine nichtleere abgeschlossene konvexe Menge existiert und ist eindeutig |
-| @num:konvexitaet/eigenschaften | Eigenschaften | Regeln für Summe, nichtnegatives Vielfaches, Supremum und Grenzwert; Jensen; für $f \in \Ccal^2$ auf offenem, konvexem Bereich ist Konvexität gleichbedeutend mit $\bH_f(\bx) \succeq 0$ überall; Subgradienten im Knick |
+| @num:konvexitaet/eigenschaften | Eigenschaften | Regeln für Summe, nichtnegatives Vielfaches, Supremum, Grenzwert und affine Verkettung; Jensen; für $f \in \Ccal^2$ auf offenem, konvexem Bereich ist Konvexität gleichbedeutend mit $\bH_f(\bx) \succeq 0$ überall; Subgradienten im Knick |
 | @num:konvexitaet/konvexe-optimierung | Konvexe Optimierung | Für differenzierbares konvexes $f$ bedeutet $\nabla f(\corange{\bx^\star}) = \bnull^\top$ globales Minimum; lokal ist global, keine Sattelpunkte; konvexe Lösungsmenge; strikt konvex bedeutet höchstens eine Lösung, Existenz ist eine eigene Frage |
 
 ### Nächstes Kapitel

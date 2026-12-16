@@ -42,18 +42,18 @@ von $E$ der „wahre" Input war.
 ### Ein Warnbeispiel: der Kehrwert :id[ein-warnbeispiel-der-kehrwert]
 
 :::beispiel[#kehrwert-nahe-null (Kehrwert nahe null)]
-Sei $f(x) = x^{-1}$ mit Input $x = 10^{-17}$, und sei der gestörte
-Input $\wt{x} = x + \cred{\eps}$ mit
-$\cred{\eps} \in \left(-10^{-17},\, 10^{-17}\right)$. Dann durchläuft
-$\wt{x}$ das Intervall $\left(0,\, 2 \cdot 10^{-17}\right)$ und
+Sei $f(x) = x^{-1}$ mit Input $x = 0{,}01$, gemessen mit einem Fehler von
+höchstens $\pm 0{,}01$: Der gestörte Input ist $\wt{x} = x + \cred{\eps}$ mit
+$\cred{\eps} \in \left(-0{,}01;\, 0{,}01\right)$. Dann durchläuft
+$\wt{x}$ das Intervall $\left(0;\, 0{,}02\right)$ und
 damit
 
 $$
-f(\wt{x}) = \frac{1}{\wt{x}} \in \left( \tfrac{1}{2} \cdot 10^{17},\, \infty \right).
+f(\wt{x}) = \frac{1}{\wt{x}} \in \left( 50,\, \infty \right).
 $$
 
 Der Output kann also um *Größenordnungen* vom wahren Wert
-$f(x) = 10^{17}$ abweichen. Den relativen Outputfehler erhalten wir so (die Störung
+$f(x) = 100$ abweichen. Den relativen Outputfehler erhalten wir so (die Störung
 $\cred{\eps}$ in Rot):
 
 $$
@@ -69,9 +69,9 @@ $$
 Der *relative Outputfehler* ist also der *relative Inputfehler*, multipliziert mit dem
 *Verstärkungsfaktor*
 $\corange{|x| / |x + \cred{\eps}|}$. Für
-$\cred{\eps} \to -10^{-17}$ wächst dieser Faktor über alle Grenzen;
+$\cred{\eps} \to -0{,}01$ wächst dieser Faktor über alle Grenzen;
 insgesamt durchläuft der relative Outputfehler das gesamte Intervall
-$[0, \infty)$, obwohl die Störung absolut winzig ist: $|\cred{\eps}| < 10^{-17}$.
+$[0, \infty)$, obwohl die Störung absolut klein ist: $|\cred{\eps}| < 0{,}01$.
 Relativ zu $x$ kann sie allerdings bis zu 100 % betragen.
 :::
 
@@ -257,10 +257,10 @@ Mit @satz:kondition-differenzierbarer-funktionen können wir das Warnbeispiel au
 
 :::beispiel[#der-kehrwert-aufgeloest (Der Kehrwert, aufgelöst)]
 Für $f(x) = x^{-1}$ ist $f'(x) = -x^{-2}$, also an der Stelle
-$x = 10^{-17}$:
+$x = 0{,}01$:
 
 $$
-\kappa_{abs} = \left| f'(x) \right| = \frac{1}{x^2} = 10^{34}, \qquad \kappa_{rel} = \frac{\left| f'(x) \right| \, |x|}{\left| f(x) \right|} = \frac{x^{-2} \cdot x}{x^{-1}} = 1.
+\kappa_{abs} = \left| f'(x) \right| = \frac{1}{x^2} = 10^{4}, \qquad \kappa_{rel} = \frac{\left| f'(x) \right| \, |x|}{\left| f(x) \right|} = \frac{x^{-2} \cdot x}{x^{-1}} = 1.
 $$
 
 Absolut gemessen ist das Problem also extrem sensitiv, relativ gemessen gut
@@ -268,7 +268,7 @@ konditioniert: Asymptotisch wird ein relativer Inputfehler
 von 0,1 % zu einem relativen Outputfehler von ebenfalls 0,1 %. Der große Fehler in
 @beispiel:kehrwert-nahe-null entsteht, weil die Störungen dort *relativ zu* $x$
 nicht klein waren (bis zu 100 %): Ein absoluter Fehler fester Größe, etwa ein
-additiver Messfehler, bedeutet bei winzigem $x$ eine riesige relative
+additiver Messfehler, bedeutet bei kleinem $x$ eine große relative
 Störung. *Welche* Konditionszahl zählt, hängt also davon ab, welche
 Fehlerart im Input unvermeidbar ist.
 :::
@@ -312,7 +312,8 @@ weit.
 Wie groß kann dieser Faktor werden? Die Antwort gibt
 die :d[*Konditionszahl der Matrix*]{#eigenschaften-konditionszahl-einer-matrix}
 $\kappa(\bA) = \left\| \bA \right\| \left\| \bA^{-1} \right\|$
-aus @sec:matrix-spur-norm/eigenschaften.
+aus @sec:matrix-spur-norm/eigenschaften. Dort hieß das System $\bA\bx = \bb$; hier heißt
+die rechte Seite $\bx$, weil sie der Input ist.
 
 :::satz[#kondition-der-loesung-eines-lgs (Kondition der Lösung eines LGS)]
 Sei $\bA \in \R^{n \times n}$ invertierbar und
@@ -520,10 +521,10 @@ Fehler nicht größer wird, als das Problem erzwingt.
 :::
 
 :::frage{falsch}
-Die absolute Konditionszahl von $f(x) = 1/x$ ist bei $x = 10^{-17}$
-riesig, also ist das Problem dort in jedem Sinn schlecht konditioniert.
+Die absolute Konditionszahl von $f(x) = 1/x$ ist bei $x = 0{,}01$
+groß, also ist das Problem dort in jedem Sinn schlecht konditioniert.
 
-$\kappa_{abs} = 10^{34}$, aber $\kappa_{rel} = 1$ (@beispiel:der-kehrwert-aufgeloest).
+$\kappa_{abs} = 10^{4}$, aber $\kappa_{rel} = 1$ (@beispiel:der-kehrwert-aufgeloest).
 Welche der beiden zählt, hängt davon ab, welche Fehlerart im Input unvermeidbar ist. Bei
 Gleitkommarechnung sind das *relative* Fehler, und die gibt der Kehrwert
 unverändert weiter.

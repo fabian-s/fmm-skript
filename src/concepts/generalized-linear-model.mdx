@@ -1,11 +1,11 @@
-export const title = "Verallgemeinertes lineares Modell (GLM)";
+export const title = "Generalisiertes lineares Modell (GLM)";
 
-{/* Konzept-Tooltip: verallgemeinertes (generalisiertes) lineares Modell, Linkfunktion, glm() in R. */}
+{/* Konzept-Tooltip: generalisiertes lineares Modell, Linkfunktion, glm() in R. */}
 
 Die :k[lineare Regression]{#linear-regression} setzt
 $\E[Y \mid \bx] = \bx^\top\bbeta$ mit normalverteilten Fehlern an. Ein
-*verallgemeinertes* (oder *generalisiertes*) *lineares Modell* (generalized
-linear model, GLM) lockert beides: $Y$ darf gegeben $\bx$ einer anderen
+*generalisiertes lineares Modell* (generalized linear model, GLM; seltener
+„verallgemeinertes“) lockert beides: $Y$ darf gegeben $\bx$ einer anderen
 Verteilung folgen, etwa Bernoulli für 0/1-Daten oder Poisson für Zählungen,
 und linear in $\bbeta$ ist erst eine Transformation $g$ des Erwartungswerts,
 die *Linkfunktion*:

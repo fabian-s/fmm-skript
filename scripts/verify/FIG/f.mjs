@@ -31,12 +31,12 @@ const mdx = (s) => readFileSync(join(repo, "src/chapters/12-optim", `${s}.mdx`),
   assert.match(mdx("S121"), /x\^\{\(2\)\}\} = 1\{,\}5 - 0\{,\}25\/3 = 1\{,\}4167/);
 }
 
-/* ridge-lasso-ecke: Zahlen aus der S125-Vertiefung, Radius c = 1 */
+/* ridge-lasso-ecke: Zahlen aus dem S125-Widget (die Vertiefung „Eckenschwelle" ist gestrichen), Radius c = 1 */
 {
   const { A, BHAT, RADIUS, verlust, ridgePunkt, lassoPunkt } = await mod("ridge-lasso-ecke.fig.mjs");
   assert.deepEqual(A, [[2, 0.6], [0.6, 1]]);
   assert.deepEqual(BHAT, [1.6, 0.9]);
-  assert.match(mdx("S125"), /\\wh\{\\bbeta\} = \(1\{,\}6;\\ 0\{,\}9\)/);
+  assert.match(readFileSync(join(repo, "src/chapters/12-optim/widgets/S125RidgeLasso.tsx"), "utf8"), /const MITTE = \[1\.6, 0\.9\];/);
   // KQ-Punkt liegt außerhalb beider Mengen (Text: Schwellen 1,8358 und 2,5)
   near(Math.hypot(...BHAT), 1.8358, 5e-5);
   near(Math.abs(BHAT[0]) + Math.abs(BHAT[1]), 2.5);

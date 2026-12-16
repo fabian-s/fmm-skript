@@ -1,6 +1,6 @@
 /**
  * F1 — DIE EINE EINSICHT: Mehr äquidistante Knoten verbessern die globale
- * Polynominterpolation nicht zuverlässig; Chebyshev-Knoten dämpfen Randfehler.
+ * Polynominterpolation nicht zuverlässig; Tschebyscheff-Knoten dämpfen Randfehler.
  * FARBROLLEN: Stützpunkte blau, Interpolant grün, Fehler/Problemzonen rot,
  * wahre Runge-Funktion neutral.
  * PROVENIENZ: Rechen- und Layout-Code aus heath-ch7/S734 portiert; Texte neu.
@@ -10,11 +10,11 @@
  * äquidistante Fehler erst bei n = 9 über 1 steigt (Schätzfrage im Kasten).
  * Geprüft mit verify-hdr.mjs, 2026-08-20, und mit
  * scripts/verify/REV29/13-funktionsapproximation-S133Runge.mjs, 2026-08-29.
- * NACHTRAG (n-abhängiges Chebyshev-Verdikt): Bei n = 5 ist der
- * Chebyshev-Fehler 0,402 kaum kleiner als der äquidistante 0,438, bei
+ * NACHTRAG (n-abhängiges Tschebyscheff-Verdikt): Bei n = 5 ist der
+ * Tschebyscheff-Fehler 0,402 kaum kleiner als der äquidistante 0,438, bei
  * geradem n ≤ 10 sogar größer oder fast gleich (n=4: 0,750 vs 0,707;
  * n=6: 0,556 vs 0,433; n=8: 0,392 vs 0,247; n=10: 0,269 vs 0,300).
- * Das Verdikt lobt Chebyshev deshalb nur, wenn fehler < 0,2 UND
+ * Das Verdikt lobt Tschebyscheff deshalb nur, wenn fehler < 0,2 UND
  * fehler < 0,5·äquidistant (erfüllt für n = 9 und n ≥ 11), sonst neutral.
  * Unabhängig (direkte Lagrange-Form statt baryzentrisch) geprüft mit
  * scripts/verify/FIX-VERDACHT/check-s143-cheb.mjs, 2026-08-20.
@@ -24,7 +24,7 @@ import { Aufgabe, FMM_COLORS, LabeledPlot, M, Slider, Verdikt } from "../../../l
 import { ref } from "../../numbers.generated";
 
 /**
- * §13.3: Das Runge-Phaenomen, aequidistante gegen Chebyshev-Knoten.
+ * §13.3: Das Runge-Phaenomen, aequidistante gegen Tschebyscheff-Knoten.
  *
  * Rechen- und Layout-CODE portiert aus der privaten Buch-App
  * heath-ch7/src/sections/S734.tsx (rungeF, equiPts, chebPts, makeInterp
@@ -36,12 +36,12 @@ import { ref } from "../../numbers.generated";
  * Nachgerechnet (node, REV29/13-funktionsapproximation-S133Runge.mjs,
  * 2026-08-29; dort in NEWTON-Form statt baryzentrisch),
  * max|f - p| auf [-1,1] bei n Knoten:
- *   n =  5: aequidistant 0,4384 (bei x = -0,795) | Chebyshev 0,4020
+ *   n =  5: aequidistant 0,4384 (bei x = -0,795) | Tschebyscheff 0,4020
  *   n = 10: 0,3003 (x = -0,927) | 0,2692
  *   n = 15: 7,195  (x = -0,961) | 0,0466
  *   n = 20: 8,579  (x = -0,973) | 0,0376
  * Die aequidistante Folge waechst also NICHT monoton (0,44 -> 0,30), und die
- * Fehlermaxima wandern an den Rand. Chebyshev faellt weiter: 5,2e-3 (n = 30),
+ * Fehlermaxima wandern an den Rand. Tschebyscheff faellt weiter: 5,2e-3 (n = 30),
  * 7,1e-4 (n = 40), 1,3e-5 (n = 60).
  *
  * Farbcode Kapitel 13: Stuetzpunkte blau, Interpolant gruen, Fehler und
@@ -61,7 +61,7 @@ const rungeF = (x: number) => 1 / (1 + 25 * x * x);
 const aequiKnoten = (n: number) =>
   Array.from({ length: n }, (_, i) => (n === 1 ? 0 : -1 + (2 * i) / (n - 1)));
 
-/** n Chebyshev-Knoten auf [-1, 1] (Nullstellen von T_n). */
+/** n Tschebyscheff-Knoten auf [-1, 1] (Nullstellen von T_n). */
 const chebKnoten = (n: number) =>
   Array.from({ length: n }, (_, i) => Math.cos(((2 * i + 1) * Math.PI) / (2 * n)));
 
@@ -154,9 +154,9 @@ export function RungeExplorer({ zeigeFehlerkurve = true }: { zeigeFehlerkurve?: 
 
   const amRand = Math.abs(ort) > 0.7;
   const wo = amRand ? "also nahe am Rand" : "also im mittleren Bereich";
-  const kopf = `${modus === "cheb" ? "Chebyshev-Knoten" : "Äquidistante Knoten"}, Grad ${n - 1}: größter Abstand ${fehler >= 100 ? fmt(fehler, 0) : fmt(fehler)} bei x = ${fmt(ort, 2)}, ${wo}.`;
+  const kopf = `${modus === "cheb" ? "Tschebyscheff-Knoten" : "Äquidistante Knoten"}, Grad ${n - 1}: größter Abstand ${fehler >= 100 ? fmt(fehler, 0) : fmt(fehler)} bei x = ${fmt(ort, 2)}, ${wo}.`;
   // Fehler der äquidistanten Knoten bei DEMSELBEN n: erst der Vergleich
-  // rechtfertigt ein Lob der Chebyshev-Knoten. Bei kleinem n ist ihr Fehler
+  // rechtfertigt ein Lob der Tschebyscheff-Knoten. Bei kleinem n ist ihr Fehler
   // kaum kleiner (n = 5: 0,402 gegen 0,438), bei geradem n ≤ 8 sogar größer
   // (kein Knoten in der Mitte); klar vorn liegen sie erst ab n ≈ 9.
   const aequiHier = 10 ** LOG_AEQUI[n - N_MIN];
@@ -187,7 +187,7 @@ export function RungeExplorer({ zeigeFehlerkurve = true }: { zeigeFehlerkurve?: 
         {(
           [
             ["aequi", "äquidistante Knoten"],
-            ["cheb", "Chebyshev-Knoten"],
+            ["cheb", "Tschebyscheff-Knoten"],
           ] as const
         ).map(([id, name]) => (
           <button
@@ -257,14 +257,14 @@ export function RungeExplorer({ zeigeFehlerkurve = true }: { zeigeFehlerkurve?: 
           <p className="mt-1 max-w-[19rem] text-center text-xs" style={{ color: WAHR }}>
             Beide Kurven messen dieselbe Größe und tragen deshalb dieselbe
             Farbe: durchgezogen die äquidistanten, gestrichelt die
-            Chebyshev-Knoten.
+            Tschebyscheff-Knoten.
           </p>
         </div>
         ) : null}
       </div>
 
       <p className="font-mono text-xs">
-        n = {n}, Grad {n - 1}, {modus === "aequi" ? "äquidistant" : "Chebyshev"}: max|f − p| ≈{" "}
+        n = {n}, Grad {n - 1}, {modus === "aequi" ? "äquidistant" : "Tschebyscheff"}: max|f − p| ≈{" "}
         {fehler >= 100 ? fmt(fehler, 0) : fmt(fehler)}
       </p>
       <Verdikt kind={modus === "aequi" && fehler > 1 ? "fail" : modus === "cheb" ? (chebLohnt ? "ok" : "neutral") : "warn"}>

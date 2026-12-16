@@ -1,7 +1,7 @@
 /**
  * Randbild zu S121 (@beispiel:optimierungsprobleme-in-statistik-und, Ridge und
- * Lasso als beschränktes Problem). Verlust und KQ-Punkt aus der Vertiefung
- * „Die Eckenschwelle des Widgets nachgerechnet" (S125):
+ * Lasso als beschränktes Problem). Verlust und KQ-Punkt wie im Widget
+ * S125RidgeLasso (die frühere S125-Vertiefung „Eckenschwelle" ist gestrichen):
  *   f(β) = (β − β̂)ᵀ A (β − β̂),  A = [[2, 0,6], [0,6, 1]],  β̂ = (1,6; 0,9).
  * Radius c = 1 frei gewählt (unter der Eckenschwelle 1,3429). Berührpunkte
  * und Niveaus werden hier berechnet und in FIG/f nachgeprüft.
@@ -18,7 +18,7 @@ export const verlust = (x, y) => {
   return A[0][0] * u * u + 2 * A[0][1] * u * v + A[1][1] * v * v;
 };
 
-/** Ridge: β(μ) = (A + μI)⁻¹ A β̂ mit ‖β(μ)‖₂ = c, μ per Bisektion */
+/** Ridge: β(ν) = (A + νI)⁻¹ A β̂ mit ‖β(ν)‖₂ = c, ν per Bisektion */
 export function ridgePunkt(c = RADIUS) {
   const Ab = [A[0][0] * BHAT[0] + A[0][1] * BHAT[1], A[1][0] * BHAT[0] + A[1][1] * BHAT[1]];
   const sol = (mu) => {

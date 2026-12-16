@@ -176,7 +176,7 @@ const { kron, eye } = await load("09-tensoren", "_matrix.mjs");
   for (const v of SCHLECHT) assert.ok(!stuetzt(v) && Math.abs(v) > 1, `v = ${v}`);
 }
 
-/* kq-rinne: ‖Aw − y‖² = 14 (w1 + w2 − 1)², null auf w1 + w2 = 1, Wert 14 in (0,0) und (1,1) */
+/* kq-rinne: ‖y − Xβ‖₂² = 14 (β1 + β2 − 1)², null auf β1 + β2 = 1, Wert 14 in (0,0) und (1,1) */
 {
   const { A, yv, f } = await load("11-konvexitaet", "kq-rinne.fig.mjs");
   const loss = (w) => A.reduce((s, r, i) => s + (r[0] * w[0] + r[1] * w[1] - yv[i]) ** 2, 0);
