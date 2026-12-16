@@ -1,0 +1,29 @@
+export const title = "Diagonalisierbare Matrix";
+
+{/* Konzept-Tooltip: diagonalisierbar = Basis aus Eigenvektoren, A = P D P^{-1}. */}
+
+Eine quadratische :k[Matrix]{#matrix} $\bA \in \R^{n \times n}$ heißt
+*diagonalisierbar*, wenn sie :k[ähnlich]{#similar-matrices} zu einer
+:k[Diagonalmatrix]{#diagonal-matrix} ist:
+
+$$
+\bA = \bP\bD\bP^{-1}, \qquad \bD = \diag(\lambda_1, \ldots, \lambda_n) .
+$$
+
+Gleichwertig: $\bA$ hat $n$ :k[linear unabhängige]{#linear-independence}
+:k[Eigenvektoren]{#eigenvalue-eigenvector}. Sie bilden die Spalten von $\bP$,
+die zugehörigen Eigenwerte die Diagonale von $\bD$. In dieser Basis aus
+Eigenvektoren wirkt $\bA$ wie $\bD$: Jede Koordinate wird nur mit ihrem
+Eigenwert multipliziert. Deshalb ist etwa $\bA^k = \bP\bD^k\bP^{-1}$.
+
+Beispiel: $\bA = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$ hat die
+Eigenvektoren $(1, 0)^\top$ zu $2$ und $(1, 1)^\top$ zu $3$; mit
+$\bP = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ ist
+$\bP^{-1}\bA\bP = \diag(2, 3)$. Gegenbeispiel:
+$\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ hat nur den Eigenwert $2$, und
+alle Eigenvektoren liegen auf der Geraden durch $(1, 0)^\top$. Zu einer Basis
+reicht das nicht.
+
+Hinreichend sind $n$ verschiedene Eigenwerte oder Symmetrie. Für symmetrisches
+$\bA$ lässt sich $\bP$ sogar orthogonal wählen
+(:k[Spektralsatz]{#spectral-theorem}).

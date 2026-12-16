@@ -2,7 +2,9 @@ export const title = "Konvexität";
 
 import { ChordWidget } from "./widgets/ConvexityWidget";
 
-Eine Funktion ist *konvex*, wenn ihr Graph schüsselförmig ist:
+Eine *Menge* heißt konvex, wenn sie mit je zwei Punkten auch die ganze
+Verbindungsstrecke enthält: Kugeln, Halbräume und Unterräume sind konvex, ein
+Kreisring nicht. Eine *Funktion* ist konvex, wenn ihr Graph schüsselförmig ist:
 Die gerade Sehne zwischen zwei beliebigen Punkten des Graphen fällt
 nie unter den Graphen selbst. Formal: Für alle Punkte
 $\bx, \by$ und jedes Mischungsgewicht
@@ -23,8 +25,7 @@ Gäbe es zwei verschiedene Minimierer, so läge der Wert im Mittelpunkt ihrer
 Verbindungsstrecke wegen der strikten Ungleichung echt unter dem Minimalwert,
 ein Widerspruch.
 
-Eine *Menge* heißt konvex, wenn sie mit je zwei Punkten die ganze
-Strecke dazwischen enthält; $f$ ist genau dann konvex, wenn ihr *Epigraph*
+Beide Begriffe hängen zusammen: $f$ ist genau dann konvex, wenn ihr *Epigraph*
 $\{(\bx, t) : t \ge f(\bx)\}$, die Fläche über dem Graphen, eine konvexe Menge ist.
 
 Welche der vier Kurven verletzen die Sehnenbedingung, und wo?

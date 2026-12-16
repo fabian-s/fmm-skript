@@ -1,0 +1,25 @@
+export const title = "Rayleigh-Quotient";
+
+{/* Konzept-Tooltip: Rayleigh-Quotient x^T A x / x^T x, Eigenwertschätzung aus einem Näherungsvektor. */}
+
+Der *Rayleigh-Quotient* einer quadratischen :k[Matrix]{#matrix} $\bA$ an einem
+Vektor $\bx \neq \bnull$ ist
+
+$$
+R(\bx) = \frac{\bx^\top \bA \bx}{\bx^\top \bx} .
+$$
+
+Ist $\bx$ ein :k[Eigenvektor]{#eigenvalue-eigenvector} zum Eigenwert
+$\lambda$, so ist der Zähler $\bx^\top(\lambda\bx) = \lambda\,\bx^\top\bx$ und
+damit $R(\bx) = \lambda$. Aus einem Näherungsvektor für einen Eigenvektor
+macht der Quotient also eine Schätzung für den Eigenwert, samt Vorzeichen.
+
+Für :k[symmetrisches]{#symmetric-matrix} $\bA$ gilt mehr. $R(\bx)$ liegt stets
+zwischen dem kleinsten und dem größten Eigenwert, und beide Grenzen werden an
+den zugehörigen Eigenvektoren angenommen. Für $\|\bx\|_2 = 1$ ist $R(\bx)$
+gerade die :k[quadratische Form]{#quadratic-form} $\bx^\top\bA\bx$. Außerdem
+ist die Schätzung genau: Für
+$\bA = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ mit den Eigenwerten $3$
+und $1$ weicht $\bx = (1;\ 0{,}9)^\top$ um etwa $3^\circ$ von der
+Eigenrichtung $(1, 1)^\top$ ab, $R(\bx) \approx 2{,}9945$ aber nur um
+$0{,}0055$ vom Eigenwert $3$.

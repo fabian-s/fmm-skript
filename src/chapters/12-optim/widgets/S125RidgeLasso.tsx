@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Aufgabe, FMM_COLORS, fmtDe, Slider, Verdikt } from "../../../lib";
 import { ref } from "../../numbers.generated";
 
@@ -28,6 +28,11 @@ import { ref } from "../../numbers.generated";
  *    bei (1,3444; 0,0056), die Ecke also NICHT mehr.
  *  - Die Nebenbedingung ist inaktiv ab c >= 1,835756 = ||m||_2 (Ridge) bzw.
  *    c >= 2,500000 = ||m||_1 (Lasso); dort ist die Loesung der KQ-Punkt.
+ *
+ * Parametrisierung (Phase B, 2026-12-16): Der Regler steuert den sichtbaren
+ * Radius r beider Mengen. Der Text schreibt das Budget als ||b||_p^p <= c;
+ * die Tafeltitel rechnen deshalb live um: Ridge c = r^2, Lasso c = r.
+ * Bezeichner wie im Text: KQ-Punkt = beta-dach, beschraenkte Loesung = beta-stern.
  *
  * Farbcode Kapitel 12: Höhenlinienschar grau wie in S133/S134, die
  * erreichte Höhenlinie und der KQ-Punkt violett, zulässiger Bereich rot,
@@ -128,7 +133,7 @@ function Panel({
 }: {
   art: "kreis" | "raute";
   c: number;
-  titel: string;
+  titel: ReactNode;
 }) {
   const W = 260;
   const sx = (x: number) => Math.round(((x + 1.6) / 3.6) * W * 100) / 100;
@@ -178,7 +183,7 @@ function Panel({
         width={W}
         height={W}
         role="img"
-        aria-label={`${titel}: KQ-Höhenlinien über dem zulässigen Bereich, die Lösung liegt bei (${fmt(sol.p[0])}; ${fmt(sol.p[1])}).`}
+        aria-label={`${art === "kreis" ? "Ridge" : "Lasso"}: KQ-Höhenlinien über dem zulässigen Bereich, die Lösung liegt bei (${fmt(sol.p[0])}; ${fmt(sol.p[1])}).`}
         className="max-w-full h-auto rounded border border-slate-300 bg-white dark:border-slate-600"
       >
         <line x1={sx(-1.6)} y1={syy(0)} x2={sx(2)} y2={syy(0)} stroke="#cbd5e1" />
@@ -196,12 +201,12 @@ function Panel({
         {bereich}
         <circle cx={sx(MITTE[0])} cy={syy(MITTE[1])} r={3.5} fill={VIOLETT} />
         <text x={sx(MITTE[0]) + 6} y={syy(MITTE[1]) - 5} fontSize={11} fill={VIOLETT}>
-          KQ
+          β̂ (KQ)
         </text>
         <circle cx={sx(sol.p[0])} cy={syy(sol.p[1])} r={5} fill={GRUEN} />
       </svg>
       <p className="mt-1 text-center font-mono text-xs">
-        β̂ = ({fmt(sol.p[0])}; {fmt(sol.p[1])})
+        β⋆ = ({fmt(sol.p[0])}; {fmt(sol.p[1])})
         {inEcke ? " · Ecke!" : ""}
         {sol.aktiv ? "" : " · NB inaktiv, μ = 0"}
       </p>
@@ -225,7 +230,7 @@ export function RidgeLassoGeometrie() {
     titel = "Lasso sitzt in der Ecke";
     // Die Eckenschwelle IST die Antwort auf die Schätzfrage des Kastens; das
     // Beweismittel ist der Vermerk „Ecke!" an der rechten Tafel, nicht diese Zahl.
-    text = `Bei r = ${fmt(c)} liegt die Lasso-Lösung exakt auf (${fmt(c)}; 0): β₂ ist nicht klein, sondern null. Die Ridge-Lösung (${fmt(ridge.p[0])}; ${fmt(ridge.p[1])}) hat dagegen zwei von null verschiedene Koeffizienten. Der Unterschied steckt allein in der Form des zulässigen Bereichs: Die Raute hat Ecken auf den Achsen, der Kreis nicht.`;
+    text = `Bei r = ${fmt(c)} liegt die Lasso-Lösung exakt auf (${fmt(c)}; 0): β₂⋆ ist nicht klein, sondern null. Die Ridge-Lösung (${fmt(ridge.p[0])}; ${fmt(ridge.p[1])}) hat dagegen zwei von null verschiedene Koeffizienten. Der Unterschied steckt allein in der Form des zulässigen Bereichs: Die Raute hat Ecken auf den Achsen, der Kreis nicht.`;
   } else if (lasso.aktiv && ridge.aktiv) {
     art = "neutral";
     titel = "beide Lösungen liegen auf dem Rand";
@@ -245,19 +250,24 @@ export function RidgeLassoGeometrie() {
   return (
     <div className="my-2 space-y-3">
       <Aufgabe>
-        Schieben wir das Budget nach unten und achten auf β₂ in der rechten Tafel: Wann wird es
-        exakt null?
+        Schieben wir den Radius r (und damit das Budget c) nach unten und achten auf β₂⋆ in der
+        rechten Tafel: Wann wird es exakt null?
       </Aufgabe>
       <div className="flex flex-wrap gap-5">
-        <Panel art="kreis" c={c} titel="Ridge: ‖β‖₂ ≤ r" />
-        <Panel art="raute" c={c} titel="Lasso: |β₁| + |β₂| ≤ r" />
+        <Panel
+          art="kreis"
+          c={c}
+          titel={<>Ridge: ‖β‖₂² ≤ c = r² = {fmt(c * c)}</>}
+        />
+        <Panel art="raute" c={c} titel={<>Lasso: |β₁| + |β₂| ≤ c = r = {fmt(c)}</>} />
       </div>
       <Slider label="Radius r" value={c} onChange={setC} min={0.4} max={2.6} step={0.05} accent={ROT} />
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
-        Beide Tafeln zeigen dieselben KQ-Höhenlinien (grau, Minimum im violetten Punkt „KQ") über
-        ihrem zulässigen Bereich (rot). Violett hervorgehoben ist die niedrigste erreichbare
-        Höhenlinie, der grüne Punkt darauf ist die beschränkte Lösung. Der Regler steuert den
-        Radius r beider Mengen; beim quadrierten Ridge-Budget des Textes ist also c = r².
+        Beide Tafeln zeigen dieselben Höhenlinien des Verlusts f(β) = (β − β̂)ᵀA(β − β̂) (grau,
+        Minimum im KQ-Punkt β̂, violett) über ihrem zulässigen Bereich (rot). Violett
+        hervorgehoben ist die niedrigste erreichbare Höhenlinie, der grüne Punkt β⋆ darauf ist
+        die beschränkte Lösung. Der Regler steuert den Radius r beider Mengen; das Budget c
+        des Textes ist für Ridge r², für Lasso r (Tafeltitel).
       </p>
       <Verdikt kind={art} titel={titel}>
         {text}

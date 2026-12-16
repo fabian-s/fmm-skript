@@ -1,0 +1,23 @@
+export const title = "B-Splines";
+
+{/* Konzept-Tooltip: B-Spline-Basis, lokaler Träger, Hutfunktionen als kleinster Fall. */}
+
+Ein *Spline* vom Grad $q$ ist eine stückweise aus Polynomen vom Grad $q$
+zusammengesetzte Funktion, die an den Knoten glatt ineinander übergeht.
+*B-Splines* sind die übliche :k[Basis]{#basis} solcher Splines: Jeder Spline
+ist eine :k[Linearkombination]{#linear-combination} $\sum_k a_k B_k(x)$. Jede
+Basisfunktion $B_k$ ist nichtnegativ und nur auf höchstens $q + 1$
+benachbarten Knotenintervallen von null verschieden; an jeder Stelle summieren
+sich alle $B_k$ zu $1$.
+
+Der kleinste Fall $q = 1$ sind die *Hutfunktionen*: Dreiecke, die an ihrem
+eigenen Knoten den Wert $1$ haben und an den Nachbarknoten auf $0$ fallen. Auf
+dem Gitter $0, 1, 2$ gibt es drei davon, und
+$1 \cdot B_1 + 3 \cdot B_2 + 2 \cdot B_3$ ist der Streckenzug durch
+$(0, 1)$, $(1, 3)$ und $(2, 2)$.
+
+In der Regression stehen die Werte $B_k(x_i)$ als Spalten in der
+:k[Designmatrix]{#design-matrix}. Weil an jeder Stelle höchstens $q + 1$
+Basisfunktionen ungleich null sind, ist sie
+:k[dünnbesetzt]{#sparse-matrix}. In R liefert `splines::bs()` die Basis;
+Definition und Rekursionsformel stehen in @sec:funktionsapproximation/splines.

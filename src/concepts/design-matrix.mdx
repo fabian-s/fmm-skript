@@ -1,0 +1,23 @@
+export const title = "Designmatrix";
+
+{/* Konzept-Tooltip: Designmatrix X eines linearen Modells, Zeilen = Beobachtungen, Spalten = Regressoren. */}
+
+Die *Designmatrix* (design matrix) $\bX \in \R^{n \times p}$ eines linearen
+Modells ordnet die Daten so an, dass das Modell als
+$\by \approx \bX\bbeta$ dasteht. Zeile $i$ gehört zur $i$-ten Beobachtung,
+Spalte $j$ zum $j$-ten Regressor; ein Achsenabschnitt bekommt eine Spalte aus
+Einsen. Für die Gerade $y \approx \beta_0 + \beta_1 x$ durch die Punkte
+$(1, 1)$, $(2, 2)$, $(3, 2)$ ist
+
+$$
+\bX = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}, \qquad
+\by = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix} .
+$$
+
+Die Spalten dürfen beliebige feste Funktionen der Daten sein, etwa $x_i^2$
+oder Basisfunktionen $b_j(x_i)$; linear muss das Modell nur in $\bbeta$ sein.
+Die Schätzung ist ein :k[Kleinste-Quadrate-Problem]{#linear-least-squares},
+die Numerik schreibt dafür oft $\bA\bx \approx \bb$. Eindeutig ist sie genau
+dann, wenn $\bX$ vollen :k[Spaltenrang]{#rank} hat, also kein Regressor eine
+Linearkombination der übrigen ist. In R baut `model.matrix()` die Designmatrix
+aus einer Modellformel.

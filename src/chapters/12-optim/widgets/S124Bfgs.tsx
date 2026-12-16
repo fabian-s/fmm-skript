@@ -174,12 +174,12 @@ export function BfgsStepper() {
     art = "ok";
     titel = "nach n = 2 Schritten exakt";
     status =
-      `Die Iterierte sitzt im Minimum, und B₂ stimmt auf allen gezeigten Stellen mit diag(1; 0,2) = H⁻¹ überein. Ein Zufall dieses Beispiels ist das nicht, sondern genau die Aussage von ${ref("satz:das-bfgs-update-erfuellt-die")}: Bei einer Quadrik im ℝⁿ liefern n Schritte mit exakter Liniensuche n Sekantenbedingungen für n unabhängige Richtungen, und mehr Information über eine konstante Krümmung gibt es nicht.`;
+      `Die Iterierte sitzt im Minimum, und B₂ stimmt auf allen gezeigten Stellen mit diag(1; 0,2) = H⁻¹ überein. Jeder Schritt liefert nach ${ref("satz:das-bfgs-update-erfuellt-die")} die Sekantenbedingung für seine Richtung s_k. Bei exakter Liniensuche auf einer Quadrik gehen die früheren Bedingungen dabei nicht verloren (das beweisen wir nicht); nach n Schritten gilt also B_n y_j = s_j für n unabhängige Richtungen s_j. Wegen y_j = H s_j heißt das B_n H = I, also B_n = H⁻¹.`;
   } else if (!exakt && kk === 1) {
     art = "warn";
     titel = "der erste Schritt geht zu weit";
     status =
-      `f wächst von 15 auf 40, obwohl die Richtung bergab zeigte. Am Update liegt das nicht, sondern an der Länge α = 1, die niemand geprüft hat. Deshalb kommt BFGS in der Praxis nie ohne Schrittweitensuche (Häkchen setzen); ${ref("satz:das-bfgs-update-erfuellt-die")} setzt sie ausdrücklich voraus.`;
+      `f wächst von 15 auf 40, obwohl die Richtung bergab zeigte. Am Update liegt das nicht, sondern an der Länge γ₀ = 1, die niemand geprüft hat. Deshalb holt ${ref("algorithmus:quasi-newton-schritt")} die Schrittweite γ_k aus einer Liniensuche (Häkchen setzen). Das Update selbst ist trotzdem brauchbar: s₀ = (−5; −5) und y₀ = (−5; −25) ergeben y₀ᵀs₀ / s₀ᵀs₀ = 150/50 = 3, eine Krümmung zwischen 1 und 5.`;
   } else {
     status = `Nach ${kk === 1 ? "einem Schritt" : `${kk} Schritten`} steht f bei ${fmt(f(z.x), 4)}. Die Näherung B_${kk} hat inzwischen Krümmungsinformation gesammelt, liegt von diag(1; 0,2) aber immer noch ${fmt(abstandInvers, 3)} entfernt (Frobeniusnorm). Das stört nicht weiter, denn für den Schritt zählt nur, ob die Richtung taugt.`;
   }
@@ -187,8 +187,8 @@ export function BfgsStepper() {
   return (
     <div className="space-y-3">
       <Aufgabe>
-        Schieben wir den Schrittregler durch und vergleichen B_k mit H⁻¹: einmal mit, einmal
-        ohne exakte Schrittweite.
+        Schieben wir den Schrittregler durch und vergleichen B_k mit H⁻¹: erst mit γ_k = 1,
+        dann mit exakter Schrittweite (Häkchen).
       </Aufgabe>
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
         Minimiert wird f(x) = 0,5 x₁² + 2,5 x₂², die Hesse-Matrix ist überall diag(1; 5). BFGS
@@ -204,7 +204,7 @@ export function BfgsStepper() {
             setK(0);
           }}
         />
-        <span>exakte Schrittweite statt α = 1</span>
+        <span>exakte Schrittweite γ_k statt γ_k = 1</span>
       </label>
       <Slider
         label="Schritt k"
@@ -279,7 +279,20 @@ export function BfgsStepper() {
           <div style={{ color: ORANGE }}>
             ∇f(x⁽{kk}⁾) = ({fmt(g[0], 4)}; {fmt(g[1], 4)})
           </div>
-          {z.alpha !== null && <div>α für diesen Schritt = {fmt(z.alpha, 4)}</div>}
+          {z.gamma !== null && z.s && z.y && (
+            <>
+              <div className="pt-2">Schrittweite γ_{kk - 1} = {fmt(z.gamma, 4)}</div>
+              <div style={{ color: BLAU }}>
+                s_{kk - 1} = ({fmt(z.s[0], 4)}; {fmt(z.s[1], 4)})
+              </div>
+              <div style={{ color: ORANGE }}>
+                y_{kk - 1} = ({fmt(z.y[0], 4)}; {fmt(z.y[1], 4)})
+              </div>
+              <div className="text-slate-500 dark:text-slate-400">
+                yᵀs / sᵀs = {fmt(dot(z.y, z.s) / dot(z.s, z.s), 3)} (Krümmung längs s; H hat 1 und 5)
+              </div>
+            </>
+          )}
           <div className="pt-2" style={{ color: ORANGE }}>
             B_{kk} = ({fmt(z.B[0][0], 4)} {fmt(z.B[0][1], 4)}; {fmt(z.B[1][0], 4)} {fmt(z.B[1][1], 4)})
           </div>
