@@ -65,14 +65,15 @@ function loese(Ain, bin) {
     if (wieOft === 0) fest.push(i);
     if (wieOft === 4) anAllen++;
   }
-  // „die meisten Koeffizienten hängen an allen Daten": 8 von 12
-  assert.equal(anAllen, 8);
+  // „die meisten Koeffizienten hängen an allen Daten": 10 von 12
+  // (c_11 = p_1(0) hängt nur an y_0, c_13 an keinem Messwert)
+  assert.equal(anAllen, 10);
   // jeder Messwert bewegt Koeffizienten in allen drei Stücken
   assert.equal(stuecke.size, 12);
   // Nur c_13 (x^2 im ersten Stück) steht fest: s''(0) = 2 c_13 = 0.
   assert.deepEqual(fest, [2]);
   // Kein Messwert bewegt alle zwölf: y_0 bewegt 11, die anderen je 10 (numerisch
-  // festgehalten). Der Text sagt deshalb „fast alle" und nennt die Zahlen.
+  // festgehalten). Der Text nennt deshalb „zehn oder elf der zwölf".
   assert.deepEqual(reagiert, [11, 10, 10, 10]);
   console.log("12x12: je Messwert reagieren", reagiert.join(", "), "von 12 Koeffizienten; fest bleibt nur c_13");
 }
@@ -146,5 +147,35 @@ function B(tau, k, q, x) {
   };
   nah(J(1), 4, 1e-9); nah(J(2), 16, 1e-9); nah(J(2) / J(1), 4, 1e-9);
   for (const c of [0.5, 3, -2]) nah(J(c), 4 * c * c, 1e-9);
+}
+
+// --- S135, Schätzfrage: J(g_t) = 6 + 2 t^2, also J(g_{-1}) = J(g_1) = 8 -------------
+// g_t = s + t (p - s) mit s'' = -3x bzw. -3(2-x), p'' = -2; Simpson ist für
+// quadratische Integranden auf jedem Stück exakt.
+{
+  const s2 = (x) => (x <= 1 ? -3 * x : -3 * (2 - x));
+  const simpson = (f, a, b, n = 200) => {
+    const h = (b - a) / n; let s = f(a) + f(b);
+    for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
+    return (s * h) / 3;
+  };
+  const J = (t) => {
+    const g2 = (x) => (1 - t) * s2(x) + t * -2;
+    return simpson((x) => g2(x) ** 2, 0, 1) + simpson((x) => g2(x) ** 2, 1, 2);
+  };
+  nah(J(0), 6, 1e-9); nah(J(1), 8, 1e-9); nah(J(-1), 8, 1e-9);
+  for (const t of [-1, -0.5, 0.3, 2]) nah(J(t), 6 + 2 * t * t, 1e-9);
+  // Kreuzterm (Orthogonalität von s'' und h'' = p'' - s'') ist null
+  const kreuz = simpson((x) => s2(x) * (-2 - s2(x)), 0, 1) + simpson((x) => s2(x) * (-2 - s2(x)), 1, 2);
+  nah(kreuz, 0, 1e-9);
+}
+
+// --- S134, Satz zur Dimension: Basis 1, x, (x - xi_1)_+ für q = 1, m = 2 -------------
+// Jeder stetige Streckenzug auf [0, 2] mit Knick bei 1 ist c0 + c1 x + d (x - 1)_+.
+{
+  const xi1 = 1, werte = [0.4, -1.2, 2.5]; // Werte an 0, 1, 2
+  const c0 = werte[0], c1 = werte[1] - werte[0], d = werte[2] - werte[1] - c1;
+  const s = (x) => c0 + c1 * x + d * Math.max(x - xi1, 0);
+  nah(s(0), werte[0]); nah(s(1), werte[1]); nah(s(2), werte[2]);
 }
 console.log("13b-splines-kruemmung: alle Prüfungen bestanden.");

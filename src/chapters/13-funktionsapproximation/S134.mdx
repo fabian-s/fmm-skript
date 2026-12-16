@@ -101,6 +101,12 @@ bilden eine Basis, die *Basis der abgeschnittenen Potenzen* (truncated power
 basis).
 :::
 
+Die abgeschnittene Potenz $(x - \corange{\xi_i})_+^q$ ist links von
+$\corange{\xi_i}$ null und rechts davon $(x - \corange{\xi_i})^q$. Mit ihr kann
+der Spline am Knoten $\corange{\xi_i}$ das Polynom wechseln, ohne an
+Glattheit zu verlieren. Für die zwei Geradenstücke von eben sind das $1$, $x$
+und $(x - \corange{\xi_1})_+$.
+
 :::::vertiefung[Warum die abgeschnittenen Potenzen eine Basis bilden]
 Der Beweis baut einen Spline von links nach rechts aus Monomen und
 abgeschnittenen Potenzen auf und zeigt, dass diese Familie linear unabhängig
@@ -273,9 +279,8 @@ Die stückweise Monomdarstellung aus
 Struktur, und die meisten Koeffizienten hängen an allen Daten. Wir suchen deshalb eine
 bessere :k[*Basis*]{#basis} von $\Scal_q$ im Sinn von @sec:basisdarstellung;
 nach @satz:dimension-des-spline-raums hat sie genau $m + q$ Funktionen. Die
-abgeschnittenen Potenzen aus demselben Satz taugen dafür nicht, denn jede ist
-auf dem ganzen Stück rechts ihres Knotens von null verschieden und wird für
-großes $x$ sehr groß. Stattdessen nehmen wir die B-Splines.
+abgeschnittenen Potenzen taugen dafür nicht, denn jede wächst rechts ihres
+Knotens bis zum Intervallende immer weiter. Stattdessen nehmen wir die B-Splines.
 
 :::abbildung{bild="bspline-huete" breit}
 B-Splines zum Gitter $\corange{0} < \corange{1} < \corange{2}$, links vom Grad $1$ (die Hutfunktionen), rechts vom Grad $2$: Jede lebt auf höchstens $q + 1$ Teilintervallen, und ihre Summe ist überall $1$ (gestrichelt).
@@ -508,9 +513,9 @@ fhat <- Bnew %*% a
 
 Die erste Hälfte ist der Algorithmus aus @sec:basisdarstellung: Basis
 auswerten, System lösen. Dabei ist `df = 10` die Zahl $m + q$ der
-Basisfunktionen. Ohne `intercept = TRUE` streicht `bs()` die erste davon: In
-einem Regressionsmodell mit Achsenabschnitt wäre eine überzählig, weil sich die
-Spalten von $\bB$ wegen der Zerlegung der Eins zur Einserspalte summieren.
+Basisfunktionen. Ohne `intercept = TRUE` lässt `bs()` die erste weg, denn
+wegen der Zerlegung der Eins summieren sich die Spalten von $\bB$ zur
+Einserspalte, neben einem Achsenabschnitt wäre eine überzählig.
 Die zweite wertet den Interpolanten an neuen Stellen
 aus, und dafür muss die neue Basismatrix zu *derselben* Basis gehören; deshalb
 reichen wir innere Knoten, Randknoten und Grad weiter, statt `bs()` sie aus
@@ -533,12 +538,10 @@ Knotenwahl ab.
 | Monombasis | 19 | $\cred{\kappa(\bB_{\text{mono}}) \approx 10^{16}}$ |
 | kubische B-Splines | 3 | $\cgreen{\kappa(\bB_{\text{spline}}) \approx 10^{1} \text{ bis } 10^{2}}$ |
 
-Die obere Zeile setzt die Tabelle aus @sec:polynominterpolation fort; in
-exakter rationaler Arithmetik nachgerechnet ist
-$\cred{\kappa_1 = 4{,}4 \cdot 10^{16}}$, während die kubische
-B-Spline-Kollokationsmatrix mit ebenfalls $20$ Basisfunktionen in derselben
-Norm auf $\cgreen{\kappa_1 = 37}$ kommt, gut fünfzehn Größenordnungen
-weniger (mit dem aufgerundeten Tabellenwert $10^2$ vierzehn). Bei $\cred{\kappa \approx 10^{16}}$ ist von den etwa sechzehn
+Die obere Zeile setzt die Tabelle aus @sec:polynominterpolation fort. Exakt
+nachgerechnet ist $\cred{\kappa_1 = 4{,}4 \cdot 10^{16}}$, während die Matrix
+der $20$ kubischen B-Splines in derselben Norm auf $\cgreen{\kappa_1 = 37}$
+kommt, gut fünfzehn Größenordnungen weniger. Bei $\cred{\kappa \approx 10^{16}}$ ist von den etwa sechzehn
 signifikanten Stellen eines `double` im Ergebnis
 nichts mehr sicher, während $\cgreen{\kappa \approx 40}$ nicht einmal zwei
 Stellen kostet (Faustregel in @sec:fehler/kondition).
@@ -620,9 +623,7 @@ Seite, und die zugehörige Zeile von $\bB$ enthält nur die wenigen
 Basisfunktionen in seiner Umgebung. Die Lösung des Gleichungssystems koppelt
 die Koeffizienten allerdings weiter, denn die Inverse einer Bandmatrix ist im
 Allgemeinen dicht; bei gut konditionierten Bandsystemen fällt der Einfluss
-aber typischerweise schnell mit dem Abstand ab. Ein globales Polynom wirkt
-dagegen über das ganze Intervall, am stärksten oft weit weg von der gestörten
-Stelle (@sec:polynominterpolation).
+aber typischerweise schnell mit dem Abstand ab.
 :::
 
 :::interaktiv[Ein Datenpunkt wandert]
@@ -636,9 +637,7 @@ Knoten entfernt bleibt die Spline-Änderung in der Voreinstellung unter
 $0{,}037$, während das Polynom dort weiterhin $2{,}320$ ausschlägt, und zwar
 am äußeren Rand. Lokal ist die B-Spline-Darstellung damit, abgeschottet aber
 nicht: Neun der elf Koeffizienten reagieren messbar, obwohl an der
-verschobenen Stelle nur drei Basisfunktionen von null verschieden sind. Nur
-die beiden Randkoeffizienten bleiben exakt stehen, weil sie beim offenen
-Knotenvektor unmittelbar an den Randwerten hängen.
+verschobenen Stelle nur drei Basisfunktionen von null verschieden sind.
 :::
 
 ### Selbsttest
@@ -720,14 +719,11 @@ $1{,}732$, dann $0{,}464$, $0{,}124$, $0{,}031$, $0{,}010$. Das
 Gleichungssystem koppelt die Koeffizienten über das Band, und die Kopplung
 fällt im Inneren je Knotenabstand um etwa den Faktor $2 - \sqrt{3} \approx 0{,}268$,
 statt abzubrechen. Der Faktor kommt aus den inneren Zeilen
-$\tfrac16, \tfrac23, \tfrac16$ der Kollokationsmatrix: Abseits der
+$\tfrac16, \tfrac23, \tfrac16$ von $\bB$: Abseits der
 gestörten Zeile gilt für die Änderungen $\Delta a_{k-1} + 4\Delta a_k + \Delta a_{k+1} = 0$,
 und der Ansatz $\Delta a_k = r^k$ führt auf $r^2 + 4r + 1 = 0$ mit der betragskleineren Wurzel
 $r = \sqrt{3} - 2$. Im Inneren wechseln die Vorzeichen der Änderungen deshalb
-von Koeffizient zu Koeffizient. Nahe den Rändern gelten andere Zeilen der
-Kollokationsmatrix, dort weicht das Muster ab: Im Beispiel des Widgets haben
-auf jeder Seite die beiden äußersten reagierenden Koeffizienten dieselbe
-Richtung der Änderung (das Widget zeigt nur Beträge).
+von Koeffizient zu Koeffizient.
 :::
 
 ::::
