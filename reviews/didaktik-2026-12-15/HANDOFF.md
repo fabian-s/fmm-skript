@@ -191,7 +191,9 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   11 +1,9 %, 12 +1,9 %, 13 +0,1 %; zusammen 148 118 → 149 813 (+1,1 %). Ziel ≤ +2 % je Kapitel erreicht.
 - Offen für den Dozenten: Selbsttestfragen 10.3/10.6 fragen nach der g∘f-Umstellung fast dasselbe
   (`D-entscheidungen-10.md`); ν sieht in der Widget-Schrift wie v aus (`D-entscheidungen-11-13.md`).
-- Letzter Schritt: PR-Beschreibung #10, dann Fable-Reviewer auf den PR (Wunsch des Dozenten).
+- PR #10: Beschreibung aktualisiert, aus dem Entwurfsstatus genommen (16.12. spät).
+- Laufend: Fable-Reviewer (nur lesen, Bericht `FABLE-REVIEW.md`, keine Edits, keine GitHub-Kommentare).
+  Danach: Befunde dem Dozenten vorlegen; Korrekturen erst nach seinem OK.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
