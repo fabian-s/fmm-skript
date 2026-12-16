@@ -174,10 +174,12 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   Phase C Pop-ups (`6d8f506`; 7 neue Pop-ups, Einhängestellen in `C-popups.md` §3),
   Gegenprüfung Kap. 13 (`e409bfb`; keine Fachfehler; +2,5 %, ohne Bildunterschr. +0,7 %),
   `ZUSAMMENFASSUNG.md` (`355de7a`; 53 offene Entscheidungen, Arbeitsliste Phase D), Phase B Kap. 13
-  (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`).
+  (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`), Phase B Kap. 01–06 (`89072c8`).
 - Laufend: Phase B Kap. 07–10 (`B-07-10.md`, Port 5183),
-  Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181).
-- Danach: `gen:numbers` + voller Build + Browserprüfung, Phase D (Arbeitsliste in `ZUSAMMENFASSUNG.md`).
+  Phase D Teil 1 (Kap. 01–06, 11–13; nur mechanische Punkte ohne Dozentenentscheidung; `D-teil1.md`,
+  Port 5185).
+- Danach: Phase D Teil 2 (Kap. 07–10, Punkte aus `D-teil1.md`), Entscheidungen des Dozenten aus
+  `ZUSAMMENFASSUNG.md` §2 umsetzen, `gen:numbers` + voller Build + Browserprüfung, PR-Beschreibung #10.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
