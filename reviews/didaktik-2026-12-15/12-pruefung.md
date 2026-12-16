@@ -140,3 +140,8 @@ Vertiefungen wandern (Vorschläge unten).
    (Selbsttest-Wörter dürfen das Budget um einen Punkt überziehen).
 6. Stand der Kern/Vertiefung-Einteilung unverändert; vier neue Vertiefungen der Autoren in
    S123/S125 (Standardisieren, Multinomial-ML, Schattenpreis, Eckenschwelle) geprüft und richtig.
+
+## Entscheidung des Dozenten (16.12.)
+
+- Newton-Herleitung in 12.4 bleibt auf den Rückverweis auf 10.8 gekürzt.
+- Die zwei ersetzten Selbsttestfragen kommen nicht zurück.
