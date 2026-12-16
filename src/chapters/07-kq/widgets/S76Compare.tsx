@@ -91,12 +91,15 @@ function CostBar({
   );
 }
 
+/** Exponentialschreibweise mit Dezimalkomma und echtem Minus. */
+const expDe = (v: number, d = 1) => v.toExponential(d).replace(".", ",").replace(/-/g, "−");
+
 /** Aufwandsvergleich: W_NE = mn²/2 + n³/6, W_QR = mn² − n³/3, W_SVD = c(mn² + n³). */
 export function CostWidget() {
   const [n, setN] = useState(50);
-  const [rho, setRho] = useState(10); // Seitenverhältnis m/n
+  const [verh, setVerh] = useState(10); // Seitenverhältnis m/n
   const [c, setC] = useState(6); // SVD-Proportionalitätskonstante
-  const m = Math.round(rho * n);
+  const m = Math.round(verh * n);
   const ne = (m * n * n) / 2 + n ** 3 / 6;
   const qr = m * n * n - n ** 3 / 3;
   const svd = c * (m * n * n + n ** 3);
@@ -110,7 +113,7 @@ export function CostWidget() {
         Marker auf der Verhältniskurve.
       </Aufgabe>
       <Slider label="n (Spalten)" value={n} onChange={setN} min={5} max={200} step={5} fmt={(v) => fmtDe(v, 0)} />
-      <Slider label="m / n" value={rho} onChange={setRho} min={1} max={20} step={0.5} fmt={(v) => fmtDe(v, 1)} />
+      <Slider label="m / n" value={verh} onChange={setVerh} min={1} max={20} step={0.5} fmt={(v) => fmtDe(v, 1)} />
       <Slider label="SVD-Konstante c" value={c} onChange={setC} min={4} max={12} step={1} accent={COL.svd} fmt={(v) => fmtDe(v, 0)} />
       <p className="my-2 text-xs text-slate-600 dark:text-slate-400">
         Aktuelle Problemgröße: <M>{"m = "}</M>
@@ -133,10 +136,10 @@ export function CostWidget() {
         yDomain={[0, 2.5]}
         width={320}
         height={170}
-        markers={[{ x: rho, y: ratioF(rho), color: COL.warn, label: fmtDe(ratio, 2) }]}
-        ariaLabel={`Das Aufwandsverhältnis QR zu Normalengleichungen steigt von 1 auf 2; bei m/n = ${fmtDe(rho, 1)} beträgt es ${fmtDe(ratio, 2)}.`}
+        markers={[{ x: verh, y: ratioF(verh), color: COL.warn, label: fmtDe(ratio, 2) }]}
+        ariaLabel={`Das Aufwandsverhältnis QR zu Normalengleichungen steigt von 1 auf 2; bei m/n = ${fmtDe(verh, 1)} beträgt es ${fmtDe(ratio, 2)}.`}
       />
-      {rho < 1.5 ? (
+      {verh < 1.5 ? (
         <Verdikt kind="neutral" className="mt-2" titel="Fast quadratisch:">
           Bei <M>{"m \\approx n"}</M> kosten beide Wege je{" "}
           <M>{"\\tfrac{2}{3}n^3"}</M> Multiplikationen, das Verhältnis startet exakt bei 1 (hier{" "}
@@ -145,7 +148,7 @@ export function CostWidget() {
         </Verdikt>
       ) : (
         <Verdikt kind="neutral" className="mt-2" titel="Überbestimmt:">
-          Bei <M>{`m = ${fmtDe(rho, 1)}\\,n`}</M> kostet QR das{" "}
+          Bei <M>{`m = ${fmtDe(verh, 1)}\\,n`}</M> kostet QR das{" "}
           <span className="font-mono">{fmtDe(ratio, 2)}</span>-Fache der Normalengleichungen; für{" "}
           <M>{"m/n \\to \\infty"}</M> klettert das Verhältnis gegen 2 und bleibt dort. Mehr als
           den doppelten Aufwand zahlen wir nie – das ist der Preis dafür, dass QR nur mit{" "}
@@ -182,7 +185,7 @@ function DigitBar({
           {label}
         </span>
         <span className="font-mono tabular-nums">
-          rel. Fehler ≈ {err >= 1 ? "O(1), unbrauchbar" : err.toExponential(1)}
+          rel. Fehler ≈ {err >= 1 ? "O(1), unbrauchbar" : expDe(err)}
         </span>
       </div>
       <div className="h-4 w-full overflow-hidden rounded bg-slate-200 dark:bg-slate-700">
@@ -223,9 +226,9 @@ function AccuracyTafel({ lc, setLc }: { lc: number; setLc: (v: number) => void }
       <Slider label="log₁₀ ρ" value={lr} onChange={setLr} min={-16} max={0} step={0.5} fmt={(v) => fmtDe(v, 1)} />
       <p className="my-2 text-xs text-slate-600 dark:text-slate-400">
         <M>{"\\kappa_2(\\bA) = "}</M>
-        <span className="font-mono">{cond.toExponential(1)}</span>,{" "}
+        <span className="font-mono">{expDe(cond)}</span>,{" "}
         <M>{"\\rho = \\left\\|\\br\\right\\|_2 / \\left\\|\\proj_{\\col(\\bA)}\\bb\\right\\|_2 = "}</M>
-        <span className="font-mono">{rho.toExponential(1)}</span>, double precision (
+        <span className="font-mono">{expDe(rho)}</span>, double precision (
         <M>{"\\eps \\approx 2{,}2 \\cdot 10^{-16}"}</M>, also höchstens ~16 korrekte Stellen).
       </p>
       <DigitBar
@@ -312,7 +315,7 @@ export function AccuracyWidget() {
 }
 
 type Shape = "square" | "tall";
-type Cond = "good" | "borderline" | "rankdef";
+type Cond = "good" | "borderline" | "fastrangdef" | "rankdef";
 
 function ChoiceRow<T extends string>({
   label,
@@ -362,10 +365,22 @@ export function MethodChooser() {
     color = COL.svd;
     why = (
       <>
-        Die Normalengleichungen scheitern hier komplett: <M>{"\\bA^\\top\\bA"}</M> ist singulär
-        (oder numerisch singulär), Cholesky bricht ab. Die SVD diagnostiziert den numerischen Rang
-        explizit und liefert unter allen KQ-Lösungen die mit minimaler Norm ({ref("satz:svd-loesung-des-kq-problems")}). Genau
+        Die Normalengleichungen scheitern hier komplett: <M>{"\\bA^\\top\\bA"}</M> ist singulär,
+        Cholesky bricht ab. Die SVD zeigt den Rang als Zahl der Singulärwerte ungleich null und
+        liefert unter allen KQ-Lösungen die mit minimaler Norm ({ref("satz:svd-loesung-des-kq-problems")}). Genau
         dafür ist sie da.
+      </>
+    );
+  } else if (cond === "fastrangdef") {
+    pick = "abgeschnittene SVD";
+    color = COL.svd;
+    why = (
+      <>
+        <M>{"\\bA^\\top\\bA"}</M> ist numerisch singulär, Cholesky bricht ab. Auch die volle
+        SVD-Lösung hilft allein nicht: Der Faktor <M>{"1/\\sigma_{\\min}"}</M> vergrößert Daten- und
+        Rundungsfehler enorm. Erst wenn wir die winzigen Singulärwerte auf null setzen
+        ({ref("bemerkung:anmerkungen-zur-methodenwahl")}), wird die Lösung stabil, um den Preis
+        einer kleinen Verzerrung.
       </>
     );
   } else if (cond === "borderline") {
@@ -393,7 +408,9 @@ export function MethodChooser() {
       <>
         Für <M>{"m \\gg n"}</M> und gute Kondition glänzen die Normalengleichungen: etwa halber
         Aufwand von QR, einfach zu implementieren, und der <M>{"\\kappa^2"}</M>-Fehler ist bei
-        moderatem <M>{"\\kappa_2(\\bA)"}</M> harmlos.
+        moderatem <M>{"\\kappa_2(\\bA)"}</M> harmlos. Fertige Software wie <code>lm()</code> in R
+        rechnet trotzdem mit QR: Der Aufpreis ist klein, und die Kondition muss niemand vorher
+        kennen.
       </>
     );
   } else {
@@ -430,7 +447,8 @@ export function MethodChooser() {
         options={[
           { v: "good", text: "gut konditioniert" },
           { v: "borderline", text: "κ₂(A) ~ 1/√ε" },
-          { v: "rankdef", text: "(fast) rangdefizient" },
+          { v: "fastrangdef", text: "fast rangdefizient" },
+          { v: "rankdef", text: "exakt rangdefizient" },
         ]}
       />
       <ChoiceRow<"no" | "yes">

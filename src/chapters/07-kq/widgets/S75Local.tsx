@@ -4,12 +4,12 @@
  * DIE EINE EINSICHT je Widget:
  *   GivensWidget – Eine einzige Drehung schiebt (a₁, a₂) auf die erste Achse;
  *     c und s liest man dabei direkt aus den beiden Komponenten ab, ganz ohne
- *     Trigonometrie (Satz 7.5.2).
+ *     Trigonometrie (satz:wahl-von-c-und-s).
  *   HouseholderWidget – H = I − 2P spiegelt, weil der v-Anteil zweimal
  *     abgezogen wird: einmal landet man auf dem Spiegel, zweimal dahinter.
  *   AusloeschungWidget – Das falsche Vorzeichen von α löscht die führenden
  *     Ziffern von v₁ aus, und die daraus gebaute „Spiegelung" trifft ihr Ziel
- *     nicht mehr (Bemerkung 7.5.9).
+ *     nicht mehr (bemerkung:vorzeichenwahl).
  *
  * FARBROLLEN Kapitel 7 (durchgehend): der gegebene Vektor a blau (die Eingabe
  * der Transformation), das Ergebnis Ga bzw. Ha grün, der abgezogene v-Anteil
@@ -29,7 +29,7 @@
  *   bei a-Richtung 130° und α = +2 ist w(0) = a, ‖w(1)‖ = 0,845237 mit
  *   vᵀw(1) = −1,3e−15 (also auf dem Spiegel), ‖w(2)‖ = 2 und
  *   ‖Ha − αe₁‖ = 1,2e−15. Die Projektion verkürzt also, erst der doppelte
- *   Schritt bringt die Länge zurück. Beide exakten Zustände (t = 1 und t = 2)
+ *   Schritt bringt die Länge zurück. Beide exakten Zustände (τ = 1 und τ = 2)
  *   sind Rastwerte des t-Reglers (Schritt 0,01).
  *   Auslöschung (a = (1, δ)ᵀ, t-stellige Arithmetik): δ = 10⁻³, t = 4 ⇒ die
  *   ungünstige Wahl liefert v₁ = 0 (0 korrekte Ziffern) und ‖Ha − αe₁‖ = 1,0e−3,
@@ -102,6 +102,34 @@ export function GivensWidget() {
         worldHalf={wh}
         size={280}
         showUnitCircle
+        overlay={(toPx) => {
+          // Drehbogen: G dreht a um θ zurück auf die x₁-Achse (Pfeilspitze an der Achse).
+          if (degeneriert || Math.abs(theta) < 1) return null;
+          const rad = 0.4 * r;
+          const t0 = (theta * Math.PI) / 180;
+          const n = 40;
+          const pts = Array.from({ length: n + 1 }, (_, k) => {
+            const t = t0 * (1 - k / n);
+            return toPx(rad * Math.cos(t), rad * Math.sin(t));
+          });
+          const [ex, ey] = pts[n];
+          const [px0, py0] = pts[n - 2];
+          const len = Math.hypot(ex - px0, ey - py0) || 1;
+          const ux = (ex - px0) / len;
+          const uy = (ey - py0) / len;
+          const kopf = `${ex},${ey} ${ex - 8 * ux - 4 * uy},${ey - 8 * uy + 4 * ux} ${ex - 8 * ux + 4 * uy},${ey - 8 * uy - 4 * ux}`;
+          const tm = t0 / 2;
+          const [lx, ly] = toPx(rad * 1.25 * Math.cos(tm), rad * 1.25 * Math.sin(tm));
+          return (
+            <g aria-hidden="true">
+              <polyline points={pts.map((q) => q.join(",")).join(" ")} fill="none" stroke={FMM_COLORS.orange} strokeWidth={1.8} />
+              <polygon points={kopf} fill={FMM_COLORS.orange} />
+              <text x={lx} y={ly} fontSize={13} fill={FMM_COLORS.orange} textAnchor="middle" dominantBaseline="middle">
+                θ
+              </text>
+            </g>
+          );
+        }}
         onVectorChange={(i, v) => {
           if (i !== 0) return;
           setA1(Math.round(v[0] * 10) / 10);
@@ -146,6 +174,11 @@ export function GivensWidget() {
   );
 }
 
+/** Exponentialschreibweise mit Dezimalkomma und echtem Minus. */
+function expDe(v: number, d: number): string {
+  return v.toExponential(d).replace(".", ",").replace(/-/g, "−");
+}
+
 /** Deutsche Dezimalzahl für MathJax-Literale. */
 function fmtMath(v: number, d = 4): string {
   return fmtDe(v, d).replace(",", "{,}").replace("−", "-");
@@ -157,7 +190,7 @@ const FARBEN = {
   a: FMM_COLORS.blau, // der gegebene Vektor a
   p: FMM_COLORS.rot, // v-Anteil v(vᵀa/vᵀv) – der Term, den die Auslöschung trifft
   proj: FMM_COLORS.violett, // Projektion auf die Spiegelgerade
-  refl: FMM_COLORS.gruen, // Ha bzw. Wanderpunkt w(t)
+  refl: FMM_COLORS.gruen, // Ha bzw. Wanderpunkt w(τ)
   spiegel: FMM_COLORS.grau, // gewählte Spiegelgerade (neutral)
   spiegelAndere: FMM_COLORS.hellgrau, // die des anderen Vorzeichens
 };
@@ -262,7 +295,7 @@ function SpiegelungSVG({
       viewBox={`0 0 ${size} ${size}`}
       className="h-auto max-w-full rounded border border-slate-300 bg-white dark:border-slate-600"
       role="img"
-      aria-label={`Die Spiegelung von a an der Geraden senkrecht zu v; der Wanderpunkt steht bei t = ${fmtDe(t, 2)}.`}
+      aria-label={`Die Spiegelung von a an der Geraden senkrecht zu v; der Wanderpunkt steht bei τ = ${fmtDe(t, 2)}.`}
       {...zieh.svgProps}
     >
       <defs>
@@ -304,7 +337,7 @@ function SpiegelungSVG({
       ) : (
         <g>
           <circle cx={px(w)[0]} cy={px(w)[1]} r={5} fill={FARBEN.refl} pointerEvents="none" />
-          {label(w, "w(t)", FARBEN.refl, 8, -8)}
+          {label(w, "w(τ)", FARBEN.refl, 8, -8)}
         </g>
       )}
       <DragHandle x={px(a)[0]} y={px(a)[1]} r={5} farbe={FARBEN.a} aktiv={zieh.dragging === "a"} {...zieh.handleProps("a")} />
@@ -319,7 +352,7 @@ function Swatch({ color }: { color: string }) {
 export function HouseholderWidget() {
   const [deg, setDeg] = useState(130);
   const [sign, setSign] = useState<1 | -1>(1);
-  const [t, setT] = useState(2);
+  const [t, setT] = useState(0); // t im Code = τ in der Anzeige (Wanderparameter)
   const r = 2;
   const a: V2 = [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
   const alpha = sign * r;
@@ -343,7 +376,7 @@ export function HouseholderWidget() {
   return (
     <div className="my-2">
       <Aufgabe>
-        Schieben wir <M>{"t"}</M> von 0 nach 2 und ziehen zwischendurch <M>{"\\ba"}</M> im Bild
+        Schieben wir <M>{"\\tau"}</M> von 0 nach 2 und ziehen zwischendurch <M>{"\\ba"}</M> im Bild
         herum; der Knopf wechselt die Spiegelgerade.
       </Aufgabe>
       <div className="flex flex-wrap items-start gap-4">
@@ -366,7 +399,7 @@ export function HouseholderWidget() {
               </button>
             ))}
           </div>
-          <Slider label="t" value={t} onChange={setT} min={0} max={2} step={0.01} accent={FARBEN.refl} fmt={(x) => fmtDe(x, 2)} />
+          <Slider label="τ" value={t} onChange={setT} min={0} max={2} step={0.01} accent={FARBEN.refl} fmt={(x) => fmtDe(x, 2)} />
           <div className="rounded bg-slate-200/70 p-2 font-mono text-xs tabular-nums dark:bg-slate-900/60">
             <div>
               a = ({fmt(a[0])}; {fmt(a[1])}), ‖a‖₂ = 2
@@ -375,9 +408,9 @@ export function HouseholderWidget() {
               α = {sign === 1 ? "+" : "−"}2 → v = a − αe₁ = ({fmt(v[0])}; {fmt(v[1])})
             </div>
             <div>
-              w(t) = ({fmt(w[0])}; {fmt(w[1])}), ‖w(t)‖₂ = {fmt(nw)}
+              w(τ) = ({fmt(w[0])}; {fmt(w[1])}), ‖w(τ)‖₂ = {fmt(nw)}
             </div>
-            <div>vᵀw(t) = {fmt(dot2(v, w))}</div>
+            <div>vᵀw(τ) = {fmt(dot2(v, w))}</div>
           </div>
           <ul className="mt-2 space-y-0.5 text-xs">
             <li>
@@ -396,7 +429,7 @@ export function HouseholderWidget() {
             <li>
               <Swatch color={FARBEN.refl} />
               <M>{"\\bH\\ba = \\alpha\\,\\be_1"}</M> – die Spiegelung (bzw. Wanderpunkt{" "}
-              <M>{"\\bw(t)"}</M>)
+              <M>{"\\bw(\\tau)"}</M>)
             </li>
             <li>
               <Swatch color={FARBEN.spiegel} />
@@ -423,8 +456,8 @@ export function HouseholderWidget() {
       ) : Math.abs(t - 1) <= 0.05 + 1e-9 ? (
         <Verdikt kind="neutral" className="mt-2" titel="Fast auf dem Spiegel:">
           <M>{"\\bv^\\top\\bw"}</M> = <span className="font-mono">{fmt(dot2(v, w))}</span> ist
-          klein, aber noch nicht null: <M>{"\\bw(t)"}</M> liegt knapp neben der Spiegelgeraden.
-          Genau darauf landet der Wanderpunkt erst beim Reglerwert <M>{"t = 1{,}00"}</M>.
+          klein, aber noch nicht null: <M>{"\\bw(\\tau)"}</M> liegt knapp neben der Spiegelgeraden.
+          Genau darauf landet der Wanderpunkt erst beim Reglerwert <M>{"\\tau = 1{,}00"}</M>.
         </Verdikt>
       ) : t === 2 ? (
         <Verdikt kind="ok" className="mt-2" titel="Fertig gespiegelt:">
@@ -436,15 +469,15 @@ export function HouseholderWidget() {
         </Verdikt>
       ) : t >= 1.95 ? (
         <Verdikt kind="neutral" className="mt-2" titel="Fast fertig:">
-          <M>{"\\left\\|\\bw(t)\\right\\|_2"}</M> = <span className="font-mono">{fmt(nw)}</span>{" "}
+          <M>{"\\left\\|\\bw(\\tau)\\right\\|_2"}</M> = <span className="font-mono">{fmt(nw)}</span>{" "}
           liegt schon dicht an <M>{"\\left\\|\\ba\\right\\|_2 = 2"}</M>, ist aber noch kleiner.
-          Erst der volle doppelte Schritt <M>{"t = 2{,}00"}</M> bringt die Länge exakt zurück –
+          Erst der volle doppelte Schritt <M>{"\\tau = 2{,}00"}</M> bringt die Länge exakt zurück –
           das ist der Unterschied zwischen Projektion und Spiegelung.
         </Verdikt>
       ) : (
         <Verdikt kind="neutral" className="mt-2" titel="Unterwegs:">
-          <M>{"\\left\\|\\bw(t)\\right\\|_2"}</M> = <span className="font-mono">{fmt(nw)}</span>{" "}
-          liegt unter 2. Für <M>{"0 < t < 2"}</M> ist der Wanderpunkt stets kürzer als{" "}
+          <M>{"\\left\\|\\bw(\\tau)\\right\\|_2"}</M> = <span className="font-mono">{fmt(nw)}</span>{" "}
+          liegt unter 2. Für <M>{"0 < \\tau < 2"}</M> ist der Wanderpunkt stets kürzer als{" "}
           <M>{"\\ba"}</M>; erst der volle doppelte Schritt bringt die Länge zurück.
         </Verdikt>
       )}
@@ -504,11 +537,11 @@ export function AusloeschungWidget() {
     <tr style={{ backgroundColor: `${schlecht ? FMM_COLORS.rot : FMM_COLORS.gruen}1f` }}>
       <td className="px-2 py-1">{name}</td>
       <td className="px-2 py-1 font-mono">{alphaS}</td>
-      <td className="px-2 py-1 font-mono">{v1.toExponential(Math.min(stellen - 1, 6))}</td>
-      <td className="px-2 py-1 font-mono">{v1Exakt.toExponential(6)}</td>
+      <td className="px-2 py-1 font-mono">{expDe(v1, Math.min(stellen - 1, 6))}</td>
+      <td className="px-2 py-1 font-mono">{expDe(v1Exakt, 6)}</td>
       <td className="px-2 py-1 font-mono">{korrekteZiffern(v1, v1Exakt)}</td>
       <td className="px-2 py-1 font-mono">
-        {Number.isFinite(fehler) ? fehler.toExponential(1) : "H nicht definiert (v = 0)"}
+        {Number.isFinite(fehler) ? expDe(fehler, 1) : "H nicht definiert (v = 0)"}
       </td>
     </tr>
   );
@@ -544,9 +577,9 @@ export function AusloeschungWidget() {
           In <M>{`t = ${stellen}`}</M> Stellen ist <M>{"\\delta^2"}</M> gar nicht mehr sichtbar,
           also wird <M>{"v_1 = 1 - \\left\\|\\ba\\right\\|_2"}</M> zu exakt 0 gerundet. Der
           Spiegelvektor verschwindet, und die daraus gebaute „Spiegelung" verfehlt ihr Ziel um{" "}
-          <span className="font-mono">{fehlerSchlecht.toExponential(1)}</span>. Die sichere Wahl
+          <span className="font-mono">{expDe(fehlerSchlecht, 1)}</span>. Die sichere Wahl
           addiert stattdessen zwei positive Zahlen: <span className="font-mono">{fmtDe(zifGut, 1)}</span>{" "}
-          korrekte Ziffern und Restfehler <span className="font-mono">{fehlerGut.toExponential(1)}</span>{" "}
+          korrekte Ziffern und Restfehler <span className="font-mono">{expDe(fehlerGut, 1)}</span>{" "}
           ({ref("bemerkung:vorzeichenwahl")}).
         </Verdikt>
       ) : zifSchlecht < zifGut - 0.5 ? (
@@ -555,9 +588,9 @@ export function AusloeschungWidget() {
           <M>{"v_1"}</M> nur <span className="font-mono">{fmtDe(zifSchlecht, 1)}</span> der{" "}
           <M>{`${stellen}`}</M> Ziffern übrig, die sichere Wahl behält{" "}
           <span className="font-mono">{fmtDe(zifGut, 1)}</span>. In der letzten Spalte schlägt das
-          durch: <span className="font-mono">{fehlerSchlecht.toExponential(1)}</span> gegen{" "}
-          <span className="font-mono">{fehlerGut.toExponential(1)}</span> – ein Faktor{" "}
-          <span className="font-mono">{(fehlerSchlecht / fehlerGut).toExponential(1)}</span>.
+          durch: <span className="font-mono">{expDe(fehlerSchlecht, 1)}</span> gegen{" "}
+          <span className="font-mono">{expDe(fehlerGut, 1)}</span> – ein Faktor{" "}
+          <span className="font-mono">{expDe((fehlerSchlecht / fehlerGut), 1)}</span>.
         </Verdikt>
       ) : (
         <Verdikt kind="ok" titel="Hier ist noch alles harmlos:">

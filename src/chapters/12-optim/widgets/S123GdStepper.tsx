@@ -24,6 +24,10 @@ import { ref } from "../../numbers.generated";
  *    Fehlern 2,5 / −0,5 / 0,1 / −0,02 / 0,004 / −0,0008, Faktor also −0,2.
  *  - Faktoren 1 − 2γ für γ = 0,2 / 0,4 / 0,5 / 0,6 / 0,9 / 1,0 / 1,1:
  *    0,600 / 0,200 / 0,000 / −0,200 / −0,800 / −1,000 / −1,200.
+ *
+ * Phase B (2026-12-16): Verdikt-Titel ohne L (L wird im Text erst in der
+ * Bemerkung danach eingeführt) und ohne die Grenze γ = 1, die Antwort der
+ * Schätzfrage ist; die Zweige selbst sind unverändert.
  */
 
 const BLAU = FMM_COLORS.blau; // Iterierte
@@ -115,25 +119,25 @@ export function GdStepper1D() {
   let status: string;
   if (Math.abs(gamma - 1 / L) < eps) {
     art = "ok";
-    titel = "γ = 1/L trifft in einem Schritt";
+    titel = "γ = 0,5 = 1/f″ trifft in einem Schritt";
     status =
       `Der Faktor 1 − γf″ ist genau null, der erste Schritt landet exakt im Minimum x* = 2. Bei einer Parabel ist das kein Zufall, sondern derselbe Schritt, den das Newton-Verfahren aus ${ref("algorithmus:newton-verfahren-fuer-die-optimierung")} macht: γ = 1/f″ ist die inverse Krümmung.`;
   } else if (gamma < 1 / L) {
     art = "neutral";
-    titel = "γ < 1/L: einseitige Annäherung";
-    status = `Der Faktor 1 − γf″ = ${fmt(faktor, 2)} ist positiv. Der Fehler behält also sein Vorzeichen und schrumpft in jedem Schritt auf das ${fmt(faktor, 2)}-fache: Die Iterierten nähern sich von einer Seite, dafür langsam. Das ist der erste Fall von ${ref("bemerkung:zu-klein-zu-gross-gerade-richtig")}, und ${ref("satz:konvergenzrate-bei-starker-konvexitaet")} deckt genau diesen Bereich ab, denn er verlangt γ ≤ 1/L.`;
+    titel = "einseitige Annäherung";
+    status = `Der Faktor 1 − γf″ = ${fmt(faktor, 2)} ist positiv. Der Fehler behält also sein Vorzeichen und schrumpft in jedem Schritt auf das ${fmt(faktor, 2)}-fache: Die Iterierten nähern sich von einer Seite, dafür langsam. Das ist der erste Fall von ${ref("bemerkung:zu-klein-zu-gross-gerade-richtig")}, und ${ref("satz:konvergenzrate-bei-starker-konvexitaet")} deckt diesen Bereich ab, denn er verlangt γ ≤ 1/L, hier 1/f″ = 0,5.`;
   } else if (gamma < 2 / L - eps) {
     art = "neutral";
-    titel = "1/L < γ < 2/L: Überschießen, aber konvergent";
+    titel = "Überschießen, aber konvergent";
     status = `Der Faktor 1 − γf″ = ${fmt(faktor, 2)} ist negativ, die Iterierten springen also in jedem Schritt über das Minimum hinweg. Weil sein Betrag unter 1 liegt, wird der Sprung trotzdem kleiner. Das ist der dritte Fall von ${ref("bemerkung:zu-klein-zu-gross-gerade-richtig")}: Die Garantie von ${ref("satz:konvergenzrate-bei-starker-konvexitaet")} gilt hier nicht mehr, gut geht es trotzdem.`;
   } else if (Math.abs(gamma - 2 / L) < eps) {
     art = "warn";
-    titel = "γ = 2/L ist die Grenze";
+    titel = "Grenzfall: ewiges Pendeln";
     status =
       "Der Fehler wechselt nur noch das Vorzeichen und behält seinen Betrag. Die Iteration pendelt für immer zwischen zwei Punkten, ohne je näher zu kommen. Beliebig oft in die richtige Richtung zu laufen genügt eben nicht, wenn die Schrittlänge nicht dazu passt.";
   } else {
     art = "fail";
-    titel = "γ > 2/L: Divergenz";
+    titel = "Divergenz";
     status = `Der Betrag des Faktors ist ${fmt(Math.abs(faktor), 2)} > 1, jeder Schritt vergrößert den Fehler. Die Folge läuft davon, obwohl jeder einzelne Schritt in die richtige Richtung startet und der Funktionswert am Startpunkt kleiner wird.`;
   }
 

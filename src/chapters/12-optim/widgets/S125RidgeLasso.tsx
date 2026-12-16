@@ -200,8 +200,8 @@ function Panel({
         ))}
         {bereich}
         <circle cx={sx(MITTE[0])} cy={syy(MITTE[1])} r={3.5} fill={VIOLETT} />
-        <text x={sx(MITTE[0]) + 6} y={syy(MITTE[1]) - 5} fontSize={11} fill={VIOLETT}>
-          β̂ (KQ)
+        <text x={sx(MITTE[0]) - 6} y={syy(MITTE[1]) - 6} fontSize={11} fill={VIOLETT} textAnchor="end">
+          KQ-Punkt β̂
         </text>
         <circle cx={sx(sol.p[0])} cy={syy(sol.p[1])} r={5} fill={GRUEN} />
       </svg>

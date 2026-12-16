@@ -278,7 +278,7 @@ g\!\left(\E[Y\mid X=\bx]\right)
 = \beta_0 + \sum_{r=1}^p f_r(x_r).
 $$
 
-Mit $g(t) = t$ ist das wieder das additive Modell oben.
+Mit $g(t) = t$ und normalverteilten Fehlern ist das wieder das additive Modell oben.
 :::
 
 :::bemerkung[#der-gewinn-und-was-er-kostet (Vorteile und Grenzen additiver Modelle)]
@@ -404,54 +404,41 @@ ihre Folgen.
 :::bemerkung[#multivariat-kernkonzepte-des-kapitels (Kernkonzepte des Kapitels)]
 1. **Drei Aufgaben, ein Rechenweg.** Approximation misst global in einer
    :k[Norm]{#norm}, Interpolation verlangt exakte Treffer an den Daten,
-   Glättung lässt Residuen zu, weil die Daten Rauschen tragen
-   (@sec:approximation). Die Interpolationsbedingung allein legt nichts fest:
-   Mit $\cgreen{p}$ ist auch $\cgreen{p} + g$ ein Interpolant, sobald
-   $g(x_i) = 0$ gilt (@satz:gestalt-aller-interpolanten).
-2. **Die Basisdarstellung macht daraus ein Gleichungssystem.** Mit
-   $\cgreen{\wh{f}} = \sum_k a_k \corange{\phi_k}$ wird die Interpolation zu
+   Glättung lässt Residuen zu (@sec:approximation). Die
+   Interpolationsbedingung allein legt nichts fest
+   (@satz:gestalt-aller-interpolanten).
+2. **Die Basisdarstellung macht daraus ein Gleichungssystem**
    $\bB\ba = \cblue{\by}$ mit $B_{ik} = \corange{\phi_k(x_i)}$
    (@sec:basisdarstellung). Der Ansatzraum bestimmt die Kurve, das
-   Basissystem nur Koeffizienten, Kondition und Rechenweg, die Knotenlage die
-   Güte zwischen den Daten (@beispiel:dieselbe-funktion-andere-koeffizienten,
-   @bemerkung:der-ausweg-orthogonalisierte-basen,
-   @bemerkung:ein-ausweg-die-knoten-anders-legen).
-3. **Polynome sind theoretisch einfach und numerisch problematisch.** Durch
-   $n$ Punkte läuft genau ein Polynom vom Grad höchstens $n-1$
-   (@sec:polynominterpolation). Die Monombasis hat eine exponentiell
-   wachsende :k[Kondition]{#condition-number}, und selbst für beliebig oft
-   differenzierbares $f$ muss die Folge der Interpolanten an gleichmäßig
-   verteilten Knoten nicht konvergieren (Runge-Phänomen).
-4. **Splines halten den Grad klein und die Wirkung lokal.** Polynome vom
-   Grad höchstens $q$, $\Ccal^{q-1}$-glatt zusammengesetzt, bilden den Raum
-   $\Scal_q$ der Dimension $m + q$ (@sec:splines). Die B-Spline-Basis hat
-   lokale Träger und macht $\bB$ zu einer :k[dünn besetzten]{#sparse-matrix}
-   Bandmatrix, lösbar in $O(N q^2)$ statt $O(N^3)$.
+   Basissystem nur Koeffizienten, Kondition und Rechenweg.
+3. **Polynome sind theoretisch einfach und numerisch problematisch.** Der
+   Interpolant vom Grad höchstens $n-1$ ist eindeutig, aber die Monombasis
+   hat eine exponentiell wachsende :k[Kondition]{#condition-number}, und an
+   gleichmäßig verteilten Knoten muss die Interpolation selbst für beliebig
+   oft differenzierbares $f$ nicht konvergieren (@sec:polynominterpolation).
+4. **Splines halten den Grad klein und die Wirkung lokal.** Der Raum
+   $\Scal_q$ hat die Dimension $m + q$, und die B-Spline-Basis macht $\bB$ zu
+   einer :k[dünn besetzten]{#sparse-matrix} Bandmatrix, lösbar in
+   $O(N q^2)$ statt $O(N^3)$ (@sec:splines).
 5. **Minimale Krümmung.** Unter allen $\Ccal^2$-Interpolanten minimiert der
-   *natürliche* kubische Spline $J(f) = \int (f'')^2 \dx$; der Beweis stützt
-   sich auf die Randbedingungen $\cgreen{s''(a)} = \cgreen{s''(b)} = 0$
+   *natürliche* kubische Spline $J(f) = \int (f'')^2 \dx$
    (@sec:minimale-kruemmung).
-6. **Approximationsordnung.** Für $f \in \Ccal^4$ ist der Fehler des
-   interpolierenden kubischen Splines durch
-   $C \corange{h}^4 \max_x \left| f^{(4)}(x) \right|$ beschränkt,
-   für den eingespannten Spline mit $C = 5/384$; stückweise linear liefert nur
-   $\corange{h}^2$ (@sec:approximationsfehler).
-7. **Glättung statt Interpolation.** Mit einem vollrangigen kleinen
-   Ansatzraum ($K<n$) wird die Anpassung zum Kleinste-Quadrate-Problem
-   $\min_{\ba} \left\| \cblue{\by} - \corange{\bB}\ba \right\|_2^2$; der
-   zweite Weg bestraft in einem großen Raum die Krümmung mit
-   $\lambda \int (g'')^2 \dx$ (@sec:glaettung).
+6. **Approximationsordnung.** Der eingespannte kubische Spline interpoliert
+   $f \in \Ccal^4$ mit dem Fehler $O(\corange{h}^4)$, der Streckenzug nur mit
+   $O(\corange{h}^2)$ (@sec:approximationsfehler).
+7. **Glättung statt Interpolation.** Ein kleiner Ansatzraum ($K<n$) macht
+   die Anpassung zum Kleinste-Quadrate-Problem; der zweite Weg bestraft in
+   einem großen Raum die Krümmung (@sec:glaettung).
 8. **Bias-Varianz.** Der gemittelte quadrierte Bias ist durch $C_1K^{-8}$
    beschränkt, die gemittelte Varianz ist bei vollem Spaltenrang exakt
-   $\sigma^2 K/n$, und unter der
-   Proxy-Annahme $\mathrm{Bias}^2\asymp c_1K^{-8}$ balanciert
-   $K\asymp n^{1/9}$ beide Terme. In der Praxis wird $K$ über
-   Kreuzvalidierung, AIC, BIC oder GCV gewählt (@sec:bias-varianz).
+   $\sigma^2 K/n$; unter einer
+   Proxy-Annahme balanciert $K\asymp n^{1/9}$ beide Terme. In der Praxis
+   wird $K$ über Kreuzvalidierung, AIC, BIC oder GCV gewählt
+   (@sec:bias-varianz).
 9. **Fluch der Dimensionalität.** Die Tensor-Produkt-Basis braucht $K^p$
-   Koeffizienten und garantiert selbst bei optimal gewähltem
-   $K \asymp n^{1/(8+p)}$ nur die Rate $O(n^{-8/(8+p)})$. Additive
-   Modelle kommen mit $O(pK)$ Koeffizienten aus und sind interpretierbar,
-   verzichten aber auf Wechselwirkungen.
+   Koeffizienten und garantiert nur die Rate $O(n^{-8/(8+p)})$. Additive
+   Modelle kommen mit $O(pK)$ Koeffizienten aus, verzichten aber auf
+   Wechselwirkungen.
 :::
 
 ### Selbsttest zum Kapitel

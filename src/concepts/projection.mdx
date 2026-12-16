@@ -13,15 +13,15 @@ gleichwertig erfüllt ihre :k[Matrix]{#matrix} $\bP^2 = \bP$.
 Der wichtigste Fall ist die *orthogonale* Projektion: Sie schickt $\bx$ auf den
 Punkt von $U$, der ihm am nächsten liegt, sodass der Fehler
 $\bx - \pi(\bx)$ :k[orthogonal]{#orthogonality} zu $U$ steht. Für die von
-einem Einheitsvektor $\bb$ aufgespannte Gerade gilt
+einem Einheitsvektor $\bu$ aufgespannte Gerade gilt
 
 $$
-\pi(\bx) = (\bb^\top \bx)\,\bb, \qquad \bP = \bb\bb^\top \qquad (\text{nur für } \|\bb\| = 1),
+\pi(\bx) = (\bu^\top \bx)\,\bu, \qquad \bP = \bu\bu^\top \qquad (\text{nur für } \|\bu\| = 1),
 $$
 
-wobei $\bb^\top\bx$ das :k[Skalarprodukt]{#dot-product} ist. Beispiel:
+wobei $\bu^\top\bx$ das :k[Skalarprodukt]{#dot-product} ist. Beispiel:
 Projizieren wir $(2, 3)^\top$ auf die $x_1$-Achse (also
-$\bb = (1, 0)^\top$), erhalten wir $(2, 0)^\top$: die zweite Koordinate wird
+$\bu = (1, 0)^\top$), erhalten wir $(2, 0)^\top$: die zweite Koordinate wird
 verworfen. Die Kleinste-Quadrate-Schätzung projiziert so den Datenvektor
 auf den Unterraum der möglichen Modellvorhersagen. Auch den nächstgelegenen
 Punkt einer nichtleeren, abgeschlossenen, konvexen Menge nennen wir Projektion; diese

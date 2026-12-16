@@ -129,8 +129,8 @@ export function S73KreuzproduktWidget() {
       verdeckt={
         <Verdikt kind="neutral" titel="Auflösung:">
           Die Schwelle liegt bei <M>{"\\eps = 2^{-26{,}5} \\approx 1{,}05 \\cdot 10^{-8}"}</M>,
-          also <M>{"k \\approx 8"}</M>: Sobald <M>{"\\eps^2"}</M> unter{" "}
-          <M>{"\\eps_{\\text{mach}}"}</M> rutscht, geht es in der Addition unter. Als Faustregel:{" "}
+          also <M>{"k \\approx 8"}</M>: Sobald <M>{"\\eps^2 \\le \\eps_{\\text{mach}}/2 = 2^{-53}"}</M>{" "}
+          ist, rundet die Addition <M>{"1 + \\eps^2"}</M> auf 1 ab. Als Faustregel:{" "}
           <M>{"\\eps"}</M> in der Größenordnung von <M>{"\\sqrt{\\eps_{\\text{mach}}}"}</M> reicht
           schon.
         </Verdikt>

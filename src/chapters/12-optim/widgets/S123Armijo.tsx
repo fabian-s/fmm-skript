@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Aufgabe, FMM_COLORS, fmtDe, Slider, Verdikt, W_BUTTON, W_BUTTON_AKTIV } from "../../../lib";
+import { Aufgabe, FMM_COLORS, fmtDe, Schaetzfrage, Slider, Verdikt, W_BUTTON, W_BUTTON_AKTIV } from "../../../lib";
 import { num, ref } from "../../numbers.generated";
 
 /**
@@ -40,7 +40,12 @@ import { num, ref } from "../../numbers.generated";
  *
  * BAUENTSCHEIDUNG: Der Regler für c beginnt bei 0,05 und damit weit über dem
  * Praxiswert 10⁻⁴ — nur so ist die graue Armijo-Gerade von der waagerechten
- * Höhe φ(0) zu unterscheiden.
+ * Höhe φ(0) zu unterscheiden. Die Voreinstellung heißt deshalb „kleines c",
+ * nicht „Praxis" (Phase B, 2026-12-16).
+ *
+ * Schätzfrage (Phase B): Halbierungen bei c = 0,3, ρ = 0,5, x = (5; 1):
+ * γ = 1 (φ = 40 > 6), γ = 0,5 (φ = 8,75 > 7,5), γ = 0,25 (φ = 7,1875 ≤ 11,25),
+ * also 2 Verkleinerungen (deckt sich mit dem Prüfstatus oben).
  */
 
 const BLAU = FMM_COLORS.blau; // akzeptierter Schritt
@@ -64,8 +69,8 @@ const fmt = (v: number, d = 3) => fmtDe(v, d);
  * Forderung sichtbar steiler wird und eine Halbierung mehr kostet.
  */
 const VOREINSTELLUNGEN: { name: string; x1: number; x2: number; c: number; rho: number }[] = [
-  { name: "c = 0,05: Praxis", x1: 5, x2: 1, c: 0.05, rho: 0.5 },
-  { name: "c = 0,3: Lehrbuch", x1: 5, x2: 1, c: 0.3, rho: 0.5 },
+  { name: "kleines c = 0,05", x1: 5, x2: 1, c: 0.05, rho: 0.5 },
+  { name: "strengeres c = 0,3", x1: 5, x2: 1, c: 0.3, rho: 0.5 },
 ];
 
 const W = 430;
@@ -77,6 +82,25 @@ const PR = 12;
 const GMAX = 1.2;
 
 export function ArmijoWidget() {
+  return (
+    <Schaetzfrage
+      variante="auswahl"
+      frage="Bei c = 0,2 genügt eine Halbierung. Wie viele Verkleinerungen braucht die Schleife bei c = 0,3?"
+      optionen={["0", "1", "2", "3"]}
+      loesung="2"
+      verdeckt={
+        <p className="text-sm">
+          Bei c = 0,3 wird auch γ = 0,5 verworfen (φ = 8,75 liegt über der Armijo-Geraden bei
+          7,5); erst γ = 0,25 mit φ = 7,1875 ≤ 11,25 wird angenommen.
+        </p>
+      }
+    >
+      <ArmijoTafel />
+    </Schaetzfrage>
+  );
+}
+
+function ArmijoTafel() {
   const [x1, setX1] = useState(5);
   const [x2, setX2] = useState(1);
   const [c, setC] = useState(0.2);
@@ -262,7 +286,7 @@ export function ArmijoWidget() {
               Tangente
             </text>
             <text x={W - PR} y={PT + 21} fontSize="9" fill={ACHSE} textAnchor="end">
-              Armijo-Schranke
+              Armijo-Gerade
             </text>
           </svg>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">

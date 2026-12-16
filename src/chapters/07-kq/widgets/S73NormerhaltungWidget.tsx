@@ -200,7 +200,7 @@ export function S73NormerhaltungWidget() {
           ariaLabel={`Das Bild des Einheitskreises unter der aktuellen Abbildung; ‖v‖₂ = ${fmtDe(nv, 3)}, ‖Mv‖₂ = ${fmtDe(nw, 3)}.`}
         />
         <div className="min-w-48 grow basis-56 space-y-2">
-          <MD>{`\\bM = \\begin{pmatrix} ${Q[0][0].toFixed(2)} & ${Q[0][1].toFixed(2)} \\\\ ${Q[1][0].toFixed(2)} & ${Q[1][1].toFixed(2)} \\end{pmatrix}`}</MD>
+          <MD>{`\\bM = \\begin{pmatrix} ${fmtDe(Q[0][0], 2).replace(",", "{,}")} & ${fmtDe(Q[0][1], 2).replace(",", "{,}")} \\\\ ${fmtDe(Q[1][0], 2).replace(",", "{,}")} & ${fmtDe(Q[1][1], 2).replace(",", "{,}")} \\end{pmatrix}`}</MD>
           <p className="font-mono text-xs tabular-nums">
             ‖v‖₂ = {fmtDe(nv, 3)}
             <br />

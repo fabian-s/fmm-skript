@@ -50,6 +50,8 @@ import { num, ref } from "../../numbers.generated";
  *   (Rasterlauf über 3,6 Mio. Winkel bestätigt Lage und Wert beider Extrema),
  *   v₁ = (0,851; 0,526), v₂ = (−0,526; 0,851), u₁·u₂ = 0 (< 1e−12),
  *   σ₁/σ₂ = 2,618.
+ * Phase B (2026-12-16): Die Extremrichtungen heißen im Bild x*, x⊥, Ax*, Ax⊥
+ * wie im Beispiel direkt unter dem Widget; v₁, v₂ führt erst §6.2 ein.
  * Presets: Drehung (0,6 −0,8; 0,8 0,6) σ = 1 und 1; singulär (1 2; 2 4)
  *   σ₁ = 5, σ₂ = 0 bei θ* = 63,43°; Diagonal (2 0; 0 0,5) σ = 2 und 0,5.
  *
@@ -256,10 +258,10 @@ export function EinheitskreisEllipse() {
                   { v: Ax, color: FMM_COLORS.violett, label: "Ax" },
                   ...(aufgeloest
                     ? [
-                        { v: xStern, color: FMM_COLORS.blau, label: "v₁" },
-                        { v: xSenk, color: FMM_COLORS.blau, label: "v₂" },
-                        { v: AxStern, color: FMM_COLORS.gruen, label: "Av₁" },
-                        { v: AxSenk, color: FMM_COLORS.gruen, label: "Av₂" },
+                        { v: xStern, color: FMM_COLORS.blau, label: "x*" },
+                        { v: xSenk, color: FMM_COLORS.blau, label: "x⊥" },
+                        { v: AxStern, color: FMM_COLORS.gruen, label: "Ax*" },
+                        { v: AxSenk, color: FMM_COLORS.gruen, label: "Ax⊥" },
                       ]
                     : []),
                 ]}
@@ -374,7 +376,7 @@ export function EinheitskreisEllipse() {
                 Das Maximum ist {fmtDe(smax, 3)} bei {fmtDe(thetaStern, 1)}°, das Minimum{" "}
                 {fmtDe(smin, 3)} bei {fmtDe(thetaSenk, 1)}°, und die beiden Stellen liegen exakt{" "}
                 <M>{"90^\\circ"}</M> auseinander. Auch die zugehörigen Bilder stehen senkrecht
-                aufeinander: Ihr Skalarprodukt ist {fmtDe(skalarprodukt, 3)}. Genau dieses Muster
+                aufeinander: Ihr Skalarprodukt ist {fmtDe(skalarprodukt, 3)}. Dieses Muster
                 zerlegt {ref("sec:svd/singulaerwerte")} in <M>{"\\bA = \\bU\\bSigma\\bV^\\top"}</M>.
               </Verdikt>
             )}

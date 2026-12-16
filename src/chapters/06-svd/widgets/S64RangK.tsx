@@ -14,8 +14,16 @@ import { num } from "../../numbers.generated";
 
 /**
  * DIE EINE EINSICHT: Der Singulärwert-Verlauf sagt, wie viele Rang-1-Terme ein
- * Bild wirklich braucht. Hinter dem Knick des Spektrums steckt in A − A_k nur
- * noch das Rauschen der Vorlage, und jeder weitere Term kauft fast nichts mehr.
+ * Bild wirklich braucht. Hinter dem Knick des Spektrums sind die großen Formen
+ * erfasst, und jeder weitere Term kauft nur noch wenig.
+ *
+ * Phase B (2026-12-16): Frage und Verdikt sagten vorher, ab k = 3 bleibe „im
+ * Wesentlichen das Rauschen der Vorlage". Das stimmt nicht: Das rauschfreie
+ * Testbild hat selbst σ₄…σ₇ ≈ 0,51 · 0,50 · 0,38 · 0,34, das Rauschen allein
+ * nur σ ≈ 0,25; bei k = 3 ist ‖A₀ − (A₀)₃‖_F ≈ 0,95 (Sonnenscheibe, Gras)
+ * gegen ‖Rauschen‖_F ≈ 0,90 (Nachrechnung im Bericht 06b der Didaktik-
+ * Durchsicht). Jetzt fragt das Widget nach dem Knick („ab hier bringt jeder
+ * Term nur noch wenig"), und das Verdikt nennt Rauschen UND feine Struktur.
  *
  * Der Leser tippt diese Zahl, bevor das Widget sie im Verdikt bestätigt
  * (Muster 1); vorher steht sie nirgends.
@@ -163,8 +171,8 @@ export function RangKExplorer() {
     <Schaetzfrage
       frage={
         <>
-          Wie viele Rang-1-Terme braucht dieses Bild, bis im Restbild nur noch das Rauschen der
-          Vorlage steht?
+          Nach wie vielen Rang-1-Termen knickt das Spektrum ab, sodass jeder weitere Term nur
+          noch wenig zum Bild beiträgt?
         </>
       }
       loesung={KNICK}
@@ -177,8 +185,8 @@ export function RangKExplorer() {
       {({ aufgeloest }) => (
         <div>
           <Aufgabe>
-            Schieben wir <M>{"k"}</M> nach oben und achten wir auf die dritte Tafel: Ab wann
-            steht dort kein Gegenstand mehr, sondern nur noch Körnung?
+            Schieben wir <M>{"k"}</M> nach oben und achten wir auf die Balken und die dritte
+            Tafel: Ab wann trägt jeder weitere Term nur noch feine Einzelheiten nach?
           </Aufgabe>
 
           <div className="mt-3 max-w-md">
@@ -336,15 +344,16 @@ export function RangKExplorer() {
             </Verdikt>
           ) : k < KNICK ? (
             <Verdikt kind="fail" titel="Noch fehlt Struktur:">
-              In der dritten Tafel zeichnen sich noch Gegenstände ab, nicht nur Körnung: Der
+              In der dritten Tafel zeichnen sich noch großflächige Formen ab: Der
               nächste Singulärwert <M>{`\\sigma_{${k + 1}} = ${fmt(spektralFehler[k])}`}</M> ist
               groß gegen seine Nachfolger, und genau er ist nach ({num("eq:eckart-und-young-beste-approximation-von")}) der Fehler in der
               Spektralnorm. Der Energie-Anteil liegt erst bei {prozent(energie, 2)}.
             </Verdikt>
           ) : (
             <Verdikt kind="ok" titel="Hinter dem Knick:">
-              Ab <M>{`k = ${KNICK}`}</M> bleibt in der Differenz im Wesentlichen das Rauschen der
-              Vorlage übrig. Der Grund steht im Balkenbild: Nach{" "}
+              Ab <M>{`k = ${KNICK}`}</M> sind die großen Formen erfasst. In der Differenz bleiben
+              das Rauschen der Vorlage und feine Struktur wie Kanten und Textur, die in den
+              kleinen Singulärwerten steckt. Der Knick steht im Balkenbild: Nach{" "}
               <M>{`\\sigma_{${KNICK}}`}</M> fällt das Spektrum um den Faktor{" "}
               {fmt(svd.s[KNICK] / svd.s[KNICK - 1], 2)} ab, und die
               ersten drei Terme tragen bereits {prozent(energieAnteil(svd.s, KNICK), 2)} der

@@ -274,6 +274,22 @@ export function NelderMeadSimplex() {
             {ecken.map((q, i) => (
               <circle key={i} cx={px(q.p[0])} cy={py(q.p[1])} r={i === 0 ? 5 : 3.5} fill={BLAU} />
             ))}
+            {/* Schwerpunkt c der beiden besseren Ecken (Bezeichner wie im Algorithmus) */}
+            <rect
+              x={px(schwer[0]) - 3.5}
+              y={py(schwer[1]) - 3.5}
+              width={7}
+              height={7}
+              fill="white"
+              stroke={BLAU}
+              strokeWidth={1.8}
+            />
+            <text x={px(schwer[0]) + 6} y={py(schwer[1]) - 5} fontSize="10" fill={BLAU}>
+              c
+            </text>
+            <text x={px(reflex[0]) + 6} y={py(reflex[1]) + 12} fontSize="10" fill={ORANGE}>
+              x_r
+            </text>
             <circle cx={px(1)} cy={py(1)} r={5} fill="none" stroke={GRUEN} strokeWidth={2} />
             <text x={px(1) + 8} y={py(1) + 4} fontSize="10" fill={GRUEN}>
               Minimum (1; 1)
@@ -282,7 +298,7 @@ export function NelderMeadSimplex() {
               x₁ ∈ [−2, 2], x₂ ∈ [−1, 3]; je dunkler, desto größer f
             </text>
             <text x={W - 6} y={14} fontSize="9" fill={ORANGE} textAnchor="end">
-              nächste Reflexion
+              nächste Reflexion x_r = c + (c − x₍₃₎)
             </text>
             {jetzt.move === "Schrumpfen" && (
               <text x={W - 6} y={28} fontSize="9" fill={ROT} textAnchor="end">

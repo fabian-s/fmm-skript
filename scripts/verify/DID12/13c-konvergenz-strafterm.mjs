@@ -88,7 +88,9 @@ const malV = (A, v) => A.map((z) => z.reduce((s, a, k) => s + a * v[k], 0));
   const ordnung = [];
   for (let i = 2; i < es.length; i++) ordnung.push(Math.log2(es[i - 1].e / es[i].e));
   assert.deepEqual(ordnung.map((p) => p.toFixed(2)), ["3.76", "4.43", "4.42", "4.08", "4.03"]);
-  // „eine Dezimalstelle mehr": Faktor 10 im Fehler kostet 10^(1/4) bzw. 10^(1/2) mal so viele Teilintervalle
+  // „eine Dezimalstelle mehr": Faktor 10 im Fehler kostet 10^(1/4) bzw. 10^(1/2) mal so viele Teilintervalle.
+  // Der Satz dazu (S136) ist in der Gegenprüfung (13-pruefung.md) der Längenbremse gewichen; 10^(1/4) ≈ 1,78
+  // steht weiter in S139 (Datenbedarf je weiterer Variable).
   assert.equal((10 ** 0.25).toFixed(2), "1.78");
   assert.equal((10 ** 0.5).toFixed(2), "3.16");
 }

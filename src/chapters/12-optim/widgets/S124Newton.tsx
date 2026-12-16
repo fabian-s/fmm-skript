@@ -250,8 +250,9 @@ export function NewtonParabelLab() {
   return (
     <div className="space-y-3">
       <Aufgabe>
-        Verschieben wir den Startpunkt über den nicht-konvexen Bereich und lesen ab, in welchem
-        kritischen Punkt Newton landet.
+        Lesen wir zuerst im konvexen Beispiel ab, wie schnell die Iterierten ins Minimum x = 2
+        laufen. Dann wechseln wir zum nicht-konvexen und verschieben den Startpunkt: In welchem
+        kritischen Punkt landet Newton?
       </Aufgabe>
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
         Blau die Funktion und die Iterierten, orange die Parabel, mit der {ref("algorithmus:newton-verfahren-fuer-die-optimierung")} an

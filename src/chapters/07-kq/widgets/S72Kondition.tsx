@@ -2,20 +2,20 @@
  * Widgets für §7.2 „Kondition des Kleinste-Quadrate-Problems".
  *
  * DIE EINE EINSICHT je Widget:
- *   FigKQGeometrie – b ragt aus col(A) heraus, ŷ ist sein Schatten in der
+ *   FigKQGeometrie – b ragt aus col(A) heraus, b̂ ist sein Schatten in der
  *     Ebene, und das Residuum verbindet beide im rechten Winkel; die zweite
  *     Tafel zeigt dieselbe Konfiguration drehbar im Raum (D7).
- *   WinkelWidget – Die Schranke aus Satz 7.2.3 wird genau dann angenommen,
+ *   WinkelWidget – Die Schranke aus satz:satz-7-2-3 wird genau dann angenommen,
  *     wenn Δb parallel zu col(A) liegt; senkrecht dazu passiert gar nichts.
  *   FastRangdefektWidget – κ₂(A) misst die Nähe zum Rangdefekt: hier ist es
  *     exakt cot(α/2) im Winkel α zwischen den beiden Spalten.
  *   KonditionsQuadrierungLab – Der Normalengleichungsweg zahlt immer κ², das
- *     Problem selbst nur bei großem Residuum (Satz 7.2.4).
+ *     Problem selbst nur bei großem Residuum (satz:stoerung-der-designmatrix-erste-ordnung).
  *
  * FARBROLLEN Kapitel 7 (durchgehend):
- *   b (Daten) rot · ŷ = Ax̂ bzw. proj_col(A) b grün · Residuum r violett ·
+ *   b (Daten) rot · b̂ = Ax̂ bzw. proj_col(A) b grün · Residuum r violett ·
  *   Störungen Δb, E blau · κ₂(A) orange · Δx̂ und Achsen neutral grau.
- *   Die gestörten Größen b′ und ŷ′ tragen dieselbe Rolle wie ihre
+ *   Die gestörten Größen b′ und b̂′ tragen dieselbe Rolle wie ihre
  *   ungestörten Partner, nur aufgehellt.
  *
  * PROVENIENZ: SVG-/Berechnungsgerüst aus der internen App
@@ -28,9 +28,9 @@
  * AᵀA (unabhängig von cot(α/2)) und assertiert:
  *   3D-Konfiguration: col(A) = span{(1,0,0,45)ᵀ, (0,1,−0,35)ᵀ},
  *   b = (0,75; 0,9; 1,35)ᵀ ⇒ x̂ = (1,200849; 0,549340),
- *   ŷ = (1,200849; 0,549340; 0,348113), r = (−0,450849; 0,350660; 1,001887);
+ *   b̂ = (1,200849; 0,549340; 0,348113), r = (−0,450849; 0,350660; 1,001887);
  *   a₁ᵀr = 1,7e−16 und a₂ᵀr = 5,6e−17 (Orthogonalität), ‖b‖ = 1,787456,
- *   ‖ŷ‖ = 1,365648, ‖r‖ = 1,153258, Pythagoras-Rest 2,2e−16, θ = 40,180°.
+ *   ‖b̂‖ = 1,365648, ‖r‖ = 1,153258, Pythagoras-Rest 2,2e−16, θ = 40,180°.
  *   WinkelWidget: beobachtet/Schranke = |cos φ| exakt, unabhängig von θ und
  *   ‖Δb‖ (geprüft für θ ∈ {30°, 60°, 75°}, φ ∈ {0°, 45°, 90°, 180°}:
  *   100 %, 70,7 %, 0 %, 100 %).
@@ -61,7 +61,7 @@ import {
   useDrag,
 } from "../../../lib";
 import type { Sicht3D, Vec3 } from "../../../lib";
-import { ref } from "../../numbers.generated";
+import { num, ref } from "../../numbers.generated";
 
 const COL = {
   b: FMM_COLORS.rot,
@@ -140,7 +140,7 @@ function Arrow({
 /* Die KQ-Geometrie: statische Tafel + drehbare 3D-Fassung (D7)        */
 /* ------------------------------------------------------------------ */
 
-/** col(A) = span{a₁, a₂} als leicht gekippte Ebene, dazu b, ŷ und r. */
+/** col(A) = span{a₁, a₂} als leicht gekippte Ebene, dazu b, b̂ und r. */
 const A1: Vec3 = [1, 0, 0.45];
 const A2: Vec3 = [0, 1, -0.35];
 const B3: Vec3 = [0.75, 0.9, 1.35];
@@ -151,7 +151,7 @@ const norm3 = (v: Vec3): Vec3 => {
 };
 
 export function FigKQGeometrie() {
-  // Ebene (Parallelogramm in Pseudo-Perspektive), O = Fußpunkt, Y = Spitze von ŷ, B = Spitze von b
+  // Ebene (Parallelogramm in Pseudo-Perspektive), O = Fußpunkt, Y = Spitze von b̂, B = Spitze von b
   const O: [number, number] = [140, 225];
   const Y: [number, number] = [320, 255];
   const B: [number, number] = [320, 85];
@@ -177,7 +177,7 @@ export function FigKQGeometrie() {
   // Beschriftung als Punkt auf halber Strecke.
   const pfeile = useMemo(
     () => [
-      { from: [0, 0, 0] as Vec3, to: YH, color: COL.y, label: "ŷ", onTop: true },
+      { from: [0, 0, 0] as Vec3, to: YH, color: COL.y, label: "b̂", onTop: true },
       { from: [0, 0, 0] as Vec3, to: B3, color: COL.b, onTop: true },
       { from: YH, to: B3, color: COL.r, label: "r", onTop: true },
     ],
@@ -212,7 +212,7 @@ export function FigKQGeometrie() {
           width={480}
           height={320}
           role="img"
-          aria-label="Der Vektor b ragt aus der Ebene col(A) heraus; seine Orthogonalprojektion ŷ = Ax̂ liegt in der Ebene, das Residuum r verbindet beide im rechten Winkel, und θ ist der Winkel zwischen b und ŷ."
+          aria-label="Der Vektor b ragt aus der Ebene col(A) heraus; seine Orthogonalprojektion b̂ = Ax̂ liegt in der Ebene, das Residuum r verbindet beide im rechten Winkel, und θ ist der Winkel zwischen b und b̂."
         >
           {/* der Spaltenraum col(A), als schräg liegendes Parallelogramm */}
           <polygon
@@ -225,15 +225,15 @@ export function FigKQGeometrie() {
           <text x={46} y={250} fill={COL.neutral} fontSize={13} fontStyle="italic">
             col(A)
           </text>
-          {/* ŷ = Ax̂ in der Ebene */}
-          <Arrow x1={O[0]} y1={O[1]} x2={Y[0]} y2={Y[1]} color={COL.y} label="ŷ = Ax̂" lx={252} ly={283} />
+          {/* b̂ = Ax̂ in der Ebene */}
+          <Arrow x1={O[0]} y1={O[1]} x2={Y[0]} y2={Y[1]} color={COL.y} label="b̂ = Ax̂" lx={252} ly={283} />
           {/* b verlässt die Ebene */}
           <Arrow x1={O[0]} y1={O[1]} x2={B[0]} y2={B[1]} color={COL.b} label="b" lx={212} ly={152} />
           {/* Residuum r = b − Ax̂, orthogonal zur Ebene */}
           <Arrow x1={Y[0]} y1={Y[1]} x2={B[0]} y2={B[1]} color={COL.r} dash="5 4" label="r = b − Ax̂" lx={330} ly={168} />
           {/* rechter Winkel am Fuß des Residuums (perspektivisch verzerrt) */}
           <polyline points="320,243 308.2,241.1 308.2,253.1" fill="none" stroke={COL.neutral} strokeWidth={1.2} />
-          {/* Winkel θ zwischen ŷ und b */}
+          {/* Winkel θ zwischen b̂ und b */}
           <polyline points={arcPts(O[0], O[1], 34, -0.165, 0.661)} fill="none" stroke="var(--w-text)" strokeWidth={1.4} />
           <text x={184} y={216} fill="var(--w-text)" fontSize={13} fontStyle="italic">
             θ
@@ -401,8 +401,8 @@ export function WinkelWidget() {
             ly={wsy((b[1] + bp[1]) / 2)}
           />
           {/* Projektionen */}
-          <Arrow x1={wsx(0)} y1={wsy(0)} x2={wsx(b[0])} y2={wsy(0)} color={COL.y} label="ŷ" lx={wsx(b[0]) - 18} ly={wsy(0) + 16} />
-          <Arrow x1={wsx(0)} y1={wsy(-0.05)} x2={wsx(bp[0])} y2={wsy(-0.05)} color={COL.yPert} dash="4 3" width={1.8} label="ŷ′" lx={wsx(bp[0]) + 6} ly={wsy(-0.05) + 4} />
+          <Arrow x1={wsx(0)} y1={wsy(0)} x2={wsx(b[0])} y2={wsy(0)} color={COL.y} label="b̂" lx={wsx(b[0]) - 18} ly={wsy(0) + 16} />
+          <Arrow x1={wsx(0)} y1={wsy(-0.05)} x2={wsx(bp[0])} y2={wsy(-0.05)} color={COL.yPert} dash="4 3" width={1.8} label="b̂′" lx={wsx(bp[0]) + 6} ly={wsy(-0.05) + 4} />
           {/* Δx̂-Klammer */}
           {Math.abs(dx) > 1e-4 && (
             <g>
@@ -442,7 +442,7 @@ export function WinkelWidget() {
             fmt={(v) => fmtDe(v, 0) + "°"}
           />
           <div className="mt-3 rounded bg-slate-100 p-2 dark:bg-slate-800">
-            <Readout label="cos θ (= ‖ŷ‖₂/‖b‖₂)" value={fmtDe(Math.cos(th), 4)} color={COL.y} />
+            <Readout label="cos θ (= ‖b̂‖₂/‖b‖₂)" value={fmtDe(Math.cos(th), 4)} color={COL.y} />
             <Readout label="‖r‖₂ = sin θ" value={fmtDe(Math.sin(th), 4)} color={COL.r} />
             <Readout label="Lösung x̂ = cos θ" value={fmtDe(x, 4)} />
             <Readout label="Δx̂" value={fmtDe(dx, 4)} />
@@ -501,6 +501,9 @@ export function WinkelWidget() {
   );
 }
 
+/** Winkel in Grad: ganze Zahlen ohne, Halbierungswerte mit Nachkommastellen. */
+const grad = (v: number) => (Number.isInteger(v) ? fmtDe(v, 0) : fmtDe(v, 2).replace(/0+$/, ""));
+
 /**
  * κ₂(A) als Nähe zum Rangdefekt: zwei Einheitsspalten im Winkel α.
  * Für α → 0 werden die Spalten linear abhängig, das Bild des Einheitskreises
@@ -545,8 +548,22 @@ export function FastRangdefektWidget() {
             min={3}
             max={90}
             step={1}
-            fmt={(v) => fmtDe(v, 0) + "°"}
+            fmt={(v) => grad(v) + "°"}
           />
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            <span>α halbieren:</span>
+            {[90, 45, 22.5, 11.25].map((w) => (
+              <button
+                key={w}
+                type="button"
+                aria-pressed={alphaDeg === w}
+                className="rounded border border-slate-400 px-2 py-1 hover:bg-slate-200 aria-pressed:bg-slate-200 dark:hover:bg-slate-700 dark:aria-pressed:bg-slate-700"
+                onClick={() => setAlphaDeg(w)}
+              >
+                {grad(w)}°
+              </button>
+            ))}
+          </div>
           <div className="mt-3 rounded bg-slate-100 p-2 dark:bg-slate-800">
             <Readout label="σ₁ = ‖A‖₂ (längste Ellipsenachse)" value={fmtDe(s1, 4)} />
             <Readout label="σ₂ = 1/‖A⁺‖₂ (kürzeste Achse)" value={fmtDe(s2, 4)} />
@@ -560,10 +577,11 @@ export function FastRangdefektWidget() {
         </div>
       </div>
       {alphaDeg <= 6 ? (
-        <Verdikt kind="fail" className="mt-2" titel="Fast rangdefekt:">
+        <Verdikt kind="warn" className="mt-2" titel="Nahe am Rangdefekt:">
           <M>{"\\corange{\\kappa_2(\\bA)}"}</M> = <span className="font-mono">{fmtDe(kappa, 2)}</span>{" "}
-          (für diese Familie exakt <M>{"\\cot(\\alpha/2)"}</M>), das kostet rund{" "}
-          <span className="font-mono">{fmtDe(stellen, 1)}</span> Dezimalstellen. Die Spalten sind
+          (für diese Familie exakt <M>{"\\cot(\\alpha/2)"}</M>), das kostet im ungünstigsten Fall
+          rund <span className="font-mono">{fmtDe(stellen, 1)}</span> Dezimalstellen.{" "}
+          <M>{"\\bA"}</M> ist noch regulär, aber die Spalten sind
           fast <ConceptLink id="linear-independence">linear abhängig</ConceptLink>, die Ellipse
           eine Nadel. Bei α = 0 ist <M>{"\\bA"}</M> exakt rangdefekt, und {ref("definition:definition-7-2-1")} setzt{" "}
           <M>{"\\kappa(\\bA) = \\infty"}</M>.
@@ -585,8 +603,17 @@ export function FastRangdefektWidget() {
         <Verdikt kind="neutral" className="mt-2">
           <M>{"\\corange{\\kappa_2(\\bA)}"}</M> = <span className="font-mono">{fmtDe(kappa, 2)}</span>{" "}
           = <M>{"\\sigma_1/\\sigma_2"}</M>: Im ungünstigsten Fall verlieren wir dadurch{" "}
-          <span className="font-mono">{fmtDe(stellen, 1)}</span> Dezimalstellen. Halbieren wir α,
-          verdoppelt sich κ₂ ungefähr – der Weg in den Rangdefekt ist steil.
+          <span className="font-mono">{fmtDe(stellen, 1)}</span> Dezimalstellen.{" "}
+          {alphaDeg <= 45 ? (
+            <>
+              Gegenüber dem doppelten Winkel <M>{`${grad(2 * alphaDeg).replace(",", "{,}")}^\\circ`}</M> ist{" "}
+              <M>{"\\kappa_2"}</M> um den Faktor{" "}
+              <span className="font-mono">{fmtDe(kappa / (1 / Math.tan(a)), 2)}</span> gewachsen: Für
+              kleine α verdoppelt jede Halbierung die Konditionszahl ungefähr.
+            </>
+          ) : (
+            <>Von 90° auf 45° wächst <M>{"\\kappa_2"}</M> erst von 1 auf 2,41; je kleiner α, desto näher liegt der Faktor einer Halbierung bei 2.</>
+          )}
         </Verdikt>
       )}
     </div>
@@ -621,7 +648,7 @@ export function KonditionsQuadrierungLab() {
   const observed = dxNorm / xNorm;
 
   const cond = 1 / eps;
-  const tanTheta = b3; // r = (0, 0, b₃)ᵀ, ŷ = Ax̂ = (1, 0, 0)ᵀ
+  const tanTheta = b3; // r = (0, 0, b₃)ᵀ, b̂ = Ax̂ = (1, 0, 0)ᵀ
   const bound = (cond * cond * tanTheta + cond) * eps; // = b₃/ε + 1
   // Der quadrierte Term dominiert, sobald b₃/ε > 1; Rastwerte machen b₃/ε = 1
   // exakt erreichbar, deshalb ist der Gleichheitsfall ein eigener Zweig.
@@ -734,7 +761,7 @@ export function KonditionsQuadrierungLab() {
           <M>{"\\corange{\\kappa_2(\\bA)}\\,\\eps = 1"}</M> bleibt. Der Quadrierungseffekt aus
           {ref("satz:stoerung-der-designmatrix-erste-ordnung")} ist unterdrückt, das Problem reagiert nur mit{" "}
           <M>{"\\corange{\\kappa_2(\\bA)}"}</M>. Ausgerechnet dieser gutartige Fall wird uns in{" "}
-          <a className="underline" href="#sec-7.3">
+          <a className="underline" href={`#sec-${num("sec:kq/normalengleichungen")}`}>
             {ref("sec:kq/normalengleichungen")}
           </a>{" "}
           ärgern: Der Weg über die Normalengleichungen zahlt das Quadrat trotzdem.
