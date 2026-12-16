@@ -18,7 +18,7 @@ import { ref } from "../../numbers.generated";
  * DIE EINE EINSICHT: Ist A singulär, so hat das Kleinste-Quadrate-Problem eine
  * ganze Gerade von Lösungen. Alle liefern dasselbe Bild Ax und denselben
  * Residuenbetrag; A⁺b ist unter ihnen die eine mit der kleinsten Norm
- * (Satz 6.3.8, Bemerkung 6.3.12).
+ * (@satz:eigenschaften-der-pseudoinversen, @bemerkung:ausblick-kleinste-quadrate).
  *
  * FARBROLLEN (Kapitel 6): grün = Spaltenraum col(A) und alles, was in ihm
  * liegt (die Gerade, das Bild Ax); blau = die V-Seite, also der Kern als
@@ -30,7 +30,7 @@ import { ref } from "../../numbers.generated";
  * PROVENIENZ: eigener Aufbau auf TransformCanvas v2; der 2×2-Eigenlöser für
  * AᵀA ist derselbe wie in S62Geometrie.tsx (dort aus der privaten mml-ch4-App
  * portiert), die Pseudoinverse entsteht daraus über die reduzierte SVD
- * A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also über Definition 6.3.5. Texte neu.
+ * A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also über @definition:moore-penrose-pseudoinverse. Texte neu.
  *
  * PRÜFSTATUS (scripts/verify/REV29/06-svd-Widgets.mjs, 2026-08-29), Voreinstellung A = (1 1; 1 1), b = (1; 5):
  *   σ = 2 und 0, Rang 1; A⁺ = ¼(1 1; 1 1); A⁺b = (1,5; 1,5) mit ‖A⁺b‖ = 2,1213;
@@ -91,7 +91,7 @@ function svd2x2(A: Mat2): Zerlegung {
   return { v1, v2, u1, u2, s1, s2 };
 }
 
-/** A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also Definition 6.3.5 für den 2×2-Fall. */
+/** A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also @definition:moore-penrose-pseudoinverse für den 2×2-Fall. */
 function pseudoinverse(z: Zerlegung): Mat2 {
   const P: Mat2 = [
     [0, 0],
@@ -148,7 +148,7 @@ export function PseudoinverseExplorer() {
   const rang = (z.s1 > 1e-9 ? 1 : 0) + (z.s2 > 1e-9 ? 1 : 0);
   const Aplus = pseudoinverse(z);
   const xDach = mv(Aplus, b);
-  // Kernrichtung: bei Rang 1 ist v₂ eine Basis des Kerns (Satz 6.2.11)
+  // Kernrichtung: bei Rang 1 ist v₂ eine Basis des Kerns (@satz:charakterisierung-der-fundamentalen)
   const kern: [number, number] = z.s2 > 1e-9 ? [0, 0] : z.v2;
   const x: [number, number] =
     rang === 1 ? [xDach[0] + t * kern[0], xDach[1] + t * kern[1]] : xDach;

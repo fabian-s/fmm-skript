@@ -15,7 +15,8 @@ import { ref } from "../../numbers.generated";
 /**
  * DIE EINE EINSICHT: Ein zurückgehaltener Wert zeigt, wie viel von der
  * Vorhersage aus den Daten stammt und wie viel bloß die Füllregel ist. Genau
- * das ist der Einwand aus Bemerkung 6.4.13 gegen Algorithmus 6.4.11, hier zum
+ * das ist der Einwand aus @bemerkung:staerken-schwaechen-ausblick gegen
+ * @algorithmus:empfehlungen-ueber-eine-rang-k, hier zum
  * Selbst-Nachprüfen (Muster 8: Aufgabe mit Erfolgskontrolle).
  *
  * FARBROLLEN (Kapitel 6): orange = Singulärwerte σ, rot = Rest- und
@@ -27,7 +28,8 @@ import { ref } from "../../numbers.generated";
  * widgets/MovieRatings.tsx ist nichts übernommen. Die Daten stammen von der
  * Folie, Nutzer- und Filmnamen sind frei erfunden, alle Texte neu.
  *
- * PRÜFSTATUS (scripts/verify/REV29/06-svd-Widgets.mjs, 2026-08-29) für die Bewertungsmatrix aus Beispiel 6.4.10, aufgefüllt mit den
+ * PRÜFSTATUS (scripts/verify/REV29/06-svd-Widgets.mjs, 2026-08-29) für die Bewertungsmatrix aus
+ * @beispiel:eine-duenn-besetzte-bewertungsmatrix, aufgefüllt mit den
  * Spaltenmitteln 3,5 · 3 · 2,5 · 3,5 · 4,5 (Gesamtmittel 3,364, 11 bekannte
  * Einträge):
  *   Singulärwerte der aufgefüllten Matrix 15,574 · 2,844 · 2,671 · 0,464 · 0,
