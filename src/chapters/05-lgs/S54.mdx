@@ -20,6 +20,12 @@ definit), wenn
   gilt ($\bA$ also *positiv definit* ist).
 :::
 
+:::abbildung{bild="spd-schuessel"}
+Die quadratische Form $\bx^\top\bA\bx$ zu $\bA = \left(\begin{smallmatrix} 4 & 2 \\ 2 & 3 \end{smallmatrix}\right)$
+ist eine Schüssel, die die Ebene auf Höhe $0$ nur im Ursprung berührt (gezeigt über der
+Ellipse $\bx^\top\bA\bx \le 4$).
+:::
+
 :::beispiel[#spd-nachweis-quadratisch-ergaenzen (SPD nachweisen durch quadratisches Ergänzen)]
 Für $\bA = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$ ist
 
@@ -28,7 +34,7 @@ $$
 $$
 
 Die Summe zweier Quadrate ist nie negativ und nur für $x_2 = 0$ und
-$2x_1 + x_2 = 0$ null, also nur für $\bx = \bnull$: $\bA$ ist SPD.
+$2x_1 + x_2 = 0$ null, also nur für $\bx = \bnull$: $\bA$ ist SPD (@abb:spd-schuessel).
 :::
 
 Verlangen wir statt der strikten Ungleichung nur

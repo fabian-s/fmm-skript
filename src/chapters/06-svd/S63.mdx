@@ -283,6 +283,11 @@ $\corange{\bSigma_r^{-1}}$ in diesem Block ein Vielfaches der Einheitsmatrix
 ist, kürzt sich $\bQ\bQ^\top = \bI$ ebenso weg.
 ::::
 
+:::abbildung{bild="projektion-rang1"}
+$\bA\bA\pinv$ projiziert $\bb = (1, 3, 5)^\top$ auf die Gerade $\col(\bA)$ (grün); das
+Residuum (rot) steht senkrecht darauf.
+:::
+
 :::beispiel[#fortsetzung-die-pseudoinverse-der-rang-1 (Fortsetzung: die Pseudoinverse der Rang-1-Matrix)]
 Für $\bA$ aus @beispiel:reduzierte-svd-einer-rang-1-matrix setzen wir die drei Faktoren in umgekehrter
 Reihenfolge zusammen:
@@ -318,7 +323,7 @@ $$
 $$
 
 der Punkt von $\col(\bA) = \spann\{(1,1,0)^\top\}$, der $\bb$ am nächsten
-liegt: Die ersten beiden Einträge werden gemittelt, der dritte fällt weg.
+liegt (@abb:projektion-rang1): Die ersten beiden Einträge werden gemittelt, der dritte fällt weg.
 $\bA\bA\pinv$ wirkt also als :k[Projektion]{#projection .hilfreich}.
 :::
 

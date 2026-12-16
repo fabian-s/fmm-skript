@@ -524,8 +524,14 @@ $\operatorname{Kern}(\bA^\top)$, spannen orthonormale Vektoren
 $\cgreen{\bu_{r+1}}, \dots, \cgreen{\bu_m}$ auf, die
 $\cgreen{\bu_1}, \dots, \cgreen{\bu_r}$ zu einer Orthonormalbasis des $\R^m$
 ergänzen, denn $\bA^\top\by = \bnull$ heißt: $\by$ steht auf allen Spalten von
-$\bA$ senkrecht. Das nächste Beispiel führt das vor. Damit liefert die SVD
+$\bA$ senkrecht. Das nächste Beispiel führt das vor (@abb:vier-unterraeume). Damit liefert die SVD
 Orthonormalbasen für alle vier fundamentalen Unterräume.
+
+:::abbildung{bild="vier-unterraeume" breit}
+Die vier fundamentalen Unterräume zu $\bA = \left(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \\ 0 & 0 \end{smallmatrix}\right)$:
+im $\R^2$ Zeilenraum und Kern, im $\R^3$ Spaltenraum und linker Kern, jeweils senkrecht
+aufeinander.
+:::
 
 :::beispiel[#alle-unterraeume-einer-rang-1-matrix (Alle Unterräume einer Rang-1-Matrix)]
 Wir nehmen
@@ -602,10 +608,16 @@ Stehen die $\cblue{\bv_i}$ als Spalten in einer Matrix $\cblue{\bV}$, die
 $\cgreen{\bu_i}$ in $\cgreen{\bU}$ und die $\corange{\sigma_i}$ auf der
 Diagonalen von $\corange{\bSigma}$, so lauten die Gleichungen
 $\bA\cblue{\bv_i} = \corange{\sigma_i}\cgreen{\bu_i}$ zusammen
-$\bA\cblue{\bV} = \cgreen{\bU}\corange{\bSigma}$ (bei $\sigma_i = 0$ steht
+$\bA\cblue{\bV} = \cgreen{\bU}\corange{\bSigma}$ (@abb:svd-formate; bei $\sigma_i = 0$ steht
 auf beiden Seiten $\bnull$). Multiplizieren wir von rechts mit
 $\cblue{\bV^\top}$, so steht wegen $\cblue{\bV}\cblue{\bV^\top} = \bI$ die
 Zerlegung da.
+
+:::abbildung{bild="svd-formate" breit}
+Formate der SVD für eine hohe und eine breite Matrix (hier Rang $r = 2$): $\cgreen{\bU}$ und
+$\cblue{\bV^\top}$ sind quadratisch, $\corange{\bSigma}$ hat das Format von $\bA$; besetzt
+ist nur die Diagonale des $r \times r$-Blocks.
+:::
 
 :::satz[#singulaerwertzerlegung (Singulärwertzerlegung)]
 Sei $\bA \in \R^{m \times n}$ mit $\rang(\bA) = r$. Dann existiert eine
