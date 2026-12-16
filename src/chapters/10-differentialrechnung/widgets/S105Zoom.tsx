@@ -56,7 +56,7 @@ import { ref } from "../../numbers.generated";
  *               (Quotient 0,7071 = 1/√2), und der Graph verlässt das Fenster
  *               bei w = 0,01 um den Faktor 10 nach oben.
  * Die einseitigen Differenzenquotienten von |x| in 0 sind exakt +1 und −1
- * (geprüft für h = 0,5, 0,01, 10⁻⁸), passend zu Beispiel 10.5.3.
+ * (geprüft für h = 0,5, 0,01, 10⁻⁸), passend zu beispiel:die-betragsfunktion-am-nullpunkt.
  * Auf der Zoomleiter des Reglers (w = 2^(−z), z = 0 … 12, x₀ = 0) steht bei x²
  * genau w (also 1; 0,5; 0,25; … 0,000244), bei |x| auf jeder Stufe 1,00000 und
  * bei √|x| 1; 1,414; 2; 2,828; 4; … 64 — dasselbe Skript, Abschnitt

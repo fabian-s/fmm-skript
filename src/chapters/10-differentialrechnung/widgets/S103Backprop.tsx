@@ -18,7 +18,7 @@ import { num, ref } from "../../numbers.generated";
  *
  * EINE EINSICHT: Rückwärts wird nie Matrix mal Matrix gerechnet, sondern
  * immer die aktuelle ZEILE mal die nächste Jacobimatrix — und die Kette für
- * W_1 endet bei J_{f_2}(z_1), nicht erst bei J_{f_1} (Bemerkung 10.3.11).
+ * W_1 endet bei J_{f_2}(z_1), nicht erst bei J_{f_1} (bemerkung:wo-die-kette-aufhoert).
  *
  * FARBROLLEN (Kapitel 10): Vorwärtswerte blau (Funktionswerte),
  * Ableitungsobjekte/Adjungierte orange (wie Gradient und Jacobimatrix in

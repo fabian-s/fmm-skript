@@ -80,7 +80,7 @@ import { ref } from "../../numbers.generated";
  * und satz:hesse-kriterium-fuer-kritische-punkte entscheidet den Fall nicht mehr. Zur Gegenprobe im
  * semidefiniten Grenzfall: x⁴, −x⁴ und x³ haben in 0 alle die zweite Ableitung
  * null und dort ein Minimum, ein Maximum beziehungsweise keins von beidem
- * (Bemerkung 10.7.10).
+ * (bemerkung:wenn-die-hesse-matrix-nichts-entscheidet).
  */
 
 const BLAU = FMM_COLORS.blau; // Funktion, Höhenlinien, Fläche

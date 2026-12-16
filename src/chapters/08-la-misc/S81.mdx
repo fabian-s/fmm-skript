@@ -104,7 +104,7 @@ Pro Schritt fällt genau ein Matrix-Vektor-Produkt an. Für eine volle Matrix
 kostet das $O(n^2)$, für eine dünnbesetzte nur so viel, wie sie Einträge
 ungleich null hat. $\bA$ selbst wird weder zerlegt noch umgeformt.
 
-Warum funktioniert das? Sei $\bA$ *diagonalisierbar*, habe also $n$ linear
+Warum funktioniert das? Sei $\bA$ :k[diagonalisierbar]{#diagonalizable}, habe also $n$ linear
 unabhängige Eigenvektoren $\bv_1, \dots, \bv_n$; jede symmetrische Matrix
 gehört dazu. Die $\bv_i$ bilden dann eine Basis, in der wir den Start als
 $\bx^{(0)} = \sum_{i=1}^n c_i\bv_i$ schreiben. Wegen $\bA\bv_i = \lambda_i\bv_i$ ist
@@ -301,7 +301,7 @@ Quadrat der Rate.
 ::::
 
 :::vertiefung[Genauigkeit der beiden Schätzungen]
-Für :k[symmetrische]{#symmetric-matrix} $\bA$ ist der Rayleigh-Quotient die
+Für :k[symmetrische]{#symmetric-matrix} $\bA$ ist der :k[Rayleigh-Quotient]{#rayleigh-quotient} die
 bessere Wahl. Beide Schätzungen sind dort quadratische Ausdrücke im Winkel
 zwischen $\cblue{\bx^{(k)}}$ und $\cgreen{\bv_1}$, ihr Fehler fällt also mit
 $\corange{(\lambda_2/\lambda_1)}^{2k}$ und damit doppelt so schnell wie der

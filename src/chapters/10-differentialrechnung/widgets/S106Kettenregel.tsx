@@ -24,7 +24,7 @@ import { ref } from "../../numbers.generated";
  * (ChainRuleWidget); die SVG-Tafel mit eigenen Achsen, Ticks und Clip-Bereich
  * folgt dem Muster von 10-differentialrechnung/widgets/S101Sekante.tsx. Menü und
  * Verdiktlogik sind neu; die Texte wurden im Review 11.2 Satz für Satz gegen
- * die Quelldatei gelegt und aus Satz 10.6.8 heraus neu formuliert.
+ * die Quelldatei gelegt und aus satz:kettenregel heraus neu formuliert.
  *
  * Farbrollen Kapitel 10 (= Kapitel 10): Funktion und Funktionswerte blau,
  * Ableitungsterme und Tangente grün. Rot (Restterm) und Orange

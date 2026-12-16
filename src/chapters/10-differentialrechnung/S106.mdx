@@ -298,7 +298,8 @@ $$
 \end{aligned}
 $$
 
-Der Strafterm ist derselbe Fall mit $\cblue{f(\bbeta)} = \bbeta$ und
+Ausmultipliziert liefern @beispiel:gradient-einer-linearen-funktion und
+@satz:gradient-der-quadratischen-form dasselbe. Der Strafterm ist derselbe Fall mit $\cblue{f(\bbeta)} = \bbeta$ und
 $\corange{\bJ_f(\bbeta)} = \bI_p$, sein Gradient also $2\lambda\bbeta^\top$.
 Zusammen ergibt die Linearität aus @sec:stetigkeit
 
@@ -310,12 +311,12 @@ $$
 Nullsetzen führt auf $(\bX^\top\bX + \lambda\bI_p)\bbeta = \bX^\top\by$, also
 auf die Normalengleichungen aus
 @sec:kq/normalengleichungen mit einem Zuschlag auf der Diagonalen. Für
-$\lambda > 0$ ist $\bX^\top\bX + \lambda\bI_p$ stets
+$\lambda > 0$ ist $\bX^\top\bX + \lambda\bI_p$
 :k[positiv definit]{#positive-definite .hilfreich} und invertierbar, das gestrafte System
 also *eindeutig* lösbar. Ohne Strafterm haben die Normalengleichungen auch bei
 Rangdefizit von $\bX$ Lösungen, aber keine eindeutige.
 
-Ein Zahlenbeispiel zur Kontrolle: Mit
+Zur Kontrolle: Mit
 
 $$
 \bX = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3\end{pmatrix} , \qquad
@@ -324,12 +325,12 @@ $$
 
 ist $\bX^\top\bX = \bigl(\begin{smallmatrix} 3 & 6 \\ 6 & 14\end{smallmatrix}\bigr)$
 und $\bX^\top\by = (5, 11)^\top$. An der Stelle $\bbeta = (0{,}5,\ 0{,}4)^\top$
-liefert @eq:ridge-regression den Gradienten $(-0{,}7,\ -3{,}6)$, was ein numerischer
+liefert @eq:ridge-regression den Gradienten $(-0{,}7,\ -3{,}6)$, was ein
 Differenzenquotient bestätigt. Die Lösung des gestraften Systems ist
 $\bbeta = (0{,}341,\ 0{,}578)^\top$ gegenüber $(0{,}667,\ 0{,}500)^\top$ ohne
-Strafterm. Die Länge des Koeffizientenvektors sinkt dabei von $0{,}833$ auf
+Strafterm. Die Länge des Koeffizientenvektors sinkt von $0{,}833$ auf
 $0{,}671$, die zweite Komponente wächst dagegen leicht: Der Strafterm verkürzt
-den Vektor, nicht jede einzelne Komponente.
+den Vektor, nicht jede Komponente.
 :::
 
 ### Die Kettenregel

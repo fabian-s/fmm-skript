@@ -23,7 +23,7 @@ import { num, ref } from "../../numbers.generated";
  * §10.2: zwei Widgets zum Gradienten.
  *
  * 1. Gradientenfeld — EINE EINSICHT: Der Gradient steht senkrecht auf der
- *    Höhenlinie (Bemerkung 10.2.5). Zwei Tafeln zeigen denselben Zustand
+ *    Höhenlinie (bemerkung:der-gradient-steht-senkrecht-auf-der). Zwei Tafeln zeigen denselben Zustand
  *    (Muster 3): die Höhenlinientafel (tot lesbare Hauptdarstellung, alle
  *    Zahlen stehen in ihrem Verdikt) und daneben dieselbe Funktion als Fläche
  *    mit Tangentialebene und demselben Gradientpfeil auf dem Boden
@@ -32,7 +32,7 @@ import { num, ref } from "../../numbers.generated";
  * 1b. RichtungsWidget — EINE EINSICHT: Über allen Richtungen ist die
  *    Richtungsableitung ∇f(x)d = ‖∇f(x)‖·cos θ, in Polarkoordinaten also ein
  *    Kreis durch den Mittelpunkt: maximal in Gradientenrichtung, null längs
- *    der Höhenlinie, dazwischen der cos-Anteil (Satz 10.2.4). Der Kompass ist
+ *    der Höhenlinie, dazwischen der cos-Anteil (satz:richtung-des-staerksten-anstiegs). Der Kompass ist
  *    die Aufspaltung von `Gradientenfeld` aus dem Survey (das eine Widget trug
  *    vorher beide Einsichten); d wird im Bild gezogen, der φ-Regler ist der
  *    Doppelpfad, und der Schnitt f(x + t·d) daneben zeigt dieselbe Zahl als
@@ -704,7 +704,7 @@ function RichtungsTafeln() {
   const [stelle, setStelle] = useState(0);
   const [phi, setPhi] = useState(0);
 
-  const feld = FELDER[0]; // die quadratische Funktion aus Beispiel 10.2.6
+  const feld = FELDER[0]; // die quadratische Funktion aus beispiel:gradient-einer-quadratischen-funktion
   const [x1, x2] = feld.stellen[stelle].p;
   const wert = feld.f(x1, x2);
   const g = feld.grad(x1, x2);

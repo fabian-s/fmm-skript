@@ -4,7 +4,8 @@ import { W_BUTTON, W_BUTTON_AKTIV, W_MUTED } from "../../../lib/widgets/surface"
 import { num, ref } from "../../numbers.generated";
 
 /**
- * §10.4, erster Teil (Skalar zu Matrix): die drei Identitäten aus Satz 10.4.4
+ * §10.4, erster Teil (Skalar zu Matrix): die drei Identitäten aus
+ * satz:identitaeten-fuer-skalar-zu-matrix
  * gegen numerische Ableitungen halten.
  *
  * Bauart übernommen aus IdentityWidget in
@@ -13,7 +14,7 @@ import { num, ref } from "../../numbers.generated";
  * Übernommen ist nur dieses Rechenmuster (zentrale Differenz mit eps = 1e-5,
  * Formelwert daneben); Funktionsauswahl, Aufbau und sämtliche Texte sind neu.
  *
- * EINE EINSICHT: Die drei Identitäten aus Satz 10.4.4 sind keine Merkregeln,
+ * EINE EINSICHT: Die drei Identitäten aus satz:identitaeten-fuer-skalar-zu-matrix sind keine Merkregeln,
  * sondern nachprüfbare Aussagen — die numerische Spalte kennt keine der
  * Formeln und trifft sie trotzdem.
  *

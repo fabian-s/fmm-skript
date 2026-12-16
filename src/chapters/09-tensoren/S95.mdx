@@ -55,9 +55,10 @@ import { VektorisierungMatrixgleichung } from "./widgets/S95Vektorisierung";
 
 Punkt 5 verbindet dieses Kapitel mit @kap:lgs, deshalb führen wir ihn aus. Eine
 Gleichung der Bauart $\cblue{\bA}\bX\cgreen{\bB} = \bC$ ist linear in der
-Unbekannten $\bX$, aber diese Unbekannte ist eine Matrix. Die Verfahren aus
+Unbekannten $\bX$, aber diese ist eine Matrix. Die Verfahren aus
 @sec:lgs/lgs erwarten ein System $\bA\bx = \bb$ mit einem Vektor als
-Unbekannter. Also stapeln wir die Matrix zu einem Vektor um.
+Unbekannter. Also machen wir aus $\bX$ mit der
+:d[Vektorisierung]{#matrixnormen-vektorisierung} einen Vektor.
 
 :::definition[#zusammenfassung-vektorisierung (Vektorisierung)]
 Für $\bX \in \R^{p \times q}$ mit den Spalten $\bx_1, \dots, \bx_q \in \R^p$ ist
