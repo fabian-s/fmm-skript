@@ -220,7 +220,8 @@ export function SingulaerwertRechner() {
               <span className="font-mono text-xs" style={{ color: GREY }}>
                 erste Zeile von (AᵀA − λ₁I)v₁ = 0: ({fmtKurz(E)} − {fmt(lam[0])}) v₁₁ + {fmtKurz(F)} v₂₁ = 0
                 {"  ⇒  "}v₂₁ = {fmt((lam[0] - E) / F)} · v₁₁; (1, {fmt((lam[0] - E) / F)}) hat die Länge{" "}
-                {fmt(Math.hypot(1, (lam[0] - E) / F))}, durch sie teilen
+                {fmt(Math.hypot(1, (lam[0] - E) / F))}, durch sie teilen; das Vorzeichen ist frei
+                (Knöpfe unten)
               </span>
             ) : (
               <span className="font-mono text-xs" style={{ color: GREY }}>
