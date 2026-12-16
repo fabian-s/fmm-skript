@@ -52,8 +52,9 @@
 % \textwidth gilt in einer minipage als deren Breite; deshalb fest gemerkt.
 \newlength{\fmmtb}\AtBeginDocument{\setlength{\fmmtb}{\textwidth}}
 \newenvironment{fmmabbildung}{\par\medskip\begin{center}}{\end{center}\medskip}
-\newcommand{\fmmabbbild}[1]{\includegraphics[width=0.4\fmmtb]{#1}}
-\newcommand{\fmmabbunterschrift}[1]{\par\smallskip\begin{minipage}{0.45\fmmtb}\raggedright\small\color{fmmgray}#1\end{minipage}}
+% #1 = Breite als Anteil von \fmmtb (mdx-to-latex rechnet sie aus der SVG-Breite aus)
+\newcommand{\fmmabbbild}[2][0.4]{\includegraphics[width=#1\fmmtb]{#2}}
+\newcommand{\fmmabbunterschrift}[2][0.45]{\par\smallskip\begin{minipage}{#1\fmmtb}\raggedright\small\color{fmmgray}#2\end{minipage}}
 \newcommand{\fmmimage}[1]{\par\medskip{\centering\includegraphics[width=0.85\linewidth]{#1}\par}\nopagebreak\medskip\nopagebreak}
 \newcommand{\fmmcaption}[1]{{\centering\small #1\par}\medskip}
 \usepackage[hidelinks,unicode]{hyperref}

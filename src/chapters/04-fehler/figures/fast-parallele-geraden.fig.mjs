@@ -8,7 +8,7 @@
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
-    h: 205,
+    h: 240, // gleicher Maßstab in x und y (Winkel und Kreise unverzerrt)
     alt: "Ebene mit den Achsen y1 und y2 und drei fast parallelen fallenden Geraden. Die erste Gerade schneidet die blaue zweite in (1, 1) und die rot gestrichelte, leicht verschobene zweite Gerade in (0, 2).",
   });
   const { C } = k;
@@ -41,7 +41,7 @@ export default async function ({ figure }) {
   // Schnittpunkte
   k.dot(...P(1, 1), { r: 4, color: C.blau });
   k.dot(...P(0, 2), { r: 4, color: C.rot });
-  k.tex("\\by = (1;\\ 1)", P(1, 1)[0] + 8, P(1, 1)[1] + 2, { anchor: "l", color: C.blau, size: 14 });
+  k.tex("\\by = (1;\\ 1)", P(1, 1)[0] - 8, P(1, 1)[1] + 8, { anchor: "tr", color: C.blau, size: 14 });
   k.tex("\\wt{\\by} = (0;\\ 2)", P(0, 2)[0] + 9, P(0, 2)[1] + 2, { anchor: "l", color: C.rot, size: 14 });
   return k.svg();
 }

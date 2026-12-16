@@ -18,8 +18,8 @@ export default async function ({ figure }) {
     alt: "Graph der Parabel f(x) = x² − 2 zwischen 1 und 2,2. Vom Graphpunkt über x0 = 2 führt die Tangente auf die x-Achse bei x1 = 1,5; von dort senkrecht hoch zum Graphen und mit der nächsten Tangente auf die Achse bei x2, dicht neben der Nullstelle √2.",
   });
   const { C } = k;
-  const sx = k.scale([-0.05, 2.25], [4, k.w - 4]);
-  const sy = k.scale([-2.15, 3.15], [k.h - 4, 4]);
+  const sx = k.scale([0.95, 2.2], [4, k.w - 4]);
+  const sy = k.scale([-1.2, 2.9], [k.h - 4, 4]);
   const xs = newtonIterierte();
 
   // x-Achse
@@ -54,6 +54,6 @@ export default async function ({ figure }) {
 
   k.tex("x^{(0)}", sx(xs[0]), yA + 6, { anchor: "t", color: C.blau, size: 14 });
   k.tex("x^{(1)}", sx(xs[1]) + 1, yA + 7, { anchor: "tl", color: C.blau, size: 14 });
-  k.tex("\\cblue{x^{(2)}} \\approx \\cgreen{x^\\star}", sx(xs[2]) - 5, yA + 7, { anchor: "tr", size: 14 });
+  k.tex("\\cblue{x^{(2)}} \\approx \\cgreen{x^\\star}", sx(xs[2]) + 6, yA + 26, { anchor: "tl", size: 14 });
   return k.svg();
 }

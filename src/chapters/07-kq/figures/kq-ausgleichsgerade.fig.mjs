@@ -8,7 +8,7 @@ export default async function ({ figure }) {
   const k = await figure({
     w: 240,
     h: 190,
-    alt: "Drei Datenpunkte bei t = 1, 2, 3 mit den Höhen 2, 3 und 5 und eine steigende blaue Gerade. Von jedem Punkt führt eine kurze violette Strecke senkrecht zur Geraden: der mittlere Punkt liegt unter ihr, die äußeren darüber.",
+    alt: "Drei Datenpunkte bei t = 1, 2, 3 mit den Höhen 2, 3 und 5 und eine steigende blaue Gerade. Von jedem Punkt führt eine kurze senkrechte violette Strecke zur Geraden (vertikaler Abstand): der mittlere Punkt liegt unter ihr, die äußeren darüber.",
   });
   const { C } = k;
   const t = [1, 2, 3];

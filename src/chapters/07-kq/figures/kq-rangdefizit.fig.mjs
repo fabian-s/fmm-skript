@@ -8,7 +8,7 @@
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
-    h: 215,
+    h: 236, // gleicher Maßstab in x und y (Winkel und Kreise unverzerrt)
     alt: "Ebene mit Achsen x1 und x2 und der fallenden Geraden x1 + x2 = 2. Vom Ursprung führt ein blauer Pfeil senkrecht auf die Gerade zum Punkt (1, 1); ein Kreisbogen um den Ursprung berührt die Gerade dort. Ein violetter Pfeil führt auf der Geraden weiter zum Punkt (2, 0), durch den ein größerer Kreisbogen geht.",
   });
   const { C } = k;

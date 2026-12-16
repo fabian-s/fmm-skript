@@ -48,7 +48,7 @@ export default async function ({ figure }) {
   k.line(...P([-0.42, 1.42]), ...P([1.42, -0.42]), { color: C.blau, width: 1.5 });
   k.line(...P([0, -0.42]), ...P([0, 1.42]), { color: C.blau, width: 1.5 });
   k.line(...P([-0.62, 0]), ...P([1.55, 0]), { color: C.blau, width: 1.5 });
-  k.tex("\\cblue{\\Xcal_1}", ...P([0.98, 0.32]), { anchor: "l", size: 15 });
+  k.tex("\\cblue{\\Xcal_1}", ...P([1.12, -0.3]), { anchor: "l", size: 15 }); // zulässige Seite: x + y ≤ 1
   k.tex("\\cblue{\\Xcal_2}", ...P([0.06, 1.3]), { anchor: "l", size: 15 });
   k.tex("\\cblue{\\Xcal_3}", ...P([1.36, 0.08]), { anchor: "b", size: 15 });
   // Normalenvektor von X2

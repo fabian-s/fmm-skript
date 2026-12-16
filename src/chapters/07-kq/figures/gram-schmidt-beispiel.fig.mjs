@@ -7,7 +7,7 @@
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
-    h: 210,
+    h: 221, // gleicher Maßstab in x und y (Winkel und Kreise unverzerrt)
     alt: "Ebene mit waagerechter Achse x1 und senkrechter Achse x3. Vom Ursprung: rot q1 der Länge 1 nach rechts, grün der doppelt so lange Anteil R12 q1, blau a2 schräg nach rechts oben zum Punkt (2, 2). Orange der senkrechte Rest der Länge 2 nach oben, darin violett q2 der Länge 1; ein gestricheltes Lot von der Spitze von a2 auf die x1-Achse.",
   });
   const { C } = k;
@@ -46,9 +46,12 @@ export default async function ({ figure }) {
   k.arrow(...O, ...P(2, 2), { color: C.blau, width: 2.2, head: 9 });
   k.tex("\\cblue{\\ba_2}", sx(2) - 4, sy(2) - 4, { anchor: "br", size: 15 });
 
-  // q3 aus der Bildebene
-  k.raw(`<circle cx="${sx(-0.25)}" cy="${sy(-0.3)}" r="5" fill="none" stroke="${C.text}" stroke-width="1.1"/>`);
-  k.dot(sx(-0.25), sy(-0.3), { r: 1.6 });
+  // q3 = e2 zeigt in die Bildebene hinein: x1 nach rechts, x3 nach oben, also
+  // e1 × e3 = −e2 zum Betrachter (Rechtssystem) → Symbol ⊗ (Pfeilende)
+  const [cx, cy] = [sx(-0.25), sy(-0.3)];
+  k.raw(`<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="${C.text}" stroke-width="1.1"/>`);
+  k.line(cx - 3.3, cy - 3.3, cx + 3.3, cy + 3.3, { color: C.text, width: 1.1 });
+  k.line(cx - 3.3, cy + 3.3, cx + 3.3, cy - 3.3, { color: C.text, width: 1.1 });
   k.tex("\\bq_3", sx(-0.25) + 8, sy(-0.3), { anchor: "l", size: 14 });
 
   return k.svg();

@@ -26,7 +26,7 @@ const argv = process.argv.slice(2);
 const strict = argv.includes("--strict");
 const quiet = argv.includes("--quiet");
 
-const KINDS = "Satz|Sätze|Sätzen|Definition|Definitionen|Lemma|Lemmata|Korollar|Korollare|Beispiel|Beispiele|Beispielen|Bemerkung|Bemerkungen|Algorithmus|Algorithmen|Theorem";
+const KINDS = "Satz|Sätze|Sätzen|Definition|Definitionen|Lemma|Lemmata|Korollar|Korollare|Beispiel|Beispiele|Beispielen|Bemerkung|Bemerkungen|Algorithmus|Algorithmen|Theorem|Abbildung|Abbildungen";
 const NUM = "\\d+\\.\\d+\\.\\d+";
 const TSX_RE = new RegExp(`\\b(?:${KINDS})\\s+${NUM}\\b|\\(${NUM}\\)`, "g");
 const MDX_RES = [

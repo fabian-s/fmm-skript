@@ -67,7 +67,7 @@ export default async function ({ figure }) {
       { b: (i, j) => Math.abs(i - j) <= 1, lab: "\\text{tridiagonal}" },
       { b: (i, j) => i === j, lab: "\\text{diagonal}", g: true },
     ],
-    ["\\text{Lanczos}", "\\text{QR-Iteration}"]
+    ["\\text{Reduktion}", "\\text{QR-Iteration}"]
   );
 
   return k.svg();

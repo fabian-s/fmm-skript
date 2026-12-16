@@ -303,7 +303,7 @@ export function resolveRef(table, type, id, ctx = {}, numOnly = false) {
   }
 
   if (type === "abb") {
-    const fig = table.figs?.[id];
+    const fig = Object.hasOwn(table.figs ?? {}, id) ? table.figs[id] : undefined;
     if (!fig) throw new Error(`unbekannter Verweis @abb:${id} — keine :::abbildung{bild="${id} …"}`);
     const text = numOnly ? fig.num : `Abbildung ${fig.num}`;
     return { text, href: href(hcur, fig.chapter, fig.anchor), anchor: fig.anchor, chapterId: fig.chapter, target: "abb", num: fig.num };

@@ -33,7 +33,7 @@ export default async function ({ figure }) {
       [0, R * R * zs],
     ],
     az: -40,
-    el: 20,
+    el: 30, // etwas von oben: Grund der Schüssel im Inneren sichtbar
     rect: { x: -24, y: 18, w: k.w + 48, h: k.h - 28 },
   });
   const P = (p) => proj(...p);

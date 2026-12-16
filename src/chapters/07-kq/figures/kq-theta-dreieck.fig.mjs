@@ -7,7 +7,7 @@
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
-    h: 180,
+    h: 220, // gleicher Maßstab in x und y (Winkel und Kreise unverzerrt)
     alt: "Waagerechte Gerade col(A) durch den Ursprung, schräg darüber der Pfeil b mit Winkel theta zur Geraden. Seine Projektion liegt grün auf der Geraden, das Residuum r steht violett senkrecht darauf. Gestrichelt b auf der Geraden und b senkrecht zur Geraden.",
   });
   const { C } = k;

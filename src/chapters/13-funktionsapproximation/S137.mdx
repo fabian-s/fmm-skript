@@ -361,11 +361,7 @@ der Abstand zur wahren Funktion auf das Zweiundzwanzigfache steigt. Am besten
 trifft in unserem Lauf $K = 11$ mit einem Abstand von $0{,}072$.
 :::
 
-:::abbildung{bild="glaettung-regime" breit}
-Dieselben $50$ Punkte (blau) um $f$ (violett), angepasst mit $K = 4$, $K = 11$ und $K = 40$ kubischen B-Splines: zu starr, im Rauschband, dem Rauschen folgend.
-:::
-
-Die Tabelle zeigt drei Regime (@abb:glaettung-regime). Bei $K = 4$ ist der Ansatzraum der Raum der
+Die Tabelle zeigt drei Regime. Bei $K = 4$ ist der Ansatzraum der Raum der
 kubischen Polynome, und die Kurve ist zu starr für beide Wellen von $f$;
 zwischen $K = 6$ und $K = 15$ liegt sie im Rauschband, mit $\wh\sigma$ zwischen
 $0{,}278$ und $0{,}306$ nahe der wahren Streuung $0{,}3$. Ab $K = 16$ beginnen
@@ -395,11 +391,15 @@ neu.
 <SplineGlaettung />
 </Schaetzfrage>
 
-Am Regler durchlaufen wir die drei Regime: Die rot gezeichneten Residuen
+Am Regler durchlaufen wir die drei Regime (@abb:glaettung-regime): Die rot gezeichneten Residuen
 werden im Mittel kürzer, während die grüne Kurve immer weniger mit der violett
 gezeichneten wahren Funktion zu tun hat und von $K = 30$ an meist das
 Bildfenster verlässt. Die untere Tafel zeigt die $K$ Basisfunktionen, die mit
 wachsendem $K$ schmaler und zahlreicher werden.
+:::
+
+:::abbildung{bild="glaettung-regime" breit}
+Dieselben $50$ Punkte (blau) um $f$ (violett), angepasst mit $K = 4$, $K = 11$ und $K = 40$ kubischen B-Splines; bei $K = 40$ verlässt der Fit an den Rändern das Bildfenster.
 :::
 
 ### Der zweite Weg: strafen statt weglassen

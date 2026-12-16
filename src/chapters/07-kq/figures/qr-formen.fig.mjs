@@ -53,9 +53,9 @@ export default async function ({ figure }) {
   k.line(xR - 4, top + n * c, xR + n * c + 4, top + n * c, { color: C.text, width: 1.2, dash: "3 2" });
   for (let i = 0; i < n; i++)
     for (let j = 0; j < i; j++) k.tex("0", xR + j * c + c / 2, top + i * c + c / 2, { color: C.blass, size: 12 });
-  k.tex("\\bR", xR + n * c + 8, top + (n * c) / 2, { anchor: "l" });
+  k.tex("\\bR", xR + n * c + 8, top + (n * c) / 2 - 8, { anchor: "l" });
+  k.tex("n \\times n", xR + n * c + 8, top + (n * c) / 2 + 10, { anchor: "l", color: C.achse, size: 12 });
   k.tex("\\bnull", xR + n * c + 8, top + n * c + ((m - n) * c) / 2, { anchor: "l", color: C.orange });
-  k.tex("n \\times n", xR + n * c / 2, top - 8, { anchor: "b", color: C.achse, size: 14 });
 
   return k.svg();
 }

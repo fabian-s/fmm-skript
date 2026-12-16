@@ -56,7 +56,7 @@ export default async function ({ figure }) {
   };
   brace(X[1] + 2, Y[0] + 12, Y[1] - 13, C.orange, "\\eta_g", "l");
   // verstärkter Zwischenfehler zwischen h(y) und h(ỹ)
-  brace(X[2] + 46, Y[0] + 12, Y[1] - 12, C.orange, "\\approx \\kappa_{rel}(h, \\by)\\, \\eta_g");
+  brace(X[2] + 46, Y[0] + 12, Y[1] - 12, C.orange, "\\lesssim \\kappa_{rel}(h, \\by)\\, \\eta_g");
   brace(X[2] + 46, Y[1] + 12, Y[2] - 12, C.rot, "\\eta_h");
   return k.svg();
 }

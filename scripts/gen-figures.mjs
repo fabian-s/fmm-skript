@@ -5,8 +5,9 @@
  * Aufruf: npm run gen:figures            (alle)
  *         npm run gen:figures -- konvex  (nur Dateien, deren Pfad „konvex" enthält)
  *         npm run gen:figures -- --print <ausgabeordner>
- *            schreibt zusätzlich Druckfassungen (Theme-Variablen → helle Farben)
- *            als <kap>--<name>.svg dorthin (für scripts/pdf).
+ *            schreibt NUR Druckfassungen (Theme-Variablen → helle Farben)
+ *            als <kap>--<name>.svg dorthin (für scripts/pdf), die Web-SVGs bleiben.
+ *         npm run gen:figures -- --check   prüft, ob die eingecheckten SVGs aktuell sind
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +19,10 @@ const chapters = path.join(root, "src/chapters");
 
 const args = process.argv.slice(2);
 let printDir = null;
+// --check: nichts schreiben, nur prüfen, ob die eingecheckten SVGs aktuell sind
+const check = args.includes("--check");
+if (check) args.splice(args.indexOf("--check"), 1);
+const stale = [];
 const pi = args.indexOf("--print");
 if (pi >= 0) {
   printDir = path.resolve(args[pi + 1]);
@@ -40,9 +45,16 @@ for (const { kap, dir, f } of jobs) {
   const mod = await import(pathToFileURL(path.join(dir, f)).href);
   const svg = await mod.default({ figure, file: `${kap}/${name}` });
   if (typeof svg !== "string" || !svg.startsWith("<svg")) throw new Error(`${kap}/${f}: kein SVG zurückgegeben`);
-  fs.writeFileSync(path.join(dir, `${name}.svg`), svg);
-  if (printDir) fs.writeFileSync(path.join(printDir, `${kap}--${name}.svg`), forPrint(svg));
+  const target = path.join(dir, `${name}.svg`);
+  if (check) {
+    if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== svg) stale.push(`${kap}/figures/${name}.svg`);
+  } else if (printDir) fs.writeFileSync(path.join(printDir, `${kap}--${name}.svg`), forPrint(svg));
+  else fs.writeFileSync(target, svg);
   n++;
   console.log(`  ${kap}/figures/${name}.svg  (${(svg.length / 1024).toFixed(1)} KB)`);
 }
 console.log(`gen-figures: ${n} Abbildung(en)`);
+if (check && stale.length) {
+  console.error(`gen-figures --check: ${stale.length} SVG(s) passen nicht zu ihrer Quelle (npm run gen:figures):\n  ${stale.join("\n  ")}`);
+  process.exit(1);
+}

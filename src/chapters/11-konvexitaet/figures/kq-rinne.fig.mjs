@@ -34,8 +34,8 @@ export default async function ({ figure }) {
     nx: 16,
     ny: 18,
     grid: 4,
-    az: -18,
-    el: 52,
+    az: -35,
+    el: 40,
     rect: { x: 4, y: 4, w: k.w - 8, h: k.h - 30 },
     curves: [{ pts: line(30, (t) => [-1 + 2 * t, 0]), color: C.orange, width: 2.6 }],
     points: [

@@ -27,7 +27,7 @@ export default async function ({ figure }) {
   k.rect(x0, top - dG, F, dG, { color: C.gruen, width: 1.4 });
   k.rect(x0 + F, top - dG, dF, dG, { color: "none", width: 0, fill: C.rot, opacity: 0.3 });
   k.rect(x0 + F, top - dG, dF, dG, { color: C.rot, width: 1.4 });
-  k.tex("\\cred{\\sim h^2}", x0 + F + dF + 4, top - dG / 2, { anchor: "l", size: 13 });
+  k.tex("\\cred{O(h^2)}", x0 + F + dF + 4, top - dG / 2, { anchor: "l", size: 13 });
   k.tex("\\cblue{f(x)\\,g(x)}", x0 + F / 2, top + G / 2, { size: 15 });
 
   // Seitenmaße unten und links

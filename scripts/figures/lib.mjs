@@ -169,8 +169,10 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
       const gen = contours().size([nx, ny]).thresholds(levels).smooth(true);
       // d3-contour liefert geschlossene Flächen; deren Kanten am Gitterrand
       // sind keine Höhenlinien und werden weggelassen.
-      const side = ([gx, gy]) =>
-        gx <= 0.5 ? "L" : gx >= nx - 0.5 ? "R" : gy <= 0.5 ? "T" : gy >= ny - 0.5 ? "B" : "";
+      // Seiten des Gitterrands, auf denen ein Punkt liegt (Ecken liegen auf zweien)
+      const sides = ([gx, gy]) =>
+        (gx <= 0.5 ? "L" : "") + (gx >= nx - 0.5 ? "R" : "") + (gy <= 0.5 ? "T" : "") + (gy >= ny - 0.5 ? "B" : "");
+      const shareSide = (p, q) => [...sides(p)].some((c) => sides(q).includes(c));
       const toPx = ([gx, gy]) => [
         Math.min(w, Math.max(0, ((gx - 0.5) / (nx - 1)) * w)),
         Math.min(h, Math.max(0, ((gy - 0.5) / (ny - 1)) * h)),
@@ -182,7 +184,7 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
             for (let i = 0; i < ring.length; i++) {
               const p = ring[i];
               const q = ring[i - 1];
-              const onEdge = !filled && q && side(p) !== "" && side(p) === side(q);
+              const onEdge = !filled && q && shareSide(p, q);
               const [px, py] = toPx(p);
               d += `${!q || onEdge ? "M" : "L"}${fmt(px)} ${fmt(py)}`;
             }
@@ -301,7 +303,7 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
         const col = pt.color ?? C.text;
         prims.push({
           depth: r[2] - cell,
-          svg: `<circle cx="${fmt(cx)}" cy="${fmt(cy)}" r="${pt.r ?? 3.5}" fill="${pt.hollow ? "#ffffff" : col}" stroke="${col}" stroke-width="${pt.hollow ? 1.6 : 0}"/>`,
+          svg: `<circle cx="${fmt(cx)}" cy="${fmt(cy)}" r="${pt.r ?? 3.5}" fill="${pt.hollow ? C.grund : col}" stroke="${col}" stroke-width="${pt.hollow ? 1.6 : 0}"/>`,
         });
       }
       prims.sort((p, q) => q.depth - p.depth);

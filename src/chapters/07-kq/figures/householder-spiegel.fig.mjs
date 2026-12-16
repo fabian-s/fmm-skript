@@ -9,7 +9,7 @@
 export default async function ({ figure }) {
   const k = await figure({
     w: 240,
-    h: 175,
+    h: 142, // gleicher Maßstab in x und y (Winkel und Kreise unverzerrt)
     alt: "Obere Hälfte eines Kreises vom Radius der Länge von a. Der Pfeil a zeigt schräg nach rechts oben. Ein roter Pfeil v führt vom linken Kreispunkt auf der waagerechten Achse zur Spitze von a. Eine Gerade durch den Ursprung senkrecht zu v ist der Spiegel; sie halbiert den Winkel zwischen a und dem linken Ziel. Blass gestrichelt der Spiegel zum rechten Ziel.",
   });
   const { C } = k;

@@ -94,8 +94,12 @@ function ref(_m, kind, slug) {
     const e = NUM.eqs[slug] ?? NUM.eqs[slug.replace(/^eq-/, "")];
     return e ? `Gleichung (${e.num})` : "der Gleichung oben";
   }
+  if (kind === "abb") {
+    const f = NUM.figs?.[slug];
+    return f ? `Abbildung ${f.num}` : `Abbildung ${slug}`;
+  }
   if (kind === "num") {
-    for (const d of [NUM.sections, NUM.subs, NUM.envs, NUM.eqs]) if (d[slug]) return d[slug].num;
+    for (const d of [NUM.sections, NUM.subs, NUM.envs, NUM.eqs, NUM.figs ?? {}]) if (d[slug]) return d[slug].num;
     return slug;
   }
   const e = NUM.envs[slug];
@@ -164,6 +168,10 @@ function clean(txt) {
       const s = arg.match(/^\{loesung=([^\s}]+)/);
       return `\n[Schätzfrage – Lösung: ${s ? s[1] : "?"}]\n`;
     }
+    if (d === "abbildung") {
+      const f = NUM.figs?.[(arg.match(/bild="([a-z0-9-]+)/) ?? [])[1]];
+      return `\n[Abbildung${f ? " " + f.num : ""}]\n`;
+    }
     if (d === "beweis") return "\n[Beweis]\n";
     if (d === "schritt") return "\n[Beweisschritt]\n";
     return `\n[${KIND[d] ?? d[0].toUpperCase() + d.slice(1)}${title ? " – " + title : ""}]\n`;
@@ -182,7 +190,7 @@ function clean(txt) {
 
   txt = txt.replace(/\s*:id\[[\w-]+\]/g, "");
   txt = txt.replace(/\{#[\w-]+\}/g, "");
-  txt = txt.replace(/@(sec|kap|eq|num|satz|definition|beispiel|bemerkung|korollar|lemma|algorithmus):([\w/-]+)/g, ref);
+  txt = txt.replace(/@(sec|kap|eq|abb|num|satz|definition|beispiel|bemerkung|korollar|lemma|algorithmus):([\w/-]+)/g, ref);
   txt = txt.replace(/\\c(?:blue|red|green|orange|purp|b|bgreen|bred|bpurp|borange)\{/g, "{");
   txt = txt.replace(/\n{3,}/g, "\n\n");
   return txt.trim();

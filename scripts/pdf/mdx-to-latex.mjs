@@ -714,11 +714,25 @@ function containerDirective(n) {
     for (const b of names)
       if (!existsSync(join(root, "src", "chapters", currentChapterId, "figures", `${b}.svg`)))
         warn("Abbildung fehlt", `${currentChapterId}/figures/${b}.svg`);
-    const files = names.map((b) => `\\fmmabbbild{fig/${currentChapterId}--${b}.pdf}`).join("\\hspace{1.5em}");
+    // Breite im Druck: Randbild 0.4\fmmtb (240 px); breite Bilder im selben
+    // Maßstab (0.4 je 240 px Entwurfsbreite), höchstens 0.95\fmmtb, aufgeteilt
+    // auf die Bilder einer Reihe.
+    const breit = "breit" in a && !n.fmmInZeile;
+    const svgW = (b) => {
+      const f = join(root, "src", "chapters", currentChapterId, "figures", `${b}.svg`);
+      const m = existsSync(f) ? /width="([0-9.]+)"/.exec(readFileSync(f, "utf8").slice(0, 400)) : null;
+      return m ? +m[1] : 240;
+    };
+    const total = names.reduce((s, b) => s + svgW(b), 0) || 240;
+    const scale = breit ? Math.min(0.4 / 240, 0.95 / total) : 0.4 / 240;
+    const files = names
+      .map((b) => `\\fmmabbbild[${(svgW(b) * (breit ? scale : 0.4 / 240 / Math.max(1, names.length))).toFixed(3)}]{fig/${currentChapterId}--${b}.pdf}`)
+      .join("\\hspace{1.5em}");
     const fig = numbers.figs?.[names[0]];
     if (!fig) warn("Abbildung nicht in der Nummerntabelle", names[0]);
     const nr = fig ? `\\phantomsection\\label{${fig.anchor}}\\textbf{Abbildung ${fig.num}.} ` : "";
-    const body = `${files}\n\\fmmabbunterschrift{${nr}${blocks(n.children).trim()}}`;
+    const capW = breit ? Math.max(0.45, Math.min(0.85, total * scale)).toFixed(2) : "0.45";
+    const body = `${files}\n\\fmmabbunterschrift[${capW}]{${nr}${blocks(n.children).trim()}}`;
     return n.fmmInZeile ? body : `\\begin{fmmabbildung}\n${body}\n\\end{fmmabbildung}`;
   }
 

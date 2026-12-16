@@ -655,8 +655,8 @@ export default function remarkFmm(options = {}) {
         if (!node.children?.length)
           fail(node, `:::abbildung braucht eine Bildunterschrift (ein Satz)`, "remark-fmm:abbildung");
         const vars = names.map((n) => {
-          if (!/^[a-z0-9-]+$/.test(n))
-            fail(node, `Abbildungsname „${n}": nur a-z, 0-9, -`, "remark-fmm:abbildung");
+          if (!/^[a-z0-9][a-z0-9-]*$/.test(n))
+            fail(node, `Abbildungsname „${n}": a-z, 0-9, - (nicht am Anfang)`, "remark-fmm:abbildung");
           const svgFile = path.join(path.dirname(file.path ?? "."), "figures", `${n}.svg`);
           if (!fs.existsSync(svgFile))
             fail(

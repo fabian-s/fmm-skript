@@ -2455,7 +2455,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.7",
    "file": "src/chapters/13-funktionsapproximation/S137.mdx",
-   "line": 375,
+   "line": 371,
    "legacy": false,
    "kind": "Bemerkung",
    "directive": "bemerkung",
@@ -11563,7 +11563,7 @@
    "chapter": "13-funktionsapproximation",
    "section": "13.7",
    "file": "src/chapters/13-funktionsapproximation/S137.mdx",
-   "line": 364,
+   "line": 401,
    "legacy": false,
    "anchor": "abb-glaettung-regime"
   },
