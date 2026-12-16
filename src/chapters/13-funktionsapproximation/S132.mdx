@@ -5,15 +5,10 @@ dieselben drei Punkte laufen eine Parabel, ein Polygonzug, ein kubisches
 Polynom und eine wellige Sinuskurve, und alle vier erfüllen die
 Interpolationsbedingungen exakt. Wir suchen den Interpolanten deshalb nur
 noch in einem kleinen, endlichdimensionalen Ansatzraum. Lassen wir nur
-Parabeln $\cgreen{\wh{f}(x)} = a_1 + a_2 x + a_3 x^2$ zu, so werden die
-Bedingungen an den Punkten $\cblue{(0, 1)}$, $\cblue{(1, 2)}$,
-$\cblue{(2, 5)}$ zu drei linearen Gleichungen für drei Zahlen:
-
-$$
-a_1 = \cblue{1}, \qquad a_1 + a_2 + a_3 = \cblue{2}, \qquad a_1 + 2a_2 + 4a_3 = \cblue{5} .
-$$
-
-Aus der Suche nach
+Parabeln $\cgreen{\wh{f}(x)} = a_1 + a_2 x + a_3 x^2$ zu, so wird etwa
+die Bedingung $\cgreen{\wh{f}(2)} = \cblue{5}$ zur linearen Gleichung
+$a_1 + 2a_2 + 4a_3 = \cblue{5}$ für die drei Zahlen $a_1, a_2, a_3$
+(@beispiel:basisdarstellung-konkret). Aus der Suche nach
 einer Funktion wird damit die Suche nach endlich vielen Zahlen, und dafür
 haben wir seit @kap:lgs die Werkzeuge.
 
