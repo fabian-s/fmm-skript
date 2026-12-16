@@ -167,9 +167,12 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
 - PR #11 (Phase E, Abbildungen) ist in diesen Branch gemergt und lokal nachgezogen (`64a8e62`).
 - Ab jetzt: **alle Agenten mit `model: "opus"`**, auch Autoren und Prüfer; höchstens **fünf**
   gleichzeitig (Dozent, 16.12., später am Tag; vorher zwei).
-- Laufend: 13b (S134–S135), 13c (S136–S137), 13d (S138–S139, SUe), Gegenprüfung Kap. 12
-  (`12-pruefung.md`), Straffungsprüfung 07–10 (`streichungen-07-10.md`). Danach Gegenprüfung Kap. 13,
-  `gen:numbers` + Build, Phasen B–D.
+- Fertig: 13b (`c1acc0f`), 13c (`4e59bcf`).
+- Laufend: 13d (S138–S139, SUe), Gegenprüfung Kap. 12 (`12-pruefung.md`), Straffungsprüfung 07–10
+  (`streichungen-07-10.md`), Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181),
+  Phase C Pop-ups (`C-popups.md`; neue Pop-ups werden erst in Phase D im Text eingehängt).
+- Danach: Gegenprüfung Kap. 13, Phase B für Kap. 07–13 (je nach Freiwerden der Kapitel),
+  `gen:numbers` + Build, Phase D.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
