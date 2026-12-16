@@ -622,7 +622,7 @@ export function Taylor2DWidget({ aufgeloest = false }: { aufgeloest?: boolean })
           ∇f(x) = ({fmt(g[0], 4)}; {fmt(g[1], 4)})
         </div>
         <div style={{ color: ORANGE }}>
-          H_f(x) = ({fmt(H[0][0], 3)}, {fmt(H[0][1], 3)}; {fmt(H[1][0], 3)}, {fmt(H[1][1], 3)}), det ={" "}
+          H_f(x) = ({fmt(H[0][0], 3)} {fmt(H[0][1], 3)}; {fmt(H[1][0], 3)} {fmt(H[1][1], 3)}), det ={" "}
           {fmt(detH, 3)}
         </div>
         <div style={{ color: ROT }}>
@@ -651,19 +651,20 @@ export function Taylor2DWidget({ aufgeloest = false }: { aufgeloest?: boolean })
 export function Taylor2DSchaetzung() {
   return (
     <Schaetzfrage
-      frage="Wir halbieren den Messradius um den Entwicklungspunkt. Um welchen Faktor fällt der Fehler der Tangentialebene T₁?"
+      frage="Wir halbieren den Messradius um den Entwicklungspunkt. Um welchen Faktor fällt der Fehler der Quadrik T₂?"
       variante="auswahl"
-      loesung="vier"
+      loesung="acht"
       optionen={[
-        { id: "zwei", text: "Faktor 2" },
         { id: "vier", text: "Faktor 4" },
         { id: "acht", text: "Faktor 8" },
+        { id: "sechzehn", text: "Faktor 16" },
       ]}
       verdeckt={
         <p className="max-w-prose text-sm">
-          Gemessen sind es 4,34 in der Voreinstellung: Der Fehler fällt von 0,2672 auf 0,0616. Für
-          T₂ steht an derselben Stelle 8,07. Der Grund steht in {ref("korollar:taylorapproximation-fuer-vektor-zu")}: Der Restterm von
-          T₁ wächst wie ‖h‖², der von T₂ wie ‖h‖³.
+          Gemessen sind es 8,07 in der Voreinstellung, für die Tangentialebene T₁ an derselben
+          Stelle 4,34 (der Fehler fällt dort von 0,2672 auf 0,0616). Der Grund steht in{" "}
+          {ref("korollar:taylorapproximation-fuer-vektor-zu")}: Der Restterm von T₁ wächst wie
+          ‖h‖², der von T₂ wie ‖h‖³; halber Abstand teilt ihn also durch 2² = 4 bzw. 2³ = 8.
         </p>
       }
     >

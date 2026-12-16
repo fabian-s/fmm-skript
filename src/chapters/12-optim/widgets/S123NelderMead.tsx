@@ -297,8 +297,8 @@ export function NelderMeadSimplex() {
               c
             </text>
             <text
-              x={px(reflex[0]) + 6}
-              y={py(reflex[1]) + 13}
+              x={Math.min(Math.max(px(reflex[0]) + 6, 4), W - 22)}
+              y={Math.min(Math.max(py(reflex[1]) + 13, 30), H - 16)}
               fontSize="11"
               fill={ORANGE}
               stroke="white"

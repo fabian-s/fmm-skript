@@ -229,7 +229,7 @@ export function S73NormerhaltungWidget() {
         </Verdikt>
       ) : zufallstreffer ? (
         <Verdikt kind="warn" className="mt-2" titel="Zufallstreffer, keine Regel:">
-          Bei <M>{`m = ${fmtDe(mult, 2)}`}</M> stimmt ‖Mv‖₂ ausnahmsweise mit ‖v‖₂ überein – aber
+          Bei <M>{`m = ${fmtDe(mult, 2).replace(",", "{,}")}`}</M> stimmt ‖Mv‖₂ ausnahmsweise mit ‖v‖₂ überein – aber
           nur für <em>dieses</em> v: Die Scherung spiegelt es gerade an der x₁-Achse. Eine
           Scherung mit <M>{"m \\ne 0"}</M> ist keine Orthogonalmatrix; das sieht man am
           Einheitskreis, aus dem eine Ellipse geworden ist. Ein anderes v wird hier sehr wohl

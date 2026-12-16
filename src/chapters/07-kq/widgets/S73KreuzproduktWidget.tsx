@@ -35,7 +35,12 @@ import { ref } from "../../numbers.generated";
 
 function fmt17(x: number): string {
   const s = x.toPrecision(17);
-  return s.includes("e") ? s : s.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+  // Dezimalkomma wie im Text; in TeX zusätzlich als {,} (siehe fmt17Tex).
+  return s.includes("e") ? s : s.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "").replace(".", ",");
+}
+
+function fmt17Tex(x: number): string {
+  return fmt17(x).replace(",", "{,}");
 }
 
 /** fl(1 + ε²) = 1 sobald ε² ≤ 2⁻⁵³, d. h. ε ≤ 2^(−26,5) ≈ 1,05·10⁻⁸. */
@@ -65,7 +70,7 @@ function KreuzproduktTafel() {
         <M>{"\\operatorname{fl}(1 + \\eps^2)"}</M>.
       </Aufgabe>
       <Slider label="k (ε = 10⁻ᵏ)" value={k} onChange={setK} min={4} max={10} step={0.1} fmt={(v) => v.toFixed(1).replace(".", ",")} />
-      <MD>{`\\operatorname{fl}(\\bA^\\top\\bA) = \\begin{pmatrix} ${fmt17(d)} & 1 \\\\ 1 & ${fmt17(d)} \\end{pmatrix}`}</MD>
+      <MD>{`\\operatorname{fl}(\\bA^\\top\\bA) = \\begin{pmatrix} ${fmt17Tex(d)} & 1 \\\\ 1 & ${fmt17Tex(d)} \\end{pmatrix}`}</MD>
       <ul className="my-2 list-disc space-y-1 pl-5 font-mono text-xs">
         <li>ε = {expDe(eps)}, ε² = {expDe(eps * eps)}</li>
         <li>gespeicherter Diagonaleintrag fl(1 + ε²) = {fmt17(d)}</li>

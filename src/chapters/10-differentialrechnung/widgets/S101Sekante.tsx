@@ -420,12 +420,12 @@ function SekanteTafel({ aufgeloest }: { aufgeloest: boolean }) {
 
       <div className="max-w-prose font-mono text-sm">
         <div style={{ color: VIOLETT }}>
-          Differenzenquotient rechts (f(x+h) − f(x))/h = {fmt(steigungRechts, 4)}
+          Steigung der rechten Sekante (f(x+h) − f(x))/h = {fmt(steigungRechts, 4)}
         </div>
         <div style={{ color: VIOLETT }}>
-          Differenzenquotient links (f(x) − f(x−h))/h = {fmt(steigungLinks, 4)}
+          Steigung der linken Sekante (f(x) − f(x−h))/h = {fmt(steigungLinks, 4)}
         </div>
-        <div style={{ color: GRUEN }}>Ableitung f′(x) = {fmt(ableitung, 4)}</div>
+        <div style={{ color: GRUEN }}>Steigung der Tangente f′(x) = {fmt(ableitung, 4)}</div>
         <div style={{ color: ROT }}>
           Restterm r(h) = f(x+h) − f(x) − f′(x)h = {fmt(rest, 5)}
         </div>
@@ -475,7 +475,7 @@ export function SekanteTangenteWidget() {
       verdeckt={
         <p className="text-sm">
           Bei f(x) = x² ist r(h) = h² exakt, also fällt der Restterm auf ein Viertel und der
-          relative Fehler |r(h)|/|h| auf die Hälfte. Genau diese beiden Größen unterscheidet{" "}
+          relative Fehler |r(h)|/|h| auf die Hälfte. Diese beiden Größen trennt{" "}
           {ref("definition:frechet-ableitung")}: klein werden muss der Quotient, nicht der Restterm allein.
         </p>
       }

@@ -113,7 +113,7 @@ const breite = (z: number) => 2 ** -z;
 const Z_MAX = 12;
 
 export function ZoomWidget() {
-  const clipId = `clip-${useId().replace(/:/g, "")}`;
+  const clipId = `clip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [kurveId, setKurveId] = useState("quadrat");
   const [x0, setX0] = useState(0);
   const [z, setZ] = useState(1);

@@ -112,8 +112,8 @@ export function TensorbasisExplorer() {
       <ViewControls value={sicht} onChange={setSicht} />
       <Verdikt kind={k.d === 0 ? "ok" : "neutral"}>
         {k.d === 0
-          ? `Bei c₂₂ = 0 liegt der Punkt bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)} auf einer Ebene: Die Steigung in x-Richtung ist c₂₁ = ${fmtDe(k.b, 1)}, für jedes y dieselbe.`
-          : `Bei c₂₂ = ${fmtDe(k.d, 1)} liegt derselbe Punkt in beiden Bildern bei f(${fmtDe(punkt[0], 2)}, ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)}. Ein ${k.d > 0 ? "positives" : "negatives"} c₂₂ ${k.d > 0 ? "hebt" : "senkt"} die Ecke (1, 1) gegenüber der Ebene, und die Höhenlinien krümmen sich ${k.d > 0 ? "von" : "zu"} ihr ${k.d > 0 ? "weg" : "hin"}. Die Steigung entlang der blauen Linie ist c₂₁ + c₂₂ · y = ${fmtDe(k.b, 1)} + ${fmtDe(k.d, 1)} · ${fmtDe(punkt[1], 2)} = ${fmtDe(k.b + k.d * punkt[1], 2)}; sie hängt von y ab. Das meint Kopplung von x und y.`}
+          ? `Bei c₂₂ = 0 liegt der Punkt bei f(${fmtDe(punkt[0], 2)}; ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)} auf einer Ebene: Die Steigung in x-Richtung ist c₂₁ = ${fmtDe(k.b, 1)}, für jedes y dieselbe.`
+          : `Bei c₂₂ = ${fmtDe(k.d, 1)} liegt derselbe Punkt in beiden Bildern bei f(${fmtDe(punkt[0], 2)}; ${fmtDe(punkt[1], 2)}) = ${fmtDe(z, 2)}. Ein ${k.d > 0 ? "positives" : "negatives"} c₂₂ ${k.d > 0 ? "hebt" : "senkt"} die Ecke (1, 1) gegenüber der Ebene, und die Höhenlinien krümmen sich ${k.d > 0 ? "von" : "zu"} ihr ${k.d > 0 ? "weg" : "hin"}. Die Steigung entlang der blauen Linie ist c₂₁ + c₂₂ · y = ${fmtDe(k.b, 1)} + ${fmtDe(k.d, 1)} · ${fmtDe(punkt[1], 2)} = ${fmtDe(k.b + k.d * punkt[1], 2)}; sie hängt von y ab. Das meint Kopplung von x und y.`}
       </Verdikt>
     </div>
   );

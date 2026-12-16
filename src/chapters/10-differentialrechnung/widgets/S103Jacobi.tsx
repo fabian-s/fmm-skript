@@ -772,7 +772,7 @@ function LinearisierungsTafeln({ aufgeloest }: { aufgeloest: boolean }) {
       </div>
 
       <div className="overflow-x-auto">
-        <M>{`\\boldsymbol{J}_f(\\boldsymbol{x}_0) = \\begin{pmatrix} ${fmt(d.Jm[0][0], 3)} & ${fmt(d.Jm[0][1], 3)} \\\\ ${fmt(d.Jm[1][0], 3)} & ${fmt(d.Jm[1][1], 3)} \\end{pmatrix}, \\quad \\det \\boldsymbol{J}_f(\\boldsymbol{x}_0) = ${fmt(d.det, 3)}`}</M>
+        <M>{`\\boldsymbol{J}_f(\\boldsymbol{x}_0) = \\begin{pmatrix} ${fmt(d.Jm[0][0], 3).replace(",", "{,}")} & ${fmt(d.Jm[0][1], 3).replace(",", "{,}")} \\\\ ${fmt(d.Jm[1][0], 3).replace(",", "{,}")} & ${fmt(d.Jm[1][1], 3).replace(",", "{,}")} \\end{pmatrix}, \\quad \\det \\boldsymbol{J}_f(\\boldsymbol{x}_0) = ${fmt(d.det, 3).replace(",", "{,}")}`}</M>
       </div>
 
       {/*

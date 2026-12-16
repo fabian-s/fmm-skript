@@ -221,8 +221,9 @@ export function LogistikWidget() {
   return (
     <div className="space-y-3">
       <Aufgabe>
-        Schieben wir β, bis der orange Fehlerbalken links am längsten wird, und lesen rechts ab,
-        was das für die Steigung der Verlustkurve bedeutet.
+        Schalten wir auf die Klasse y = 0 und schieben β nach rechts, bis der orange
+        Fehlerbalken links am längsten wird (bei y = 1 wäre es ganz nach links); rechts lesen wir
+        ab, was das für die Steigung der Verlustkurve bedeutet.
       </Aufgabe>
 
       <div className="flex flex-wrap items-center gap-2">

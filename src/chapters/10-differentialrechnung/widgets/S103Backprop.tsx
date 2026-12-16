@@ -44,6 +44,8 @@ const W2: [number, number] = [2, -1];
 const X2 = 2;
 const ZIEL = 1;
 
+/** fmtDe für MathJax: Dezimalkomma ohne Interpunktionsabstand. */
+const ft = (x: number) => fmt(x).replace(",", "{,}");
 const paar = (a: number, b: number) => `(${fmt(a)}; ${fmt(b)})`;
 
 type Knoten = "x" | "a" | "z" | "y" | "L";
@@ -211,47 +213,47 @@ export function BackpropWidget() {
     {
       knoten: "a",
       phase: "vorwaerts",
-      tex: `\\boldsymbol{a}_1 = \\boldsymbol{W}_1\\boldsymbol{x} = (${fmt(v.a[0])};\\ ${fmt(v.a[1])})^\\top`,
+      tex: `\\boldsymbol{a}_1 = \\boldsymbol{W}_1\\boldsymbol{x} = (${ft(v.a[0])};\\ ${ft(v.a[1])})^\\top`,
     },
     {
       knoten: "z",
       phase: "vorwaerts",
-      tex: `\\boldsymbol{z}_1 = \\max(\\boldsymbol{0}, \\boldsymbol{a}_1) = (${fmt(v.z[0])};\\ ${fmt(v.z[1])})^\\top`,
+      tex: `\\boldsymbol{z}_1 = \\max(\\boldsymbol{0}, \\boldsymbol{a}_1) = (${ft(v.z[0])};\\ ${ft(v.z[1])})^\\top`,
     },
     {
       knoten: "y",
       phase: "vorwaerts",
-      tex: `\\hat{y} = \\boldsymbol{W}_2\\boldsymbol{z}_1 = ${fmt(v.yh)}`,
+      tex: `\\hat{y} = \\boldsymbol{W}_2\\boldsymbol{z}_1 = ${ft(v.yh)}`,
     },
     {
       knoten: "L",
       phase: "vorwaerts",
-      tex: `L = \\tfrac12(\\hat{y} - y)^2 = \\tfrac12(${fmt(v.yh)} - ${fmt(ZIEL)})^2 = ${fmt(v.L)}`,
+      tex: `L = \\tfrac12(\\hat{y} - y)^2 = \\tfrac12(${ft(v.yh)} - ${ft(ZIEL)})^2 = ${ft(v.L)}`,
     },
     {
       knoten: "y",
       phase: "rueckwaerts",
-      tex: `\\frac{\\partial L}{\\partial \\hat{y}} = \\hat{y} - y = ${fmt(v.dy)}`,
+      tex: `\\frac{\\partial L}{\\partial \\hat{y}} = \\hat{y} - y = ${ft(v.dy)}`,
     },
     {
       knoten: "z",
       phase: "rueckwaerts",
-      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{z}_1} = \\frac{\\partial L}{\\partial \\hat{y}}\\,\\boldsymbol{W}_2 = (${fmt(v.dz[0])},\\ ${fmt(v.dz[1])})`,
+      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{z}_1} = \\frac{\\partial L}{\\partial \\hat{y}}\\,\\boldsymbol{W}_2 = (${ft(v.dz[0])},\\ ${ft(v.dz[1])})`,
     },
     {
       knoten: "z",
       phase: "rueckwaerts",
-      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{W}_2} = \\frac{\\partial L}{\\partial \\hat{y}}\\,\\boldsymbol{z}_1^\\top = (${fmt(v.dW2[0])},\\ ${fmt(v.dW2[1])})`,
+      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{W}_2} = \\frac{\\partial L}{\\partial \\hat{y}}\\,\\boldsymbol{z}_1^\\top = (${ft(v.dW2[0])},\\ ${ft(v.dW2[1])})`,
     },
     {
       knoten: "a",
       phase: "rueckwaerts",
-      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{a}_1} = \\frac{\\partial L}{\\partial \\boldsymbol{z}_1}\\,\\operatorname{diag}(${v.ind[0]}, ${v.ind[1]}) = (${fmt(v.da[0])},\\ ${fmt(v.da[1])})`,
+      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{a}_1} = \\frac{\\partial L}{\\partial \\boldsymbol{z}_1}\\,\\operatorname{diag}(${v.ind[0]}, ${v.ind[1]}) = (${ft(v.da[0])},\\ ${ft(v.da[1])})`,
     },
     {
       knoten: "x",
       phase: "rueckwaerts",
-      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{W}_1} = \\left(\\frac{\\partial L}{\\partial \\boldsymbol{a}_1}\\right)^\\top \\boldsymbol{x}^\\top = \\begin{pmatrix} ${fmt(v.dW1[0][0])} & ${fmt(v.dW1[0][1])} \\\\ ${fmt(v.dW1[1][0])} & ${fmt(v.dW1[1][1])} \\end{pmatrix}`,
+      tex: `\\frac{\\partial L}{\\partial \\boldsymbol{W}_1} = \\left(\\frac{\\partial L}{\\partial \\boldsymbol{a}_1}\\right)^\\top \\boldsymbol{x}^\\top = \\begin{pmatrix} ${ft(v.dW1[0][0])} & ${ft(v.dW1[0][1])} \\\\ ${ft(v.dW1[1][0])} & ${ft(v.dW1[1][1])} \\end{pmatrix}`,
     },
   ];
 
@@ -270,8 +272,8 @@ export function BackpropWidget() {
     adjungierte.L = "1";
     adjungierte.y = fmt(v.dy);
   }
-  if (schritt >= 6) adjungierte.z = `(${fmt(v.dz[0])}, ${fmt(v.dz[1])})`;
-  if (schritt >= 8) adjungierte.a = `(${fmt(v.da[0])}, ${fmt(v.da[1])})`;
+  if (schritt >= 6) adjungierte.z = paar(v.dz[0], v.dz[1]);
+  if (schritt >= 8) adjungierte.a = paar(v.da[0], v.da[1]);
 
   const aktuell = schritt > 0 ? schritte[schritt - 1] : null;
   const fertig = schritt >= schritte.length;
@@ -325,14 +327,14 @@ export function BackpropWidget() {
           </>
         ) : schritt === 0 ? (
           <>
-            Ausgangslage: nur die Eingabe <M>{`\\boldsymbol{x} = (${fmt(v.x[0])};\\ ${fmt(v.x[1])})^\\top`}</M>{" "}
+            Ausgangslage: nur die Eingabe <M>{`\\boldsymbol{x} = (${ft(v.x[0])};\\ ${ft(v.x[1])})^\\top`}</M>{" "}
             steht fest. Vorwärts entstehen erst die Werte, rückwärts danach die Ableitungen,
             beides in derselben Kette, aber in umgekehrter Richtung.
           </>
         ) : schritt <= 4 ? (
           <>
             Vorwärtslauf: Bisher sind nur Funktionswerte entstanden (blau). Der aktuelle
-            Verlust wäre <M>{`L = ${fmt(v.L)}`}</M>; Ableitungen gibt es noch keine, denn die
+            Verlust wäre <M>{`L = ${ft(v.L)}`}</M>; Ableitungen gibt es noch keine, denn die
             Kettenregel ({num("eq:kettenregel-fuer-jacobimatrizen")}) beginnt am Ende der Kette.
           </>
         ) : (

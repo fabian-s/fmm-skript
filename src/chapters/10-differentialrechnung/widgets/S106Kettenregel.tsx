@@ -139,7 +139,7 @@ const EPS = 1e-6;
 const fmt = (v: number, d = 3) => fmtDe(v, d);
 
 export function KettenregelWidget() {
-  const clipId = `clip-${useId().replace(/:/g, "")}`;
+  const clipId = `clip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [wahlId, setWahlId] = useState("potenz");
   const [x, setX] = useState(0.3);
 

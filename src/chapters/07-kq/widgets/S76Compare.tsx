@@ -148,7 +148,7 @@ export function CostWidget() {
         </Verdikt>
       ) : (
         <Verdikt kind="neutral" className="mt-2" titel="Überbestimmt:">
-          Bei <M>{`m = ${fmtDe(verh, 1)}\\,n`}</M> kostet QR das{" "}
+          Bei <M>{`m = ${fmtDe(verh, 1).replace(",", "{,}")}\\,n`}</M> kostet QR das{" "}
           <span className="font-mono">{fmtDe(ratio, 2)}</span>-Fache der Normalengleichungen; für{" "}
           <M>{"m/n \\to \\infty"}</M> klettert das Verhältnis gegen 2 und bleibt dort. Mehr als
           den doppelten Aufwand zahlen wir nie – das ist der Preis dafür, dass QR nur mit{" "}
