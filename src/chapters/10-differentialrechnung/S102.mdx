@@ -67,7 +67,9 @@ falls der Grenzwert existiert. Sie ist die gewöhnliche Ableitung nach $x_j$, be
 anderen Variablen wie Konstanten behandelt werden.
 :::
 
-Der Gradient sammelt diese $n$ :k[partiellen Ableitungen]{#partial-derivative} ein.
+Der Gradient sammelt diese $n$ :k[partiellen Ableitungen]{#partial-derivative} ein. Dass
+sie alle existieren, macht $f$ allein noch nicht differenzierbar (Gegenbeispiel im Selbsttest
+von @sec:zusammenfassung); die Definition setzt das deshalb voraus.
 
 :::definition[#gradient (Gradient)]
 Sei $f\colon \R^n \to \R$ eine in $\bx \in \R^n$
@@ -111,7 +113,7 @@ praktischer, und zwar an zwei Stellen der nächsten Abschnitte.
 Die Jacobimatrix aus @sec:jacobi hat für $f\colon \R^n \to \R^m$ das Format
 $m \times n$, im Fall $m = 1$ also $\R^{1 \times n}$. In der Zeilenkonvention sind Gradient
 und Jacobimatrix damit dasselbe Objekt. In der Kettenregel stehen die Faktoren außerdem in derselben
-Reihenfolge wie die Funktionen in $f \circ g$; in der
+Reihenfolge wie die Funktionen in $g \circ f$; in der
 Spaltenkonvention kehrt sich diese Reihenfolge um und die Faktoren tragen Transponierte.
 
 Im Gegenzug steht dort, wo der Gradient als Schritt im $\R^n$ auftritt, der
@@ -201,10 +203,6 @@ Richtung des stärksten Anstiegs, der negative in die des stärksten Abstiegs, u
 $\left\|\corange{\nabla f(\bx)}\right\|_2$ ist die Steigung in dieser Richtung.
 :::
 
-In @beispiel:gradient-einer-quadratischen-funktion ist $\corange{\nabla f(1, 1)} = (5, 7)$:
-Längs $\be_1$ steigt $f$ dort mit $5$, längs $\be_2$ mit $7$ und längs
-$\bd^\ast = (5, 7)^\top/\sqrt{74}$ mit $\sqrt{74} \approx 8{,}60$.
-
 :::::vertiefung[Warum der Gradient die Richtung des stärksten Anstiegs angibt]
 
 ::::beweis
@@ -239,6 +237,10 @@ das negative den Wert $-\left\|\bg\right\|_2$.
 :::
 
 ::::
+
+In @beispiel:gradient-einer-quadratischen-funktion ist $\corange{\nabla f(1, 1)} = (5, 7)$:
+Längs $\be_1$ steigt $f$ dort mit $5$, längs $\be_2$ mit $7$ und längs
+$\bd^\ast = (5, 7)^\top/\sqrt{74}$ mit $\sqrt{74} \approx 8{,}60$.
 
 :::::
 

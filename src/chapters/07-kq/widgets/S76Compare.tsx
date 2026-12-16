@@ -155,7 +155,7 @@ export function CostWidget() {
           <M>{"\\kappa_2(\\bA)"}</M> statt mit <M>{"\\kappa_2(\\bA)^2"}</M> arbeitet. Die SVD
           liegt mit Faktor <span className="font-mono">{fmtDe(svd / qr, 1)}</span> auf QR in einer
           anderen Größenordnung, aber immer noch in derselben{" "}
-          <M>{"O(mn^2 + n^3)"}</M>-Klasse ({ref("bemerkung:anmerkungen-zur-methodenwahl")}).
+          <M>{"O(mn^2)"}</M>-Klasse ({ref("bemerkung:anmerkungen-zur-methodenwahl")}).
         </Verdikt>
       )}
     </div>

@@ -179,8 +179,9 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   (`d695a94`; Abweichungen von den Empfehlungen: 37 b „generalisiert" überall, 50 a).
 - Fertig: Phase D Teil 2 (`9165b90`), Entscheidungen Kap. 01–06 (im Zwischenstand `4414c20`;
   `D-entscheidungen-01-06.md`).
-- Laufend: Entscheidungen Kap. 11–13 + Pop-ups (`D-entscheidungen-11-13.md`, Port 5188),
-  Entscheidungen Kap. 07–09 + Straffung Kap. 07 (`D-entscheidungen-07-09.md`, Port 5189),
+- Fertig auch: Entscheidungen Kap. 11–13 + Pop-ups (`5fff0bc`).
+- Laufend: Straffung Kap. 03/05/06 (`straffung-03-05-06.md`), Straffung Kap. 11/12
+  (`straffung-11-12.md`), Entscheidungen Kap. 07–09 + Straffung Kap. 07 (`D-entscheidungen-07-09.md`, Port 5189),
   Entscheidungen Kap. 10 + Straffung (`D-entscheidungen-10.md`, Port 5190).
 - Danach: `gen:numbers` + alle Prüfungen + voller Build + Browserprüfung, Wortzahlen je Kapitel,
   PR-Beschreibung #10, dann (Wunsch des Dozenten, 16.12. abends) ein Fable-Reviewer

@@ -278,10 +278,9 @@ $\cgreen{D_{\bx}^j f}$ überall denselben Zuwachs $\bh$ ein, so entsteht das Geg
 zu $f^{(j)}(x)h^j$.
 
 :::satz[#taylorentwicklung-ii (Taylorentwicklung II)]
-Seien $V$ ein normierter Vektorraum, $W$ ein Banachraum, $U\subseteq V$ offen,
-$k\ge 1$ und $f\colon U \to W$ in einer Umgebung von $\bx\in U$ $k$-mal
-stetig Fréchet-differenzierbar; kurz $f\in\Ccal^k$. Dann gibt es einen Rest
-$\cred{r_k(\bh)}\in W$ mit
+Seien $U\subseteq \R^n$ offen, $k\ge 1$ und $f\colon U \to \R^m$ in einer Umgebung
+von $\bx\in U$ $k$-mal stetig differenzierbar; kurz $f\in\Ccal^k$. Dann gibt es einen
+Rest $\cred{r_k(\bh)}\in \R^m$ mit
 
 $$ {#eq-taylorentwicklung-ii}
 \cblue{f(\bx + \bh)} = \cblue{f(\bx)}
@@ -293,10 +292,12 @@ $$ {#eq-taylorentwicklung-ii}
 $$
 :::
 
-Für uns ist $V = \R^n$ und $W = \R^m$; ein *Banachraum* ist ein vollständiger normierter
-Raum wie $\R^m$.
+:::::vertiefung[Allgemeine Fassung und Beweis der Taylorentwicklung II]
 
-:::::vertiefung[Beweis der allgemeinen Taylorentwicklung]
+@satz:taylorentwicklung-ii gilt wörtlich auch für $f\colon U \to W$ mit $U$ offen in
+einem normierten Vektorraum $V$ und einem *Banachraum* $W$, also einem vollständigen
+normierten Raum wie $\R^m$; die Ableitungen sind dann Fréchet-Ableitungen. Der folgende
+Beweis führt ihn in dieser Allgemeinheit.
 
 ::::beweis
 
@@ -626,9 +627,9 @@ $\ell(\btheta)$, sucht also eine Nullstelle der Score-Funktion
 $\corange{\nabla \ell(\btheta)}$. Dafür ist @eq:newton-raphson-verfahren gebaut, und die dabei
 gebrauchte Hesse-Matrix ist bis aufs Vorzeichen die beobachtete
 Fisher-Information aus @definition:fisher-informationsmatrix. Ersetzen wir sie durch ihren
-Erwartungswert, so heißt das Verfahren *Fisher-Scoring*; für verallgemeinerte
+Erwartungswert, so heißt das Verfahren *Fisher-Scoring*; für generalisierte
 lineare Modelle fällt es mit den *iterativ gewichteten kleinsten Quadraten*
-(IRLS) zusammen, in denen jeder Schritt ein gewichtetes
+(IRLS, in der R-Hilfe: IWLS) zusammen, in denen jeder Schritt ein gewichtetes
 :d[Kleinste-Quadrate-Problem]{#kleinste-quadrate-problem-kq-problem} im Sinne von @kap:kq ist.
 :::
 

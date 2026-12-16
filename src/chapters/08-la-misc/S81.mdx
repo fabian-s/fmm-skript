@@ -64,10 +64,11 @@ drei Probleme mit sich:
 :::
 ::::
 
-Auch die numerische lineare Algebra kennt direkte Eigenwertverfahren. In drei
-Situationen iterieren wir trotzdem lieber:
+Auch die Standardverfahren für alle Eigenwerte iterieren, etwa die QR-Iteration
+(@algorithmus:qr-iteration), und kosten $O(n^3)$. In drei Situationen greifen wir zu
+einfacheren Iterationen:
 
-- bei großen Matrizen ($n > 1000$), wo $O(n^3)$ zu teuer wird,
+- bei großen Matrizen, wo $O(n^3)$ zu teuer wird,
 - bei :k[dünnbesetzten Matrizen]{#sparse-matrix}, deren Struktur direkte
   Verfahren zerstören, weil sie die Nullen mit Zwischenergebnissen auffüllen,
 - wenn wir gar nicht alle Eigenwerte brauchen, sondern nur wenige, etwa die

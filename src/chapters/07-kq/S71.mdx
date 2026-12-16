@@ -58,12 +58,15 @@ $$
 
 daher der Name der Methode.
 
+::::vertiefung[Kleinstes Beispiel: der Mittelwert]
 :::beispiel[#mittelwert-als-kq-loesung (Der Mittelwert als KQ-Lösung)]
 Wir messen dieselbe Größe $x$ dreimal: $1$, $2$ und $6$. Kein $x$ erfüllt $x = 1$,
 $x = 2$ und $x = 6$ zugleich. Mit $\bA = (1, 1, 1)^\top$ und $\bb = (1, 2, 6)^\top$ minimieren
 wir $g(x) = (x-1)^2 + (x-2)^2 + (x-6)^2$. Aus $g'(x) = 6x - 18 = 0$ folgt $\wh{x} = 3$,
-der Mittelwert, mit $g(3) = 14$; der Median $2$ kommt nur auf $g(2) = 17$.
+der Mittelwert, mit $g(3) = 14$; der Median $2$ kommt nur auf $g(2) = 17$. Die
+Normalengleichungen aus @satz:problem-normalengleichungen lauten hier $3x = 9$.
 :::
+::::
 
 :::bemerkung[#bemerkung-7-1-2]
 Hat das Gleichungssystem $\bA\bx = \bb$ eine exakte Lösung
@@ -276,9 +279,6 @@ $$
 
 ::::
 
-Für die drei Messungen lauten die Normalengleichungen $3x = 9$, im Miniaturbeispiel $10x = 5$: wieder
-$\wh{x} = 3$ und $\wh{x} = 1/2$.
-
 ::::vertiefung[Die Normalengleichungen aus der Analysis]
 :::bemerkung[#analysis-perspektive (Analysis-Perspektive)]
 Dieselben Gleichungen liefert die Analysis ohne Geometrie: Die Zielfunktion
@@ -411,26 +411,11 @@ Spaltenrang.)
 :::
 
 :::frage{wahr}
-$\bA \bA\pinv \bb = \proj_{\col(\bA)} \bb$
-
-$\bA\bA\pinv\bb = \bA\wh{\bx} = \cgreen{\wh{\bb}}$: die KQ-Lösung
-bildet $\bb$ gerade auf seine Projektion in den Spaltenraum ab (@satz:kq-loesung-als-projektion).
-:::
-
-:::frage{wahr}
 $\br = \bb - \bA\wh{\bx} \perp \col(\bA)$
 
 Das ist die Aussage der Normalengleichungen:
 $\bA^\top(\bb - \bA\wh{\bx}) = \bnull$ heißt, das Residuum steht senkrecht
 auf allen Spalten von $\bA$.
-:::
-
-:::frage{wahr}
-$\bb = \proj_{V} \bb + \proj_{V^\perp} \bb$ für jeden Untervektorraum
-$V \subseteq \R^m$
-
-Wegen $\R^m = V \oplus V^\perp$ zerfällt jeder Vektor eindeutig in seine
-Anteile in $V$ und im orthogonalen Komplement $V^\perp$.
 :::
 
 :::frage{falsch}

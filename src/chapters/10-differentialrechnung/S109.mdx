@@ -169,18 +169,18 @@ eigenes Thema.
 ::::quiz
 
 :::frage{wahr}
-Für $g\colon \R^n \to \R^m$ und $f\colon \R^m \to \R$ gilt
-$\nabla (f \circ g)(\bx) = \nabla f(g(\bx))\,\bJ_g(\bx)$, ganz ohne
+Für $f\colon \R^n \to \R^m$ und $g\colon \R^m \to \R$ gilt
+$\nabla (g \circ f)(\bx) = \nabla g(f(\bx))\,\bJ_f(\bx)$, ganz ohne
 Transponierte.
 
 Dafür ist der :d[Gradient]{#gradient} eine Zeile (@bemerkung:zeilenvektor-nicht-spaltenvektor): Das Produkt einer
 $1 \times m$-Zeile mit einer $m \times n$-Matrix ist wieder eine Zeile, und für
 $m = 1$ ist der Gradient der Sonderfall der :d[Jacobimatrix]{#jacobimatrix} (@bemerkung:die-zeilen-sind-gradienten).
-Zahlenprobe mit $g(\bx) = \bA\bx$,
+Zahlenprobe mit $f(\bx) = \bA\bx$,
 $\bA = \bigl(\begin{smallmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{smallmatrix}\bigr)$,
-$f(\by) = \left\|\by\right\|^2$ und $\bx = (1,2,3)^\top$:
-$\nabla f(\bA\bx)\,\bA = 2(5,11)\bA = (10, 42, 66)$. Dieselbe Zeile liefert der direkte
-Weg über $f(g(\bx)) = \bx^\top\bA^\top\bA\bx$ mit Gradient $2\bx^\top\bA^\top\bA$
+$g(\by) = \left\|\by\right\|^2$ und $\bx = (1,2,3)^\top$:
+$\nabla g(\bA\bx)\,\bA = 2(5,11)\bA = (10, 42, 66)$. Dieselbe Zeile liefert der direkte
+Weg über $g(f(\bx)) = \bx^\top\bA^\top\bA\bx$ mit Gradient $2\bx^\top\bA^\top\bA$
 (@satz:gradient-der-quadratischen-form).
 :::
 

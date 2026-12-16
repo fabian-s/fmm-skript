@@ -42,7 +42,7 @@ Für $n = 2$ und $k = 1$ heißt das: Wir müssen $\ba$ längentreu auf die erste
 Koordinatenachse bringen. Dafür gibt es zwei naheliegende Bewegungen:
 
 - **Givens:** wir *drehen* $\ba$ auf $\alpha\,\be_1$ (eine :k[Rotation]{#rotation-matrix}),
-- **Householder:** wir *spiegeln* $\ba$ auf $\alpha\,\be_1$ (eine :k[Spiegelung]{#reflection}; mehr dazu in der Übung).
+- **Householder:** wir *spiegeln* $\ba$ auf $\alpha\,\be_1$ (eine :k[Spiegelung]{#reflection}).
 
 <h3 id="sec-7.5-givens">Givens-Rotationen</h3>
 
@@ -409,17 +409,7 @@ $\bQ_k$ ist orthogonal, lässt die ersten $k-1$ Zeilen unberührt und macht in S
 alle Einträge unter der Diagonalen zu Null. Die schon fertigen Spalten
 $1, \ldots, k-1$ bleiben dabei fertig: Unterhalb der Diagonalen stehen dort bereits
 Nullen, und $\bQ_k$ verändert nur die Zeilen $k, \ldots, m$; auf diesem Nullblock wirkt
-$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Für eine $3 \times 2$-Matrix
-($\times$: beliebiger Eintrag):
-
-$$
-\bA \xrightarrow{\ \bQ_1\ }
-\begin{pmatrix} \times & \times \\ 0 & \times \\ 0 & \times \end{pmatrix}
-\xrightarrow{\ \bQ_2\ }
-\begin{pmatrix} \times & \times \\ 0 & \times \\ 0 & 0 \end{pmatrix}.
-$$
-
-Allgemein ist nach $p = \min(n, m-1)$ Schritten
+$\wt{\bH}_k$ als $\wt{\bH}_k\bnull = \bnull$. Nach $p = \min(n, m-1)$ Schritten ist
 :k[obere Dreiecksgestalt]{#triangular-matrix} erreicht:
 
 $$

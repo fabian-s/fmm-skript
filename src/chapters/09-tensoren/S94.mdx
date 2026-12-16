@@ -18,13 +18,13 @@ ist ihre :k[lineare Hülle]{#span}.
 Seien $V$ und $W$ :k[Vektorräume]{#vector-space} und
 
 $$
-\otimes\colon V \times W \to V \otimes W,
+\otimes\colon V \times W \to Z,
 \qquad (\cblue{\bv},\cgreen{\bw}) \mapsto
 \cblue{\bv}\otimes\cgreen{\bw},
 $$
 
-eine bilineare Abbildung. Das *Tensorprodukt* (tensor product) von $V$ und $W$
-ist der von ihren Bildern erzeugte Vektorraum
+eine bilineare Abbildung in einen Vektorraum $Z$. Das *Tensorprodukt* (tensor product)
+von $V$ und $W$ ist der Spann ihrer Bilder
 
 $$ {#eq-tensorprodukt-von-vektorraeumen}
 V \otimes W = \spann\bigl\{\cblue{\bv} \otimes \cgreen{\bw} :
@@ -42,9 +42,9 @@ $\otimes$ mit der *universellen Eigenschaft* aus der folgenden Vertiefung; das
 
 :::vertiefung[Die universelle Eigenschaft]
 Die universelle Eigenschaft verlangt: Jede bilineare Abbildung
-$f\colon V \times W \to Z$ in einen Vektorraum $Z$ faktorisiert eindeutig über
+$f\colon V \times W \to U$ in einen Vektorraum $U$ faktorisiert eindeutig über
 $\otimes$, es gibt also genau eine lineare Abbildung
-$\wt{f}\colon V \otimes W \to Z$ mit
+$\wt{f}\colon V \otimes W \to U$ mit
 $f(\cblue{\bv},\cgreen{\bw}) = \wt{f}(\cblue{\bv}\otimes\cgreen{\bw})$ für alle
 $\cblue{\bv}\in V$ und $\cgreen{\bw}\in W$. Der Nullraum der Nullabbildung
 leistet das nicht, denn über ihn lässt sich keine bilineare Abbildung
@@ -54,7 +54,7 @@ wenden wir die lineare Abbildung $\wt{f}$ auf elementare Tensoren an.
 
 Für $V = \R^m$ und $W = \R^n$ mit dem äußeren Produkt, also
 $\R^m \otimes \R^n = \R^{m \times n}$ nach @beispiel:das-tensorprodukt-von-und,
-lässt sich die Eigenschaft direkt nachrechnen. Zu bilinearem $f\colon\R^m\times\R^n\to Z$
+lässt sich die Eigenschaft direkt nachrechnen. Zu bilinearem $f\colon\R^m\times\R^n\to U$
 setzen wir $\wt{f}(\bA):=\sum_{i=1}^m\sum_{j=1}^n a_{ij}\,f(\be_i,\be_j)$.
 Diese Abbildung ist linear, und wegen
 $\bv\bw^\top=\sum_{ij}v_iw_j\bE_{ij}$ mit der Matrix $\bE_{ij}$, die an der

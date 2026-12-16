@@ -353,12 +353,12 @@ hintereinander: Die Ausgabe der einen ist die Eingabe der nächsten. Für die
 nur dass jetzt Matrizen multipliziert werden.
 
 :::satz[#kettenregel-fuer-jacobimatrizen (Kettenregel für Jacobimatrizen)]
-Seien $g\colon \R^n \to \R^m$ in $\bx$ differenzierbar und
-$f\colon \R^m \to \R^p$ in $g(\bx)$ differenzierbar. Dann ist $f \circ g$ in
+Seien $f\colon \R^n \to \R^m$ in $\bx$ differenzierbar und
+$g\colon \R^m \to \R^p$ in $f(\bx)$ differenzierbar. Dann ist $g \circ f$ in
 $\bx$ differenzierbar mit
 
 $$ {#eq-kettenregel-fuer-jacobimatrizen}
-\corange{\bJ_{f \circ g}(\bx)} = \corange{\bJ_f\bigl(g(\bx)\bigr)}\,\corange{\bJ_g(\bx)} .
+\corange{\bJ_{g \circ f}(\bx)} = \corange{\bJ_g\bigl(f(\bx)\bigr)}\,\corange{\bJ_f(\bx)} .
 $$
 :::
 
@@ -366,10 +366,9 @@ Die Formate passen: Rechts steht eine $p \times m$-Matrix
 mal eine $m \times n$-Matrix, das Produkt ist $p \times n$, und das
 verlangt @definition:jacobimatrix für eine Abbildung von $\R^n$ nach $\R^p$. Der Satz
 ist die Koordinatenfassung der allgemeinen Kettenregel, @satz:kettenregel in
-@sec:produkt-kettenregel; dort steht auch der Beweis, mit $f$ als innerer und $g$ als
-äußerer Abbildung. Für $n = m = p = 1$ ist er die
-bekannte Regel $(f \circ g)'(x) = f'(g(x))\,g'(x)$; jetzt zählt die Reihenfolge der
-Faktoren, die zuerst ausgeführte Abbildung $g$ steht rechts.
+@sec:produkt-kettenregel; dort steht auch der Beweis. Für $n = m = p = 1$ ist er die
+bekannte Regel $(g \circ f)'(x) = g'(f(x))\,f'(x)$; jetzt zählt die Reihenfolge der
+Faktoren, die zuerst ausgeführte Abbildung $f$ steht rechts.
 
 ### Anwendung: Backpropagation
 
@@ -573,11 +572,11 @@ $f$ selbst, und der Restterm verschwindet für jedes $\bh$ exakt.
 :::
 
 :::frage{falsch}
-Die Kettenregel lautet $\bJ_{f \circ g}(\bx) = \bJ_g(\bx)\,\bJ_f(g(\bx))$.
+Die Kettenregel lautet $\bJ_{g \circ f}(\bx) = \bJ_f(\bx)\,\bJ_g(f(\bx))$.
 
 Die Reihenfolge ist vertauscht; richtig ist @eq:kettenregel-fuer-jacobimatrizen,
-$\bJ_{f \circ g}(\bx) = \bJ_f(g(\bx))\,\bJ_g(\bx)$. Schon die Formate
-zeigen den Fehler: Für $g\colon \R^n \to \R^m$ und $f\colon \R^m \to \R^p$
+$\bJ_{g \circ f}(\bx) = \bJ_g(f(\bx))\,\bJ_f(\bx)$. Schon die Formate
+zeigen den Fehler: Für $f\colon \R^n \to \R^m$ und $g\colon \R^m \to \R^p$
 wäre das falsch geordnete Produkt $(m \times n)\cdot(p \times m)$ gar nicht
 definiert, außer wenn zufällig $n = p$ gilt.
 :::

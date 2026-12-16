@@ -256,9 +256,8 @@ all.equal(A %*% X + X %*% B, C)
 #> [1] TRUE
 ```
 
-Wichtige Spezialfälle sind Lyapunov-Gleichungen,
-etwa für stationäre Kovarianzmatrizen von Zeitreihenmodellen; für große
-Matrizen gibt es spezialisierte Löser, die die Struktur ausnutzen.
+Ebenso führt die stationäre Kovarianz $\bSigma = \bA\bSigma\bA^\top + \bQ$ einer
+VAR(1)-Zeitreihe auf $(\bI - \bA \kron \bA)\vec(\bSigma) = \vec(\bQ)$.
 :::
 
 ### Wie es weitergeht

@@ -522,13 +522,16 @@ $$
 
 Für eine :k[konvexe Funktion]{#convexity} liegt die Verbindungsstrecke zwischen zwei
 Punkten des Graphen nie unter dem Graphen. @satz:konvexitaet-und-positive-semidefinitheit übersetzt das in eine punktweise
-Bedingung an die zweite Ableitung. Die Ridge-Zielfunktion mit dem Gradienten
-@eq:ridge-regression erfüllt sie: Ihre Hesse-Matrix $2(\bX^\top\bX + \lambda\bI_p)$ ist wegen
+Bedingung an die zweite Ableitung. Konvexe :k[Optimierungsprobleme]{#optimization} sind
+handhabbar, weil dort jeder kritische Punkt schon ein globales Minimum ist; Sattelpunkte,
+an denen ein Verfahren hängenbleiben könnte, gibt es nicht. Mehr dazu in @kap:konvexitaet.
+
+:::vertiefung[Die Ridge-Zielfunktion ist konvex]
+Die Ridge-Zielfunktion mit dem Gradienten @eq:ridge-regression erfüllt die Bedingung:
+Ihre Hesse-Matrix $2(\bX^\top\bX + \lambda\bI_p)$ ist wegen
 $\bh^\top\bX^\top\bX\bh = \left\|\bX\bh\right\|_2^2 \ge 0$ für $\lambda \ge 0$ positiv
-semidefinit. Konvexe :k[Optimierungsprobleme]{#optimization} sind
-handhabbar, weil dort jeder kritische Punkt schon ein globales Minimum ist, hier jede
-Lösung der Normalengleichungen; Sattelpunkte, an denen ein Verfahren hängenbleiben könnte,
-gibt es nicht. Mehr dazu in @kap:konvexitaet.
+semidefinit. Jede Lösung der Normalengleichungen ist deshalb ein globales Minimum.
+:::
 
 :::::vertiefung[Zwei Gegenbeispiele zu den Voraussetzungen offen und konvex]
 
