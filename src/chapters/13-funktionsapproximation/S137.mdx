@@ -350,15 +350,13 @@ $$
 
 Die größte Abweichung messen wir nur zwischen der ersten und der letzten
 Messstelle, auf $[0{,}050;\, 6{,}257]$. Das Widget sucht sie auf ganz
-$[0, 2\pi]$ und findet sie für jedes $K \le 29$ am Rand, bei $x = 0$ oder
-$x = 2\pi$. Dort liegen keine Daten mehr, die Kurve extrapoliert nur noch, und
-das Widget zeigt deshalb größere Werte.
+$[0, 2\pi]$, also auch an den Rändern, wo die Kurve ohne Daten extrapoliert,
+und zeigt deshalb größere Werte.
 
 Die beiden mittleren Spalten lassen sich aus den Daten berechnen, die beiden
 rechten nur mit Kenntnis von $f$. Und sie laufen auseinander: Von $K = 10$ auf
 $K = 40$ fällt die Residuenquadratsumme auf weniger als ein Fünftel, während
-der Abstand zur wahren Funktion auf das Zweiundzwanzigfache steigt. Am besten
-trifft in unserem Lauf $K = 11$ mit einem Abstand von $0{,}072$.
+der Abstand zur wahren Funktion auf das Zweiundzwanzigfache steigt.
 :::
 
 Die Tabelle zeigt drei Regime. Bei $K = 4$ ist der Ansatzraum der Raum der
@@ -368,6 +366,7 @@ $0{,}278$ und $0{,}306$ nahe der wahren Streuung $0{,}3$. Ab $K = 16$ beginnen
 die Ausschläge, und der Abstand zu $f$ wächst wieder, während die Residuen
 weiter fallen.
 
+::::vertiefung[Warum die Residuenquadratsumme auch steigen kann]
 :::bemerkung[#die-residuen-fallen-nicht-immer (Die Residuen fallen nicht immer)]
 Für *geschachtelte* Räume kann die Residuenquadratsumme mit wachsendem $K$
 nicht steigen, denn der alte Minimierer bleibt zulässig. Knoten auf Quantilen
@@ -375,6 +374,7 @@ wandern aber mit $K$, und dann sind die Räume nicht geschachtelt. In unserem
 Lauf steigt die Residuenquadratsumme bei elf der $36$ Schritte von $K$ auf
 $K+1$ wieder an, etwa von $K = 6$ auf $K = 7$.
 :::
+::::
 
 :::interaktiv[Ein Regler für die Flexibilität]
 Welcher der drei Werte von $K$ dürfte die unbekannte wahre Funktion am
@@ -386,7 +386,7 @@ neu.
   frage="Welcher der drei Fälle wirkt als Schätzer am plausibelsten?"
   loesung="passend"
   optionen={[{id: "starr", text: "K = 4"}, {id: "passend", text: "K = 11"}, {id: "flexibel", text: "K = 40"}]}
-  verdeckt={<p>K = 4 ist zu starr, K = 40 zu flexibel. Im Reglerbereich hat K = 11 den kleinsten mittleren Abstand zum wahren f – ausrechnen ließe sich das an echten Daten allerdings nicht, weil dazu f bekannt sein müsste.</p>}
+  verdeckt={<p>K = 4 ist zu starr, K = 40 zu flexibel. Im Reglerbereich hat K = 11 den kleinsten mittleren Abstand zum wahren f (0,072) – ausrechnen ließe sich das an echten Daten allerdings nicht, weil dazu f bekannt sein müsste.</p>}
 >
 <SplineGlaettung />
 </Schaetzfrage>
@@ -548,8 +548,8 @@ Steigung) und heißt *Anzahl effektiver Freiheitsgrade*
 :::
 
 In R passt `smooth.spline()` einen Glättungsspline an, `mgcv::gam()` mit
-`bs = "ps"` P-Splines; $\lambda$ wählen beide aus den Daten. Für die Daten
-des R-Beispiels unten:
+`bs = "ps"` P-Splines; $\lambda$ wählen beide aus den Daten. Für $50$ Punkte nach
+dem Modell aus @beispiel:fuenfzig-verrauschte-punkte:
 
 ```r
 fit <- mgcv::gam(y ~ s(x, bs = "ps", k = 20))   # 20 Koeffizienten
@@ -577,8 +577,8 @@ der ist bei einer glatten Schätzung kleiner
 
 ### Beispiel: Glättung in R
 
-Für den Datensatz aus @beispiel:fuenfzig-verrauschte-punkte sieht das in R
-so aus:
+Für $50$ neu gezogene Punkte nach dem Modell aus
+@beispiel:fuenfzig-verrauschte-punkte sieht das in R so aus:
 
 ```r
 B <- splines::bs(x, df = 10, intercept = TRUE)   # n x 10 Designmatrix

@@ -104,15 +104,12 @@ behauptete.
    :k[glatter]{#smooth-function} also $f$ ist, desto weniger Knoten kostet
    dieselbe Genauigkeit. Für ein :k[Polynom]{#polynomial} vom Grad höchstens
    drei steht rechts sogar null.
-3. Beide Faktoren sind Maxima über das *ganze* Intervall; lokal gerechnet steht
-   für jedes Teilintervall dessen eigene Länge neben dem dortigen Maximum von
-   $\left| f^{(4)} \right|$. Sauber gilt diese lokale Form nur für
-   Geradenstücke (mit $f''$, im Beweis zu
-   @satz:fehler-der-stueckweise-linearen). Beim kubischen Spline koppelt das
-   Gleichungssystem die Stücke, ein Teilintervall spürt also auch seine
-   Nachbarn; auf gleichmäßigem Gitter klingt deren Einfluss aber im Inneren je
-   Knotenabstand um etwa den Faktor $2 - \sqrt{3} \approx 0{,}27$ ab
-   (@sec:splines). Deshalb verdichten wir das Gitter
+3. Beide Faktoren sind Maxima über das *ganze* Intervall. Für Geradenstücke
+   gilt die Schranke auch Stück für Stück, mit der Länge des Teilintervalls und
+   dem Maximum von $\left| f'' \right|$ darauf
+   (@satz:fehler-der-stueckweise-linearen unten). Beim kubischen Spline koppelt
+   das Gleichungssystem die Stücke, doch der Einfluss der Nachbarn klingt
+   schnell ab (@sec:splines). Deshalb verdichten wir das Gitter
    dort, wo $\left| f^{(4)} \right|$ groß ist, $f$ also stark von einem
    kubischen Polynom abweicht, und dünnen es aus, wo $f$ fast gerade verläuft.
 :::
@@ -287,11 +284,9 @@ er $0{,}324$, rund ein Drittel der Buckelhöhe $1$. Der Spline erreicht an der
 Spitze nur $0{,}71$ und schwingt rechts davon bis $-0{,}056$ unter die
 Nulllinie.
 
-Der Faktor $16$ stellt sich nicht sofort ein. Die Schranke fällt bei jeder
-Halbierung exakt auf ein Sechzehntel, der gemessene Fehler dagegen erst um den
-Faktor $13{,}6$, dann um $21{,}6$ und $21{,}4$; ab $65$ Knoten liegen die
-Faktoren bei $16{,}9$ und $16{,}3$. Der Grund ist Punkt 3 von
-@bemerkung:wie-wir-die-schranke-lesen: $\left| f^{(4)} \right|$ ist fast nur
+Die Schranke fällt bei jeder Halbierung exakt auf ein Sechzehntel, der
+gemessene Fehler erst ab $65$ Knoten ungefähr (letzte Spalte). Der Grund ist
+Punkt 3 von @bemerkung:wie-wir-die-schranke-lesen: $\left| f^{(4)} \right|$ ist fast nur
 auf der Breite $1/\sqrt{\alpha} \approx 0{,}16$ um die Spitze von null
 verschieden, und solange $\corange{h}$ von dieser Größenordnung ist, hängt der
 Fehler stark davon ab, wie die Knoten zur Spitze liegen; die Ordnung $4$ zeigt
@@ -321,7 +316,7 @@ nach und beginnt schon bei drei Knoten.
   frage="Schätzen wir den asymptotischen Faktor beim Halbieren von h."
   loesung={16}
   toleranz={1}
-  verdeckt={<p>Die Schranke fällt bei jeder Halbierung von h exakt auf ein Sechzehntel, denn sie hängt an h⁴. Der gemessene Faktor schwankt auf den groben Gittern stark (1,36, 13,58, 21,59 und 21,44) und kommt dem asymptotischen Wert erst am rechten Ende mit 16,91 nahe.</p>}
+  verdeckt={<p>Die Schranke hängt an h⁴ und fällt deshalb exakt auf ein Sechzehntel. Der gemessene Faktor schwankt auf groben Gittern stark und kommt 16 erst am rechten Ende mit 16,91 nahe.</p>}
   children={({ aufgeloest }) => <SplineKonvergenz zeigeFaktor={aufgeloest} />}
 />
 
@@ -330,11 +325,10 @@ Knoten liegen Funktion und Interpolant nahezu übereinander. Im unteren Bild
 verschwindet der Fehler an jedem Knoten und bildet dazwischen Bäuche, die sich
 um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
 
-Im dritten Bild stehen Schranke und Fehler logarithmisch über der Knotenzahl,
-die sich je Marke verdoppelt. Ein fester Faktor je Halbierung wird so zu einem festen
-Schritt nach unten: Die gestrichelte Schranke ist eine Gerade und fällt je
-Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen, die Fehlerkurve läuft
-zuletzt fast parallel.
+Im dritten Bild halbiert sich $\corange{h}$ von Marke zu Marke, und die
+Hochachse ist logarithmisch. Die gestrichelte Schranke wird so zur Geraden,
+die je Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen fällt; die
+Fehlerkurve läuft zuletzt fast parallel.
 :::
 
 ### Was Splines stark macht
@@ -355,10 +349,9 @@ zuletzt fast parallel.
 3. *Minimale Krümmung.* Unter allen Interpolanten aus $\Ccal^2$ macht der
    natürliche kubische Spline $\int_a^b \left| f''(x) \right|^2 dx$ am
    kleinsten (@sec:minimale-kruemmung).
-4. *Approximationsfehler $O(h^4)$ bei passenden Randbedingungen.* Halbieren
-   wir $h$, so fällt die Schranke aus
-   @satz:approximationsfehler-kubischer-splines um den Faktor $16$, ohne dass
-   wir den Polynomgrad anrühren. Für einen natürlichen Spline ohne passende
+4. *Approximationsfehler $O(h^4)$ bei passenden Randbedingungen*
+   (@satz:approximationsfehler-kubischer-splines), ohne dass wir den
+   Polynomgrad anrühren. Für einen natürlichen Spline ohne passende
    Randkrümmung gilt diese globale Ordnung im Allgemeinen nicht
    (@bemerkung:welcher-spline-die-konstante-traegt).
 :::
