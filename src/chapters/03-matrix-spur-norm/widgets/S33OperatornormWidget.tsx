@@ -34,7 +34,7 @@ import { num, ref } from "../../numbers.generated";
  *
  * INTERAKTION: x wird direkt auf dem Einheitskreis gezogen (TransformCanvas
  * mit dragConstraint "unitCircle"), der Winkelregler ist der Doppelpfad, die
- * Matrixeingabe der Präzisionsweg. Die vier Voreinstellungen sind die
+ * Matrixeingabe der Präzisionsweg. Die fünf Voreinstellungen sind die
  * Fallunterscheidung des Verdikts.
  *
  * PROVENIENZ: Die Idee der Kreis-Ellipse-Tafel stammt aus der internen
@@ -48,6 +48,9 @@ import { num, ref } from "../../numbers.generated";
  *   (0,6 −0,8; 0,8 0,6) σ = 1 / 1 (Drehung), ‖A‖₁ = ‖A‖∞ = 1,4, ‖A‖_F = 1,4142
  *   (20 10; 0 10)     σ = 22,882456 / 8,740320 – exakt das Zehnfache von Zeile 1
  *   (1 2; 0,5 1)      σ = 2,5 / 0 (singulär), ‖A‖₁ = ‖A‖∞ = 3
+ *   (3 0; 0 1)        σ = 3 / 1, κ₂ = 3, x* = e₁ (Phase B 2026-12-16: fünfte
+ *                     Voreinstellung als Brücke zum Beispiel diag(3, 1) im Text;
+ *                     dazu die Dauerzeile κ₂ = σ₁/σ₂ für den Rückbezug aus §3.5)
  * Gegenprobe: das Maximum von ‖Ax‖₂ über 200 000 Winkel trifft σ₁ jeweils auf
  * 3e−10 genau; für (2 1; 0 1) liegt es bei 31,72°.
  */
@@ -99,6 +102,7 @@ const VOREINSTELLUNGEN: { name: string; titel: string; m: number[][] }[] = [
     titel: `die Matrix aus ${ref("beispiel:visualisierung")}: σ₁ ≈ 2,29`,
     m: [[2, 1], [0, 1]],
   },
+  { name: "diagonal (3, 1)", titel: "Ellipse achsenparallel, Maximum in Richtung e₁", m: [[3, 0], [0, 1]] },
   { name: "Drehung", titel: "alle Streckfaktoren sind 1", m: [[0.6, -0.8], [0.8, 0.6]] },
   { name: "zehnfach", titel: "alle Einträge ×10: die Norm wächst mit", m: [[20, 10], [0, 10]] },
   { name: "singulär", titel: "die Ellipse entartet zur Strecke", m: [[1, 2], [0.5, 1]] },
@@ -263,6 +267,10 @@ export function S33OperatornormWidget() {
         </div>
         <div style={{ color: ROT }}>‖A‖₂ = σ₁ = {fmtDe(smax, 3)}</div>
         <div>σ₂ = {fmtDe(smin, 3)} (stärkste Stauchung)</div>
+        <div>
+          κ₂(A) = σ₁/σ₂ = {singulaer || !(smin > 0) ? "∞" : fmtDe(smax / smin, 3)} (Länge durch
+          Breite der Ellipse)
+        </div>
         <div>‖A‖₁ = {fmtDe(norm1(A), 3)} · ‖A‖∞ = {fmtDe(normInf(A), 3)}</div>
       </div>
       <Verdikt kind={getroffen ? "ok" : art === "singulär" ? "warn" : "neutral"}>
