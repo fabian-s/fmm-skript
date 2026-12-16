@@ -228,8 +228,9 @@ eine `:::vertiefung` verschoben werden.
    vollständiger Skalarproduktraum) sind Kandidaten für eine Vertiefung.
 7. Jede Streichung oder Verschiebung von Altbestand steht wörtlich im Bericht (Datei, Stelle, Grund),
    damit der Dozent sie einzeln zurücknehmen kann. Im Zweifel verschieben statt löschen.
-8. Phase E (Randabbildungen): Ein Bild ersetzt nach Möglichkeit beschreibenden Text und kommt nicht
-   obendrauf; Bildunterschriften zählen zum Haupttext.
+8. Phase E (Randabbildungen) ist von der Längenbremse ausgenommen (Dozent, 16.12.): Die Bilder sind
+   Zusatz neben dem Text. Dafür wird kein Text gestrichen, und Bildunterschriften zählen nicht zum
+   Haupttext. Unterschriften trotzdem kurz halten (ein Satz).
 
 **Prüfung:** nach jedem Schritt `node reviews/didaktik-2026-12-15/zaehlen.mjs <kapitelordner>`; ein
 Schritt, der den Deckel aus Punkt 1 reißt, wird nicht committet, sondern erst ausgeglichen. Die
