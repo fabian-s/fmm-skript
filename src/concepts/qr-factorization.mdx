@@ -20,17 +20,17 @@ $$
 
 Für das
 :k[lineare Kleinste-Quadrate-Problem]{#linear-least-squares} nutzen wir, dass
-$\bQ^{\mathsf T}$ die :k[euklidische Länge]{#euclidean-norm} eines
+$\bQ^\top$ die :k[euklidische Länge]{#euclidean-norm} eines
 Vektors nicht ändert:
 
 $$
-\left\| \bb - \bA\bx \right\|_2 = \left\| \bQ^{\mathsf T}\bb - \bR\bx \right\|_2 .
+\left\| \bb - \bA\bx \right\|_2 = \left\| \bQ^\top\bb - \bR\bx \right\|_2 .
 $$
 
 Wegen der Nullzeilen von $\bR$ kommt der Minimierer dann aus einem einzigen
 :k[Lösen eines Dreieckssystems]{#triangular-solve} mit dem oberen
 $n \times n$-Block. Weil
-$\bA^{\mathsf T}\bA$ nie gebildet wird, wird auch die
+$\bA^\top\bA$ nie gebildet wird, wird auch die
 :k[Konditionszahl]{#condition-number} nicht quadriert; das ist der
 Genauigkeitsvorteil gegenüber den
 :k[Normalengleichungen]{#normal-equations}.

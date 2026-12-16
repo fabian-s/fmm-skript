@@ -6,7 +6,8 @@ import { ref } from "../../numbers.generated";
  * §12.4 — DIE EINE EINSICHT: B_k naehert sich der INVERSEN Hesse-Matrix an,
  * ohne dass je eine zweite Ableitung ausgewertet wird. Mit exakter Liniensuche
  * steht bei einer Quadrik im R^n nach n Schritten das Minimum UND B_n = H^{-1}
- * exakt (Satz 12.4.10); mit alpha = 1 dagegen geht der erste Schritt zu weit.
+ * exakt; mit gamma = 1 dagegen geht der erste Schritt zu weit. Schrittweite
+ * heisst wie im Text gamma_k (alpha ist in 12.4 der Momentumparameter).
  *
  * BFGS-Stepper zur Folie „BFGS-Verfahren" (12-optim.Rmd Z. 760-770).
  *
@@ -26,15 +27,19 @@ import { ref } from "../../numbers.generated";
  *
  * PRÜFSTATUS (scripts/verify/REV29/12-optim.mjs, 2026-08-29; unabhängige
  * Rechenwege):
- *  - Einheitsschritt alpha = 1: (5; 1) -> (0; -4) -> (-2,222; 0,444) ->
+ *  - Einheitsschritt gamma = 1: (5; 1) -> (0; -4) -> (-2,222; 0,444) ->
  *    (0,816; 0,082) -> ...; f springt im ersten Schritt von 15 auf 40 und
  *    faellt danach (15 / 40 / 2,963 / 0,3499 / 0,0006 / ...); B_6 liegt
  *    0,0112 von H^{-1} entfernt (Frobeniusnorm), B_8 noch 5,205e-4.
- *  - exakte Schrittweite: alpha_0 = 1/3, alpha_1 = 0,6; nach ZWEI Schritten
+ *  - exakte Schrittweite: gamma_0 = 1/3, gamma_1 = 0,6; nach ZWEI Schritten
  *    steht die Iteration exakt im Minimum und B_2 = diag(1; 0,2) = H^{-1}.
  *  - Die Sekantenbedingung B_{k+1} y = s ist in jedem Schritt bis auf
- *    Rundungsfehler erfuellt: groesstes Residuum 5,40e-15 (alpha = 1) bzw.
+ *    Rundungsfehler erfuellt: groesstes Residuum 5,40e-15 (gamma = 1) bzw.
  *    4,97e-16 (exakt).
+ *  - Erster Schritt bei gamma = 1 (Phase B, 2026-12-16, von Hand und node):
+ *    s_0 = (-5; -5), y_0 = (-5; -25), y^T s = 150, s^T s = 50, Quotient 3
+ *    (Kruemmung in Richtung s_0, zwischen 1 und 5). Bei exakter Schrittweite:
+ *    s_0 = (-5/3; -5/3), y_0 = (-5/3; -25/3), Quotient ebenfalls 3.
  *
  * Farbrollen (Farbcode Kapitel 12): blau die Iterierten, orange Gradient und
  * die Naeherung B_k (Ableitungsobjekte), grün das Minimum.
@@ -72,7 +77,10 @@ const dot = (a: V2, b: V2) => a[0] * b[0] + a[1] * b[1];
 interface Zeile {
   x: V2;
   B: M2;
-  alpha: number | null;
+  gamma: number | null;
+  /** Schritt s_k und Gradientendifferenz y_k, die zu diesem B gefuehrt haben. */
+  s: V2 | null;
+  y: V2 | null;
   /** Residuum der Sekantenbedingung für das B dieser Zeile. */
   sekante: number | null;
 }
@@ -83,14 +91,14 @@ function bfgsLauf(exakt: boolean, K: number): Zeile[] {
     [1, 0],
     [0, 1],
   ];
-  const zeilen: Zeile[] = [{ x, B, alpha: null, sekante: null }];
+  const zeilen: Zeile[] = [{ x, B, gamma: null, s: null, y: null, sekante: null }];
   for (let k = 0; k < K; k++) {
     const g = grad(x);
     if (Math.hypot(g[0], g[1]) < 1e-13) break;
     const d: V2 = [-(B[0][0] * g[0] + B[0][1] * g[1]), -(B[1][0] * g[0] + B[1][1] * g[1])];
     const dHd = dot(d, mv(H, d));
-    const alpha = exakt && dHd > 1e-14 ? -dot(g, d) / dHd : 1;
-    const s: V2 = [alpha * d[0], alpha * d[1]];
+    const gamma = exakt && dHd > 1e-14 ? -dot(g, d) / dHd : 1;
+    const s: V2 = [gamma * d[0], gamma * d[1]];
     const xn: V2 = [x[0] + s[0], x[1] + s[1]];
     const gn = grad(xn);
     const y: V2 = [gn[0] - g[0], gn[1] - g[1]];
@@ -122,7 +130,7 @@ function bfgsLauf(exakt: boolean, K: number): Zeile[] {
       sekante = Math.hypot(By[0] - s[0], By[1] - s[1]);
     }
     x = xn;
-    zeilen.push({ x, B, alpha, sekante });
+    zeilen.push({ x, B, gamma, s, y, sekante });
   }
   return zeilen;
 }

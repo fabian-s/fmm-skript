@@ -12,7 +12,7 @@ $\bA$ bereits, und $\bA$ ändert sich um einen
 Rang-1-Anteil, ein
 :k[äußeres Produkt]{#outer-product}
 $\bu\bv^\top$. Statt die Inverse für
-$\mathcal{O}(n^3)$ Operationen neu zu berechnen, aktualisiert die
+$O(n^3)$ Operationen neu zu berechnen, aktualisiert die
 Sherman-Morrison-Formel die alte:
 
 $$
@@ -24,7 +24,7 @@ $1 + \bv^\top\bA^{-1}\bu$ nicht null ist. Die rechte Seite braucht nur
 Matrix-Vektor-Produkte und ein äußeres Produkt; die Formel
 anzuwenden (oder analog eine vorhandene
 :k[Zerlegung]{#lu-decomposition} zu
-aktualisieren) kostet darum nur $\mathcal{O}(n^2)$.
+aktualisieren) kostet darum nur $O(n^2)$.
 
 Probe mit $\bA = \bI$ (der
 :k[Einheitsmatrix]{#identity-matrix}) und

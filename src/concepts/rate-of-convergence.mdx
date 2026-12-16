@@ -22,7 +22,10 @@ Iteration (bei $C = 0{,}1$ etwa eine). Mit $r = 2$ ist sie
 *quadratisch*: Der Fehler wird ungefähr *quadriert*, aus $10^{-2}$ wird
 $10^{-4}$, dann $10^{-8}$; die Zahl der korrekten Stellen verdoppelt sich,
 bis die :k[Maschinengenauigkeit]{#machine-epsilon} erreicht ist. Kubische
-Konvergenz ($r = 3$) verdreifacht sie.
+Konvergenz ($r = 3$) verdreifacht sie. Dazwischen liegt die *superlineare*
+Konvergenz: Der Faktor $e_{k+1}/e_k$ ist nicht konstant, sondern geht selbst
+gegen null. Jede Ordnung $r > 1$ ist superlinear, und so konvergiert auch
+das Quasi-Newton-Verfahren BFGS.
 
 Wie viele Iterationen kostet der Unterschied zwischen linear und quadratisch?
 
