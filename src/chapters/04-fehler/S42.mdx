@@ -18,6 +18,10 @@ ungenau, Daten wurden gerundet gespeichert, und schon das Ablegen einer reellen 
 :k[Rundungsfehler]{#rounding-error} von der Größenordnung der
 :k[Maschinengenauigkeit]{#machine-epsilon .hilfreich}.
 
+:::abbildung{bild="kondition-mengen" breit}
+Alle Inputs in $E$ sind plausibel. Ist ihr Bild $R = f(E)$ klein wie $E$ (oben), ist das Problem gut konditioniert; ist es groß gegen $E$ (unten), schlecht, und das Bild des gestörten Inputs $\wt{\bx}$ kann weit von $f(\bx)$ entfernt liegen.
+:::
+
 Wie stark sich solche Inputfehler im Ergebnis niederschlagen, ist eine Eigenschaft des
 *Problems* $f$, noch bevor ein Algorithmus ins Spiel kommt. Stellen wir uns die Menge aller Inputs vor, die
 wir von $\bx$ nicht unterscheiden können, weil ihr relativer Fehler unter einer
@@ -29,7 +33,7 @@ $$
 
 Jeder Punkt in $E$ ist ein plausibler Input, also ist jeder Punkt der Bildmenge
 $R = f(E)$ ein plausibles Ergebnis. Ist $R$ *groß* im Vergleich
-zu $E$, macht $f$ aus kleinen Eingabestörungen große
+zu $E$ (@abb:kondition-mengen), macht $f$ aus kleinen Eingabestörungen große
 Ergebnisänderungen. Wir nennen das Problem dann
 *schlecht konditioniert*. Kein Algorithmus kann das
 reparieren, denn er sieht nur $\wt{\bx}$ und kann nicht wissen, welcher Punkt
@@ -284,6 +288,10 @@ bei den :k[Normalengleichungen]{#normal-equations} der Regression: Sind zwei Reg
 hoch korreliert, ist eine Zeile der Matrix fast ein Vielfaches der anderen, wie im
 folgenden System.
 
+:::abbildung{bild="fast-parallele-geraden"}
+Die Geraden $y_1 + y_2 = 2$ und $y_1 + 1{,}05\,y_2 = 2{,}05$ (blau) sind fast parallel. Verschieben wir die zweite auf $2{,}10$ (rot gestrichelt), springt der Schnittpunkt von $\by = (1;\ 1)$ nach $\wt{\by} = (0;\ 2)$.
+:::
+
 :::beispiel[#lgs-kleine-stoerung-grosse-wirkung (Kleine Störung, große Wirkung)]
 Das System
 
@@ -297,7 +305,7 @@ Seite von $2{,}05$ auf $2{,}10$, ist die Lösung $\wt{\by} = (0;\ 2)^\top$
 beträgt der relative Inputfehler $0{,}05 / \|(2;\ 2{,}05)^\top\|_2 \approx 1{,}7\,\%$,
 der relative Outputfehler $\|(-1;\ 1)^\top\|_2 / \|(1;\ 1)^\top\|_2 = 100\,\%$: eine
 Verstärkung um den Faktor $57$. Geometrisch beschreiben die beiden Gleichungen zwei
-fast parallele Geraden. Verschieben wir eine davon ein wenig, wandert der Schnittpunkt
+fast parallele Geraden (@abb:fast-parallele-geraden). Verschieben wir eine davon ein wenig, wandert der Schnittpunkt
 weit.
 :::
 

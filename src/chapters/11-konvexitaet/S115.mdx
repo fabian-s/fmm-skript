@@ -124,10 +124,15 @@ Für hinreichend kleines $\lambda$ liegt $\cgreen{\bz_\lambda}$ aber in jeder vo
 Minimalität.
 :::
 
+:::abbildung{bild="kq-rinne"}
+Bei zwei gleichen Spalten ist der Verlust entlang der Geraden $w_1 + w_2 = 1$ null: Die
+Minimalstelle ist nicht eindeutig, $(0, 0)$ und $(1, 1)$ liegen beiderseits gleich hoch.
+:::
+
 Eindeutig muss die *Minimalstelle*, der Punkt mit dem kleinsten Wert, nicht sein. Hat $\bA$ wie
 in @beispiel:kleinste-quadrate-und-ridge zwei gleiche Spalten und ist $\by = (1, 2, 3)^\top$,
 so ist $\bA\bw = (w_1 + w_2)\,\by$ und der Verlust null auf der Geraden
-$w_1 + w_2 = 1$. Solche *Lösungsmengen* sind immer konvex.
+$w_1 + w_2 = 1$ (@abb:kq-rinne). Solche *Lösungsmengen* sind immer konvex.
 
 :::satz[#die-minimalstellen-bilden-eine-konvexe (Die Minimalstellen bilden eine konvexe Menge)]
 Seien $\cblue{\Xcal} \subseteq \R^n$ konvex und $f\colon \cblue{\Xcal} \to \R$ konvex. Dann

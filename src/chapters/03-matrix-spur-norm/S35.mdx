@@ -10,9 +10,14 @@ zur :k[Konditionszahl]{#condition-number} und zur Fehleranalyse.
 
 ### Normenäquivalenz :id[normenaequivalenz]
 
+:::abbildung{bild="norm-aequivalenz"}
+Für $n = 2$: Der Einheitskreis der $2$-Norm liegt im Einheitsquadrat der $\infty$-Norm, und dieses liegt im Kreis vom Radius $\sqrt{2}$.
+:::
+
 Auf $\R^n$ sind alle :k[Vektornormen]{#norm} äquivalent: Je zwei schätzen sich
 gegenseitig bis auf konstante Faktoren ab, zum Beispiel
-$\left\|\bx\right\|_\infty \le \left\|\bx\right\|_2 \le \sqrt{n}\,\left\|\bx\right\|_\infty$.
+$\left\|\bx\right\|_\infty \le \left\|\bx\right\|_2 \le \sqrt{n}\,\left\|\bx\right\|_\infty$
+(@abb:norm-aequivalenz).
 Da eine Matrix aus Sicht der Normaxiome nur
 ein langer Vektor mit $mn$ Einträgen ist, überträgt sich das direkt:
 
@@ -362,8 +367,12 @@ durch minimale Streckung, also der Quotient aus größtem und kleinstem Singulä
 *symmetrische* Matrizen sind die Singulärwerte die Beträge der Eigenwerte; dort ist
 $\kappa_2(\bA) = \max_i |\lambda_i| \,/\, \min_i |\lambda_i|$.
 
+:::abbildung{bild="kondition-ellipsen" breit}
+Bildellipsen des Einheitskreises (gestrichelt) im gleichen Maßstab: Für $\bA$ mit $\kappa_2 \approx 2{,}62$ ist sie kompakt, für die Matrix mit fast parallelen Spalten ($\kappa_2 \approx 402$) fast ein Strich.
+:::
+
 Für die Matrix aus @beispiel:beispiel-3-4-6 ist
-$\kappa_2(\bA) = 2{,}288 / 0{,}874 \approx 2{,}62$: Die Bildellipse ist
+$\kappa_2(\bA) = 2{,}288 / 0{,}874 \approx 2{,}62$ (@abb:kondition-ellipsen): Die Bildellipse ist
 gut zweieinhalbmal so lang wie breit. Dagegen ist $\kappa_2 \approx 402$ für
 $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1{,}01 \end{smallmatrix}\bigr)$:
 Ihre Ellipse ist fast ein Strich, denn die Spalten sind fast parallel,

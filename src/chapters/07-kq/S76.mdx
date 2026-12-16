@@ -122,6 +122,12 @@ vollem Rang die einzige Lösung.
 ::::
 :::::
 
+:::abbildung{bild="kq-rangdefizit"}
+Alle KQ-Lösungen liegen auf der Geraden $x_1 + x_2 = 2$; die Pseudoinverse wählt das Lot vom Ursprung,
+$\wh{\bx} = (1, 1)^\top$ mit Norm $\sqrt{2}$, in Richtung $\cblue{\bv_1}$. Jede andere Lösung wie $(2, 0)^\top$
+liegt um ein $\cpurp{\bz} \in \operatorname{Kern}(\bA)$ daneben und ist länger.
+:::
+
 :::beispiel[#rangdefizientes-kq-problem (rangdefizientes KQ-Problem)]
 Betrachten wir
 
@@ -154,7 +160,7 @@ $$
 Probe: $\bA\wh{\bx} = (2, 2, 2)^\top$ ist die Projektion von
 $\bb$ auf $\col(\bA) = \spann\{(1,1,1)^\top\}$ (der Mittelwert
 von $\bb$ ist $2$). Alle KQ-Lösungen erfüllen
-$x_1 + x_2 = 2$, etwa auch $(2, 0)^\top$ mit Norm $2$: Bei zwei identischen Kovariablen
+$x_1 + x_2 = 2$ (@abb:kq-rangdefizit), etwa auch $(2, 0)^\top$ mit Norm $2$: Bei zwei identischen Kovariablen
 legen die Daten nur die Summe der Koeffizienten fest. Die Pseudoinverse teilt sie
 gleichmäßig auf; $\wh{\bx} = (1,1)^\top$ hat Norm
 $\sqrt{2} \approx 1{,}41$, die kleinste, wie @satz:svd-loesung-des-kq-problems sagt.

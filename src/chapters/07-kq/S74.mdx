@@ -106,6 +106,11 @@ Welche „einfache Gestalt“ streben wir an? Wie beim
 :k[Rückwärtseinsetzen]{#triangular-solve .hilfreich}. Das führt auf die zentrale Zerlegung dieses
 Kapitels:
 
+:::abbildung{bild="qr-formen" breit}
+Formen der QR-Zerlegung $\bA = \bQ\left(\begin{smallmatrix} \bR \\ \bnull \end{smallmatrix}\right)$ für $m > n$ (hier $m = 5$,
+$n = 3$): Die letzten $m - n$ Spalten von $\bQ$ treffen im Produkt nur auf den Nullblock.
+:::
+
 :::definition[#qr-zerlegung (QR-Zerlegung)]
 Sei $\bA \in \R^{m \times n}$ mit $m\ge n$ und
 $\bQ \in \R^{m \times m}$ eine Orthogonalmatrix,
@@ -125,7 +130,7 @@ eine *QR-Zerlegung* von $\bA$.
 :::
 
 :::bemerkung[#bemerkung-7-4-5]
-Eine QR-Zerlegung in der hier dargestellten Blockform existiert für jede Matrix
+Eine QR-Zerlegung in der hier dargestellten Blockform (@abb:qr-formen) existiert für jede Matrix
 $\bA \in \R^{m \times n}$ mit $m\ge n$. Eindeutig ist sie aber nicht: schon ein Vorzeichenwechsel in einer Spalte von $\bQ$ (mit passendem
 Vorzeichenwechsel in der zugehörigen Zeile von $\bR$) liefert eine andere gültige
 Zerlegung.
@@ -148,6 +153,12 @@ Die Farben im Beispiel: $\cbred{\bq_1}$, $\cblue{\ba_2}$, der
 Projektionskoeffizient $\cgreen{R_{12}}$, der noch unnormierte Rest $\cborange{\wt{\bq}_2}$
 und der fertige Vektor $\cbpurp{\bq_2}$.
 
+:::abbildung{bild="gram-schmidt-beispiel"}
+Gram-Schmidt in der $x_1x_3$-Ebene: Von $\cblue{\ba_2}$ bleibt nach Abzug des Anteils
+$\cgreen{R_{12}}\,\cbred{\bq_1}$ der senkrechte Rest $\cborange{\wt{\bq}_2}$, normiert $\cbpurp{\bq_2}$;
+$\bq_3$ zeigt aus der Bildebene heraus.
+:::
+
 :::beispiel[#qr-zerlegung-via-gram-schmidt (QR-Zerlegung via Gram-Schmidt)]
 **Gegeben:** $\bA = \begin{pmatrix} 1 & 2 \\ 0 & 0 \\ 0 & 2 \end{pmatrix}$.
 **Gesucht:** $\bQ^\top \bA = \begin{pmatrix} \bR \\ \bnull_{1 \times 2} \end{pmatrix}$
@@ -161,7 +172,7 @@ $$
 $$
 
 **Schritt 2:** zweite Spalte $\cblue{\ba_2} = \cblue{(2, 0, 2)^\top}$
-orthogonalisieren. Zuerst die Projektion auf $\cbred{\bq_1}$:
+orthogonalisieren (@abb:gram-schmidt-beispiel). Zuerst die Projektion auf $\cbred{\bq_1}$:
 
 $$
 \cgreen{R_{12}} = \cbred{\bq_1}^\top \cblue{\ba_2} = 1 \cdot 2 + 0 \cdot 0 + 0 \cdot 2 = \cgreen{2}\,.

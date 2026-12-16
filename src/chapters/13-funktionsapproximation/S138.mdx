@@ -164,11 +164,15 @@ $O(K^{-4})$.
 
 ### Varianz: zu viele Basisfunktionen
 
+:::abbildung{bild="bias-varianz-faecher" breit}
+Kubische Regressionssplines zu zwölf simulierten Datensätzen um $f(x) = \sin(3x)$ (violett; $n = 100$, $\sigma = 0{,}3$), dazu dick das Mittel über $200$ Datensätze, für $K = 5$, $15$ und $40$: dicht beieinander, aber gemeinsam daneben, gegen im Mittel richtig, aber einzeln weit gestreut.
+:::
+
 Der zweite Summand $\bB^+\cred{\beps}$ trägt den Zufall und wächst mit $K$.
 Ziehen wir die Daten mehrfach neu, so liegen die Schätzkurven bei kleinem $K$
 fast übereinander und verfehlen $f$ alle in dieselbe Richtung, während sie bei
 großem $K$ im Mittel richtig liegen, einzeln aber weit auffächern, weil jede
-ihrem eigenen Rauschen folgt.
+ihrem eigenen Rauschen folgt (@abb:bias-varianz-faecher).
 
 :::satz[#gemittelte-varianz-eines-linearen (Gemittelte Varianz eines linearen Schätzers)]
 Seien die $\cred{\eps_i}$ unkorreliert mit

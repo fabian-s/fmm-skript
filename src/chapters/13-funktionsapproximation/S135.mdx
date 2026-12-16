@@ -300,6 +300,10 @@ Ansatz für vier Punkte durch.
 An drei Punkten lässt sich @satz:kubische-splines-haben-minimale von Hand
 nachrechnen.
 
+:::abbildung{bild="spline-parabel" breit}
+Links der natürliche Spline $\cgreen{s}$ und die Parabel $\cred{p}$ durch dieselben drei Punkte, kaum zu unterscheiden; rechts die quadrierten zweiten Ableitungen, deren Flächen $J(\cgreen{s}) = 6$ und $J(\cred{p}) = 8$ sind.
+:::
+
 :::beispiel[#drei-punkte-zwei-interpolanten (Drei Punkte, zwei Interpolanten)]
 **Gegeben:** die Punkte $\cblue{(0,0)}$, $\cblue{(1,1)}$, $\cblue{(2,0)}$,
 also $a = 0$, $b = 2$ und Knoten $\corange{x_1 = 0}$, $\corange{x_2 = 1}$,
@@ -355,7 +359,7 @@ $$
 | Spline $\cgreen{s}$ | $6$ |
 | Parabel $\cred{p}$ | $8$ |
 
-Der Spline gewinnt, wie @satz:kubische-splines-haben-minimale es verlangt. Der Überschuss lässt sich
+Der Spline gewinnt (@abb:spline-parabel), wie @satz:kubische-splines-haben-minimale es verlangt. Der Überschuss lässt sich
 mit @eq:eq-13-5-3 sogar benennen: Mit $\cred{h} = \cred{p} - \cgreen{s}$ ist
 $\cred{h''(x)} = -2 + 3x$ auf $[0,1]$ und
 

@@ -397,9 +397,15 @@ Trainieren brauchen wir für jede Schicht die
 Ableitung $\partial L / \partial \btheta_k$, denn die verlangt der
 :k[Gradientenabstieg]{#gradient-descent .hilfreich} aus @algorithmus:gradient-gradientenabstieg.
 
+:::abbildung{bild="gradientenkette" breit}
+Die Faktoren von $\partial L / \partial \btheta_2$ für $K = 4$: Die Schichten über $f_2$
+liefern je eine Jacobimatrix, $f_2$ selbst nur die Ableitung nach $\btheta_2$ und $f_1$
+nichts; Backpropagation wertet die Kette von der Ausgabe her aus.
+:::
+
 :::bemerkung[#die-gradientenkette-eines-netzes (Die Gradientenkette eines Netzes)]
 Zwischen $\btheta_k$ und $L$ liegen die Schichten $k+1$ bis $K$ und danach die
-Verlustfunktion. Von $\btheta_k$ hängt dabei allein die Schicht $k$ ab: Ihre
+Verlustfunktion (@abb:gradientenkette). Von $\btheta_k$ hängt dabei allein die Schicht $k$ ab: Ihre
 Eingabe $\bz_{k-1}$ entsteht aus den Schichten davor und bleibt fest, wenn wir
 $\btheta_k$ verändern. @satz:kettenregel-fuer-jacobimatrizen, mehrfach angewandt, ergibt
 
@@ -425,7 +431,7 @@ Ausgabe rückwärts Schicht für Schicht; was das spart, rechnet die Vertiefung 
 
 :::bemerkung[#wo-die-kette-aufhoert (Wo die Kette aufhört)]
 In @eq:die-gradientenkette-eines-netzes läuft das Produkt der Jacobimatrizen nur bis
-$\corange{\bJ_{f_{k+1}}(\bz_k)}$, bis zur Schicht *über* der gesuchten. Ziehen wir die
+$\corange{\bJ_{f_{k+1}}(\bz_k)}$, bis zur Schicht *über* der gesuchten (@abb:gradientenkette). Ziehen wir die
 Kette bis $\corange{\bJ_{f_k}(\bz_{k-1})}$ weiter und leiten erst dann nach $\btheta_k$
 ab, so zählt $\bW_k$ doppelt: $\corange{\bJ_{f_k}(\bz_{k-1})}$ ist die Ableitung der
 Schicht $k$ nach ihrer Eingabe und enthält $\bW_k$ schon als Faktor. Merkregel: Jede

@@ -222,6 +222,12 @@ $$
 
 :::::
 
+:::abbildung{bild="potenzmethode-kreis"}
+Die normierten Iterierten $\cblue{\bx^{(0)}}, \dots, \cblue{\bx^{(5)}}$ für
+$\bA = \left(\begin{smallmatrix} 5 & -2 \\ -2 & 8 \end{smallmatrix}\right)$ wandern auf dem Einheitskreis von der Nähe
+von $\bv_2$ gegen $\cgreen{\bv_1}$; gestrichelt das Bild des Kreises unter $\bA$, verkleinert um $\tfrac{1}{9}$.
+:::
+
 ::::beispiel[#potenzmethode-an-einer-2-2-matrix (Potenzmethode an einer 2×2-Matrix)]
 Sei
 
@@ -265,7 +271,7 @@ $$
 
 Der Start liegt also fast in Richtung $\bv_2$, und $c_1$ ist knapp neunmal
 kleiner als $c_2$. Nach @eq:eq-8-1-1 muss die Iteration diesen Rückstand erst
-aufholen; das zeigen die ersten Schritte:
+aufholen; das zeigen die ersten Schritte (@abb:potenzmethode-kreis):
 
 $$
 \begin{array}{c|c|c|c|c}
@@ -479,12 +485,18 @@ ist Eigenvektor von $\bA$ zu demselben Eigenwert.
 :::
 ::::
 
+:::abbildung{bild="zielgestalten" breit}
+Zielgestalten ähnlicher Matrizen ($6 \times 6$, belegte Einträge grau): Die QR-Iteration strebt nach einer
+Reduktion auf Hessenbergform eine obere Dreiecksmatrix an, bei symmetrischem $\bA$ wird daraus eine
+Diagonalmatrix; Lanczos strebt eine Tridiagonalmatrix an. Am Ziel stehen die Eigenwerte auf der (grünen) Diagonalen.
+:::
+
 :::bemerkung[#welche-zielgestalt-welches-verfahren (Welche Zielgestalt, welches Verfahren)]
 In @beispiel:diagonalisierung-durch-eine kannten wir die Eigenvektoren schon und haben
 $\bQ$ daraus gebaut. Ein Algorithmus muss ein passendes $\bQ$ erst finden, und
 zwar iterativ: Er erzeugt eine Folge $\bB^{(k)}$ von zu $\bA$ ähnlichen
 Matrizen, die einer Zielgestalt immer näher kommt. Die Verfahren unterscheiden
-sich in der Zielgestalt:
+sich in der Zielgestalt (@abb:zielgestalten):
 
 - Die *QR-Iteration* strebt eine obere :k[Dreiecksmatrix]{#triangular-matrix}
   an, die *Schur-Zerlegung*; auf ihrer Diagonalen stehen die Eigenwerte.
@@ -800,7 +812,7 @@ langsame Konvergenz haben hier dieselbe Ursache.
 :::bemerkung[#eigenwerte-aufwand (Aufwand)]
 Ein Schritt von @algorithmus:qr-iteration zerlegt eine volle Matrix und
 kostet $O(n^3)$. Der praktische QR-Eigenwertalgorithmus reduziert $\bA$ deshalb
-einmalig in $O(n^3)$ auf *Hessenbergform* (obere Dreiecksmatrix plus eine
+einmalig in $O(n^3)$ auf *Hessenbergform* (@abb:zielgestalten; obere Dreiecksmatrix plus eine
 Nebendiagonale darunter); danach kostet ein QR-Schritt (*Sweep*) $O(n^2)$,
 bei symmetrischen Matrizen (Tridiagonalform) sogar nur $O(n)$. Wie viele Sweeps
 nötig sind, hängt von Shifts, Deflation und Eigenwertverteilung ab; oft sind es

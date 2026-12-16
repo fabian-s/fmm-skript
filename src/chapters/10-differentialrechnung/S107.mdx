@@ -397,9 +397,15 @@ Einträgen. Für $f \in \Ccal^3$ ist er in allen drei Indizes symmetrisch.
 
 ### Krümmung, Definitheit und kritische Punkte
 
+:::abbildung{bild="hesse-faelle" breit}
+Die drei Fälle für $\cblue{f(\bh)} = \tfrac{1}{2}\bh^\top\corange{\bH}\bh$ mit diagonalem
+$\corange{\bH}$: positiv definit (Minimum), negativ definit (Maximum), indefinit (Sattel);
+grün die Eigenrichtungen mit positiver, rot die mit negativer Krümmung.
+:::
+
 :::satz[#hesse-kriterium-fuer-kritische-punkte (Hesse-Kriterium für kritische Punkte)]
 Seien $S \subseteq \R^n$ offen, $f \in \Ccal^2(S)$ und $\bx^* \in S$ ein kritischer Punkt,
-also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt:
+also $\corange{\nabla f(\bx^*)} = \bnull$. Dann gilt (@abb:hesse-faelle):
 
 1. Ist $\corange{\bH_f(\bx^*)}$ :k[positiv definit]{#positive-definite .hilfreich}, gilt also
    $\bh^\top \corange{\bH_f(\bx^*)}\bh > 0$ für alle $\bh \neq \bnull$, so ist $\bx^*$ ein
@@ -445,11 +451,16 @@ also die Krümmung, und $\cblue{f(\bx^*+\bh)} > \cblue{f(\bx^*)}$. Bei einem ind
 $\corange{\bH_f(\bx^*)}$ führen wir dasselbe Argument entlang der beiden Eigenrichtungen zu
 einem positiven und einem negativen Eigenwert getrennt durch.
 
+:::abbildung{bild="semidefinit-faelle" breit}
+Drei Funktionen mit $f'(0) = f''(0) = 0$ und drei verschiedenen Ausgängen: Minimum, Maximum
+und kein Extremum.
+:::
+
 :::bemerkung[#wenn-die-hesse-matrix-nichts-entscheidet (Wenn die Hesse-Matrix nichts entscheidet)]
 Die drei Fälle in @satz:hesse-kriterium-fuer-kritische-punkte decken nicht alles ab. Offen bleibt der Grenzfall, in
 dem $\corange{\bH_f(\bx^*)}$ semidefinit, aber nicht definit ist: Mindestens ein Eigenwert
 ist null, und die übrigen haben dasselbe Vorzeichen. Dann entscheidet die zweite Ableitung
-nichts. Schon in einer Variablen sehen wir das an drei Funktionen mit
+nichts. Schon in einer Variablen sehen wir das an drei Funktionen (@abb:semidefinit-faelle) mit
 $f'(0) = f''(0) = 0$:
 
 $$

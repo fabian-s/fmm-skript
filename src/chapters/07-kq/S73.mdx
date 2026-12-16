@@ -85,6 +85,11 @@ Schritt 1 ersetzt das $m \times n$-Ausgangsproblem durch ein quadratisches
 $n \times n$-System, die Schritte 2 bis 4 lösen es wie bei der LU-Zerlegung: zerlegen,
 dann zweimal substituieren.
 
+:::abbildung{bild="kq-ausgleichsgerade"}
+Die Punkte $(1, 2)$, $(2, 3)$, $(3, 5)$ und ihre KQ-Gerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$
+(blau); die Residuen (violett) summieren sich zu $0$.
+:::
+
 :::beispiel[#beispiel-7-3-6]
 Wir legen eine :k[Regressionsgerade]{#linear-regression}
 wie in @beispiel:lineare-regression durch die
@@ -137,7 +142,7 @@ $$
 
 Die KQ-Lösung ist also
 $\cblue{\wh{\bx}} = \left(\tfrac{1}{3}, \tfrac{3}{2}\right)^\top$, die
-Regressionsgerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$. Probe mit den
+Regressionsgerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$ (@abb:kq-ausgleichsgerade). Probe mit den
 Normalengleichungen:
 
 $$

@@ -130,6 +130,10 @@ Warum vier? Der Exponent hängt am Grad der Polynomstücke; am einfachsten sehen
 wir das an geraden Stücken, dem Streckenzug durch die Punkte
 $(\corange{x_i}, f(\corange{x_i}))$.
 
+:::abbildung{bild="sehnenfehler"}
+Auf einem Teilintervall der Breite $\corange{h_i}$ ist $\cgreen{p}$ die Sehne von $f$; der Abstand $\cred{|f - p|}$ ist an den Knoten null und für diese Parabel in der Mitte genau $\tfrac{\corange{h_i}^2}{8} \max |f''|$.
+:::
+
 :::satz[#fehler-der-stueckweise-linearen (Fehler der stückweise linearen Interpolation)]
 Sei $f \in \Ccal^2[a, b]$ und sei $\cgreen{p}$ der Streckenzug durch die Punkte
 $(\corange{x_i}, f(\corange{x_i}))$ zu einer Partition mit Gitterweite
@@ -141,7 +145,7 @@ $$ {#eq-fehler-der-stueckweise-linearen}
 $$
 :::
 
-Bei Geradenstücken steht $\corange{h}^2$ neben $f''$, allgemein bei
+Bei Geradenstücken steht $\corange{h}^2$ neben $f''$ (@abb:sehnenfehler), allgemein bei
 Polynomstücken vom Grad $q$ die Potenz $\corange{h}^{q+1}$ neben der
 $(q+1)$-ten Ableitung, für kubische Stücke also $\corange{h}^4$ neben $f^{(4)}$. Der Grad
 bleibt dabei fest, verfeinert wird nur das Gitter; die Probleme der

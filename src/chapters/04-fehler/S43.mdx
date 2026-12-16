@@ -117,7 +117,11 @@ Praktisch jeder Algorithmus ist eine Kette von Teilschritten. Was passiert mit d
 Fehlern der frühen Schritte, wenn spätere darauf aufbauen? Für eine
 :k[Verkettung]{#function-composition} zweier Teilprobleme verknüpft das folgende
 Resultat die Stabilität des zusammengesetzten Algorithmus mit der *Kondition seiner
-Teilschritte*.
+Teilschritte* (@abb:komposition-fehler).
+
+:::abbildung{bild="komposition-fehler" breit}
+Exakte Kette (oben, grüne Pfeile) und berechnete Kette (blaue Pfeile): Der Fehler $\eta_g$ des ersten Schritts muss durch $h$ und wird dort um $\kappa_{rel}(h, \by)$ verstärkt, der Fehler $\eta_h$ des zweiten Schritts kommt erst am Ende dazu.
+:::
 
 :::satz[#fehlerfortpflanzung-in-einer-komposition (Fehlerfortpflanzung in einer Komposition)]
 Sei $f=h\circ g$, $\by=g(\bx)\ne\bnull$ und

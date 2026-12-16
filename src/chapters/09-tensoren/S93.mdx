@@ -49,6 +49,11 @@ $\cblue{\bv}\,\cgreen{\bw}^\top$, also $(m \times 1)$ mal $(1 \times n)$, stehen
 sie außen und ergeben das Format $m \times n$.
 :::
 
+:::abbildung{bild="aeusseres-produkt" breit}
+Im äußeren Produkt aus $\cblue{\bv}$ und $\cgreen{\bw}$ ist jede Spalte ein Vielfaches von
+$\cblue{\bv}$; alle Spalten liegen auf der Geraden durch $\cblue{\bv}$.
+:::
+
 :::beispiel[#aeusseres-produkt-zweier-vektoren (Äußeres Produkt zweier Vektoren)]
 Für
 
@@ -71,8 +76,8 @@ $$
 $$
 
 Die zweite Zeile ist das Doppelte der ersten, denn $\cblue{v_2} = 2\cblue{v_1}$,
-und jede Spalte ist ein Vielfaches von $\cblue{\bv} = (1, 2)^\top$. Das gilt
-allgemein.
+und jede Spalte ist ein Vielfaches von $\cblue{\bv} = (1, 2)^\top$
+(@abb:aeusseres-produkt). Das gilt allgemein.
 :::
 
 ### Eine Rang-1-Matrix und was sie tut
@@ -420,6 +425,12 @@ Stelle $(i_1, i_2)$ ist die mit $\cblue{a_{i_1 i_2}}$ skalierte Kopie von
 $\cgreen{\bB}$.
 :::
 
+:::abbildung{bild="kronecker-bloecke" breit}
+$\cblue{\bA} \kron \cgreen{\bB}$ besteht aus Kopien von $\cgreen{\bB}$, skaliert mit den
+Einträgen von $\cblue{\bA}$: Die Indizes $\cblue{i_1}, \cblue{i_2}$ des ersten Faktors wählen den
+Block, die Indizes $\cgreen{j_1}, \cgreen{j_2}$ des zweiten die Stelle darin.
+:::
+
 :::beispiel[#kroneckerprodukt-zweier-kleiner-matrizen (Kroneckerprodukt zweier kleiner Matrizen)]
 Für
 
@@ -479,7 +490,8 @@ Gruppe $j_1$. Für die Spalten gilt dasselbe mit $i_2$ und $j_2$. Der Index des
 ersten Faktors läuft also langsam, der des zweiten schnell. In
 @beispiel:kroneckerprodukt-zweier-kleiner-matrizen ($p = q = 3$) etwa landet
 $\cblue{a_{2,2}}\cgreen{b_{3,1}} = \cblue{5} \cdot (\cgreen{-1}) = \corange{-5}$
-in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$.
+in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$
+(@abb:kronecker-bloecke).
 
 In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
 verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
@@ -550,6 +562,12 @@ Setzen wir eine :k[Einheitsmatrix]{#identity-matrix} als einen der beiden
 Faktoren ein, entstehen Muster, die in der Statistik häufig vorkommen. Auf
 welcher Seite sie steht, entscheidet über die Struktur.
 
+:::abbildung{bild="kronecker-muster" breit}
+Dieselben Einträge, andere Anordnung: $\cblue{\bS} \kron \cgreen{\bI_n}$ verteilt jedes
+$\cblue{s_{ij}}$ auf eine Diagonale, $\cgreen{\bI_n} \kron \cblue{\bS}$ ist blockdiagonal;
+orange sind die Stellen von $\cblue{s_{12}}$.
+:::
+
 :::beispiel[#s-k-i-n-verteilt-die-eintraege (S ⊗_K I_n verteilt die Einträge)]
 Sei $\cblue{\bS} \in \R^{p \times p}$ mit den Einträgen $\cblue{s_{ij}}$. Dann
 ist jeder Block von $\cblue{\bS} \kron \cgreen{\bI_n}$ eine Diagonalmatrix:
@@ -599,7 +617,7 @@ mit $n$ Kopien von $\cblue{\bS} \in \R^{p \times p}$ auf der Diagonalen und
 Nullen sonst. Das sind dieselben $n$ unabhängigen Personen mit je $p$
 Messungen wie in @beispiel:s-k-i-n-verteilt-die-eintraege, jetzt sortiert nach
 Person: erst alle Messungen der ersten, dann alle der zweiten. Die Reihenfolge
-der Faktoren legt also fest, wie die Daten sortiert sind.
+der Faktoren legt also fest, wie die Daten sortiert sind (@abb:kronecker-muster).
 :::
 
 ### Anwendung: separierbare Kovarianz
