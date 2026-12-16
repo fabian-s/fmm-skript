@@ -153,19 +153,16 @@ Dieselbe Aufgabe lässt sich als beschränktes Problem schreiben,
 
 $$
 \argmin_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2
-\quad \text{so dass} \quad \cred{\left\|\bbeta\right\|_p \le c} ,
+\quad \text{so dass} \quad \cred{\left\|\bbeta\right\|_p^p \le c} ,
 $$
 
 und daran lässt sich die Geometrie ablesen (@abb:ridge-lasso-ecke): Liegt der KQ-Schätzer außerhalb
-der $p$-Norm-Kugel vom Radius $\cred{c}$, so ist die Lösung der Punkt, an dem
+der $p$-Norm-Kugel vom Radius $\cred{c^{1/p}}$, so ist die Lösung der Punkt, an dem
 eine um ihn wachsende :k[Niveaumenge]{#level-sets .hilfreich} des
 Kleinste-Quadrate-Verlusts die Kugel zuerst berührt. Bei $p = 1$ ist das oft
 eine Ecke auf einer Achse; deshalb setzt Lasso Koeffizienten exakt auf null
 (@sec:beschraenkt). Zu jeder penalisierten Lösung gehört ein Budget $\cred c$,
-das dieselbe Lösung liefert (@beispiel:kkt-stationaritaet-fuer-ridge). Die
-$p$-te *Potenz* im Strafterm ändert daran nichts:
-$\left\|\bbeta\right\|_p \le c$ und $\left\|\bbeta\right\|_p^p \le c^p$
-beschreiben dieselbe Menge.
+das dieselbe Lösung liefert (@beispiel:kkt-stationaritaet-fuer-ridge).
 :::
 
 ### Wann hat $f(x) = 0$ überhaupt eine Lösung?

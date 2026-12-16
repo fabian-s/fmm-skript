@@ -428,6 +428,8 @@ $$
 Insbesondere ist $k = O(\log(1/\eps))$.
 :::
 
+:::::vertiefung[Beweis der Schrittzahl]
+
 ::::beweis
 
 :::schritt
@@ -460,6 +462,8 @@ $k = O(\log(1/\eps))$.
 :::
 
 ::::
+
+:::::
 
 Für @beispiel:richardson-iteration ist
 $\corange{\rho} \approx \corange{0{,}405}$ und
@@ -576,9 +580,7 @@ oder anderer Struktur deutlich billiger als $O(n^3)$ sein.
   Eigenwertprobleme (@sec:eigenwerte) und ebenso für
   Kleinste-Quadrate-Probleme (@kap:kq).
 - In Sonderfällen sind sie *exakt*. Mit $\bC = \bA^{-1}$ etwa ist
-  $\corange{\rho} = 0$, und ein Schritt genügt; auch Verfahren vom Krylov-Typ
-  wie das der konjugierten Gradienten erreichen die Lösung in exakter
-  Arithmetik nach höchstens $n$ Schritten.
+  $\corange{\rho} = 0$, und ein Schritt genügt.
 - Meistens ergibt sich ein Kompromiss zwischen Laufzeit und Genauigkeit, und
   die Iterationszahl ist der Regler dafür. Wo die Laufzeit wichtiger ist als die
   letzte Stelle, sind Iterationen die Methode der Wahl.

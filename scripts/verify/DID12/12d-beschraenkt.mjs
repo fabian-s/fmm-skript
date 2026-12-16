@@ -120,4 +120,26 @@ const rund = (v, d) => Number(v.toFixed(d));
 // --- S126: 163 Aufrufe = 47 + 29 Gradienten zu je 2n = 4 (zentrale Differenzen) -
 assert.equal(47 + 29 * 4, 163);
 
+// --- S126, Golden Section (Gegenprüfung 12): tau = (sqrt5 - 1)/2, tau^2 = 1 - tau,
+// der alte innere Punkt a + (1 - tau)L liegt im Restintervall [a, a + tau L] bei a + tau * (tau L)
+{
+  const tau = (Math.sqrt(5) - 1) / 2;
+  assert.equal(rund(tau, 3), 0.618);
+  nah(tau * tau, 1 - tau);
+  const a = 0, L = 1;
+  nah(a + (1 - tau) * L, a + tau * (tau * L));
+  // nach drei Schritten: Länge tau^2 L, wie in der Bildunterschrift (0,618^2 L)
+  assert.equal(rund(tau ** 2, 3), 0.382);
+}
+
+// --- S123, Richardson-Satz (Gegenprüfung 12): Bedingung gilt nur für SPD-A;
+// bei nicht-symmetrischem A ist der Gradient von x^T A x / 2 nicht (A x)^T
+{
+  const A = [[2, 1], [0, 1]], x = [1, 2], h = 1e-6;
+  const q = (v) => 0.5 * (v[0] * (A[0][0] * v[0] + A[0][1] * v[1]) + v[1] * (A[1][0] * v[0] + A[1][1] * v[1]));
+  const g0 = (q([x[0] + h, x[1]]) - q([x[0] - h, x[1]])) / (2 * h);
+  const Ax0 = A[0][0] * x[0] + A[0][1] * x[1];
+  assert.ok(Math.abs(g0 - Ax0) > 0.1); // (A + A^T)/2 statt A
+}
+
 console.log("12d-beschraenkt: alle Prüfungen bestanden.");

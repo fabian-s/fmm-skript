@@ -61,9 +61,11 @@ sind in je einer Ecke des Quadrats $[0,1]^2$ gleich $1$ und in den anderen
 $0$ (@abb:tensor-basis); die Koeffizienten sind also die Eckwerte
 $\cgreen{\wh f(0,0)}, \dots, \cgreen{\wh f(1,1)}$. An der Stelle
 $(\tfrac14, \tfrac13)$ haben die Bausteine die Werte $(\tfrac34, \tfrac14)$
-und $(\tfrac23, \tfrac13)$; die Zeile der Designmatrix ist deren
+und $(\tfrac23, \tfrac13)$; die Zeile der Designmatrix ist ihr
 :d[Kroneckerprodukt]{#kroneckerprodukt}
-$(\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$.
+$(\tfrac23, \tfrac13) \kron (\tfrac34, \tfrac14)
+= (\tfrac12, \tfrac16, \tfrac14, \tfrac1{12})$, in der Reihenfolge der
+Produkte oben.
 :::
 
 :::abbildung{bild="tensor-gitter"}
@@ -226,15 +228,15 @@ $n \ge 10^{(8+p)/4}$.
 | $10$ | $n^{-8/18}$ | $10^{4{,}5} \approx 31\,623$ |
 
 Die dritte Spalte ist eine Orientierung, keine Stichprobenplanung, denn die
-entscheidenden Konstanten hängen am Problem: Zu jeder Zeile gehört
-$K = n^{1/(8+p)} \approx 1{,}78$, weniger als die vier
-Basisfunktionen eines kubischen Splines. Ihre Botschaft steckt im
+entscheidenden Konstanten hängen am Problem. Mit Konstante $1$ gehörte zu
+jeder Zeile $K = n^{1/(8+p)} = 10^{1/4}$, nicht einmal zwei Basisfunktionen
+je Variable. Die Botschaft der Tabelle steckt im
 Exponenten $(8+p)/4$: Jede weitere Variable multipliziert die nötige
-Datenmenge mit $10^{1/4} \approx 1{,}78$, bei $\delta = 10^{-4}$ sogar
-mit $\delta^{-1/8} \approx 3{,}16$. Der Datenbedarf wächst also
+Datenmenge mit $10^{1/4} \approx 1{,}78$. Der Datenbedarf wächst also
 exponentiell in $p$, wie der Speicherbedarf.
 :::
 
+::::vertiefung[Auswertungsaufwand mit B-Splines]
 :::bemerkung[#auch-die-auswertung-kostet (Auch die Auswertung kostet)]
 Eine Auswertung von $\cgreen{\wh{f}}$ kostet für eine Basis ohne besondere
 Struktur $O(K^p)$, denn die Summe in @eq:tensor-produkt-basis hat $K^p$
@@ -245,6 +247,7 @@ $4^{10} = 1\,048\,576$ statt $10^{10}$. Das spart rund vier Größenordnungen, a
 $4^p$ wächst ebenfalls exponentiell, und gespeichert werden müssen die $K^p$
 Koeffizienten ohnehin.
 :::
+::::
 
 ### Additive Modelle statt voller Produkte
 
@@ -264,16 +267,18 @@ wobei jede Komponente $\cgreen{f_r}$ in einem eigenen $K$-dimensionalen
 Ansatzraum liegt, etwa dem der kubischen Splines aus
 @sec:glaettung.
 
-Ein *generalisiertes additives Modell* (GAM) erweitert diese Form wie ein
-generalisiertes lineares Modell um eine Verteilung für $Y\mid X$ und eine
-Linkfunktion $g$:
+Ein *generalisiertes additives Modell* (GAM) setzt dieselbe Summe nicht für
+$\E[Y\mid X=\bx]$ selbst an, sondern für eine Transformation $g$ davon, die
+*Linkfunktion*. Bei binärem $Y$ ist $g$ etwa der Logit
+$g(\pi) = \log\bigl(\pi/(1-\pi)\bigr)$ wie in der logistischen Regression
+(@sec:differentialrechnung/produkt-kettenregel):
 
 $$
 g\!\left(\E[Y\mid X=\bx]\right)
 = \beta_0 + \sum_{r=1}^p f_r(x_r).
 $$
 
-Für Gaußfehler und den Identitätslink ergibt sich das additive Modell oben.
+Mit $g(t) = t$ ist das wieder das additive Modell oben.
 :::
 
 :::bemerkung[#der-gewinn-und-was-er-kostet (Vorteile und Grenzen additiver Modelle)]
@@ -592,7 +597,7 @@ großer Raum kann durch einen Strafterm ebenfalls glätten
 
 :::frage{falsch}
 Allein aus der Bias-Obergrenze folgt, dass die tatsächlich MSE-optimale
-Knotenzahl von der Ordnung $n^{1/9}$ ist.
+Zahl $K$ der Basisfunktionen von der Ordnung $n^{1/9}$ ist.
 
 Bewiesen ist nur $\mathrm{Bias}^2\le C_1K^{-8}$. Minimieren wir die daraus
 entstehende Obergrenze oder nehmen zusätzlich

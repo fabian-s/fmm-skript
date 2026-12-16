@@ -12,7 +12,7 @@ kommen zwei weitere Kernideen dazu:
 - *Probabilistische Methoden* ersetzen ein großes Problem durch ein kleineres,
   dessen Lösung der gesuchten mit hoher Wahrscheinlichkeit sehr nahe kommt.
 
-An beiden wird aktiv geforscht. Die iterative Idee behandeln wir am
+Die iterative Idee behandeln wir am
 Eigenwertproblem (dieser Abschnitt und @sec:anwendungen) und an linearen
 Gleichungssystemen (@sec:iterative-loeser), die probabilistische in
 @sec:sketching.
@@ -44,8 +44,9 @@ Gesucht sind Paare aus Eigenwert und Eigenvektor, also $\lambda$ und
 $\bv \neq \bnull$ mit $\bA\bv = \lambda\bv$. Ein direktes Verfahren dafür
 kennen wir aus der linearen Algebra: die Nullstellen des charakteristischen
 Polynoms $\det(\bA - \lambda\bI) = 0$. Als Algorithmus taugt dieser Weg
-allerdings wenig.
+allerdings wenig (@bemerkung:warum-das-charakteristische-polynom-kein).
 
+::::vertiefung[Warum das charakteristische Polynom kein Algorithmus ist]
 :::bemerkung[#warum-das-charakteristische-polynom-kein (Warum das charakteristische Polynom kein Algorithmus ist)]
 Für eine $n \times n$-Matrix hat das
 :k[charakteristische Polynom]{#characteristic-polynomial} den Grad $n$. Das bringt
@@ -61,6 +62,7 @@ drei Probleme mit sich:
    Koeffizienten $O(n^3)$, so viel wie eine ganze Matrixzerlegung, und die
    Nullstellen sind dann noch nicht gefunden.
 :::
+::::
 
 Auch die numerische lineare Algebra kennt direkte Eigenwertverfahren. In drei
 Situationen iterieren wir trotzdem lieber:
@@ -385,6 +387,8 @@ $\bB$ :k[ähnlich]{#similar-matrices} zu $\bA$. Dann gilt:
    $\bx = \bQ^{-1}\by$ Eigenvektor von $\bA$ zum selben Eigenwert.
 :::
 
+:::::vertiefung[Beweis der beiden Teile]
+
 Teil (2) folgt direkt aus der Definition von $\bB$. Aus $\bB\by = \lambda\by$
 wird
 
@@ -398,9 +402,7 @@ $$
 
 wobei wir von links mit $\bQ^{-1}$ multipliziert haben. Dabei ist
 $\bx = \bQ^{-1}\by \neq \bnull$, weil $\bQ^{-1}$ invertierbar ist und
-$\by \neq \bnull$.
-
-:::::vertiefung[Beweis von Teil 1 über das charakteristische Polynom]
+$\by \neq \bnull$. Teil (1) zeigen wir über das charakteristische Polynom:
 
 ::::beweis
 
@@ -494,14 +496,10 @@ sich in der Zielgestalt:
 
 - Die *QR-Iteration* strebt eine obere :k[Dreiecksmatrix]{#triangular-matrix}
   an, die *Schur-Zerlegung*; auf ihrer Diagonalen stehen die Eigenwerte.
-  Analog gibt es LU- und Cholesky-Iterationen.
 - Die *Lanczos-Iteration* strebt eine Tridiagonalmatrix an, also
   $b_{ij} = 0$ für $|i - j| > 1$, und lässt sich auf die wichtigsten
   Eigenwerte einschränken. Für große dünnbesetzte Matrizen ist sie deutlich
   effizienter.
-
-In der Praxis kommen zu beiden noch Techniken hinzu, die sie stabil und
-schnell genug machen: *Shifted QR* und *Implicitly Restarted Lanczos*.
 :::
 
 ### Die QR-Iteration
@@ -694,10 +692,7 @@ $$
 
 Dass sich $\cgreen{\bV}^\top\cgreen{\bV}$ zweimal zur Einheitsmatrix kürzt,
 braucht ein *orthogonales* $\cgreen{\bV}$, und das liefert der
-:k[Spektralsatz]{#spectral-theorem .hilfreich} nur für symmetrisches $\bA$. Im
-allgemeinen Fall konvergiert $\bQ_k$ gegen den Orthogonalfaktor der
-Schur-Zerlegung; nur dessen erste Spalte ist ein Eigenvektor, die übrigen
-rechnen wir aus der Dreiecksmatrix zurück.
+:k[Spektralsatz]{#spectral-theorem .hilfreich} nur für symmetrisches $\bA$.
 :::
 
 :::beispiel[#qr-iteration-an-der-beispielmatrix (QR-Iteration an der Beispielmatrix)]
@@ -812,10 +807,6 @@ bei symmetrischen Matrizen (Tridiagonalform) sogar nur $O(n)$. Wie viele Sweeps
 nötig sind, hängt von Shifts, Deflation und Eigenwertverteilung ab; oft sind es
 wenige. Ein Schritt der Potenzmethode kostet dagegen nur ein
 Matrix-Vektor-Produkt, liefert aber auch nur einen Eigenwert.
-
-Für große dünnbesetzte Matrizen sind iterative Verfahren wie die
-Lanczos-Iteration (@bemerkung:welche-zielgestalt-welches-verfahren) und ihre
-Varianten für die SVD noch schneller; sie kommen in @sec:anwendungen wieder vor.
 :::
 
 ### Selbsttest
@@ -833,9 +824,7 @@ $\bA\bv_1 = \lambda_1\bv_1$ ändert die Richtung nicht.
 :::frage{wahr}
 Für $\bx^{(0)} = c\,\bv_2$ mit $c \neq 0$ versagt die Potenzmethode.
 
-Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Bei
-symmetrischem $\bA$ heißt das anschaulich: Der Startvektor steht senkrecht auf
-dem gesuchten Eigenvektor. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
+Hier ist $c_1 = 0$, in @eq:eq-8-1-1 fehlt also der Term mit $\bv_1$. Die Iterierte bleibt in Richtung $\bv_2$ stehen und
 die Schätzung liefert $\lambda_2$ statt $\lambda_1$ (@bemerkung:wann-die-potenzmethode-versagt).
 :::
 

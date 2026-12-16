@@ -231,13 +231,14 @@ In Gleitkommaarithmetik ist dieses *klassische* Gram-Schmidt-Verfahren instabil.
 Spalten fast :k[linear abhängig]{#linear-independence .hilfreich}, verlieren die berechneten
 $\bq_k$ durch :k[Rundungsfehler]{#rounding-error .hilfreich} ihre Orthogonalität, und dieser
 Verlust wächst mit $\corange{\kappa_2(\bA)}^2$. Das *modifizierte Gram-Schmidt-Verfahren* (MGS)
-ändert in @eq:gram-schmidt-schritt nur eines: Es berechnet $R_{jk}$ nicht als
-$\bq_j^\top\ba_k$ aus der Originalspalte, sondern als $\bq_j^\top\bv$ aus dem Rest $\bv$, der
-von $\ba_k$ nach Abzug der Anteile längs $\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Der Unterschied
-zeigt sich erst ab der dritten Spalte. In exakter Arithmetik ändert das nichts, in
+ordnet dieselbe Rechnung nur um. In exakter Arithmetik ändert das nichts, in
 Gleitkommaarithmetik wächst der Verlust dann nur noch mit $\corange{\kappa_2(\bA)}$.
 
 ::::vertiefung[Numerische Stabilität der Gram-Schmidt-Varianten]
+MGS ändert in @eq:gram-schmidt-schritt nur eines: Es berechnet $R_{jk}$ nicht als
+$\bq_j^\top\ba_k$ aus der Originalspalte, sondern als $\bq_j^\top\bv$ aus dem Rest $\bv$, der
+von $\ba_k$ nach Abzug der Anteile längs $\bq_1, \dots, \bq_{j-1}$ noch übrig ist. Der Unterschied
+zeigt sich erst ab der dritten Spalte.
 
 :::interaktiv[Wie schnell verliert Gram-Schmidt die Orthogonalität, und wie repariert man es?]
 <p className="mb-2 text-sm">Die Läuchli-Matrix ist der Ernstfall: drei fast parallele Spalten, deren Unterschied allein in $\varepsilon = 10^{-p}$ steckt. Wie weit laufen die Varianten bei wachsendem $p$ auseinander?</p>

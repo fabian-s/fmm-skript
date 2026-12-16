@@ -199,8 +199,7 @@ $$
 Für die Regression heißt das: $\cos^2(\theta)$ ist der Anteil von
 $\left\|\bb\right\|^2$, den das Modell erklärt (das Bestimmtheitsmaß ohne Zentrierung).
 Erklärt das Modell wenig, können die Koeffizienten relativ empfindlich auf Rauschen in
-$\bb$ reagieren. Wie empfindlich genau, hängt zusätzlich von der Richtung von
-$\bb$ innerhalb des Spaltenraums und von den Singulärrichtungen von $\bA$ ab.
+$\bb$ reagieren.
 
 :::interaktiv[Wann ist die obere Schranke scharf?]
 <p className="mb-3 text-sm">Nehmen wir das einfachste nichttriviale KQ-Problem: $m = 2$, $n = 1$, $\bA = (1, 0)^\top$, also $\corange{\kappa_2(\bA)} = 1$ und $\col(\bA)$ gleich der horizontalen Achse. Die ganze Empfindlichkeit steckt dann im Winkel θ. Bei welcher Richtung $\varphi$ der Störung $\cblue{\Delta\bb}$ (Winkel zu $\col(\bA)$) wird die Schranke angenommen, und bei welcher ändert sich die Lösung gar nicht?</p>
@@ -328,6 +327,5 @@ ein Verfahren an diese unvermeidbare Empfindlichkeit herankommt (Stabilität).
 ::::
 
 *Vertiefung:* Heath §3.1–3.3, insbesondere §3.3 („Sensitivity
-and Conditioning") mit der vollständigen Störungsanalyse inklusive des
-Beweises von @satz:stoerung-der-designmatrix-erste-ordnung; zum KQ-Problem als Optimierungsproblem und
-seiner Rolle in der Regression außerdem MML §7.1 und §9.2.
+and Conditioning") mit dem Beweis von @satz:stoerung-der-designmatrix-erste-ordnung;
+zum KQ-Problem in der Regression MML §7.1 und §9.2.

@@ -443,16 +443,6 @@ Aussage nicht gelten. $\bS$ hat höchstens :k[Rang]{#rank .hilfreich} $m < n$, b
 also einen nichttrivialen :k[Kern]{#kernel .hilfreich}, und für ein $\bx \neq \bnull$ mit
 $\bS\bx = \bnull$ ist @eq:zufaellige-einbettung-eines-festen-3 verletzt, wie
 auch immer $\bS$ ausgefallen ist.
-
-Gleichmäßige Aussagen sind trotzdem möglich, aber nur auf einem
-:k[Unterraum]{#subspace} kleiner Dimension und mit etwas größerem $m$ (*Subspace
-Embeddings*): Wir kontrollieren endlich viele Richtungen eines feinen Netzes und
-übertragen das Ergebnis per Vereinigungsschranke auf den ganzen Unterraum.
-Solche simultanen Garantien braucht etwa das gesketchte
-Kleinste-Quadrate-Problem (@algorithmus:sketching-fuer-ein-kq-problem). Dort
-hängt der Minimierer selbst von $\bS$ ab, und die Skizze muss alle Vektoren des
-von den Spalten von $\bA$ und $\bb$ aufgespannten Unterraums gleichzeitig gut
-treffen.
 :::
 
 ### Drei Bauarten von Sketching-Matrizen
@@ -531,7 +521,7 @@ einmal für ein einzelnes Produkt $\bS\bx$.
 - **Subsampling** wählt $m$ zufällige Koordinaten und ist damit extrem
   schnell; die Qualität hängt aber an den Daten
   (@beispiel:gauss-rademacher-subsampling).
-- **SRHT** verbindet beides. Die Matrix wird nicht explizit gespeichert,
+- **SRHT** (*Subsampled Randomized Hadamard Transform*) verbindet beides. Die Matrix wird nicht explizit gespeichert,
   sondern durch eine schnelle Transformation angewendet, daher die
   $O(n \log n)$ in der Tabelle. Neben den $m$ gezogenen Indizes gehören $n$
   Vorzeichen zur Transformation; sie werden gespeichert oder reproduzierbar
@@ -564,14 +554,7 @@ einmal für ein einzelnes Produkt $\bS\bx$.
 Schneller wird ein Algorithmus allerdings nur, wenn sich $\bS\bx$ schnell
 berechnen lässt. Bei einer dichten Gauss-Matrix kostet $\bS\bx$ schon $O(mn)$
 Operationen, und dann kann die Skizze teurer sein als das Problem, das sie
-vereinfachen soll. Subsampling zieht nur $m$ Komponenten von $\bx$ heraus und
-kostet $O(m)$, taugt nach @beispiel:gauss-rademacher-subsampling aber nur für
-gestreute Information. Schnelle Anwendung und sehr gute Qualität verbindet die
-*Subsampled Randomized Hadamard Transform* (SRHT): $\bS$ wird nicht
-gespeichert, sondern über eine schnelle Transformation angewendet. Die
-vollständige Hadamard-Transformation kostet $O(n\log n)$ Rechenschritte;
-beschnittene (pruned) Varianten kommen unter zusätzlichen
-Implementationsannahmen mit weniger aus.
+vereinfachen soll.
 
 ::::vertiefung[Sketching für ein Kleinste-Quadrate-Problem]
 :::algorithmus[#sketching-fuer-ein-kq-problem (Sketching für ein KQ-Problem)]
@@ -591,6 +574,17 @@ Schritt 2: Eine dichte Gauss-Matrix braucht dort $O(mnp)$ Operationen, und
 wegen $m > p$ ist das mehr als die $O(np^2)$, die wir sparen wollten. Erst
 mit schnell anwendbaren Skizzen wie der SRHT geht die Rechnung auf.
 :::
+
+Für alle $\bx$ zugleich gilt @satz:zufaellige-einbettung-eines-festen nicht
+(@bemerkung:ein-fester-vektor-ist-nicht-jeder-vektor). Gleichmäßige Aussagen
+sind trotzdem möglich, aber nur auf einem Unterraum kleiner Dimension und mit etwas größerem $m$ (*Subspace
+Embeddings*): Wir kontrollieren endlich viele Richtungen eines feinen Netzes und
+übertragen das Ergebnis per Vereinigungsschranke auf den ganzen Unterraum.
+Solche simultanen Garantien braucht etwa das gesketchte
+Kleinste-Quadrate-Problem (@algorithmus:sketching-fuer-ein-kq-problem). Dort
+hängt der Minimierer selbst von $\bS$ ab, und die Skizze muss alle Vektoren des
+von den Spalten von $\bA$ und $\bb$ aufgespannten Unterraums gleichzeitig gut
+treffen.
 ::::
 
 ### Wie klein darf $m$ sein?

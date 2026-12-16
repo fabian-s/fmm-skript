@@ -48,16 +48,6 @@ Der erste Summand ist deterministisch, der zweite trägt den ganzen Zufall.
 Diese Aufteilung ist die Bias-Varianz-Zerlegung in Rohform.
 :::
 
-:::beispiel[#kleinster-fall-mittelwert-gegen-gerade (Der kleinste Fall: Mittelwert gegen Gerade)]
-Sei $f(x) = x$, beobachtet an $x = 0, 1, 2$. Das Stichprobenmittel $\bar y$
-($K = 1$, $\corange{\phi_1} = 1$) verfehlt $f$ dort systematisch um
-$\cred{1, 0, -1}$, im quadratischen Mittel um $2/3$, und hat die Varianz
-$\sigma^2/3$. Die Gerade ($K = 2$) hat keine systematische Abweichung, aber
-im Mittel die Varianz $2\sigma^2/3$. Bei $\sigma^2 = 3$ ist die Summe
-$2/3 + 1 = 5/3$ gegen $0 + 2 = 2$: Das zu kleine Modell schätzt $f$ genauer
-als das richtige.
-:::
-
 ### Bias: zu wenige Basisfunktionen
 
 Der deterministische erste Summand misst, wie gut sich $f$ im Spann unserer
@@ -85,7 +75,8 @@ $$ {#eq-der-bias-ist-der-approximationsfehler-2}
 = O(K^{-8}) ,
 $$
 
-wobei $\corange{h}$ die Gitterweite der Knoten ist.
+wobei $\corange{h}$ die Gitterweite der Knoten und $C$ die Konstante aus
+@satz:approximationsfehler-kubischer-splines ist.
 :::
 
 :::::vertiefung[Beweis der Bias-Darstellung]
@@ -251,16 +242,18 @@ auf die angepassten Werte ab, und der Beweis zeigt $\tr(\bH) = K$. Diese Spur
 heißt die *Anzahl effektiver Freiheitsgrade* des Schätzers; bei einer
 unbestraften Regression mit $K$ Basisfunktionen ist sie $K$.
 
-Punktweise gilt nur @eq:gemittelte-varianz-eines-linearen, und an einer
-Stelle, in deren Nähe kaum Daten liegen, kann $\var[\cgreen{\wh{f}(x)}]$ um
-Größenordnungen über $\sigma^2 K/n$ liegen. Werten wir
-@eq:gemittelte-varianz-eines-linearen im Beispiel unten auf einem gleichmäßigen
-Gitter über $[0, 2\pi]$ statt an den $100$
-Entwurfsstellen aus, so ist die mittlere Varianz bei $K = 40$ nicht $0{,}036$,
-sondern $3{,}91$; allein am rechten Rand $x = 2\pi$ sind es $135{,}7$.
+Punktweise gilt nur @eq:gemittelte-varianz-eines-linearen, und wo kaum Daten
+liegen, kann $\var[\cgreen{\wh{f}(x)}]$ um Größenordnungen über $\sigma^2 K/n$
+liegen: Im Beispiel unten sind es bei $K = 40$ am rechten Rand $135{,}7$ statt
+$0{,}036$.
 :::
 
 ### Der Kompromiss: mittlerer quadratischer Fehler
+
+Wie gut ein Schätzer an der Stelle $x$ ist, messen wir mit dem
+*mittleren quadratischen Fehler* (mean squared error, MSE), dem erwarteten
+quadrierten Abstand von $\cgreen{\wh{f}(x)}$ zu $f(x)$. Er setzt sich aus den
+beiden Effekten zusammen.
 
 :::satz[#zerlegung-des-mittleren-quadratischen (Zerlegung des mittleren quadratischen Fehlers)]
 Für jedes $x$ gilt
@@ -298,6 +291,17 @@ ist die :k[Varianz]{#variance}, der letzte ist deterministisch.
 
 :::::
 
+:::beispiel[#kleinster-fall-mittelwert-gegen-gerade (Der kleinste Fall: Mittelwert gegen Gerade)]
+Sei $f(x) = x$, beobachtet an $x = 0, 1, 2$. Das Stichprobenmittel $\bar y$
+($K = 1$, $\corange{\phi_1} = 1$) hat den Erwartungswert $1$ und verfehlt $f$
+an den drei Stellen um $\cred{1, 0, -1}$; über die Stellen gemittelt sind das
+ein quadrierter Bias von $2/3$ und nach @eq:gemittelte-varianz-eines-linearen-2
+die Varianz $\sigma^2/3$. Die Gerade ($K = 2$) trifft $f$ im Mittel exakt,
+hat aber die gemittelte Varianz $2\sigma^2/3$. Bei $\sigma^2 = 3$ steht
+$2/3 + 1 = 5/3$ gegen $0 + 2 = 2$: Das zu kleine Modell liegt im Mittel näher
+an $f$ als das richtige.
+:::
+
 Setzen wir @satz:der-bias-ist-der-approximationsfehler und @satz:gemittelte-varianz-eines-linearen in @eq:zerlegung-des-mittleren-quadratischen ein und mitteln über die
 Entwurfsstellen, so erhalten wir unter den Voraussetzungen von @satz:der-bias-ist-der-approximationsfehler
 für eine Konstante $C_1>0$ die zentrale *Obergrenze* dieses Abschnitts:
@@ -314,7 +318,7 @@ Term wächst linear, also hat die *rechte Seite* ein Minimum dazwischen. Der
 tatsächliche MSE muss sein Minimum nicht an derselben Stelle haben, denn der
 Bias darf unter seiner Schranke liegen oder schwanken.
 
-:::bemerkung[#heuristisches-balance-modell-fuer-die (Heuristisches Balance-Modell für die Knotenzahl)]
+:::bemerkung[#heuristisches-balance-modell-fuer-die (Heuristisches Balance-Modell für die Zahl der Basisfunktionen)]
 Nehmen wir zusätzlich an, dass der quadrierte Bias in dem interessierenden
 Bereich tatsächlich wie $c_1K^{-8}$ mit $c_1>0$ verläuft, statt nur nach oben
 so beschränkt zu sein, erhalten wir das Proxy-Kriterium
@@ -346,8 +350,8 @@ Die Ordnung $K^\star \asymp n^{1/9}$ ist *rein asymptotisch*: Mit Konstante
 $1$ liefert die Formel für $n = 100$ den Wert $K^\star = 1{,}67$, und niemand
 approximiert eine schwingende Funktion mit zwei Basisfunktionen. Es fehlt der
 Faktor $(8c_1/c_2)^{1/9}$, der an der vierten Ableitung von $f$ und an
-$\sigma$ hängt. Merken lässt sich deshalb der Balance-Exponent, keine konkrete
-Knotenzahl.
+$\sigma$ hängt. Merken lässt sich deshalb der Balance-Exponent, kein konkretes
+$K$.
 :::
 
 ### Ein numerisches Beispiel
@@ -374,6 +378,7 @@ $K = 15$ um eine Größenordnung und steigt danach wieder an. Wo genau sein
 Minimum liegt, rechnet das Widget unten aus.
 :::
 
+::::vertiefung[Warum der Bias zwischen K = 8 und K = 9 steigt]
 :::bemerkung[#der-bias-faellt-nicht-monoton (Der Bias fällt nicht monoton)]
 Zwischen $K = 8$ und $K = 9$ steigt der quadrierte Bias in der Tabelle
 wieder an. Beide Anpassungen sind schlecht, denn fünf beziehungsweise sechs
@@ -388,6 +393,7 @@ $O(K^{-8})$ ist eine obere Schranke für große $K$, keine Garantie für jeden
 einzelnen Schritt, wie schon bei den gemessenen Faktoren in
 @sec:approximationsfehler.
 :::
+::::
 
 :::interaktiv[Bias, Varianz und MSE in der Simulation]
 Wo vermuten wir vor dem Blick auf die MSE-Kurve ihr Minimum? Das Widget
@@ -495,9 +501,7 @@ In der Anwendung wird $K$ meist nicht feinjustiert: Wir wählen es groß,
 sodass der Bias sicher klein ist, und steuern die Glattheit über einen
 Strafterm. Das führt auf *P-Splines* und *additive Modelle*, in R etwa mit
 `mgcv::gam()`. Der Strafparameter ist stufenlos und lässt sich mit denselben
-Kriterien feiner einstellen als die ganzzahlige Knotenzahl; die effektiven
-Freiheitsgrade $\tr(\bH)$ aus @bemerkung:was-die-varianzformel-erzaehlt sind
-dann keine ganze Zahl mehr und fallen mit wachsendem Strafparameter stetig.
+Kriterien feiner einstellen als das ganzzahlige $K$.
 Die gestraften Normalengleichungen stehen in
 @bemerkung:penalized-splines-und-die-naehe-zu-ridge, die Glättungssplines
 aus @sec:glaettung sind der Grenzfall $K = n$ mit Strafterm.

@@ -26,24 +26,17 @@ Statt einer Geraden legen wir also eine Parabel an, im $\R^n$ eine
 Gerade hat eine nach oben geöffnete Parabel einen tiefsten Punkt, und den können
 wir ausrechnen.
 
-Dazu leiten wir @eq:eq-12-4-1 nach dem Zuwachs $\bh$ ab, wie schon für
-@algorithmus:newton-raphson-verfahren. Der Gradient ist in unserer
-Konvention eine Zeile (@sec:differentialrechnung/gradient); der lineare
-Term steuert $\corange{\nabla f(\bx)}$ bei, und die quadratische Form hat nach
-@beispiel:gradient-einer-quadratischen-form den Gradienten
-$\bh^\top(\corange{\bH_f} + \corange{\bH_f^\top})/2 = \bh^\top \corange{\bH_f}$,
-denn die :k[Hesse-Matrix]{#hessian-matrix} ist nach dem Satz von Schwarz
-(@satz:satz-von-schwarz) symmetrisch:
+Diese Rechnung haben wir für @algorithmus:newton-raphson-verfahren schon
+ausgeführt: Der Gradient von @eq:eq-12-4-1 nach dem Zuwachs $\bh$ ist, mit der
+symmetrischen :k[Hesse-Matrix]{#hessian-matrix},
 
 $$
 \corange{\nabla_\bh\, T_2(\bh)} = \corange{\nabla f(\bx)} + \bh^\top \corange{\bH_f(\bx)}
-\overset{!}{=} \bnull^\top .
+\overset{!}{=} \bnull^\top ,
 $$
 
-Beide Seiten sind Zeilenvektoren; Auflösen nach $\bh^\top$ und Transponieren liefert
-den gesuchten Schritt. In Spalten gerechnet, als
-$\corange{\nabla f(\bx)^\top} + \corange{\bH_f(\bx)}\bh = \bnull$, kommt derselbe
-Schritt heraus, nur mischen dürfen wir die beiden Konventionen nicht.
+und Auflösen nach dem Zeilenvektor $\bh^\top$ und Transponieren liefert den
+gesuchten Schritt.
 
 :::algorithmus[#newton-verfahren-fuer-die-optimierung (Newton-Verfahren für die Optimierung)]
 Gegeben seien $f\colon \R^n \to \R$ zweimal stetig differenzierbar und ein
@@ -280,7 +273,7 @@ $\corange{(5,\ 10)}$ und $\corange{\bH_f} = \diag(1; 10)$, der Newton-Schritt al
 $\corange{\bd} = (-5/1,\ -10/10)^\top = (-5, -1)^\top$. Newton teilt jede
 Gradientenkomponente durch ihre eigene Krümmung und trifft $\cgreen{\bnull}$ sofort
 (@abb:newton-tal);
-der Gradientenabstieg hat für beide nur das eine $\corange{\gamma}$ und stand nach
+der Gradientenabstieg stand nach
 drei Schritten erst bei $(2{,}76;\ -0{,}51)^\top$. Allgemein ist der Newton-Schritt gegen
 lineare Koordinatenwechsel unempfindlich, und schlechte Kondition ist ein ungünstig
 gewähltes Koordinatensystem.

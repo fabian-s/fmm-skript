@@ -179,7 +179,7 @@ nirgends sonst hängen bleiben.
 @eq:optimieren-heisst-gleichungen-loesen, deren Fixpunkte die stationären Punkte
 von $f$ sind. Wie bei jeder Fixpunktiteration entscheidet die Schrittweite über
 die Konvergenz (@satz:konvergenzrate-der-fixpunktiteration). Auf
-$f(\bx) = \tfrac12\bx^\top\bA\bx - \bb^\top\bx$ mit Gradient
+$f(\bx) = \tfrac12\bx^\top\bA\bx - \bb^\top\bx$ mit :d[SPD]{#spd-matrix}-Matrix $\bA$ und Gradient
 $(\bA\bx - \bb)^\top$ ist sie die Richardson-Iteration aus
 @sec:la-misc/iterative-loeser, samt deren Bedingung
 $0 < \gamma < 2/\lambda_{\max}(\bA)$.
@@ -229,8 +229,7 @@ sprang die Folge über das Minimum und kam trotzdem an.
 
 Alles hängt am Fehlerfaktor $1 - \gamma L$ mit der Krümmung $L = f''(x) = 2$, den
 die Ablesetafel mitführt. Solange sein Betrag unter $1$ bleibt, schrumpft der
-Fehler, bei negativem Faktor mit Sprüngen über das Minimum hinweg. Woher der
-Faktor kommt, rechnen wir jetzt nach.
+Fehler, bei negativem Faktor mit Sprüngen über das Minimum hinweg.
 :::
 
 :::bemerkung[#zu-klein-zu-gross-gerade-richtig (Zu klein, zu groß, gerade richtig)]
@@ -539,11 +538,10 @@ $229{,}1$. Geometrisch
 heißt großes $\kappa_f$, dass die :k[Höhenlinien]{#level-sets .hilfreich} lange, schmale
 Ellipsen sind; bei einer Quadrik gilt das überall, sonst in der Nähe eines
 Minimums, wo die Hesse-Matrix positiv definit ist. In solchen Tälern läuft der
-Gradientenabstieg im Zickzack, und den Grund hat
-@beispiel:zwei-kruemmungen-eine-schrittweite gezeigt: Die Schrittweite muss sich
-mit $\gamma < 2/L$ nach der steilsten Richtung richten, und der Faktor
-$1 - \gamma\mu$ der flachsten bleibt deshalb über $1 - 2/\kappa_f$
-(allgemein: @satz:gradientenabstieg-auf-einer-quadrik). In der Statistik
+Gradientenabstieg im Zickzack
+(@beispiel:zwei-kruemmungen-eine-schrittweite), und der Faktor
+$1 - \gamma\mu$ der flachsten Richtung bleibt wegen $\gamma < 2/L$ über
+$1 - 2/\kappa_f$ (@satz:gradientenabstieg-auf-einer-quadrik). In der Statistik
 entsteht ein solches Tal oft allein durch die Maßeinheiten der Kovariablen
 (@bemerkung:warum-standardisieren-hilft).
 :::
@@ -760,8 +758,8 @@ $\varphi(\gamma) = \cblue{f(\bx^{(k)} + \gamma\corange{\bd})}$. Seine Tangente
 in $\gamma = 0$ hat nach der Kettenregel die Steigung
 $\varphi'(0) = \corange{\nabla f(\bx^{(k)})}\,\corange{\bd}$, für
 $\corange{\bd} = -\corange{\nabla f(\bx^{(k)})^\top}$ also
-$-\left\|\corange{\nabla f(\bx^{(k)})}\right\|^2 < 0$, und verspricht den
-Abstieg $\gamma\left|\varphi'(0)\right|$. Halten kann der Schnitt das nicht, bei
+$-\left\|\corange{\nabla f(\bx^{(k)})}\right\|^2 < 0$ (bei $\corange{\nabla f} \neq \bnull^\top$), und verspricht den
+Abstieg $\gamma\left|\varphi'(0)\right|$. Halten kann der Schnitt das im Allgemeinen nicht; bei
 konvexem $f$ liegt er nirgends unter seiner Tangente. Die Armijo-Bedingung
 verlangt deshalb nur einen Bruchteil $c$ davon: Wir legen durch denselben
 Startpunkt eine flachere Gerade mit Steigung $c\,\varphi'(0)$ und nehmen jede

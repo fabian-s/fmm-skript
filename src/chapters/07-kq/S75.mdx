@@ -73,6 +73,8 @@ $$
 gilt $\bG\ba = \begin{pmatrix} \alpha \\ 0 \end{pmatrix} \text{ mit } \alpha = \left\|\ba\right\|_2.$
 :::
 
+:::::vertiefung[Beweis der Wahl von c und s]
+
 ::::beweis
 
 :::schritt
@@ -108,6 +110,8 @@ $$
 :::
 
 ::::
+
+:::::
 
 Einen Drehwinkel brauchen wir dafür nicht. Ist $\theta$ der Winkel von der $x_1$-Achse zu $\ba$,
 so ist $c = \cos\theta$, $s = \sin\theta$, und $\bG$ dreht um $-\theta$ zurück auf
@@ -305,12 +309,10 @@ $$
 :::::
 
 Beide Vorzeichen von $\alpha$ erfüllen den Satz. Numerisch wählen wir
-$\alpha = -\sign(a_1)\left\|\ba\right\|_2$: Dann ist
-$v_1 = a_1 - \alpha = a_1 + \sign(a_1)\left\|\ba\right\|_2$ eine Summe zweier Zahlen
+$\alpha = -\sign(a_1)\left\|\ba\right\|_2$ mit $\sign(0) := 1$: Dann ist
+$v_1 = a_1 + \sign(a_1)\left\|\ba\right\|_2$ eine Summe zweier Zahlen
 gleichen Vorzeichens, und es droht keine :k[Auslöschung]{#cancellation .hilfreich}
-(@bemerkung:vorzeichenwahl). Dabei gilt $\sign(0) := 1$, sonst wäre für $a_1 = 0$ auch
-$\alpha = 0$ und die Spiegelung träfe nicht mehr die Achse. Für $\ba = \bnull$ ist nichts
-zu eliminieren.
+(@bemerkung:vorzeichenwahl).
 
 :::beispiel[#householder-spiegelung-beispiel (Householder-Spiegelung)]
 Wir suchen die Householder-Spiegelung, die in $\ba = (1, 2, 2)^\top$ alle Komponenten außer
