@@ -17,13 +17,17 @@ import { fileURLToPath } from "node:url";
 const BASE = "5f4ff9f";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+// --ohne-abb: :::abbildung-Blöcke (Bildunterschriften) zählen nicht zum Haupttext
+// (Längenbremse, Regel 8). Sie werden dann wie Vertiefungen aus „main" herausgerechnet.
+const OHNE_ABB = process.argv.includes("--ohne-abb");
 function count(text) {
   let total = 0, vt = 0, fence = null;
+  const re = OHNE_ABB ? /^(:{3,})(vertiefung\[|abbildung\b)/ : /^(:{3,})vertiefung\[/;
   for (const line of text.split("\n")) {
     const w = line.split(/\s+/).filter(Boolean).length;
     total += w;
     if (fence === null) {
-      const m = line.match(/^(:{3,})vertiefung\[/);
+      const m = line.match(re);
       if (m) { fence = m[1]; vt += w; }
     } else {
       vt += w;
@@ -50,7 +54,7 @@ const sum = (rows, k, s) => rows.reduce((t, r) => t + r[k][s], 0);
 const line = (name, rows) =>
   `${name.padEnd(28)} Haupttext ${String(sum(rows, "old", "main")).padStart(6)} -> ${String(sum(rows, "now", "main")).padStart(6)} (${pct(sum(rows, "now", "main"), sum(rows, "old", "main"))})   gesamt ${sum(rows, "old", "total")} -> ${sum(rows, "now", "total")} (${pct(sum(rows, "now", "total"), sum(rows, "old", "total"))})`;
 
-const arg = process.argv[2];
+const arg = process.argv.slice(2).find((a) => !a.startsWith("--"));
 if (arg === "concepts") {
   console.log(line("concepts", dirStats("src/concepts")));
 } else if (arg) {

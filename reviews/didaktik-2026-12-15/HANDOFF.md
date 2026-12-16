@@ -179,13 +179,19 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   (`d695a94`; Abweichungen von den Empfehlungen: 37 b „generalisiert" überall, 50 a).
 - Fertig: Phase D Teil 2 (`9165b90`), Entscheidungen Kap. 01–06 (im Zwischenstand `4414c20`;
   `D-entscheidungen-01-06.md`).
-- Fertig auch: Entscheidungen Kap. 11–13 + Pop-ups (`5fff0bc`).
-- Laufend: Straffung Kap. 03/05/06 (`straffung-03-05-06.md`), Straffung Kap. 11/12
-  (`straffung-11-12.md`), Entscheidungen Kap. 07–09 + Straffung Kap. 07 (`D-entscheidungen-07-09.md`, Port 5189),
-  Entscheidungen Kap. 10 + Straffung (`D-entscheidungen-10.md`, Port 5190).
-- Danach: `gen:numbers` + alle Prüfungen + voller Build + Browserprüfung, Wortzahlen je Kapitel,
-  PR-Beschreibung #10, dann (Wunsch des Dozenten, 16.12. abends) ein Fable-Reviewer
-  (`model: "fable"`) auf den fertigen PR.
+- Fertig: Entscheidungen Kap. 07–09 (`4e5711b`), Kap. 10 (letzter Entscheidungs-Commit), Straffung 11/12
+  (`7807fdb`), Straffung 03/05/06 (`6f9ef4d`). Alle Phasen A–E abgeschlossen.
+- Abschlussprüfung (16.12. spät): `gen:numbers` unverändert, `gen:figures --check` ok, tsc ok,
+  `typecheck:mdx` 458 Dateien ok, `gen-numbers --check` ohne FEHLER, `test:mdx` ok, `verify:numbers`
+  168 Skripte ok (inkl. R), `lese-prioritaet` ok, `lint:numbers` ok, `npm run build` ok.
+  Browser (vite preview, alle 13 Kapitel durchgescrollt, 1300 und 390 px): keine Seiten-/Konsolenfehler,
+  kein horizontaler Überlauf.
+- Haupttext ohne Bildunterschriften (`zaehlen.mjs <kap> --ohne-abb`, Regel 8) gegen `5f4ff9f`: 01 +0,4 %,
+  02 +1,9 %, 03 +1,8 %, 04 +0,2 %, 05 +1,8 %, 06 +1,7 %, 07 +1,2 %, 08 −0,9 %, 09 +1,5 %, 10 +1,2 %,
+  11 +1,9 %, 12 +1,9 %, 13 +0,1 %; zusammen 148 118 → 149 813 (+1,1 %). Ziel ≤ +2 % je Kapitel erreicht.
+- Offen für den Dozenten: Selbsttestfragen 10.3/10.6 fragen nach der g∘f-Umstellung fast dasselbe
+  (`D-entscheidungen-10.md`); ν sieht in der Widget-Schrift wie v aus (`D-entscheidungen-11-13.md`).
+- Letzter Schritt: PR-Beschreibung #10, dann Fable-Reviewer auf den PR (Wunsch des Dozenten).
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
