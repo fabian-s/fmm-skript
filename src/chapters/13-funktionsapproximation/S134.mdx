@@ -500,6 +500,7 @@ Fehlermeldung: Die Spaltenzahl stimmt, und heraus kommt eine glatte Kurve, nur
 nicht die geschätzte. Am sichersten erledigt das bei einem angepassten Modell
 die zugehörige `predict()`-Methode.
 :::
+::::
 
 ### Warum B-Splines? Kondition und Aufwand
 
@@ -544,8 +545,7 @@ O(N q^2) \quad \text{statt} \quad O(N^3)
 $$
 
 (@sec:algos/landau). Dabei ist $N = m+q$ die Zahl der Basisfunktionen; bei
-Interpolation an $n$ Punkten ist $N = n$ (mit Knoten an den Daten und zwei
-Randbedingungen $N = n + 2$).
+Interpolation an $n$ Punkten ist $N$ ungefähr $n$.
 
 Für $N = 1000$ und $q = 3$ ist das Verhältnis
 $N^3 / (N q^2) = N^2/q^2 = 10^6/9 \approx 111\,000$, also ein
