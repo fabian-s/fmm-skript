@@ -57,7 +57,7 @@ $$
 $$
 
 Die Werte wechseln das Vorzeichen, die Argumente bleiben dieselben. Deshalb sind die gängigen
-Bibliotheken Minimierer, in R etwa `optim()`, und deshalb heißt die Zielfunktion der
+Bibliotheken Minimierer, und deshalb heißt die Zielfunktion der
 Maximum-Likelihood-Schätzung dort in aller Regel die *negative*
 :k[Log-Likelihood]{#likelihood}. Wir formulieren im Folgenden alles für Minima.
 :::
@@ -479,12 +479,10 @@ ist $\corange{\bH_f(\bx^\star)}$ positiv semidefinit.
 :::::
 
 :::bemerkung[#warum-die-rueckrichtung-nicht-gilt (Warum die Rückrichtung nicht gilt)]
-Weder die notwendige Bedingung aus Teil 2 noch die hinreichende aus Teil 3 lässt
-sich umkehren. Teil 3 nicht:
-$\cred{f(x) = x^4}$ hat in $x = 0$ ein striktes globales Minimum, aber
-$f''(0) = 0$, die Hesse-Matrix $\corange{\bH_f(0)} = (0)$ ist also nicht positiv
-definit. Teil 2 nicht: $\cred{f(x) = x^3}$ erfüllt $f'(0) = 0$ und
-$f''(0) = 0 \ge 0$ und hat in $0$ kein Minimum.
+Teil 3 lässt sich nicht umkehren: $\cred{f(x) = x^4}$ hat in $x = 0$ ein
+striktes globales Minimum, aber $f''(0) = 0$, die Hesse-Matrix
+$\corange{\bH_f(0)} = (0)$ ist also nicht positiv definit. Aus einem lokalen
+Minimum folgt nur die Semidefinitheit aus Teil 2.
 @bemerkung:wenn-die-hesse-matrix-nichts-entscheidet stellt $x^4$, $-x^4$ und
 $x^3$ nebeneinander: dieselbe Hesse-Matrix im Nullpunkt, drei verschiedene
 Antworten.

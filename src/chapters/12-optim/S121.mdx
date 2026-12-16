@@ -445,9 +445,7 @@ dauert, ist das relevant.
 $f(x) - y = 0$. So berechnen viele Programmbibliotheken Quantile ohne
 geschlossene Formel: Für eine stetige, streng wachsende Verteilungsfunktion $F$
 ist das $p$-Quantil die Lösung von $F(x) - p = 0$, und
-@satz:existenz-und-eindeutigkeit-einer ist direkt anwendbar. In R berechnet
-`uniroot(function(x) pnorm(x) - 0.975, c(0, 5))` so das Normalverteilungsquantil
-$1{,}96$.
+@satz:existenz-und-eindeutigkeit-einer ist direkt anwendbar.
 
 *Verwandtschaft zur Binärsuche.* Wie die binäre Suche in einer sortierten Liste
 halbiert die Bisektion in jedem Schritt den Suchbereich, mit demselben
@@ -580,10 +578,7 @@ $$
 e_{k+1} \approx C \cdot e_k^2 ,
 $$
 
-mit einer Konstanten $C$, die von $f$ abhängt. Vom Startwert $2$ aus sind die
-Fehler im Beispiel $0{,}59$, $0{,}086$, $0{,}0025$, $2{,}1 \cdot 10^{-6}$ und
-$1{,}6 \cdot 10^{-12}$; die Schranke der Bisektion fällt in vier Schritten nur
-von $0{,}5$ auf $0{,}031$. Ist $f$ in einer Umgebung der
+mit einer Konstanten $C$, die von $f$ abhängt. Ist $f$ in einer Umgebung der
 Nullstelle zweimal stetig differenzierbar, so ist asymptotisch
 $C = \left|f''(\cgreen{x^\star})\right| / \bigl(2\left|f'(\cgreen{x^\star})\right|\bigr)$,
 für $f(x) = x^2 - 2$ also $2/(2 \cdot 2\sqrt 2) = 0{,}354$. Praktisch heißt

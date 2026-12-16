@@ -72,6 +72,7 @@ Expansionen voran und wird dabei lang; umschließt er ein Tal, ziehen ihn
 Kontraktionen und Schrumpfschritte zusammen. Die Schrittweite steuert er so
 selbst, wir müssen keine vorgeben, und das ist der Hauptvorteil des Verfahrens.
 
+::::vertiefung[Wann sich Nelder-Mead lohnt]
 :::bemerkung[#wann-sich-nelder-mead-lohnt (Wann sich Nelder-Mead lohnt)]
 | Situation | geeignet? |
 |---|---|
@@ -93,6 +94,7 @@ oft als robuste Startpunktsuche vor einem gradientenbasierten Verfahren.
 
 *In R.* Nelder-Mead ist die Voreinstellung von `optim()` (@sec:optim-in-r).
 :::
+::::
 
 Wie oft welcher der vier Züge fällt, entscheidet über die Kosten, denn die
 Züge sind verschieden teuer.
@@ -178,11 +180,7 @@ nirgends sonst hängen bleiben.
 :k[Fixpunktiteration]{#fixed-point-iteration .hilfreich} zu
 @eq:optimieren-heisst-gleichungen-loesen, deren Fixpunkte die stationären Punkte
 von $f$ sind. Wie bei jeder Fixpunktiteration entscheidet die Schrittweite über
-die Konvergenz (@satz:konvergenzrate-der-fixpunktiteration). Auf
-$f(\bx) = \tfrac12\bx^\top\bA\bx - \bb^\top\bx$ mit :d[SPD]{#spd-matrix}-Matrix $\bA$ und Gradient
-$(\bA\bx - \bb)^\top$ ist sie die Richardson-Iteration aus
-@sec:la-misc/iterative-loeser, samt deren Bedingung
-$0 < \gamma < 2/\lambda_{\max}(\bA)$.
+die Konvergenz (@satz:konvergenzrate-der-fixpunktiteration).
 :::
 
 :::beispiel[#gradientenabstieg-von-hand (Gradientenabstieg von Hand)]
@@ -523,9 +521,7 @@ $$
 $$
 
 die :k[Konditionszahl]{#condition-number .hilfreich} der Matrix aus
-@sec:matrix-spur-norm/eigenschaften. In @sec:kondition-eines-linearen maß sie,
-wie stark die Lösung von $\bA\bx = \bb$ auf Fehler in $\bb$ reagiert, hier
-misst sie, wie langsam der Gradientenabstieg ist. Für allgemeines $f$ wandert die
+@sec:matrix-spur-norm/eigenschaften. Für allgemeines $f$ wandert die
 Hesse-Matrix mit $\bx$, und $\kappa_f$ misst das Verhältnis der extremen
 Krümmungen über den ganzen Definitionsbereich hinweg.
 
@@ -825,10 +821,7 @@ wie immer $\corange{\bd} = -\corange{\nabla f(\bx)^\top}$.
 
 <ArmijoWidget />
 
-In der Voreinstellung ($c = 0{,}2$) ist $\varphi(0) = 15$ und
-$\varphi'(0) = -50$. Bei $\gamma = 1$ liegt die Armijo-Gerade auf
-$15 - 0{,}2\cdot 50 = 5$, der Schnitt auf $40$: verworfen. Bei
-$\gamma = 0{,}5$ liegt sie auf $10$, der Schnitt mit $8{,}75$ darunter:
+In der Voreinstellung wird $\gamma = 1$ verworfen und $\gamma = 0{,}5$
 angenommen, obwohl der exakte Minimierer bei $\gamma^\star = 1/3$ läge. Der
 billige Kompromiss genügt, weil ohnehin ein nächster Schritt folgt. Mit
 $c = 0{,}3$ wird die Forderung steiler, und erst nach einer zweiten Halbierung

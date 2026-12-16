@@ -78,10 +78,7 @@ in drei Familien auf:
    *Kleinste-Quadrate*-Probleme (@sec:kq/normalengleichungen). Wegen
    $\ba^\top \bK \ba = \|\bX\ba\|_2^2 \geq 0$ ist $\bK$ stets positiv
    semidefinit und SPD genau dann, wenn $\bX\ba = \bnull$ nur für
-   $\ba = \bnull$ gilt, $\bX$ also vollen Spaltenrang hat. Auch
-   Kernel-Matrizen in Support Vector
-   Machines, Gauß-Prozessen und der nichtparametrischen Glättung gehören
-   in diese Familie.
+   $\ba = \bnull$ gilt, $\bX$ also vollen Spaltenrang hat.
 3. **:k[Hesse-Matrizen]{#hessian-matrix}**, die Matrizen der zweiten Ableitungen
    (@sec:differentialrechnung/hoehere-ableitungen): In der Optimierung
    charakterisieren sie :k[Konvexität]{#convexity} und bilden die Grundlage
@@ -275,16 +272,12 @@ Jede Gleichung enthielt genau eine neue Unbekannte; in dieser Reihenfolge
 löst sich das System Schritt für Schritt auf. Dass unter der Wurzel
 mit $3 - 1 = 2 > 0$ etwas Positives stand, garantiert
 @satz:cholesky-zerlegung für jede SPD-Matrix: Die Radikanden sind die
-Quadrate der positiven Diagonaleinträge von $\bL$. Der Faktor enthält auch
-das quadratische Ergänzen aus @beispiel:spd-nachweis-quadratisch-ergaenzen,
-denn $\bx^\top\bA\bx = \|\bL^\top\bx\|_2^2 = (2x_1 + x_2)^2 + (\sqrt{2}\,x_2)^2$.
+Quadrate der positiven Diagonaleinträge von $\bL$.
 
 Ein System $\bA\bx = \bb$ lösen wir mit dem Faktor wie in
 @algorithmus:loesen-von-ax-b-mit-der-lu-zerlegung: erst $\bL\by = \bb$
 vorwärts, dann $\bL^\top\bx = \by$ rückwärts, diesmal beide Male mit
-Division durch $l_{ii}$. Für $\bb = (6, 5)^\top$ ergibt das $y_1 = 6/2 = 3$
-und $y_2 = (5 - 1 \cdot 3)/\sqrt{2} = \sqrt{2}$, danach
-$x_2 = \sqrt{2}/\sqrt{2} = 1$ und $x_1 = (3 - 1 \cdot 1)/2 = 1$.
+Division durch $l_{ii}$.
 
 Für allgemeines $n$ funktioniert derselbe Vergleich. Der Eintrag
 $(i,j)$ von $\bL\bL^\top$ ist

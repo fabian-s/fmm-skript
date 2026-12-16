@@ -308,9 +308,7 @@ auswerten gibt höchstens so viel wie erst auswerten und dann mischen.
 integrierbare $X$ gilt die Ungleichung ebenfalls; der Beweis läuft dann über Stützgeraden
 (@bemerkung:randpunkte-und-wozu-subgradienten-gut). Für konkave $f$ dreht sie sich um, dort
 gilt $f(\E[X]) \ge \E[f(X)]$, was etwa beim Logarithmus in Likelihood-Rechnungen oft gebraucht
-wird. Mit der konkaven Wurzel und $X = S^2$ folgt $\E[S] \le \sqrt{\E[S^2]} = \sigma$: Die
-Stichprobenstandardabweichung $S$ unterschätzt $\sigma$ im Mittel, obwohl $S^2$
-:k[erwartungstreu]{#unbiased-estimator} ist.
+wird.
 :::
 
 :::beispiel[#die-varianz-ist-nicht-negativ (Die Varianz ist nicht negativ)]
@@ -359,9 +357,9 @@ Graphen; an der Stelle $y$ ist die Lücke $(y - x)^2$.
 :::
 
 Die Bausteine selbst mussten wir bisher aus der Definition prüfen. Mit Ableitungen geht es
-schneller, und in einer Variablen kennen wir beide Kriterien als Bild. Die
-:k[Tangente]{#tangent-line} an $f(x) = x^2$ in $\corange{x}$ liegt nirgends über dem
-Graphen (@abb:tangente-unter-graph), denn $y^2 - \left[x^2 + 2x(y - x)\right] = (y - x)^2 \ge 0$, und $f''(x) = 2 \ge 0$
+schneller, und in einer Variablen kennen wir beide Kriterien als Bild: Die
+:k[Tangente]{#tangent-line} an $f(x) = x^2$ liegt nirgends über dem
+Graphen (@abb:tangente-unter-graph), und $f''(x) = 2 \ge 0$
 heißt, dass die Steigung wächst. Der folgende Satz überträgt beides auf $n$ Variablen: Gradient
 statt $f'$, Hesse-Matrix statt $f''$.
 

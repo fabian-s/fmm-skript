@@ -301,9 +301,7 @@ $x_i$ sind gerade nichtnegative Gewichte mit Summe eins. Also ist $\cblue{\Delta
 
 *Geometrie.* $\cblue{\Delta^2}$ ist die Strecke von $(1,0)^\top$ nach $(0,1)^\top$,
 $\cblue{\Delta^3}$ das Dreieck mit den Ecken $\corange{\be_1}, \corange{\be_2}, \corange{\be_3}$
-im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder. Der Simplex ist außerdem
-:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
-nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$.
+im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder.
 
 *Bedeutung in der Statistik.* Ein Punkt von $\cblue{\Delta^N}$ ist eine
 Wahrscheinlichkeitsverteilung über $N$ Ereignisse. Der Vektor $\bp = (0{,}2;\ 0{,}5;\ 0{,}3)^\top$
@@ -317,12 +315,10 @@ $$
 $$
 
 deren Werte nichtnegativ sind und sich nach Konstruktion zu eins addieren. Für
-$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$. Dieselbe
-Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
-$\cblue{\Delta^N}$ beschreibt.
+$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$.
 :::
 
-:::vertiefung[Warum die Ecken des Simplex seine Extrempunkte sind]
+:::vertiefung[Der Simplex: Extrempunkte und weitere Eigenschaften]
 Gilt $\corange{\be_1} = \lambda\bu + (1-\lambda)\bw$ mit $\bu, \bw \in \cblue{\Delta^N}$ und
 $\lambda \in (0,1)$, so ist für jedes $i \ge 2$ die Zahl $\lambda u_i + (1-\lambda) w_i = 0$ eine
 Summe zweier nichtnegativer Terme mit positiven Vorfaktoren, also $u_i = w_i = 0$; weil sich die
@@ -331,13 +327,18 @@ für die übrigen $\corange{\be_i}$ läuft das Argument genauso. Umgekehrt ist j
 zwei positiven Komponenten $x_j, x_k > 0$, $j \neq k$, der Mittelpunkt von
 $\bx \pm \varepsilon(\be_j - \be_k)$ mit $0 < \varepsilon \le \min\{x_j, x_k\}$, zweier Punkte
 von $\cblue{\Delta^N}$, und deshalb nicht extrem.
+
+Der Simplex ist außerdem
+:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
+nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$. Dieselbe
+Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
+$\cblue{\Delta^N}$ beschreibt.
 :::
 
 ### Der Kegel der positiv semidefiniten Matrizen
 
 Das dritte Beispiel liegt in einem Raum von Matrizen: Die $n \times n$-Matrizen bilden selbst
-einen :k[Vektorraum]{#vector-space}, und mehr verlangt @definition:konvexe-menge nicht. Es ist
-die Menge, in der alle Kovarianzmatrizen liegen.
+einen :k[Vektorraum]{#vector-space}, und mehr verlangt @definition:konvexe-menge nicht.
 
 :::definition[#positiv-semidefinit (Positiv semidefinit)]
 Eine :k[symmetrische]{#symmetric-matrix} Matrix $\bA \in \R^{n \times n}$ heißt
@@ -443,7 +444,9 @@ exakt linear zusammenhängen oder eine empirische Kovarianzmatrix aus zu wenigen
 geschätzt wird. Der Unterschied hat Folgen: Das Cholesky-Verfahren aus
 @sec:lgs/cholesky verlangt positive Definitheit und scheitert im degenerierten
 Fall.
+:::
 
+:::vertiefung[Positiv definite Matrizen und Mischungen von Kovarianzmatrizen]
 Die positiv definiten Matrizen bilden ebenfalls eine konvexe Menge, mit demselben Beweis und
 strikten Ungleichungen für $\bx \neq \bnull$; sie ist das Innere von $\cblue{\Pcal_n}$ *innerhalb des Raums der
 symmetrischen Matrizen*. Im vollen $\R^{n \times n}$ hat $\cblue{\Pcal_n}$ für $n \ge 2$ gar
@@ -522,9 +525,6 @@ Sei $\cblue{\Xcal}$ konvex und sei $(\cblue{\Xcal_i})_{i \in I}$ eine Familie ko
    $f(\cblue{\Xcal}) = \{\by = f(\bx)\colon \bx \in \cblue{\Xcal}\}$ konvex;
 4. *Summe:* $\cblue{\Xcal_1} \oplus \cblue{\Xcal_2} := \{\bx_1 + \bx_2\colon \bx_1 \in \cblue{\Xcal_1}, \bx_2 \in \cblue{\Xcal_2}\}$ für $\cblue{\Xcal_1}, \cblue{\Xcal_2} \subseteq \R^n$.
 :::
-
-Die Vereinigung fehlt in der Liste: $\cred{[0,1] \cup [2,3]}$ enthält $1$ und $2$, aber nicht
-deren Mittelpunkt $1{,}5$.
 
 :::::vertiefung[Beweis der Konvexitätserhaltung]
 

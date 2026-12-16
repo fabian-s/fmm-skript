@@ -11,9 +11,7 @@ $$
 $$
 
 Ob Kleinste-Quadrate-Schätzer (@sec:kq/problem) oder gemischtes Modell: In
-der Statistik steht am Ende fast immer ein solches System. Der
-Kleinste-Quadrate-Schätzer der Regression etwa löst die Normalengleichungen
-$\bX^\top\bX\bbeta = \bX^\top\by$ (@sec:kq/normalengleichungen).
+der Statistik steht am Ende fast immer ein solches System.
 
 Sinnvoll gestellt ist die Aufgabe nur, wenn es genau eine Lösung gibt. Wir
 nehmen deshalb in diesem Kapitel an, dass $\bA \in \R^{n \times n}$
@@ -74,14 +72,16 @@ ungenauer. Die genauen Werte hängen von Algorithmus, Reihenfolge der
 Operationen und Gleitkommaarithmetik ab; allgemeine Fehlerschranken sind sie
 nicht. Selbst der Faktor ist nicht stabil: Diese Ausgabe stammt aus R mit
 OpenBLAS.
+:::
 
+::::vertiefung[Dieselbe Rechnung in anderen Umgebungen]
 Mit der Referenz-BLAS von R sind es $1{,}2\cdot 10^{-2}$ und
 $1{,}2\cdot 10^{-1}$, also nur ein Faktor von rund $10$.
 
 Das Widget unten rechnet mit einer einfachen Gauß-Elimination mit partieller
 Pivotierung in JavaScript und kommt auf $9{,}66\cdot 10^{-3}$ und
 $3{,}73\cdot 10^{-1}$, einen Faktor von $38{,}6$.
-:::
+::::
 
 :::interaktiv[Kondition und Rechenweg]
 Ab welcher Ordnung trennen die Rundungsfehler die beiden Rechenwege sichtbar?

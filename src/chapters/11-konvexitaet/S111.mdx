@@ -74,12 +74,6 @@ $$
 $$
 :::
 
-Ein Fall mit $k = 3$: Aus $\bx_1 = (0,0)^\top$, $\bx_2 = (2,0)^\top$ und
-$\bx_3 = (1,2)^\top$ machen die Gewichte $\tfrac12, \tfrac14, \tfrac14$ den Punkt
-$\cgreen{(0{,}75;\ 0{,}5)^\top}$ im Dreieck mit diesen Ecken. Die Gewichte $1, 1, -1$
-(Summe $1$, aber eines negativ) geben $\cred{(1, -2)^\top}$ unter dem Dreieck, die Gewichte
-$0, 1, 1$ (nichtnegativ, aber Summe $2$) geben $\cred{(3, 2)^\top}$ rechts daneben.
-
 :::bemerkung[#ein-gewichteter-durchschnitt (Ein gewichteter Durchschnitt)]
 Konvexkombinationen sind spezielle Linearkombinationen: Die Gewichte sind nichtnegativ,
 kehren also keine Richtung um, und sie summieren sich zu $1$, lassen sich also nicht gemeinsam
@@ -192,8 +186,7 @@ sitzt der Punkt in einer Ecke.
 
 ### Die konvexe Hülle
 
-Aus zwei Punkten entsteht so eine Strecke, aus drei Punkten das Dreieck im Kasten oben. Die
-konvexe Hülle sammelt für eine beliebige Menge $\Xcal$ alles, was sich aus ihren Punkten
+Die konvexe Hülle sammelt alles, was sich aus den Punkten einer beliebigen Menge $\Xcal$
 kombinieren lässt.
 
 :::definition[#konvexe-huelle (Konvexe Hülle)]
@@ -259,8 +252,7 @@ nur größer werden; gilt das auch für die Liste ihrer Extrempunkte?
 
 Die Fläche wächst monoton, die Liste der Extrempunkte nicht: Bei $k = 5$ fällt
 $(1{,}5;\ 1{,}4)$ heraus, während der neue Punkt $(2{,}6;\ 1{,}5)$ nachrückt
-(@bemerkung:extrempunkt-zu-sein-ist-keine). Die Anzahl der Ecken bleibt bei diesem Tausch
-gleich; schließt ein neuer Punkt zwei alte Ecken ein, sinkt sie sogar.
+(@bemerkung:extrempunkt-zu-sein-ist-keine).
 
 Der grüne Punkt ist der Mittelwert der freigeschalteten Punkte, also die Konvexkombination
 mit lauter Gewichten $\tfrac{1}{k}$. Er bleibt immer in der blauen Fläche, so wie der
@@ -307,6 +299,11 @@ $$
 $$
 
 der Schwerpunkt des Dreiecks. Er liegt im Inneren, denn alle drei Gewichte sind positiv.
+
+*Beide Bedingungen zählen.* Die Gewichte $\tfrac12, \tfrac14, \tfrac14$ geben den Punkt
+$\cgreen{(0{,}75;\ 0{,}5)^\top}$ im Dreieck. Die Gewichte $1, 1, -1$
+(Summe $1$, aber eines negativ) geben $\cred{(1, -2)^\top}$ unter dem Dreieck, die Gewichte
+$0, 1, 1$ (nichtnegativ, aber Summe $2$) geben $\cred{(3, 2)^\top}$ rechts daneben.
 :::
 
 :::bemerkung[#rand-und-inneres-an-den-gewichten (Rand und Inneres an den Gewichten ablesen)]

@@ -95,9 +95,7 @@ sqrt(eigen(AtA)$values)
 
 Der größte Wert ist die Operatornorm: Kein Einheitsvektor wird um mehr als den
 Faktor $2{,}29$ gestreckt. Der kleinere Wert $0{,}874$ ist
-die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung. In
-@beispiel:beispiel-3-4-6 berechnen wir aus denselben Eigenwerten die Schattennormen
-dieser Matrix.
+die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung.
 :::
 
 :::interaktiv[Wie schwankt der Streckfaktor, wenn der Vektor um den Einheitskreis wandert?]
@@ -248,9 +246,7 @@ Permutationsmatrix $\bA_2$ aus @beispiel:gleiche-frobenius-norm-voellig.
 - Mit $\bQ$ ist auch $\bQ^{-1} = \bQ^\top$ orthogonal
   (denn $(\bQ^\top)^\top\bQ^\top = \bQ\bQ^\top = \bI$), hat
   also Spektralnorm 1. Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verlängert
-  keinen Fehlervektor (mit der :k[Konditionszahl]{#condition-number .hilfreich} aus
-  @sec:eigenschaften:
-  $\kappa_2(\bQ) = \left\| \bQ \right\|_2 \left\| \bQ^{-1} \right\|_2 = 1$). Stabil implementierte orthogonale Transformationen gehören deshalb zu den
+  keinen Fehlervektor. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
   wichtigsten Werkzeugen der numerischen linearen Algebra
   (QR-Zerlegung, @kap:kq).
 - Produkte bleiben orthogonal: Sind $\bQ_1, \dots, \bQ_k$
