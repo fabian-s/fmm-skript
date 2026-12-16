@@ -1,5 +1,7 @@
 # Didaktik-Durchgang 2026-12-15: Brief für alle Agenten
 
+> **Vorrang (16.12.):** Die „Längenbremse" in HANDOFF.md geht den Budgetregeln dieses Dokuments vor: kein Nettozuwachs im Haupttext über den dort genannten Stand, Ergänzungen im selben Kapitel ausgleichen, zu Technisches oder Anwendungsspezifisches streichen oder in eine Vertiefung verschieben (auch Altbestand, mit Begründung im Bericht). Die Regeln „Altbestand nicht streichen" und „Zurückholen bis +6 %" gelten nicht mehr; Selbsttestfragen bleiben.
+
 Auftrag des Dozenten (wörtlich): „another pass over the text of this script to
 find defects, confusions and most importantly IMPROVE didactical quality of both
 text and examples and widgets. Goal is to get this to something that achieves

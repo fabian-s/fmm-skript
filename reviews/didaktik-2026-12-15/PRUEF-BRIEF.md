@@ -1,5 +1,7 @@
 # Brief für die Gegenprüfung (Phase A-V)
 
+> **Vorrang (16.12.):** Die „Längenbremse" in HANDOFF.md geht den Budgetregeln dieses Dokuments vor: kein Nettozuwachs im Haupttext über den dort genannten Stand, Ergänzungen im selben Kapitel ausgleichen, zu Technisches oder Anwendungsspezifisches streichen oder in eine Vertiefung verschieben (auch Altbestand, mit Begründung im Bericht). Die Regeln „Altbestand nicht streichen" und „Zurückholen bis +6 %" gelten nicht mehr; Selbsttestfragen bleiben.
+
 Du bist unabhängiger Gegenprüfer. Ein oder mehrere Autoren-Agenten haben das
 im Auftrag genannte Kapitel nach `BRIEF.md` didaktisch überarbeitet. Niemand
 hat ihre Änderungen bisher geprüft, der Dozent ist abwesend, der Text wird

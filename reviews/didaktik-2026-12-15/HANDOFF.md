@@ -194,3 +194,43 @@ Fenster Platz (siehe Screenshots).
    Kein Bild, wo ein Widget direkt daneben dasselbe zeigt oder wo es nichts Geometrisches zu zeigen gibt.
 4. Umsetzung kapitelweise, höchstens zwei Agenten gleichzeitig; jede Zahl im Bild aus dem Text oder
    einem Prüfskript, nicht geschätzt.
+
+## Längenbremse (Vorgabe des Dozenten vom 16.12., geht allen älteren Budgetregeln vor)
+
+Das Skript ist schon sehr umfangreich. Ab jetzt gilt: **kein weiterer Zuwachs im Haupttext, wenn er
+nicht wirklich nötig ist.** Kürzen ist an dieser Stelle so viel wert wie Ergänzen. Material, das zu
+tief in technische Einzelheiten oder in einzelne Anwendungen geht, soll gestrichen oder zumindest in
+eine `:::vertiefung` verschoben werden.
+
+**Stand bei Einführung der Regel** (Haupttext gegenüber Basis `5f4ff9f`, `zaehlen.mjs`): Kap. 01 +0,4 %,
+02 +2,2 %, 03 +4,2 %, 04 +4,3 %, 05 +4,5 %, 06 +5,7 %, 07 +8,2 %, 08 +5,4 %, 09 +5,9 %, 10 +5,3 %,
+11 +6,0 %, 12 +4,3 %, 13 +3,9 %; zusammen 148 118 → 155 433 Wörter (+4,9 %).
+
+**Regeln für alle weiteren Schritte (Autoren, Prüfer, Phasen B–E):**
+1. Deckel je Kapitel: Der Haupttext wächst nicht über den Stand oben hinaus. Jede Ergänzung wird im
+   selben Kapitel durch eine Streichung oder eine Verschiebung in eine Vertiefung ausgeglichen.
+2. Ziel der Schlussrunde (Phase D): Haupttext je Kapitel höchstens **+2 %** gegenüber `5f4ff9f`, lieber
+   darunter. Kap. 07 (+8,2 %), 11, 09 und 06 zuerst.
+3. Was zuerst geht oder in eine Vertiefung wandert: technische Feinheiten ohne Folgen für das, was
+   danach kommt; Aufzählungen von Anwendungen und Ausblicke auf Spezialverfahren; zweite und dritte
+   Beispiele zum selben Punkt; Wiederholungen zwischen Kapiteln (z. B. Newton-Herleitung in 10.8 und
+   12.4). Das gilt für neuen Text des Durchgangs UND für Altbestand.
+4. Was bleibt: Definitionen, Sätze, das eine tragende Beispiel je Begriff, Selbsttestfragen,
+   fachliche Korrekturen. IDs und Labels werden nie gelöscht oder umbenannt; wird ein Block verschoben,
+   bleibt sein Label, und alle Verweise darauf werden geprüft.
+5. Die ältere Regel „Altbestand nicht streichen, Zurückholen bis +6 %" ist damit aufgehoben. Sie
+   richtete sich gegen wahlloses Streichen, um Platz für Neues zu schaffen; das bleibt falsch.
+   Gestrichen wird nach Punkt 3, mit Begründung.
+6. Die ausstehende „Streichungsprüfung Kap. 07–10" wird zur **Straffungsprüfung**: nichts mehr
+   standardmäßig zurückholen, sondern je Stelle entscheiden (Haupttext / Vertiefung / weg). Die in
+   Kap. 02–06 und 11 zurückgeholten Stellen (`streichungen-02-06.md`, `11-pruefung.md` §2) werden in
+   Phase D nach demselben Maßstab noch einmal angesehen; viele davon (Dirichlet, KL-Divergenz, Probit,
+   vollständiger Skalarproduktraum) sind Kandidaten für eine Vertiefung.
+7. Jede Streichung oder Verschiebung von Altbestand steht wörtlich im Bericht (Datei, Stelle, Grund),
+   damit der Dozent sie einzeln zurücknehmen kann. Im Zweifel verschieben statt löschen.
+8. Phase E (Randabbildungen): Ein Bild ersetzt nach Möglichkeit beschreibenden Text und kommt nicht
+   obendrauf; Bildunterschriften zählen zum Haupttext.
+
+**Prüfung:** nach jedem Schritt `node reviews/didaktik-2026-12-15/zaehlen.mjs <kapitelordner>`; ein
+Schritt, der den Deckel aus Punkt 1 reißt, wird nicht committet, sondern erst ausgeglichen. Die
+Zahlen je Kapitel gehören in jeden Bericht und am Ende in die Beschreibung des Pull Requests.
