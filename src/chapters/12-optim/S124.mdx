@@ -66,21 +66,11 @@ und selbst :d[strikte Konvexität]{#strikte-konvexitaet} reicht nicht, wie $f(x)
 Invertierbarkeit, bei konvexem $f$ also eine :k[positiv definite]{#positive-definite .hilfreich}
 Hesse-Matrix, ist eine eigene Annahme.
 
-*Die Inverse ist eine Schreibweise, keine Rechenanweisung.* Gerechnet wird nicht
-$\corange{\bH_f^{-1}}$, sondern das :k[lineare Gleichungssystem]{#linear-system}
-
-$$
-\corange{\bH_f(\bx^{(k)})}\,\corange{\bd^{(k)}} = -\corange{\nabla f(\bx^{(k)})^\top} ,
-\qquad
-\cblue{\bx^{(k+1)}} = \cblue{\bx^{(k)}} + \corange{\bd^{(k)}} .
-$$
-
-Das ist billiger und stabiler (@bemerkung:fuer-ein-lgs-keine-explizite-inverse). Ist
-$\corange{\bH_f}$ positiv definit, so ist die
-:k[Cholesky-Zerlegung]{#cholesky-factorization .hilfreich} aus
-@sec:lgs/cholesky das Standardverfahren, und ob sie gelingt, ist zugleich
-die Probe auf Definitheit. Kurz:
-*Invertiere niemals eine Matrix.*
+*Die Inverse ist eine Schreibweise, keine Rechenanweisung.* Gerechnet wird wie in
+@bemerkung:drei-vorbehalte das :k[lineare Gleichungssystem]{#linear-system}
+$\corange{\bH_f(\bx^{(k)})}\,\corange{\bd^{(k)}} = -\corange{\nabla f(\bx^{(k)})^\top}$, bei positiv
+definiter Hesse-Matrix mit der :k[Cholesky-Zerlegung]{#cholesky-factorization .hilfreich}.
+Kurz: *Invertiere niemals eine Matrix.*
 :::
 
 ### Newton-Raphson und Newton-Optimierung sind dasselbe Verfahren
@@ -560,7 +550,7 @@ die Wahl zwischen Rechenzeit und Schrittqualität.
 (@sec:nelder-mead-gradient), der Gradientenabstieg die Grundlage der Optimierer für
 :k[neuronale Netze]{#neural-network}, BFGS der Standardkompromiss für mittelgroße glatte Probleme, und Newton steckt in der
 :k[Likelihood]{#likelihood}-Inferenz, etwa als Fisher-Scoring (IRLS) für
-verallgemeinerte lineare Modelle in `glm()`
+:k[verallgemeinerte lineare Modelle]{#generalized-linear-model} in `glm()`
 (@bemerkung:warum-statistik-und-ml-voll-davon-sind), und im Boosting-Verfahren
 XGBoost. In `R` bekommen wir BFGS mit `method = "BFGS"`; die Voreinstellung von
 `optim()` ist es nicht (@sec:optim-in-r).

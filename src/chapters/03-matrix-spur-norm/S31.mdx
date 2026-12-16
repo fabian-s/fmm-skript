@@ -142,7 +142,7 @@ im Kreis bleibt erhalten, nur der Startpunkt wandert.
 ::::vertiefung[Anwendung: Freiheitsgrade in der linearen Regression]
 
 :::beispiel[#zyklische-vertauschung-in-der-statistik (Zyklische Vertauschung in der Statistik)]
-In der :k[linearen Regression]{#linear-regression} mit Designmatrix
+In der :k[linearen Regression]{#linear-regression} mit :k[Designmatrix]{#design-matrix}
 $\bX \in \R^{n \times p}$ (voller Spaltenrang) erzeugt die „Hutmatrix"
 $\bH = \bX(\bX^\top\bX)^{-1}\bX^\top \in \R^{n \times n}$ die
 gefitteten Werte $\wh{\by} = \bH\by$. Ihre Spur zählt die effektiven
@@ -175,7 +175,7 @@ $$
 $$
 :::
 
-Für diagonalisierbares $\bA$ folgt der Satz direkt aus der Ähnlichkeitsinvarianz
+Für :k[diagonalisierbares]{#diagonalizable} $\bA$ folgt der Satz direkt aus der Ähnlichkeitsinvarianz
 (Eigenschaft 4 in @satz:eigenschaften-der-spur; :k[ähnliche Matrizen]{#similar-matrices .hilfreich}
 haben dieselbe Spur). Ist $\bA = \bP\bD\bP^{-1}$ mit der
 :k[Diagonalmatrix]{#diagonal-matrix}

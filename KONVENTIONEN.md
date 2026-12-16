@@ -618,8 +618,8 @@ Zwei Arten von Erklärfenstern, zwei Auszeichnungen:
 - Kapitel 9.5 (Zusammenfassung) schlank.
 - NOTATION (Nachtrag 2026-08-25): `\otimes` steht NUR fuer aeusseres Produkt und
   Tensorprodukt; das Kroneckerprodukt heisst `\kron` (= `\otimes_{\mathrm{K}}`,
-  aus `slides/defs-fmm.tex` ueber `scripts/gen-macros.mjs`). Definition 9.3.12 und
-  Bemerkung 9.3.13 fuehren das Zeichen ein und sagen, dass die Literatur beides
+  aus `slides/defs-fmm.tex` ueber `scripts/gen-macros.mjs`). `@definition:kroneckerprodukt` und
+  `@bemerkung:zwei-bedeutungen-zwei-zeichen` fuehren das Zeichen ein und sagen, dass die Literatur beides
   `\otimes` schreibt. In Widget-Labels und Beispieltiteln (kein MathJax) steht
   `⊗_K` als Klartext, analog zum dort schon ueblichen `Σ_T`/`Bᵀ`.
 

@@ -240,7 +240,8 @@ $\var[\cgreen{\wh{f}(x)}] = O(K/n)$.
 Die *Hatmatrix* $\bH = \bB(\bB^\top\bB)^{-1}\bB^\top$ bildet die Beobachtungen
 auf die angepassten Werte ab, und der Beweis zeigt $\tr(\bH) = K$. Diese Spur
 heißt die *Anzahl effektiver Freiheitsgrade* des Schätzers; bei einer
-unbestraften Regression mit $K$ Basisfunktionen ist sie $K$.
+unbestraften Regression mit $K$ Basisfunktionen ist sie $K$, mit Strafe kleiner
+(@beispiel:strafe-an-vier-punkten).
 
 Punktweise gilt nur @eq:gemittelte-varianz-eines-linearen, und wo kaum Daten
 liegen, kann $\var[\cgreen{\wh{f}(x)}]$ um Größenordnungen über $\sigma^2 K/n$
