@@ -216,6 +216,11 @@ $\mu_j \ge 0$, denn eine Ungleichung kann nur in eine Richtung drücken.
 Die $\lambda_i$ der Gleichungen bleiben vorzeichenfrei.
 :::
 
+:::abbildung{bild="box-schranke"}
+$f(x) = (x - 3)^2$ auf $[0, 2]$: Die Abstiegsrichtung $-f'(2)$ zeigt aus der Box hinaus und wird
+von der Schranke $\cred{h_2}$ blockiert; das entspricht $\mu_2 > 0$.
+:::
+
 :::beispiel[#eine-box-beschraenkung (Eine Box-Beschränkung)]
 Wir minimieren $f(x) = (x - 3)^2$ unter $0 \le x \le 2$, also mit
 $\cred{h_1(x)} = -x \le 0$ und $\cred{h_2(x)} = x - 2 \le 0$.
@@ -240,7 +245,7 @@ $\mu_1 = 2(0 - 3) = -6 < 0$, was die duale Zulässigkeit verletzt. Im Inneren
 wären beide Multiplikatoren null und @eq:eine-box-beschraenkung verlangte $x^\star = 3$, was
 die Box verlässt.
 
-Anschaulich zeigt die negative Ableitung $-f'(2) = 2$ nach rechts, Richtung
+Anschaulich zeigt die negative Ableitung $-f'(2) = 2$ nach rechts (@abb:box-schranke), Richtung
 des unbeschränkten Minimums, aber die aktive Schranke $\cred{h_2}$ blockiert
 jede weitere Bewegung. Diese blockierte Abstiegsrichtung entspricht
 $\mu_2 > 0$.
@@ -328,7 +333,7 @@ des Kleinste-Quadrate-Verlusts, nur über verschiedenen zulässigen Bereichen:
 Ridge über der Kreisscheibe $\|\bbeta\|_2^2 \le c$, Lasso über der Raute
 $|\beta_1| + |\beta_2| \le c$. Verletzt der Kleinste-Quadrate-Schätzer die
 Nebenbedingung, so liegt die Lösung dort, wo die um ihn herum wachsende
-Ellipse den Bereich zuerst berührt. Einen Kreis trifft sie fast immer in
+Ellipse den Bereich zuerst berührt (@abb:ridge-lasso-ecke). Einen Kreis trifft sie fast immer in
 einem glatten Randpunkt, an dem beide Koordinaten von null verschieden sind.
 Die Raute hat ihre Ecken auf den Achsen, und dort trifft die Ellipse häufig
 zuerst auf; dann ist eine Koordinate exakt null. Der Grund: Am glatten Rand muss

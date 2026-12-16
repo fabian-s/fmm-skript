@@ -24,10 +24,16 @@ Interpolation aus der folgenden Bemerkung deren Scheitel direkt anspringt. Im
 Allgemeinen dürfen wir nur die Genauigkeit des voreingestellten `tol` erwarten, und das steht auf
 `.Machine$double.eps^0.25`, also auf rund $1{,}2\cdot 10^{-4}$.
 
+:::abbildung{bild="golden-section" breit}
+Drei Schritte der Golden Section Search an einer Funktion mit einer einzigen Mulde: Grau fällt
+weg, orange ist der jeweils neue Funktionswert, blau der wiederverwendete, und das Intervall
+schrumpft von $L$ über $0{,}618\,L$ auf $0{,}618^2 L$.
+:::
+
 :::bemerkung[#golden-section-search (Golden Section Search)]
 `optimize()` verwendet die *Golden Section Search*, eine Verwandte der Bisektion aus
 @sec:nichtlineare-gleichungen, die statt eines Vorzeichenwechsels ein Minimum
-einschachtelt. Zwei innere Testpunkte teilen das Intervall im Verhältnis des
+einschachtelt (@abb:golden-section). Zwei innere Testpunkte teilen das Intervall im Verhältnis des
 goldenen Schnitts; in jedem Schritt fällt das Teilintervall weg, das das Minimum
 nicht enthalten kann, und weil ein Testpunkt wiederverwendet wird, genügt ein
 neuer Funktionswert. So schrumpft das Intervall ohne Ableitungen pro Schritt auf
