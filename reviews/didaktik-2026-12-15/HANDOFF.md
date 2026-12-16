@@ -172,10 +172,11 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   `12-pruefung.md`: keine Fachfehler; ohne Bildunterschriften +4,2 %, Deckel gehalten, +2 % nicht erreicht),
   Straffungsprüfung 07–10 (`28a70f3`; ohne Bildunterschr.: 07 +5,6 %, 08 −0,7 %, 09 +1,6 %, 10 +4,5 %),
   Phase C Pop-ups (`6d8f506`; 7 neue Pop-ups, Einhängestellen in `C-popups.md` §3),
-  Gegenprüfung Kap. 13 (`e409bfb`; keine Fachfehler; +2,5 %, ohne Bildunterschr. +0,7 %).
-- Laufend: Phase B Kap. 13 (`B-13.md`, Port 5184), Phase B Kap. 11–12 (`B-11-12.md`, Port 5182), Phase B Kap. 07–10 (`B-07-10.md`, Port 5183),
+  Gegenprüfung Kap. 13 (`e409bfb`; keine Fachfehler; +2,5 %, ohne Bildunterschr. +0,7 %),
+  `ZUSAMMENFASSUNG.md` (`355de7a`; 53 offene Entscheidungen, Arbeitsliste Phase D), Phase B Kap. 13
+  (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`).
+- Laufend: Phase B Kap. 07–10 (`B-07-10.md`, Port 5183),
   Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181),
-  Sammeln der offenen Dozentenpunkte nach `ZUSAMMENFASSUNG.md` (nur Berichte, kein Code).
 - Danach: `gen:numbers` + voller Build + Browserprüfung, Phase D (Arbeitsliste in `ZUSAMMENFASSUNG.md`).
 - Offener Hinweis aus 13-pruefung: R-Prüfskripte (`*.R`) laufen nicht in `verify:numbers` mit
   (`run-all.mjs` sammelt nur `.mjs`); in Phase D aufnehmen oder dokumentieren.
