@@ -651,7 +651,7 @@ vom Rangmodell und vom Optimierungslauf gelieferten Vorhersagen.
 Das Pluszeichen in Schritt 2 ist kein Tippfehler: Wir gehen gegen den Gradienten, und der
 trägt nach @eq:gradienten-der-completion bereits ein Minus. Dazu zwei Vorbehalte. $L$ ist in
 $(\bU, \bV)$ nicht :k[konvex]{#convexity} (@kap:konvexitaet), das Produkt $\bU\bV^\top$ ist ja quadratisch in den Unbekannten.
-Gradientenabstieg hat deshalb keine allgemeine Garantie für ein globales Minimum: Je nach
+Gradientenabstieg hat deshalb keine allgemeine Garantie für ein globales Minimum (@definition:lokales-und-globales-minimum): Je nach
 Startpunkt und Lernrate kann er zu einem lokalen oder globalen Minimum beziehungsweise einem
 anderen stationären Punkt konvergieren, oszillieren oder divergieren. Außerdem
 ist die Zerlegung nie eindeutig, denn für jede invertierbare $\bT \in \R^{k \times k}$ ist
