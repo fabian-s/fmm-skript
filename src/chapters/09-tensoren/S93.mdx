@@ -108,11 +108,6 @@ verschieden, und sei $\bM = \cblue{\bv} \otimes \cgreen{\bw}$. Dann gilt:
    $\cgreen{\bw}$; sie hat die Dimension $n - 1$.
 :::
 
-Zur Probe mit $\bM$ aus @beispiel:aeusseres-produkt-zweier-vektoren: Für
-$\bx = (1, 1, 0)^\top$ ist $\inner{\cgreen{\bw}, \bx} = -2 + 3 = 1$ und
-$\bM\bx = (1, 2)^\top = \cblue{\bv}$. Für $\bx = (3, 2, 0)^\top$ ist
-$\inner{\cgreen{\bw}, \bx} = -6 + 6 = 0$ und $\bM\bx = \bnull$.
-
 :::::vertiefung[Beweis der Eigenschaften des äußeren Produkts]
 
 ::::beweis
@@ -224,6 +219,16 @@ $\bX^\top\bX = \sum_i \bx_i \otimes \bx_i$ mit den Zeilen $\bx_i^\top$ von
 $\bX$: Zur Matrix der :k[Normalengleichungen]{#normal-equations} trägt jede
 Beobachtung eine Rang-1-Matrix bei.
 
+:::vertiefung[Empirische Kovarianz und Attention]
+Für jede einzelne Realisierung mit $\bx \neq \bmu$ ist $(\bx - \bmu) \otimes (\bx - \bmu)$ nach
+@satz:eigenschaften-des-aeusseren-produkts eine Rang-1-Matrix; erst das Mitteln
+über viele Richtungen macht die Kovarianzmatrix im Regelfall zu einer Matrix von
+vollem Rang. Genauso gebaut ist die empirische Kovarianzmatrix aus $N$
+Beobachtungen, $\wh{\bSigma} = \tfrac{1}{N-1}\sum_{i=1}^{N} (\bx_i - \bar{\bx})
+\otimes (\bx_i - \bar{\bx})$, und weil die zentrierten Vektoren sich zu null
+summieren, ist $\rang(\wh{\bSigma}) \le N - 1$: Bei weniger Beobachtungen als
+Dimensionen ist die Schätzung stets singulär.
+
 Auch der Aufmerksamkeitsmechanismus (attention) moderner Sprachmodelle rechnet
 mit äußeren Produkten. Seine übliche Form ist
 
@@ -234,20 +239,9 @@ $$
 
 wobei die Zeilen von $\bQ$, $\bK$ und $\bV$ Anfragen (queries), Schlüssel (keys)
 und Werte (values) sind und $d_k$ die Spaltenzahl von $\bQ$ und $\bK$ ist; $\softmax$
-macht aus jeder Zeile positive Gewichte mit Summe $1$. Wie
-$\bU_r\bSigma_r\bV_r^\top$ in @bemerkung:die-svd-als-summe-aeusserer-produkte
-ist $\bQ\bK^\top$ nach der Regel von eben eine Summe von $d_k$ äußeren Produkten,
+macht aus jeder Zeile positive Gewichte mit Summe $1$.
+$\bQ\bK^\top$ ist nach der Regel von eben eine Summe von $d_k$ äußeren Produkten,
 eines je Spalte.
-
-:::vertiefung[Empirische Kovarianz und Attention]
-Für jede einzelne Realisierung mit $\bx \neq \bmu$ ist $(\bx - \bmu) \otimes (\bx - \bmu)$ nach
-@satz:eigenschaften-des-aeusseren-produkts eine Rang-1-Matrix; erst das Mitteln
-über viele Richtungen macht die Kovarianzmatrix im Regelfall zu einer Matrix von
-vollem Rang. Genauso gebaut ist die empirische Kovarianzmatrix aus $N$
-Beobachtungen, $\wh{\bSigma} = \tfrac{1}{N-1}\sum_{i=1}^{N} (\bx_i - \bar{\bx})
-\otimes (\bx_i - \bar{\bx})$, und weil die zentrierten Vektoren sich zu null
-summieren, ist $\rang(\wh{\bSigma}) \le N - 1$: Bei weniger Beobachtungen als
-Dimensionen ist die Schätzung stets singulär.
 
 In der Attention-Formel ist $\bQ \in \R^{n_q \times d_k}$ mit den Zeilen
 $\bq_i^\top$, $\bK \in \R^{n_k \times d_k}$ mit den Zeilen $\bk_j^\top$ und
@@ -496,8 +490,7 @@ in Zeile $(2-1) \cdot 3 + 3 = 6$ und Spalte $(2-1) \cdot 3 + 1 = 4$
 In der Literatur steht meist für beide Produkte $\otimes$; welches gemeint ist,
 verrät das Format des Ergebnisses. Wir schreiben $\kron$ für das
 Kroneckerprodukt und behalten $\otimes$ dem äußeren Produkt und dem
-Tensorprodukt vor. Beim Lesen anderer Texte müssen wir die Unterscheidung selbst
-treffen.
+Tensorprodukt vor.
 :::
 
 :::vertiefung[Das Kroneckerprodukt zweier Vektoren]

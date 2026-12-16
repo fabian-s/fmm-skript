@@ -469,17 +469,12 @@ das $4^{10} = 1\,048\,576$ Basisfunktionen. Zum Vergleich: Der Raum der Polynome
 mit *Gesamtgrad* höchstens $d$ in $k$ Variablen hat nur $\binom{d+k}{k}$
 Dimensionen, für $d = 3$ und $k = 10$ also $\binom{13}{10} = 286$.
 
-Verwendet wird die Konstruktion trotzdem vielfach, vor allem für wenige Variablen:
-
-- **Finite-Elemente-Methoden:** Auf Rechteckgittern werden Lösungen partieller
-  Differentialgleichungen durch tensorbasierte Polynome approximiert.
-- **Statistik:** Tensorprodukt-Splines dienen der multivariaten Regression, etwa in
-  generalisierten additiven Modellen (generalized additive models, GAM).
-- **Numerik:** Dünne Gitter (sparse grids) wählen aus den $(d+1)^k$
-  Basisfunktionen gezielt aus und drücken den Aufwand damit weit unter den des
-  vollen Produktgitters.
+Für wenige Variablen wird die Konstruktion trotzdem viel verwendet, in der
+Statistik als Tensorprodukt-Splines für die multivariate Regression, etwa in
+generalisierten additiven Modellen (generalized additive models, GAM).
 :::
 
+::::vertiefung[Anwendung: Designmatrix für Tensorprodukt-Splines]
 :::bemerkung[#kronecker-designmatrix-tensorprodukt-splines (Kronecker-Designmatrix für Tensorprodukt-Splines)]
 Seien $\bB_x \in \R^{n_x \times K_x}$ und
 $\bB_y \in \R^{n_y \times K_y}$ die Auswertungsmatrizen zweier univariater
@@ -514,6 +509,7 @@ Faktoren zusammen nur $n_xK_x+n_yK_y$. Deshalb werten wir $\bB_x\bC\bB_y^\top$
 mit zwei kleinen Matrixprodukten aus, statt die große Designmatrix aufzubauen;
 das spart Speicher und meist auch Rechenzeit.
 :::
+::::
 
 ### Selbsttest
 

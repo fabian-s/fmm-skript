@@ -10,17 +10,17 @@ mit der :k[Transposition]{#transpose}
 schreiben wir es als Matrixprodukt:
 
 $$
-\bx^T \by = x_1 y_1 + x_2 y_2 + \cdots + x_n y_n .
+\bx^\top \by = x_1 y_1 + x_2 y_2 + \cdots + x_n y_n .
 $$
 
-Zum Beispiel liefern $[1, 2]^T$ und $[3, 1]^T$ den
+Zum Beispiel liefern $[1, 2]^\top$ und $[3, 1]^\top$ den
 Wert $1 \cdot 3 + 2 \cdot 1 = 5$. Diese Zahl misst, wie stark zwei Vektoren in
 dieselbe Richtung zeigen: Geometrisch gilt
-$\bx^T \by = \|\bx\|_2 \|\by\|_2 \cos\theta$ mit dem Winkel $\theta$
+$\bx^\top \by = \|\bx\|_2 \|\by\|_2 \cos\theta$ mit dem Winkel $\theta$
 zwischen den beiden (von $\bnull$ verschiedenen) Vektoren. Das Vorzeichen
 zeigt also, ob der Winkel spitz (positiv), ein rechter (null,
 :k[Orthogonalität]{#orthogonality}) oder stumpf (negativ) ist. Außerdem erzeugt das Skalarprodukt die
-:k[euklidische Norm]{#euclidean-norm} über $\|\bx\|_2^2 = \bx^T \bx$.
+:k[euklidische Norm]{#euclidean-norm} über $\|\bx\|_2^2 = \bx^\top \bx$.
 
 Allgemeiner heißt eine Abbildung $\inner{\cdot, \cdot} \colon V \times V \to \R$
 auf einem :k[Vektorraum]{#vector-space} $V$ ein Skalarprodukt, wenn sie in beiden

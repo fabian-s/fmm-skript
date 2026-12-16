@@ -34,6 +34,10 @@ import { ref } from "../../numbers.generated";
  * Der Vorfaktor 1000 kostet die Exponentialfunktion also ganze 14 Schritte.
  * n³ > c·n² gilt genau für n > c (elementar).
  *
+ * Phase B (2026-12-16): Das Verdikt nennt die Schwelle nur noch für den
+ * eingestellten Vorfaktor; die Zahlen 5 und 19 stehen in der Auflösung der
+ * Schätzfrage um das Widget (S24.mdx), damit der Startzustand sie nicht verrät.
+ *
  * Provenienz: eigenständig implementiert. Der Skalenwechsel blendet seit
  * 2026-08-19 mit 300 ms über (zwei Tafeln übereinander), statt hart
  * umzuschalten; die Presets und das Verdikt sind ebenfalls neu.
@@ -182,9 +186,8 @@ export function S24WachstumWidget() {
       <>
         Mit dem Vorfaktor <M>{`c = ${c}`}</M> zieht <M>{"2^n"}</M> spätestens ab{" "}
         <M>{`n = ${nStar}`}</M> endgültig davon; davor können beide Kurven die Rollen
-        mehrfach tauschen. Der Vorfaktor verschiebt die Schwelle also
-        nur, und selbst <M>{"c = 1000"}</M> kostet die Exponentialfunktion bloß 14 Schritte
-        (von <M>{"n = 5"}</M> auf <M>{"n = 19"}</M>). Nach {ref("beispiel:vereinfachung-eines-aufwandsausdrucks")} verschwindet jeder
+        mehrfach tauschen. Der Vorfaktor verschiebt die Schwelle, die Reihenfolge für
+        große <M>{"n"}</M> dreht er nicht um. Nach {ref("beispiel:vereinfachung-eines-aufwandsausdrucks")} verschwindet jeder
         konstante Faktor in der Landau-Notation, deshalb ist <M>{"c \\cdot n^2 = O(n^2)"}</M>{" "}
         unabhängig von <M>{"c"}</M>.
       </>

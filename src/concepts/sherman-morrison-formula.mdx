@@ -2,7 +2,7 @@ export const title = "Sherman-Morrison-Formel";
 
 {/*
  * Konzept-Tooltip: Sherman-Morrison-Formel: die Inverse (oder Zerlegung)
- * von A + u v^T aus der Inversen von A in O(n^2) Arbeit. Kanonische id;
+ * von A + u v^\top aus der Inversen von A in O(n^2) Arbeit. Kanonische id;
  * der Trick hinter Broydens billigen Jacobi-Updates (vgl. Heath §5.6.3).
  */}
 
@@ -11,16 +11,16 @@ Angenommen, wir kennen die
 $\bA$ bereits, und $\bA$ ändert sich um einen
 Rang-1-Anteil, ein
 :k[äußeres Produkt]{#outer-product}
-$\bu\bv^T$. Statt die Inverse für
+$\bu\bv^\top$. Statt die Inverse für
 $\mathcal{O}(n^3)$ Operationen neu zu berechnen, aktualisiert die
 Sherman-Morrison-Formel die alte:
 
 $$
-(\bA + \bu\bv^T)^{-1} = \bA^{-1} - \frac{\bA^{-1}\bu\,\bv^T\bA^{-1}}{1 + \bv^T\bA^{-1}\bu},
+(\bA + \bu\bv^\top)^{-1} = \bA^{-1} - \frac{\bA^{-1}\bu\,\bv^\top\bA^{-1}}{1 + \bv^\top\bA^{-1}\bu},
 $$
 
 gültig für invertierbares $\bA$, solange der Nenner
-$1 + \bv^T\bA^{-1}\bu$ nicht null ist. Die rechte Seite braucht nur
+$1 + \bv^\top\bA^{-1}\bu$ nicht null ist. Die rechte Seite braucht nur
 Matrix-Vektor-Produkte und ein äußeres Produkt; die Formel
 anzuwenden (oder analog eine vorhandene
 :k[Zerlegung]{#lu-decomposition} zu
@@ -28,14 +28,14 @@ aktualisieren) kostet darum nur $\mathcal{O}(n^2)$.
 
 Probe mit $\bA = \bI$ (der
 :k[Einheitsmatrix]{#identity-matrix}) und
-$\bu = \bv = (1, 0)^T$: Die Formel liefert
+$\bu = \bv = (1, 0)^\top$: Die Formel liefert
 
 $$
-(\bI + \bu\bu^T)^{-1} = \bI - \frac{\bu\bu^T}{2} = \begin{bmatrix} \tfrac{1}{2} & 0 \\ 0 & 1 \end{bmatrix}, \quad \text{und tatsächlich } \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} \tfrac{1}{2} & 0 \\ 0 & 1 \end{bmatrix}.
+(\bI + \bu\bu^\top)^{-1} = \bI - \frac{\bu\bu^\top}{2} = \begin{bmatrix} \tfrac{1}{2} & 0 \\ 0 & 1 \end{bmatrix}, \quad \text{und tatsächlich } \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}^{-1} = \begin{bmatrix} \tfrac{1}{2} & 0 \\ 0 & 1 \end{bmatrix}.
 $$
 
 Rang-1-Änderungen entstehen etwa, wenn ein Datenpunkt wegfällt (ist
-$\bx_i^T$ seine Zeile in $\bX$, verliert $\bX^T\bX$ den Summanden
-$\bx_i\bx_i^T$), oder im
+$\bx_i^\top$ seine Zeile in $\bX$, verliert $\bX^\top\bX$ den Summanden
+$\bx_i\bx_i^\top$), oder im
 Broyden-Verfahren, das seine Näherung der Jacobi-Matrix in jedem Schritt
 um einen Rang-1-Term korrigiert.

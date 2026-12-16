@@ -1,5 +1,6 @@
 import { SelfTest } from "./widgets/S24Local";
 import { S24WachstumWidget } from "./widgets/S24WachstumWidget";
+import { Schaetzfrage } from "../../lib";
 
 {/* @sec:landau: Landau-Symbole und Rechenregeln.
     Quelle: Folien 02-algos.Rmd, Block „Landausymbole" bis „Quiz" (Z. 371–482).
@@ -281,16 +282,17 @@ $$
 \log n \,,\quad n \,,\quad n \log n \,,\quad n^2 \,,\quad n^3 \,,\quad 2^n.
 $$
 
-Ab welchem $n$ überholt ein schneller wachsender Term einen noch so großen
-Vorfaktor? Das zeigt der Explorer, wahlweise auf linearer oder
-:k[logarithmischer]{#logarithm} Skala.
+Der Explorer zeigt die Klassen auf linearer oder :k[logarithmischer]{#logarithm} Skala.
 
 :::interaktiv[Wachstumsraten-Explorer: Klassen und Vorfaktoren]
+<Schaetzfrage variante="auswahl" frage="Ab welchem n liegt 2ⁿ endgültig über 1000·n²?"
+  optionen={["etwa 20", "etwa 100", "etwa 1000"]} loesung="etwa 20"
+  verdeckt={<p className="max-w-prose text-sm">Ohne Vorfaktor ab n = 5, mit c = 1000
+  erst ab n = 19: nur vierzehn Schritte später.</p>}>
 <S24WachstumWidget />
+</Schaetzfrage>
 
-Ohne Vorfaktor überholt $2^n$ die Kurve $n^2$ endgültig ab $n = 5$, mit dem
-Vorfaktor $c = 1000$ erst ab $n = 19$: Der Faktor $1000$ verschiebt die Schwelle nur um
-vierzehn Schritte. Bei den polynomialen Klassen gilt $n^3 > c\,n^2$ ab $n > c$. Das ist
+Bei den polynomialen Klassen gilt $n^3 > c\,n^2$ ab $n > c$. Das ist
 die praktische Bedeutung von $c\,n^2 = O(n^2)$ und $n^2 = o(n^3)$: Vorfaktoren
 verschieben die Schwelle, die Reihenfolge drehen sie nie um.
 :::

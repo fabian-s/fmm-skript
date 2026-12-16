@@ -5,21 +5,21 @@ import { PositiveDefiniteWidget } from "./widgets/PositiveDefiniteWidget";
 {/* Konzept-Tooltip: positive Definitheit: quadratische Form auf dem Einheitskreis. */}
 
 Eine :k[symmetrische Matrix]{#symmetric-matrix} $\bA$ heißt *positiv definit*
-(positive definite), wenn die Zahl $\bx^T \bA \bx$ (ihre *quadratische Form*)
+(positive definite), wenn die Zahl $\bx^\top \bA \bx$ (ihre *quadratische Form*)
 für jeden Vektor $\bx \neq \bnull$ strikt positiv ist:
 
 $$
-\bx^T \bA \bx > 0 \quad \text{für alle } \bx \neq \bnull.
+\bx^\top \bA \bx > 0 \quad \text{für alle } \bx \neq \bnull.
 $$
 
 In einer Dimension lautet die Bedingung $a x^2 > 0$, also $a > 0$. Gleichwertig:
 Alle :k[Eigenwerte]{#eigenvalue-eigenvector} von $\bA$ sind positiv. Gilt nur
-$\bx^T \bA \bx \geq 0$ für alle $\bx$, heißt $\bA$ *positiv semidefinit* (alle Eigenwerte
+$\bx^\top \bA \bx \geq 0$ für alle $\bx$, heißt $\bA$ *positiv semidefinit* (alle Eigenwerte
 $\geq 0$). Symmetrische positiv definite (SPD) Matrizen haben stets eine
 :k[Cholesky-Zerlegung]{#cholesky-factorization}; sie braucht keine Pivotierung.
 
-Das wichtigste Beispiel ist $\bA^T \bA$ für $\bA \in \R^{m \times n}$: Wegen
-$\bx^T \bA^T \bA \bx = \left\| \bA\bx \right\|_2^2 \geq 0$, einer quadrierten
+Das wichtigste Beispiel ist $\bA^\top \bA$ für $\bA \in \R^{m \times n}$: Wegen
+$\bx^\top \bA^\top \bA \bx = \left\| \bA\bx \right\|_2^2 \geq 0$, einer quadrierten
 :k[Länge]{#euclidean-norm}, ist es stets positiv semidefinit, und positiv definit genau dann, wenn kein
 $\bx \neq \bnull$ die Gleichung $\bA\bx = \bnull$ erfüllt, also bei
 :k[$\rang(\bA) = n$]{#rank}.

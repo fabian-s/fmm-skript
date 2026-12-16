@@ -258,11 +258,6 @@ Tensoren auf Tensoren ab, etwa
 $c\colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 64}$,
 mit $64$ Merkmalskanälen (*Feature-Maps*) statt der drei Farbkanäle.
 
-Solche Rechnungen bestehen aus sehr vielen gleichartigen Multiplikationen und
-Additionen auf regelmäßig angeordneten Zahlen. Spezialisierte Rechenwerke wie
-Googles TPUs und NVIDIAs Tensor Cores führen sie blockweise aus; für das
-maschinelle Lernen ist diese Hardware eine Voraussetzung.
-
 :::interaktiv[Farbbild als Kanäle]
 Wie setzen sich die drei Zahlen eines Pixels zu seiner sichtbaren Farbe zusammen?
 

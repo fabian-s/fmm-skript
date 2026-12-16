@@ -11,7 +11,7 @@ sammelt alle Vektoren, die
 *ganz* $S$ stehen:
 
 $$
-S^\perp = \left\{ \bv \in \R^n : \bv^T \bs = 0 \text{ für alle } \bs \in S \right\} .
+S^\perp = \left\{ \bv \in \R^n : \bv^\top \bs = 0 \text{ für alle } \bs \in S \right\} .
 $$
 
 Ist $S$ eine Ursprungsgerade in
@@ -26,14 +26,14 @@ Stück in
 $S = \mathrm{span}(\bA)$, sein Gegenstück
 $\bI - \bP$ das in $S^\perp$, und das
 Residuum landet in $\mathrm{span}(\bA)^\perp$, dem
-:k[Nullraum]{#null-space} von $\bA^T$.
+:k[Nullraum]{#null-space} von $\bA^\top$.
 
 Ist die Aufteilung für jedes $\bb$ möglich, und bleibt der rechte Winkel
 erhalten?
 
 <ComplementWidget />
 
-Möglich ist sie für jedes $\bb$, und $\br^T\bp = 0$ gilt immer; deshalb ist
+Möglich ist sie für jedes $\bb$, und $\br^\top\bp = 0$ gilt immer; deshalb ist
 stets $\|\bb\|_2^2 = \|\bp\|_2^2 + \|\br\|_2^2$. Nur wenn $\bb$ ganz in $S$
 oder ganz in $S^\perp$ liegt, fehlt ein Anteil und damit der sichtbare
 Winkel.
