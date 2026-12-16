@@ -9,6 +9,9 @@
  * sec:<überschriften-id>, kap:<kap>. Unbekannte Schlüssel sind ein Typfehler.
  */
 export type NumKey =
+  | "abb:konvexkombination"
+  | "abb:kubisch-flaeche"
+  | "abb:sehne"
   | "algorithmus:backtracking-liniensuche-nach-armijo"
   | "algorithmus:bisektionsverfahren"
   | "algorithmus:cholesky-verfahren-fuer-das-kq-problem"
@@ -988,6 +991,9 @@ export type NumKey =
 
 /** [Nummer, Verweistext] je Schlüssel. */
 export const NUMBERS: Record<NumKey, readonly [string, string]> = {
+  "abb:konvexkombination": ["11.1.1", "Abbildung 11.1.1"],
+  "abb:kubisch-flaeche": ["10.7.1", "Abbildung 10.7.1"],
+  "abb:sehne": ["11.1.2", "Abbildung 11.1.2"],
   "algorithmus:backtracking-liniensuche-nach-armijo": ["12.3.20", "Algorithmus 12.3.20"],
   "algorithmus:bisektionsverfahren": ["12.1.7", "Algorithmus 12.1.7"],
   "algorithmus:cholesky-verfahren-fuer-das-kq-problem": ["7.3.2", "Algorithmus 7.3.2"],

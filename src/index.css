@@ -139,3 +139,95 @@ mjx-container > svg {
     --w-border: #475569;
   }
 }
+
+/* Statische Abbildungen (:::abbildung, src/lib/Abbildung.tsx).
+   Schmal: zwischen den Absätzen, in Entwurfsgröße (1 SVG-Einheit = 1 px).
+   Ab 82rem Fensterbreite bekommt die Seite eine Randspalte von 16rem
+   (main breiter, Abschnitte mit Innenabstand rechts, s. App.tsx), und
+   Randbilder fließen dort hinein. Der Innenabstand liegt AM Abschnitt, weil
+   dessen content-visibility alles außerhalb seines Rahmens abschneidet. */
+.fmm-abb-rand,
+.fmm-abb-text {
+  margin: 1.25rem auto;
+  width: fit-content;
+  max-width: 100%;
+}
+.fmm-abb-bilder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.fmm-abb-bild {
+  min-width: 0;
+  line-height: 0;
+}
+.fmm-abb-bild svg {
+  max-width: 100%;
+  height: auto;
+}
+.fmm-abb-unterschrift {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #475569;
+}
+.fmm-abb-unterschrift > p {
+  display: inline;
+}
+.fmm-abb-nummer {
+  font-weight: 600;
+}
+.fmm-abb-anker,
+.fmm-abb-text {
+  scroll-margin-top: 5rem;
+}
+.fmm-abb-rand .fmm-abb-unterschrift {
+  max-width: 15rem;
+}
+.fmm-abb-text .fmm-abb-unterschrift {
+  max-width: 65ch;
+}
+/* Randbilder gibt es doppelt (remark-fmm, Schritt 5b): .fmm-abb-weit vor dem
+   Text als Float, .fmm-abb-schmal nach dem Absatz/Kasten im Fluss. */
+.fmm-abb-weit {
+  display: none;
+}
+.fmm-abb-schmal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  column-gap: 2rem;
+}
+.fmm-abb-schmal > .fmm-abb-rand {
+  margin-left: 0;
+  margin-right: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .fmm-abb-unterschrift {
+    color: #94a3b8;
+  }
+}
+@media (min-width: 82rem) {
+  .fmm-abb-weit {
+    display: contents;
+  }
+  .fmm-abb-schmal {
+    display: none;
+  }
+  .fmm-main {
+    max-width: 64rem;
+    padding-right: 18.5rem;
+  }
+  .fmm-section {
+    margin-right: -16rem;
+    padding-right: 16rem;
+  }
+  .fmm-abb-weit > .fmm-abb-rand {
+    float: right;
+    clear: right;
+    width: 15rem;
+    margin: 0.3rem -16rem 1rem 1rem;
+  }
+}

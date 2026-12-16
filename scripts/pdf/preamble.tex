@@ -46,6 +46,14 @@
 \usepackage{fancyhdr}
 \usepackage{listings}
 \usepackage{graphicx}
+% Statische Abbildungen (:::abbildung): SVG-Einheit 1 px -> 0,7 pt, Beschriftungen
+% (14-16 px im Web) landen bei 0,4\textwidth (Randbilder: 240 px) so bei 10-11 pt.
+% Randbilder stehen im Druck NACH ihrem Absatz/Kasten, mehrere nebeneinander.
+% \textwidth gilt in einer minipage als deren Breite; deshalb fest gemerkt.
+\newlength{\fmmtb}\AtBeginDocument{\setlength{\fmmtb}{\textwidth}}
+\newenvironment{fmmabbildung}{\par\medskip\begin{center}}{\end{center}\medskip}
+\newcommand{\fmmabbbild}[1]{\includegraphics[width=0.4\fmmtb]{#1}}
+\newcommand{\fmmabbunterschrift}[1]{\par\smallskip\begin{minipage}{0.45\fmmtb}\raggedright\small\color{fmmgray}#1\end{minipage}}
 \newcommand{\fmmimage}[1]{\par\medskip{\centering\includegraphics[width=0.85\linewidth]{#1}\par}\nopagebreak\medskip\nopagebreak}
 \newcommand{\fmmcaption}[1]{{\centering\small #1\par}\medskip}
 \usepackage[hidelinks,unicode]{hyperref}

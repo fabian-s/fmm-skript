@@ -347,6 +347,11 @@ $\varphi(t) = \cblue{f(\bx + t\bh)}$ gibt die Kettenregel
 $\varphi'(t) = \corange{\nabla f(\bx + t\bh)}\bh$, und nochmaliges Ableiten
 $\varphi''(0) = \bh^\top \corange{\bH_f(\bx)}\bh$.
 
+:::abbildung{bild="kubisch-flaeche"}
+Graph von $f$: Auf dem roten Schnitt $x_2 = 0$ ist der Sattel $(-1, 0)$ ein Hochpunkt, auf dem
+grünen Schnitt $x_1 = -1$ ein Tiefpunkt.
+:::
+
 :::beispiel[#gradient-und-hesse-matrix-einer (Gradient und Hesse-Matrix einer kubischen Funktion)]
 Sei $\cblue{f(\bx)} = \tfrac{1}{3}x_1^3 - x_1 + x_2^2$. Die ersten partiellen Ableitungen
 sind $\partial f/\partial x_1 = x_1^2 - 1$ und $\partial f/\partial x_2 = 2x_2$, also
@@ -370,7 +375,7 @@ $$
 $$
 
 $f$ fällt dort also entlang der ersten Koordinate und steigt entlang der zweiten;
-$(-1,0)$ ist weder Minimum noch Maximum. In $(1,0)$ steigt $f$ in jede Richtung, dort
+$(-1,0)$ ist weder Minimum noch Maximum (@abb:kubisch-flaeche). In $(1,0)$ steigt $f$ in jede Richtung, dort
 liegt ein lokales Minimum mit Wert $\cblue{f(1,0)} = -2/3$.
 :::
 

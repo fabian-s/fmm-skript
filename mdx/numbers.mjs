@@ -22,6 +22,7 @@
  *   @sec:optim/beschraenkt    → „Abschnitt 12.5"  @sec:beschraenkt (im selben Kapitel)
  *   @sec:lagrange-idee        → „Abschnitt 12.5.1" (Unterüberschrift)
  *   @kap:optim                → „Kapitel 12"      @ref:kkt → „Satz 12.5.7" (Art automatisch)
+ *   @abb:sehne                → „Abbildung 11.1.2" (ID = erster Name in :::abbildung{bild="…"})
  *   \@satz:kkt                → wörtlich, kein Verweis
  *
  * Verweise gehen NUR auf ID-Labels. Ein Verweis auf eine Handnummer bleibt,
@@ -206,7 +207,7 @@ export const isPreviewFile = (filePath) => /[\\/]src[\\/]definitions[\\/]/.test(
 /* @-Verweise                                                          */
 /* ------------------------------------------------------------------ */
 
-const REF_TYPES = [...Object.keys(ENV_KIND), "eq", "sec", "kap", "num", "ref"];
+const REF_TYPES = [...Object.keys(ENV_KIND), "eq", "abb", "sec", "kap", "num", "ref"];
 /** Ein Verweis-Token; das `\\?` davor fängt die Maskierung \@ ein. */
 export const REF_RE = new RegExp(
   `(\\\\?)@(${REF_TYPES.join("|")}):([a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?)`,
@@ -277,12 +278,14 @@ export function resolveRef(table, type, id, ctx = {}, numOnly = false) {
     // in der Form <kap>/<key>) und Kapitel — „Abschnitte @num:optim/a und
     // @num:optim/b", „Kapitel @num:svd und @num:kq".
     const eq = table.eqs?.[id];
+    const fig = table.figs?.[id];
     const sub = table.subs?.[id];
     const sec = id.includes("/") ? table.sections?.[id] : null;
     const kap = id.includes("/") ? null : table.chapters?.[id];
-    const hits = [eq && "Gleichung", sub && "Unterüberschrift", sec && "Abschnitt", kap && "Kapitel"].filter(Boolean);
+    const hits = [eq && "Gleichung", fig && "Abbildung", sub && "Unterüberschrift", sec && "Abschnitt", kap && "Kapitel"].filter(Boolean);
     if (hits.length > 1) throw new Error(`@${type}:${id} ist mehrdeutig (${hits.join(" UND ")}) — nutze @eq:/@sec:/@kap:${id}`);
     if (eq) return resolveRef(table, "eq", id, ctx, type === "num");
+    if (fig) return resolveRef(table, "abb", id, ctx, type === "num");
     if (sub || sec) return resolveRef(table, "sec", id, ctx, type === "num");
     if (kap) {
       const r = resolveRef(table, "kap", id, ctx);
@@ -297,6 +300,13 @@ export function resolveRef(table, type, id, ctx = {}, numOnly = false) {
     if (eq.legacy) throw new Error(`@eq:${id} zeigt auf eine HANDNUMMER — Verweise gehen nur auf ID-Gleichungen`);
     const text = numOnly ? eq.num : `(${eq.num})`;
     return { text, href: href(hcur, eq.chapter, eq.anchor), anchor: eq.anchor, chapterId: eq.chapter, target: "eq", num: eq.num };
+  }
+
+  if (type === "abb") {
+    const fig = table.figs?.[id];
+    if (!fig) throw new Error(`unbekannter Verweis @abb:${id} — keine :::abbildung{bild="${id} …"}`);
+    const text = numOnly ? fig.num : `Abbildung ${fig.num}`;
+    return { text, href: href(hcur, fig.chapter, fig.anchor), anchor: fig.anchor, chapterId: fig.chapter, target: "abb", num: fig.num };
   }
 
   if (type === "kap") {

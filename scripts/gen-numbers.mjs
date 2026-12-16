@@ -90,6 +90,12 @@ export function scanFile(src, relPath) {
       // "unnumbered"/"free": keine Nummer, nichts zu registrieren
       return;
     }
+    if (node.type === "containerDirective" && node.name === "abbildung") {
+      // ID = erster Dateiname in bild="…" (Dateinamen sind skriptweit eindeutig)
+      const id = String(node.attributes?.bild ?? "").trim().split(/\s+/)[0];
+      if (id) items.push({ ns: "figs", legacy: false, id, line });
+      return;
+    }
     if (node.type === "math") {
       const p = parseEqMeta(node.meta);
       if (!p) return;
@@ -112,7 +118,7 @@ export function scanFile(src, relPath) {
 /** Zähler je Namensraum: Handnummern belegen, IDs füllen die Lücken in Reihenfolge. */
 export function assignNumbers(items, secNum, relPath, errors, warnings) {
   const out = [];
-  for (const ns of ["envs", "eqs", "subs"]) {
+  for (const ns of ["envs", "eqs", "subs", "figs"]) {
     const mine = items.filter((it) => it.ns === ns);
     const taken = new Set();
     let lastLegacy = 0;
@@ -146,7 +152,7 @@ const sortKeys = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, 
 export function buildTable(root = DEFAULT_ROOT) {
   const errors = [];
   const warnings = [];
-  const table = { version: 1, chapters: {}, sections: {}, envs: {}, eqs: {}, subs: {} };
+  const table = { version: 1, chapters: {}, sections: {}, envs: {}, eqs: {}, subs: {}, figs: {} };
   const chapters = readChapters(root);
   const sectionKeys = new Map(); // key → chapter (für Kollision mit Unterüberschriften-IDs)
 
@@ -186,6 +192,7 @@ export function buildTable(root = DEFAULT_ROOT) {
         if (it.ns === "envs")
           bag[id] = { ...common, kind: it.kind, directive: it.directive, name: it.name, label: formatEnvLabel(it.num, it.name), anchor: it.legacy ? null : `env-${id}` };
         else if (it.ns === "eqs") bag[id] = { ...common, anchor: it.legacy ? `eq-${it.num}` : `eq-${id}` };
+        else if (it.ns === "figs") bag[id] = { ...common, anchor: `abb-${id}` };
         else bag[id] = { ...common, title: it.title, depth: it.depth, anchor: it.legacy ? `sec-${it.num}` : `sec-${id}` };
       }
     }
@@ -193,7 +200,7 @@ export function buildTable(root = DEFAULT_ROOT) {
   for (const [id, sub] of Object.entries(table.subs))
     if (!sub.legacy && sectionKeys.has(id))
       errors.push(`${sub.file}:${sub.line}: Überschriften-ID „${id}" kollidiert mit dem Abschnitts-key in ${sectionKeys.get(id)} — @sec:${id} wäre mehrdeutig`);
-  for (const ns of ["envs", "eqs", "subs"]) table[ns] = sortKeys(table[ns]);
+  for (const ns of ["envs", "eqs", "subs", "figs"]) table[ns] = sortKeys(table[ns]);
   table.sections = sortKeys(table.sections);
   return { table, errors, warnings };
 }
@@ -207,6 +214,7 @@ function tsSource(table) {
     if (!e.legacy) entries.push([`${e.directive}:${id}`, e.num, `${e.kind} ${e.num}`]);
   for (const [id, e] of Object.entries(table.eqs)) if (!e.legacy) entries.push([`eq:${id}`, e.num, `(${e.num})`]);
   for (const [id, e] of Object.entries(table.subs)) if (!e.legacy) entries.push([`sec:${id}`, e.num, `Abschnitt ${e.num}`]);
+  for (const [id, e] of Object.entries(table.figs)) entries.push([`abb:${id}`, e.num, `Abbildung ${e.num}`]);
   for (const [k, e] of Object.entries(table.sections)) entries.push([`sec:${k}`, e.num, `Abschnitt ${e.num}`]);
   for (const [k, e] of Object.entries(table.chapters)) entries.push([`kap:${k}`, String(e.num), `Kapitel ${e.num}`]);
   entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
@@ -281,7 +289,7 @@ if (isMain) {
   console.log(
     `gen-numbers: ${Object.keys(table.chapters).length} Kapitel, ${Object.keys(table.sections).length} Abschnitte mit key, ` +
       `Envs ${count("envs", false)} ID / ${count("envs", true)} Hand, Gleichungen ${count("eqs", false)} / ${count("eqs", true)}, ` +
-      `Unterüberschriften ${count("subs", false)} / ${count("subs", true)} → ${rel}${changed ? "" : " (unverändert)"}`
+      `Unterüberschriften ${count("subs", false)} / ${count("subs", true)}, Abbildungen ${count("figs", false)} → ${rel}${changed ? "" : " (unverändert)"}`
   );
   if (check && changed) {
     console.error("gen-numbers --check: Tabelle ist nicht aktuell — npm run gen:numbers");

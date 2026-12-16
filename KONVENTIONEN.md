@@ -196,6 +196,59 @@ Bei einer Unterüberschrift ändert die Umstellung den Anker
 (`#sec-2.5.1` → `#sec-<id>`); bestehende Links darauf im selben Schritt auf
 `@sec:<id>` umstellen.
 
+## Statische Abbildungen: `:::abbildung` (Dozent, 2026-12-16)
+
+Neben den Widgets braucht das Skript einfache statische Bilder: kleine
+Randbilder neben dem Text, die zeigen, wovon der Absatz oder das Beispiel
+gerade spricht, und wo nötig größere Bilder im Textfluss. Ein Widget ersetzt
+kein Bild: das Bild ist sofort und auch im PDF sichtbar.
+
+**Quelle.** Je Bild ein Modul `src/chapters/<kap>/figures/<name>.fig.mjs`
+(`export default async function ({ figure }) { const k = await figure({ w, h, alt }); …; return k.svg(); }`).
+`npm run gen:figures` schreibt daneben `<name>.svg`; beide werden eingecheckt.
+Werkzeugkasten `scripts/figures/lib.mjs`: `scale`, `line`, `poly`, `path`,
+`dot`, `arrow`, `tex` (echte TeX-Beschriftung über MathJax, Kursmakros
+erlaubt), `contourPaths`, `surface` (3D-Fläche mit verdeckten Kurven/Punkten).
+Vorlagen: `11-konvexitaet/figures/*.fig.mjs`, `10-differentialrechnung/figures/kubisch-flaeche.fig.mjs`.
+
+**Einbinden.**
+
+```
+:::abbildung{bild="sehne"}
+Bildunterschrift: ein Satz, Mathe erlaubt.
+:::
+```
+
+- Randbild (Standard): auf OBERSTER Ebene direkt VOR dem Absatz oder Kasten,
+  zu dem es gehört (nicht in einem anderen Block, sonst Build-Fehler). Breites
+  Fenster: rechts im Rand neben diesem Block; schmales Fenster und PDF: direkt
+  NACH ihm (remark-fmm gibt das Bild dafür zweimal aus). Aufeinanderfolgende
+  Randbilder stehen schmal und im PDF nebeneinander.
+- `{breit}`: im Textfluss an genau dieser Stelle, für Bilder, die für den Rand
+  zu groß oder zu detailreich sind. `bild="a b"`: mehrere Bilder nebeneinander.
+- Nummer automatisch (Zähler je Abschnitt: „Abbildung 11.1.2"); ID = erster
+  Name in `bild`, Dateinamen also skriptweit eindeutig. Im Text **mit
+  `@abb:<name>` darauf verweisen** – das ist die Regel, nicht die Ausnahme.
+
+**Gestaltung.**
+
+- Randbild 240 px breit (1 Einheit = 1 px, Höhe nach Bedarf, ~160–220).
+  Beschriftungen 14–16 px (etwas kleiner als der Fließtext ist gewollt).
+- Gleiche Bezeichner und Farbrollen wie im Text (`\cblue` im Text ⇒ blau im
+  Bild); Grautöne nur über `C.text/achse/blass/gitter/flaeche` (hell/dunkel).
+- Wenig Text im Bild; was es zeigt, sagt die Unterschrift in einem Satz.
+- Jede Zahl im Bild aus dem Text oder einem Prüfskript unter `scripts/verify/`
+  (Vorbild `scripts/verify/FIG/pilot-randbilder.mjs`), nichts geschätzt.
+- Funktionen $f\colon \R^2 \to \R$ als **3D-Fläche** (`k.surface`), wo machbar;
+  Höhenlinien nur, wo Wege, Nebenbedingungen oder Niveaumengen in der Ebene
+  der Inhalt sind.
+- Kein Bild, wo ein Widget direkt daneben dasselbe zeigt oder es nichts
+  Anschauliches zu zeigen gibt.
+- Bildunterschriften zählen nicht zum Haupttext (Längenbremse, HANDOFF).
+
+**Prüfen.** `npm run gen:figures`, dann im Browser bei 1440 px (Rand) und
+390 px (zwischen den Absätzen), hell und dunkel; Druck: `npm run pdf`.
+
 ## Tooltip-Konzepte (deutsch)
 
 - Module in `src/concepts/<id>.tsx`; die **id bleibt englisch/kebab-case**

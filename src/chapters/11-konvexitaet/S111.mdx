@@ -7,15 +7,25 @@ Gradient, Jacobi- und :d[Hesse-Matrix]{#hesse-matrix} aus @kap:differentialrechn
 Funktion in der Nähe eines Punktes verhält; über ihr Verhalten im Großen sagen sie wenig. Diese
 Lücke füllt die Konvexität.
 
+:::abbildung{bild="konvexkombination"}
+Mit beliebigen Gewichten erreicht $w_1\bx + w_2\by$ die ganze Ebene, mit $w_1 + w_2 = 1$ die
+Gerade durch $\bx$ und $\by$ und mit zusätzlich $w_1, w_2 \ge 0$ nur die Strecke dazwischen.
+:::
+
+:::abbildung{bild="sehne"}
+Für die Gerade $\ell$ durch die beiden Endpunkte gilt die Gleichung, der Graph der konvexen
+Funktion $f$ liegt zwischen $\bx$ und $\by$ unter dieser Sehne.
+:::
+
 Der Begriff hat zwei eng verwandte Ausprägungen: *konvexe Mengen*
 (@sec:konvexe-mengen) und *konvexe Funktionen*
 (@sec:projektion-konvexe-funktionen). Beide verallgemeinern Linearität, und zwar durch eine
 Einschränkung auf der einen und eine Lockerung auf der anderen Seite. Bei einer
 :k[Linearkombination]{#linear-combination} $\sum_i w_i \bx_i$ dürfen die Koeffizienten
 beliebig sein; lassen wir nur nichtnegative mit Summe $1$ zu, entsteht der Begriff dieses
-Abschnitts. Und wo eine lineare Funktion die Gleichung
+Abschnitts (@abb:konvexkombination). Und wo eine lineare Funktion die Gleichung
 $f(\lambda \bx + (1-\lambda)\by) = \lambda f(\bx) + (1-\lambda) f(\by)$ exakt erfüllt,
-verlangt Konvexität davon nur noch die Ungleichung $\le$.
+verlangt Konvexität davon nur noch die Ungleichung $\le$ (@abb:sehne).
 
 Warum sich das lohnt, zeigt sich an zwei Stellen. In der
 :k[Optimierung]{#optimization} und damit im maschinellen Lernen und in der Statistik ist ein
