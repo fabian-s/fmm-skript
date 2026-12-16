@@ -450,8 +450,8 @@ export function SplineKonvergenz({ zeigeFaktor = true }: { zeigeFaktor?: boolean
             </text>
             {/* Die Schranke C·h⁴·M₄ fällt je Halbierung von h exakt auf ein Sechzehntel */}
             <text
-              x={(kx(2) + kx(3)) / 2 + 6}
-              y={(ky(Math.log10(zeilen[2].schranke)) + ky(Math.log10(zeilen[3].schranke))) / 2 - 4}
+              x={(kx(3) + kx(4)) / 2}
+              y={(ky(Math.log10(zeilen[3].schranke)) + ky(Math.log10(zeilen[4].schranke))) / 2 - 8}
               fontSize={9}
               fill={ROT}
             >

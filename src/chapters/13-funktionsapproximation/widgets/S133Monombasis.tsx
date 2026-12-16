@@ -32,6 +32,10 @@ import { Aufgabe, FMM_COLORS, M, Slider, Verdikt } from "../../../lib";
  *   n = 20: 1,09e16 | 2,72e8 | 4,85e3
  * Winkel benachbarter Monom-Spalten bei n = 10 auf [0,1]:
  *   (b_1, b_2) 32,55 Grad, (b_5, b_6) 5,47 Grad, (b_9, b_10) 2,72 Grad.
+ * Erste Tafel (Phase B, 2026-12-16): Punkte von x^6 und x^7 an denselben
+ * n = 10 Stellen, also die Spalten b_7 und b_8; Winkel 3,73 Grad gegen
+ * 32,55 Grad fuer (b_1, b_2) (node, scripts/verify/DID12/13-phaseB-widgets.mjs,
+ * Wortlaut in reviews/didaktik-2026-12-15/B-13.md).
  *
  * Farbcode Kapitel 13: Basisfunktionen orange, Problemzonen rot.
  * R5-Nachprüfung: scripts/verify/R5/verify-r5-claims.mjs, 2026-08-20.
@@ -225,6 +229,12 @@ export function MonombasisFigur() {
     }
     kurven.push(pts.join(" "));
   }
+  // Die Spalten b_7 und b_8 der Vandermonde-Matrix zu n = 10 Stellen:
+  // x^6 und x^7, ausgewertet an den Stellen 0, 1/9, ..., 1.
+  const N_PUNKTE = 10;
+  const punkte = stellen(N_PUNKTE, 0, 1);
+  const winkelHoch = spaltenwinkel(N_PUNKTE, 6);
+  const winkelTief = spaltenwinkel(N_PUNKTE, 0);
   const marken: { text: string; t: number; k: number; dy: number }[] = [
     { text: "1", t: 0.42, k: 0, dy: 14 },
     { text: "x", t: 0.38, k: 1, dy: -6 },
@@ -233,11 +243,12 @@ export function MonombasisFigur() {
     { text: "x⁷", t: 0.93, k: 7, dy: 14 },
   ];
   return (
+    <figure className="my-2">
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="max-w-full h-auto"
       role="img"
-      aria-label="Die ersten acht Monome auf dem Einheitsintervall"
+      aria-label="Die ersten acht Monome auf dem Einheitsintervall; die Werte von x hoch 6 und x hoch 7 an zehn Stellen sind als Punkte markiert und liegen fast übereinander."
     >
       <rect x={L} y={T} width={w} height={h} className="fill-none stroke-slate-400" />
       {[0, 0.5, 1].map((t) => (
@@ -283,6 +294,12 @@ export function MonombasisFigur() {
           {text}
         </text>
       ))}
+      {punkte.map((t) => (
+        <g key={`p${t}`}>
+          <circle cx={px(t)} cy={py(t ** 6)} r={3.2} fill="var(--w-bg, white)" stroke={ORANGE} strokeWidth={1.4} />
+          <circle cx={px(t)} cy={py(t ** 7)} r={2.4} fill={ORANGE} />
+        </g>
+      ))}
       <text x={L + w / 2} y={H - 3} textAnchor="middle" fontSize={11} fill={NEUTRAL}>
         x →
       </text>
@@ -297,6 +314,16 @@ export function MonombasisFigur() {
         φₖ(x) ↑
       </text>
     </svg>
+    <figcaption className="mt-1 max-w-prose text-sm">
+      Die Punkte sind die Werte von x⁶ (Ring) und x⁷ (Punkt) an n = {N_PUNKTE}{" "}
+      gleichmäßig verteilten Stellen, also die Spalten <M>{"\\bb_7"}</M> und{" "}
+      <M>{"\\bb_8"}</M> der Vandermonde-Matrix. Beide sind fast überall nahe 0 und
+      steigen erst kurz vor x = 1 an, deshalb schließen sie nur{" "}
+      <span className="font-mono">{fmt(winkelHoch, 1)}°</span> ein. Die Spalten{" "}
+      <M>{"\\bb_1"}</M> und <M>{"\\bb_2"}</M> zu 1 und x stehen noch{" "}
+      <span className="font-mono">{fmt(winkelTief, 1)}°</span> auseinander.
+    </figcaption>
+    </figure>
   );
 }
 

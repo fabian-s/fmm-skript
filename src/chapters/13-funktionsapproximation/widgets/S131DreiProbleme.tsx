@@ -35,8 +35,9 @@ import { Aufgabe, FMM_COLORS, M, Slider, Verdikt, W_BUTTON, W_BUTTON_AKTIV, fmtD
  *
  * Glaettungstafel (Phase B, 2026-12-16): wahlweise ohne Kurve, mit dem
  * Polygonzug durch alle zwoelf Punkte oder mit einer KQ-Anpassung durch ein
- * Polynom vom Grad 4 (fuenf Koeffizienten). Nachgerechnet (node, Scratchpad
- * phaseB-13/glaett.mjs, 2026-12-16), groesster Abstand zu f auf
+ * Polynom vom Grad 4 (fuenf Koeffizienten). Nachgerechnet (node,
+ * scripts/verify/DID12/13-phaseB-widgets.mjs, 2026-12-16; Wortlaut in
+ * reviews/didaktik-2026-12-15/B-13.md), groesster Abstand zu f auf
  * [x_1, x_12] = [0,042; 0,958]:
  *   sigma = 0:    Polygonzug 0,009, Grad-4-KQ 0,019
  *   sigma = 0,07: Polygonzug 0,153, Grad-4-KQ 0,072
@@ -208,8 +209,8 @@ export function DreiProbleme() {
   if (fDach) {
     const a = XOBS[0];
     const b = XOBS[XOBS.length - 1];
-    for (let i = 0; i <= 400; i++) {
-      const x = a + (i / 400) * (b - a);
+    for (let i = 0; i <= 1000; i++) {
+      const x = a + (i / 1000) * (b - a);
       abstandKurve = Math.max(abstandKurve, Math.abs(fDach(x) - f(x)));
     }
   }

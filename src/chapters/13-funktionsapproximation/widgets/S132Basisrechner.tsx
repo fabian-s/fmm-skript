@@ -210,7 +210,7 @@ export function BasisRechner() {
               <tr className="text-slate-500 dark:text-slate-400">
                 <th className="pr-2 text-left font-normal">Zeile</th>
                 {[1, 2, 3].map((k) => (
-                  <th key={k} className="px-1 font-normal">
+                  <th key={k} className="px-0 font-normal sm:px-1">
                     <button
                       type="button"
                       aria-pressed={spalteFest === k - 1}
@@ -218,8 +218,8 @@ export function BasisRechner() {
                       onClick={() => setSpalteFest((alt) => (alt === k - 1 ? null : k - 1))}
                       onMouseEnter={() => setSpalteHover(k - 1)}
                       onMouseLeave={() => setSpalteHover(null)}
-                      className={`rounded px-1 py-0.5 ${
-                        spalte === k - 1 ? "bg-orange-100 dark:bg-orange-900/40" : "underline decoration-dotted"
+                      className={`rounded border border-dashed border-orange-300 px-0.5 py-0.5 sm:px-1 dark:border-orange-700 ${
+                        spalte === k - 1 ? "bg-orange-100 dark:bg-orange-900/40" : ""
                       }`}
                       style={{ color: ORANGE }}
                     >
@@ -227,7 +227,7 @@ export function BasisRechner() {
                     </button>
                   </th>
                 ))}
-                <th className="pl-3 font-normal" style={{ color: BLAU }}>
+                <th className="pl-2 font-normal sm:pl-3" style={{ color: BLAU }}>
                   <M>{"y_i"}</M>
                 </th>
               </tr>
@@ -235,13 +235,13 @@ export function BasisRechner() {
             <tbody>
               {KNOTEN.map((x, i) => (
                 <tr key={x}>
-                  <td className="pr-2 text-slate-500 dark:text-slate-400">
-                    i = {i + 1}, x = {x}
+                  <td className="whitespace-nowrap pr-2 text-slate-500 dark:text-slate-400">
+                    x{["₁", "₂", "₃"][i]} = {x}
                   </td>
                   {B[i].map((b, k) => (
                     <td
                       key={k}
-                      className={`px-2 text-center ${spalte === k ? "bg-orange-100 font-semibold dark:bg-orange-900/40" : ""}`}
+                      className={`px-0.5 text-center sm:px-2 ${spalte === k ? "bg-orange-100 font-semibold dark:bg-orange-900/40" : ""}`}
                       style={{ color: ORANGE }}
                       onMouseEnter={() => setSpalteHover(k)}
                       onMouseLeave={() => setSpalteHover(null)}
@@ -249,7 +249,7 @@ export function BasisRechner() {
                       {fmt(b, 0)}
                     </td>
                   ))}
-                  <td className="pl-3 text-center" style={{ color: BLAU }}>
+                  <td className="pl-2 text-center sm:pl-3" style={{ color: BLAU }}>
                     {fmt(y[i], 1)}
                   </td>
                 </tr>
