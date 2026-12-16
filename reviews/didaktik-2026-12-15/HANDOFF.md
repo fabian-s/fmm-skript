@@ -176,10 +176,8 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   `ZUSAMMENFASSUNG.md` (`355de7a`; 53 offene Entscheidungen, Arbeitsliste Phase D), Phase B Kap. 13
   (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`).
 - Laufend: Phase B Kap. 07–10 (`B-07-10.md`, Port 5183),
-  Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181),
+  Phase B Kap. 01–06 (`B-01-06.md`, Dev-Server Port 5181).
 - Danach: `gen:numbers` + voller Build + Browserprüfung, Phase D (Arbeitsliste in `ZUSAMMENFASSUNG.md`).
-- Offener Hinweis aus 13-pruefung: R-Prüfskripte (`*.R`) laufen nicht in `verify:numbers` mit
-  (`run-all.mjs` sammelt nur `.mjs`); in Phase D aufnehmen oder dokumentieren.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
