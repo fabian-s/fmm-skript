@@ -1,5 +1,4 @@
 import { SplineKonvergenz } from "./widgets/S136Konvergenz";
-import { Schaetzfrage } from "../../lib";
 
 Splines setzen sich aus Polynomstücken zusammen und sind darum effizient zu
 berechnen (@sec:splines), und unter allen Interpolanten mit stetiger zweiter
@@ -306,17 +305,12 @@ ist der Exponent der Gitterweite.
 :::
 
 :::interaktiv[Vom groben zum feinen Gitter]
-Um welchen Faktor erwarten wir beim Halbieren von $h$ einen kleineren Fehler?
 Das Widget rechnet den Buckel aus @beispiel:buckel-auf-dem-einheitsintervall
-nach und beginnt schon bei drei Knoten.
+nach und beginnt schon bei drei Knoten. Die Spalte „Faktor" zeigt, um wie viel
+der Fehler beim Halbieren von $h$ fällt: Auf groben Gittern schwankt er stark
+und kommt der $16$ der Schranke erst am rechten Ende nahe.
 
-<Schaetzfrage
-  frage="Schätzen wir den asymptotischen Faktor beim Halbieren von h."
-  loesung={16}
-  toleranz={1}
-  verdeckt={<p>Die Schranke hängt an h⁴ und fällt deshalb exakt auf ein Sechzehntel. Der gemessene Faktor schwankt auf groben Gittern stark und kommt 16 erst am rechten Ende mit 16,91 nahe.</p>}
-  children={({ aufgeloest }) => <SplineKonvergenz zeigeFaktor={aufgeloest} />}
-/>
+<SplineKonvergenz />
 
 Im oberen Bild bleibt der Spline mit drei Knoten bei $0{,}67$; erst ab neun
 Knoten liegen Funktion und Interpolant nahezu übereinander. Im unteren Bild

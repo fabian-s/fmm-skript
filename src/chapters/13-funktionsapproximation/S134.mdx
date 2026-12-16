@@ -459,31 +459,6 @@ $q + 1 = 2$ Gitterintervallen von null verschieden. An den Rändern
 sorgen die doppelten Knoten dafür, dass der Träger kürzer ausfällt.
 :::
 
-:::beispiel[#grad-2-ein-rekursionsschritt (Grad 2: ein Rekursionsschritt)]
-Für $q = 2$ gehört zum selben Gitter eine längere Knotenfolge,
-$\corange{\tau} = (0, 0, 0, 1, 2, 2, 2)$, mit $m + q = 4$ Basisfunktionen. Die
-drei Hüte von eben heißen darauf $\corange{B_2^{(1)}}$, $\corange{B_3^{(1)}}$
-und $\corange{B_4^{(1)}}$, denn vorn ist ein Knoten dazugekommen;
-$\corange{B_1^{(1)}}$ und $\corange{B_5^{(1)}}$ sind null. Ein Schritt mit
-$k = 2$:
-
-$$
-\corange{B_2^{(2)}(x)}
-= \frac{x - \corange{\tau_2}}{\corange{\tau_4} - \corange{\tau_2}}\,
-  \corange{B_2^{(1)}(x)}
-+ \frac{\corange{\tau_5} - x}{\corange{\tau_5} - \corange{\tau_3}}\,
-  \corange{B_3^{(1)}(x)}
-= \begin{cases}
-x\,(1 - x) + \tfrac{2 - x}{2}\,x = 2x - \tfrac32 x^2, & 0 \le x < 1 \\[2pt]
-\tfrac{2 - x}{2}\,(2 - x) = \tfrac12 (2 - x)^2, & 1 \le x \le 2 .
-\end{cases}
-$$
-
-An der Naht $x = 1$ liefern beide Zeilen den Wert $\tfrac12$ und die Steigung
-$-1$. Aus zwei Hüten mit Knick ist eine Funktion ohne Knick geworden, und ihr
-Träger ist $[\corange{\tau_2}, \corange{\tau_5}] = [0, 2]$.
-:::
-
 ::::interaktiv[Ein Rekursionsschritt Stück für Stück]
 Die Rekursion aus @eq:erweiterte-knotenfolge-und-b-splines-2 baut
 $\corange{B_3^{(q)}}$ aus zwei Nachbarn vom Grad $q-1$ auf, jeder mit einer
