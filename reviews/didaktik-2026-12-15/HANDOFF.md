@@ -175,11 +175,15 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   Gegenprüfung Kap. 13 (`e409bfb`; keine Fachfehler; +2,5 %, ohne Bildunterschr. +0,7 %),
   `ZUSAMMENFASSUNG.md` (`355de7a`; 53 offene Entscheidungen, Arbeitsliste Phase D), Phase B Kap. 13
   (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`), Phase B Kap. 01–06 (`89072c8`), Phase B Kap. 07–10 (`27a0e73`).
-- Laufend: Phase D Teil 2 (Kap. 07–10; `D-teil2.md`, Port 5186),
-  Phase D Teil 1 (Kap. 01–06, 11–13; nur mechanische Punkte ohne Dozentenentscheidung; `D-teil1.md`,
-  Port 5185).
-- Danach: Entscheidungen des Dozenten aus
-  `ZUSAMMENFASSUNG.md` §2 umsetzen, `gen:numbers` + voller Build + Browserprüfung, PR-Beschreibung #10.
+- Phase D Teil 1 fertig (`6d9dbbf`). Entscheidungen des Dozenten zu allen 55 Punkten: `ZUSAMMENFASSUNG.md` §6
+  (`d695a94`; Abweichungen von den Empfehlungen: 37 b „generalisiert" überall, 50 a).
+- Laufend: Phase D Teil 2 (Kap. 07–10; `D-teil2.md`), Entscheidungen Kap. 01–06
+  (`D-entscheidungen-01-06.md`, Port 5187), Entscheidungen Kap. 11–13 + Pop-ups
+  (`D-entscheidungen-11-13.md`, Port 5188).
+- Danach (wenn Teil 2 fertig): Entscheidungen Kap. 07–09 und Kap. 10 (je ein Agent; Nummern siehe §6:
+  07–09: 3, 6, 9, 10, 19, 20, 34 (S95), 41, 42, 50, 36/37; 10: 4, 15, 21, 35 inkl. `S103Backprop.tsx`,
+  40 (IWLS-Hinweis in S108), 36/37). Dann `gen:numbers` + voller Build + Browserprüfung,
+  PR-Beschreibung #10.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
