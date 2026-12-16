@@ -125,7 +125,7 @@ export function TeilDreiKarte() {
       nodes={nodes}
       edges={edges}
       groups={[
-        { key: "anker", label: `Anker aus ${ref("kap:intro")}–9`, color: FMM_COLORS.gruen },
+        { key: "anker", label: `Anker aus Kapitel ${num("kap:intro")}–${num("kap:tensoren")}`, color: FMM_COLORS.gruen },
         { key: "fa1", label: "Interpolationsstrang", color: FMM_COLORS.orange },
         { key: "fa2", label: "Glättungsstrang und Multivariates", color: FMM_COLORS.violett },
       ]}

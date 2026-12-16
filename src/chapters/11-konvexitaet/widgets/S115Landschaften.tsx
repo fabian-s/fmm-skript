@@ -210,6 +210,7 @@ export function Landschaften() {
           const endeL = links[links.length - 1];
           const endeR = rechts[rechts.length - 1];
           const zusammen = Math.abs(endeL - endeR) < 0.01;
+          const nah = Math.abs(endeL - endeR) < 2;
           const laufMarker = laeufe
             ? [
                 ...[links, rechts].flatMap((b) =>
@@ -219,7 +220,14 @@ export function Landschaften() {
                 { x: START_R, y: p.f(START_R), color: GRUEN, label: "R" },
                 ...(zusammen
                   ? [{ x: endeR, y: p.f(endeR), color: GRUEN, r: 6, label: "Ende L, R" }]
-                  : [
+                  : nah
+                    ? // Plateau: Die Beschriftungen zeigen zur Tafelmitte und
+                      // überlappten sich; eine gemeinsame Beschriftung am linken Ende.
+                      [
+                        { x: endeL, y: p.f(endeL), color: GRUEN, r: 6, label: "Enden L, R" },
+                        { x: endeR, y: p.f(endeR), color: GRUEN, r: 6 },
+                      ]
+                    : [
                       { x: endeL, y: p.f(endeL), color: GRUEN, r: 6, label: "Ende L" },
                       { x: endeR, y: p.f(endeR), color: GRUEN, r: 6, label: "Ende R" },
                     ]),

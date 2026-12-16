@@ -1,5 +1,6 @@
 import { Aufgabe, ConceptFlow, FMM_COLORS, type FlowEdge, type FlowNode } from "../../../lib";
 import { chapters } from "../../index";
+import { num } from "../../numbers.generated";
 
 /**
  * Einsicht: Ein angeklicktes Kapitel macht seine unmittelbaren Voraussetzungen
@@ -111,9 +112,9 @@ export function KursKarte() {
           edges={edges}
           groups={[
             { key: "vor", label: "Vorwissen", color: FMM_COLORS.grau },
-            { key: "teil1", label: "Einführung und Teil 1 · Numerische lineare Algebra (Kap. 1–9)", color: FMM_COLORS.blau },
-            { key: "teil2", label: "Teil 2 · Analysis & Optimierung (Kap. 10–12)", color: FMM_COLORS.orange },
-            { key: "teil3", label: "Teil 3 · Funktionsapproximation (Kap. 13)", color: FMM_COLORS.violett },
+            { key: "teil1", label: `Einführung und Teil 1 · Numerische lineare Algebra (Kap. ${num("kap:intro")}–${num("kap:tensoren")})`, color: FMM_COLORS.blau },
+            { key: "teil2", label: `Teil 2 · Analysis & Optimierung (Kap. ${num("kap:differentialrechnung")}–${num("kap:optim")})`, color: FMM_COLORS.orange },
+            { key: "teil3", label: `Teil 3 · Funktionsapproximation (Kap. ${num("kap:funktionsapproximation")})`, color: FMM_COLORS.violett },
           ]}
           openLabel="Kapitel öffnen"
         />

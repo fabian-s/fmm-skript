@@ -470,12 +470,14 @@ export function NewtonNullstelle() {
           />
           <p className="font-mono text-xs">{b.formel}</p>
           <p className="font-mono text-xs text-slate-500 dark:text-slate-400">eₖ = |x⁽ᵏ⁾ − x*|</p>
+          {/* Unter 640 px fällt die x-Spalte weg (x⁽ᵏ⁾ steht in der Schrittzeile darüber),
+              damit beide Quotientenspalten ohne Seitwärts-Scrollen sichtbar bleiben. */}
           <div className="overflow-x-auto">
           <table className="w-full text-right font-mono text-xs">
             <thead>
               <tr className="text-slate-500 dark:text-slate-400">
                 <th className="pr-1.5 text-left">k</th>
-                <th className="pr-1.5">x⁽ᵏ⁾</th>
+                <th className="hidden pr-1.5 sm:table-cell">x⁽ᵏ⁾</th>
                 <th className="pr-1.5">eₖ</th>
                 <th className="pr-1.5">eₖ/eₖ₋₁</th>
                 <th>eₖ/eₖ₋₁²</th>
@@ -485,7 +487,7 @@ export function NewtonNullstelle() {
               {tabelle.map((z) => (
                 <tr key={z.i}>
                   <td className="pr-1.5 text-left">{z.i}</td>
-                  <td className="pr-1.5">{fmt(z.v, 8)}</td>
+                  <td className="hidden pr-1.5 sm:table-cell">{fmt(z.v, 8)}</td>
                   <td className="pr-1.5">{fmtE(z.e)}</td>
                   {/* Quotienten nur oberhalb des Rundungsniveaus; darunter sind sie Rauschen. */}
                   <td className="pr-1.5">{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1], 4)}</td>
