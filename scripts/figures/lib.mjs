@@ -99,7 +99,13 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
       const { color = C.text, width = 1.5, fill = "none", dash, opacity } = opts;
       parts.push(`<path${attrs({ d, stroke: color, "stroke-width": width, fill, "stroke-dasharray": dash, opacity })}/>`);
     },
-    dot(x, y, { r = 3.5, color = C.text, hollow = false } = {}) {
+    /** Rechteck, z. B. Matrixblock in einem Formenschema */
+    rect(x, y, rw, rh, { color = C.text, width = 1.2, fill = "none", dash, rx = 0, opacity } = {}) {
+      parts.push(
+        `<rect${attrs({ x, y, width: rw, height: rh, rx, stroke: color, "stroke-width": width, fill, "stroke-dasharray": dash, opacity })}/>`
+      );
+    },
+        dot(x, y, { r = 3.5, color = C.text, hollow = false } = {}) {
       parts.push(
         `<circle${attrs({ cx: x, cy: y, r, fill: hollow ? C.grund : color, stroke: color, "stroke-width": hollow ? 1.5 : 0 })}/>`
       );
@@ -301,6 +307,43 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
       prims.sort((p, q) => q.depth - p.depth);
       parts.push(prims.map((p) => p.svg).join(""));
       return proj;
+    },
+    /**
+     * Orthographische 3D-Ansicht ohne Fläche (Vektoren, Ebenen, Polyeder im R^3):
+     * box = [[x0,x1],[y0,y1],[z0,z1]] wird mit derselben Kamera wie `surface`
+     * (az, el in Grad; z nach oben) in rect eingepasst. Rückgabe:
+     * { proj(x,y,z) → [px,py], depth(x,y,z) → Tiefe (groß = hinten) }; die
+     * Zeichenreihenfolge (hinten zuerst) legt die Figur selbst fest.
+     */
+    view3d({ box, az = -35, el = 25, rect = { x: 0, y: 0, w, h } }) {
+      const [[x0, x1], [y0, y1], [z0, z1]] = box;
+      const span = Math.max(x1 - x0, y1 - y0, z1 - z0);
+      const a = (az * Math.PI) / 180;
+      const e = (el * Math.PI) / 180;
+      const raw = (x, y, z) => {
+        const u = x / span;
+        const v = y / span;
+        const zz = z / span;
+        const xr_ = u * Math.cos(a) - v * Math.sin(a);
+        const yr_ = u * Math.sin(a) + v * Math.cos(a);
+        return [xr_, zz * Math.cos(e) + yr_ * Math.sin(e), yr_ * Math.cos(e) - zz * Math.sin(e)];
+      };
+      const corners = [];
+      for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) corners.push(raw(x, y, z));
+      const minX = Math.min(...corners.map((p) => p[0]));
+      const maxX = Math.max(...corners.map((p) => p[0]));
+      const minY = Math.min(...corners.map((p) => p[1]));
+      const maxY = Math.max(...corners.map((p) => p[1]));
+      const sc = Math.min(rect.w / (maxX - minX), rect.h / (maxY - minY));
+      const ox = rect.x + (rect.w - sc * (maxX - minX)) / 2;
+      const oy = rect.y + (rect.h - sc * (maxY - minY)) / 2;
+      return {
+        proj: (x, y, z) => {
+          const r = raw(x, y, z);
+          return [ox + sc * (r[0] - minX), oy + sc * (maxY - r[1])];
+        },
+        depth: (x, y, z) => raw(x, y, z)[2],
+      };
     },
     svg() {
       return (
