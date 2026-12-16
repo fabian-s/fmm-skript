@@ -22,7 +22,7 @@
  *   @sec:optim/beschraenkt    → „Abschnitt 12.5"  @sec:beschraenkt (im selben Kapitel)
  *   @sec:lagrange-idee        → „Abschnitt 12.5.1" (Unterüberschrift)
  *   @kap:optim                → „Kapitel 12"      @ref:kkt → „Satz 12.5.7" (Art automatisch)
- *   @abb:sehne                → „Abbildung 11.1.2" (ID = erster Name in :::abbildung{bild="…"})
+ *   @abb:sehne                → „Abb. 11.1.2" (Bildunterschrift: „Abbildung 11.1.2.") (ID = erster Name in :::abbildung{bild="…"})
  *   \@satz:kkt                → wörtlich, kein Verweis
  *
  * Verweise gehen NUR auf ID-Labels. Ein Verweis auf eine Handnummer bleibt,
@@ -305,7 +305,7 @@ export function resolveRef(table, type, id, ctx = {}, numOnly = false) {
   if (type === "abb") {
     const fig = Object.hasOwn(table.figs ?? {}, id) ? table.figs[id] : undefined;
     if (!fig) throw new Error(`unbekannter Verweis @abb:${id} — keine :::abbildung{bild="${id} …"}`);
-    const text = numOnly ? fig.num : `Abbildung ${fig.num}`;
+    const text = numOnly ? fig.num : `Abb.\u00a0${fig.num}`;
     return { text, href: href(hcur, fig.chapter, fig.anchor), anchor: fig.anchor, chapterId: fig.chapter, target: "abb", num: fig.num };
   }
 

@@ -71,6 +71,41 @@ export function scale([d0, d1], [r0, r1]) {
  * Neue Abbildung. `w`, `h` in Pixeln; `alt` ist der Alternativtext
  * (Pflicht: beschreibt, was man sieht, nicht die Bildunterschrift).
  */
+/**
+ * Höhenlinien von f über [x0,x1]×[y0,y1] als offene Polylinien in Datenkoordinaten
+ * (Randstücke des Gitters entfernt). Für Höhenlinien auf dem Boden oder auf der
+ * Fläche einer 3D-Darstellung.
+ */
+export function levelLines(f, [x0, x1], [y0, y1], levels, n = 80) {
+  const nx = n;
+  const ny = n;
+  const vals = new Float64Array(nx * ny);
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) vals[j * nx + i] = f(x0 + ((x1 - x0) * i) / (nx - 1), y0 + ((y1 - y0) * j) / (ny - 1));
+  const sides = ([gx, gy]) =>
+    (gx <= 0.5 ? "L" : "") + (gx >= nx - 0.5 ? "R" : "") + (gy <= 0.5 ? "T" : "") + (gy >= ny - 0.5 ? "B" : "");
+  const share = (p, q) => [...sides(p)].some((c) => sides(q).includes(c));
+  const toXY = ([gx, gy]) => [
+    x0 + ((x1 - x0) * Math.min(nx - 1, Math.max(0, gx - 0.5))) / (nx - 1),
+    y0 + ((y1 - y0) * Math.min(ny - 1, Math.max(0, gy - 0.5))) / (ny - 1),
+  ];
+  const lines = [];
+  for (const c of contours().size([nx, ny]).thresholds(levels).smooth(true)(vals))
+    for (const poly of c.coordinates)
+      for (const ring of poly) {
+        let cur = [];
+        for (let i = 0; i < ring.length; i++) {
+          if (i > 0 && share(ring[i - 1], ring[i])) {
+            if (cur.length > 1) lines.push({ level: c.value, pts: cur });
+            cur = [];
+          }
+          cur.push(toXY(ring[i]));
+        }
+        if (cur.length > 1) lines.push({ level: c.value, pts: cur });
+      }
+  return lines;
+}
+
 export async function figure({ w, h, alt, fontSize = 16 }) {
   if (!alt) throw new Error("figure(): alt fehlt");
   const MJ = await mathjax();
@@ -213,6 +248,9 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
       grid = 5,
       curves = [],
       points = [],
+      zr = null,
+      floor = null,
+      levels = null,
     }) {
       const [x0, x1] = xr;
       const [y0, y1] = yr;
@@ -237,8 +275,11 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
         P.push([]);
         for (let j = 0; j <= ny; j++) P[i].push(raw(X(i), Y(j), f(X(i), Y(j))));
       }
-      // Einpassen in rect
-      const all = P.flat();
+      // Einpassen in rect: an die Daten, oder (zr gegeben) an den festen Quader
+      // xr × yr × zr, damit nebeneinanderstehende Flächen denselben Maßstab haben
+      const all = zr
+        ? [x0, x1].flatMap((x) => [y0, y1].flatMap((y) => zr.map((z) => raw(x, y, z))))
+        : P.flat().concat(floor ? [x0, x1].flatMap((x) => [y0, y1].map((y) => raw(x, y, floor.z ?? floor))) : []);
       const minX = Math.min(...all.map((p) => p[0]));
       const maxX = Math.max(...all.map((p) => p[0]));
       const minY = Math.min(...all.map((p) => p[1]));
@@ -285,20 +326,59 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
         const [bx, by] = scr(q);
         return {
           depth: (p[2] + q[2]) / 2 - bias,
-          svg: `<line x1="${fmt(ax)}" y1="${fmt(ay)}" x2="${fmt(bx)}" y2="${fmt(by)}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"${stroke === "#ffffff" ? ' opacity="0.55"' : ""}/>`,
+          // Strecken gleicher Art, die nach dem Sortieren aufeinander folgen, werden
+          // unten zu einem <path> zusammengefasst (Dateigröße)
+          style: `fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"${stroke === "#ffffff" ? ' opacity="0.55"' : ""}`,
+          seg: `M${fmt(ax)} ${fmt(ay)}L${fmt(bx)} ${fmt(by)}`,
         };
       };
       const gridCol = "#ffffff";
-      for (let i = 0; i <= nx; i += grid)
-        for (let j = 0; j < ny; j++) prims.push(edge(P[i][j], P[i][j + 1], gridCol, 0.6, cell * 0.3));
-      for (let j = 0; j <= ny; j += grid)
-        for (let i = 0; i < nx; i++) prims.push(edge(P[i][j], P[i + 1][j], gridCol, 0.6, cell * 0.3));
+      if (grid > 0) {
+        for (let i = 0; i <= nx; i += grid)
+          for (let j = 0; j < ny; j++) prims.push(edge(P[i][j], P[i][j + 1], gridCol, 0.6, cell * 0.3));
+        for (let j = 0; j <= ny; j += grid)
+          for (let i = 0; i < nx; i++) prims.push(edge(P[i][j], P[i + 1][j], gridCol, 0.6, cell * 0.3));
+      }
+      // Höhenlinien auf der Fläche (statt Koordinatengitter, wenn grid = 0)
+      if (levels)
+        for (const ln of levelLines(f, xr, yr, levels.values ?? levels, levels.n ?? 30))
+          for (let q = 1; q < ln.pts.length; q++) {
+            const [a1, b1] = ln.pts[q - 1];
+            const [a2, b2] = ln.pts[q];
+            prims.push(edge(raw(a1, b1, f(a1, b1)), raw(a2, b2, f(a2, b2)), levels.color ?? gridCol, levels.width ?? 0.8, cell * 0.75));
+          }
+      // Boden: hellgrau bei z = floor, darauf die Höhenlinien; liegt unter der Fläche
+      // und wird deshalb zuerst gezeichnet (Blick von oben, el > 0)
+      const floorParts = [];
+      const zf = floor == null ? null : (floor.z ?? floor);
+      if (zf != null) {
+        const c4 = [raw(x0, y0, zf), raw(x1, y0, zf), raw(x1, y1, zf), raw(x0, y1, zf)];
+        floorParts.push(`<path d="M${c4.map((p) => scr(p).map(fmt).join(" ")).join("L")}Z" fill="${C.flaeche}" stroke="${C.gitter}" stroke-width="0.8"/>`);
+        const fl = floor.levels ?? levels?.values ?? levels;
+        if (fl)
+          for (const ln of levelLines(f, xr, yr, fl, 50))
+            floorParts.push(
+              `<path d="M${ln.pts.map(([a, b]) => scr(raw(a, b, zf)).map(fmt).join(" ")).join("L")}" fill="none" stroke="${C.blass}" stroke-width="0.8"/>`
+            );
+      }
       for (const c of curves) {
         const pts = c.pts.map(([x, y]) => raw(x, y, f(x, y)));
         for (let k = 1; k < pts.length; k++) prims.push(edge(pts[k - 1], pts[k], c.color, c.width ?? 2.2, cell * 0.8));
       }
       for (const pt of points) {
         const r = raw(pt.x, pt.y, f(pt.x, pt.y));
+        if (pt.drop && zf != null) {
+          // Lot auf den Boden (gestrichelt, stückweise nach Tiefe sortiert) und Schatten
+          const zt = f(pt.x, pt.y);
+          const K = 12;
+          for (let q = 0; q < K; q++) {
+            const za = zt + ((zf - zt) * q) / K;
+            const zb = zt + ((zf - zt) * (q + 0.5)) / K;
+            prims.push(edge(raw(pt.x, pt.y, za), raw(pt.x, pt.y, zb), C.achse, 1, cell * 0.8));
+          }
+          const [sx_, sy_] = scr(raw(pt.x, pt.y, zf));
+          floorParts.push(`<circle cx="${fmt(sx_)}" cy="${fmt(sy_)}" r="2.2" fill="${C.achse}"/>`);
+        }
         const [cx, cy] = scr(r);
         const col = pt.color ?? C.text;
         prims.push({
@@ -307,7 +387,18 @@ export async function figure({ w, h, alt, fontSize = 16 }) {
         });
       }
       prims.sort((p, q) => q.depth - p.depth);
-      parts.push(prims.map((p) => p.svg).join(""));
+      const out = [];
+      for (let i = 0; i < prims.length; ) {
+        if (!prims[i].seg) {
+          out.push(prims[i++].svg);
+          continue;
+        }
+        let d = "";
+        const st = prims[i].style;
+        while (i < prims.length && prims[i].seg && prims[i].style === st) d += prims[i++].seg;
+        out.push(`<path d="${d}" ${st}/>`);
+      }
+      parts.push(floorParts.join("") + out.join(""));
       return proj;
     },
     /**

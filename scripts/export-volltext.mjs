@@ -96,7 +96,7 @@ function ref(_m, kind, slug) {
   }
   if (kind === "abb") {
     const f = NUM.figs?.[slug];
-    return f ? `Abbildung ${f.num}` : `Abbildung ${slug}`;
+    return f ? `Abb. ${f.num}` : `Abbildung ${slug}`;
   }
   if (kind === "num") {
     for (const d of [NUM.sections, NUM.subs, NUM.envs, NUM.eqs, NUM.figs ?? {}]) if (d[slug]) return d[slug].num;

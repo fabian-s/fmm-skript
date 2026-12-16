@@ -214,7 +214,7 @@ function tsSource(table) {
     if (!e.legacy) entries.push([`${e.directive}:${id}`, e.num, `${e.kind} ${e.num}`]);
   for (const [id, e] of Object.entries(table.eqs)) if (!e.legacy) entries.push([`eq:${id}`, e.num, `(${e.num})`]);
   for (const [id, e] of Object.entries(table.subs)) if (!e.legacy) entries.push([`sec:${id}`, e.num, `Abschnitt ${e.num}`]);
-  for (const [id, e] of Object.entries(table.figs)) entries.push([`abb:${id}`, e.num, `Abbildung ${e.num}`]);
+  for (const [id, e] of Object.entries(table.figs)) entries.push([`abb:${id}`, e.num, `Abb.\u00a0${e.num}`]);
   for (const [k, e] of Object.entries(table.sections)) entries.push([`sec:${k}`, e.num, `Abschnitt ${e.num}`]);
   for (const [k, e] of Object.entries(table.chapters)) entries.push([`kap:${k}`, String(e.num), `Kapitel ${e.num}`]);
   entries.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));

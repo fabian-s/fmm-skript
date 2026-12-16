@@ -242,6 +242,15 @@ Bildunterschrift: ein Satz, Mathe erlaubt.
 - Funktionen $f\colon \R^2 \to \R$ als **3D-Fläche** (`k.surface`), wo machbar;
   Höhenlinien nur, wo Wege, Nebenbedingungen oder Niveaumengen in der Ebene
   der Inhalt sind.
+- 3D (Dozent, 2026-12-16; Regeln aus der Skill `fmm-explainer-video`): grauer
+  Boden mit Höhenlinien (`floor`), dieselben Höhenlinien auf der Fläche statt
+  Koordinatengitter (`levels`, `grid: 0`), Lote mit Schatten für die Punkte,
+  um die es geht (`drop`); Kamera so, dass diese Punkte sichtbar und nicht
+  verkürzt sind (nie entlang einer Eigenrichtung der Hesse-Matrix); Panels
+  nebeneinander mit gemeinsamem Maßstab (`zr`); keine weißen Beschriftungskästen,
+  keine Achsenbeschriftung außer dem kleinen x₁/x₂-Richtungskreuz. Vorbild
+  `10-differentialrechnung/figures/kubisch-flaeche.fig.mjs`.
+- Gleicher Maßstab in x und y, wo Winkel, Längen oder Kreise der Inhalt sind.
 - Kein Bild, wo ein Widget direkt daneben dasselbe zeigt oder es nichts
   Anschauliches zu zeigen gibt.
 - Bildunterschriften zählen nicht zum Haupttext (Längenbremse, HANDOFF).
