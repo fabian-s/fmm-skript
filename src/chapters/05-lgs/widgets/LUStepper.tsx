@@ -145,7 +145,7 @@ export function LUZerlegungStepper() {
   ]);
   const [b0, setB0] = useState<number[][]>([[5], [-2], [9]]);
   const [step, setStep] = useState(0);
-  const [pivotieren, setPivotieren] = useState(false);
+  const [pivotieren, setPivotieren] = useState(true);
   const trace = useMemo(() => buildTrace(A0, b0.map((r) => r[0]), pivotieren), [A0, b0, pivotieren]);
   const s = trace[Math.min(step, trace.length - 1)];
   const n = A0.length;
