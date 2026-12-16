@@ -44,7 +44,8 @@ import { ref } from "../../numbers.generated";
  *
  * Vier Voreinstellungen = die vier Zweige von satz:hesse-kriterium-fuer-kritische-punkte samt Grenzfall,
  * mit didaktischem Namen und der Gestalt der Fläche: Minimum (Schale),
- * Sattel, Maximum (Kuppel), Rinne (halbdefinit).
+ * Sattel, Maximum (Kuppel); der Grenzfall heißt neutral „Eigenwerte 3 und 0",
+ * damit der Knopf die Selbsttestfrage in S107 nicht vorwegnimmt (Dozent, 16.12.).
  *
  * Der Höhenlinien-Code (Marching Squares, Achsenraster aus niceTicks) folgt
  * dem Muster von 10-differentialrechnung/widgets/S102Gradient.tsx; alle Texte,
@@ -164,14 +165,15 @@ function hesse(l1: number, l2: number, phi: number): [[number, number], [number,
 
 /**
  * Die vier Fälle als Knöpfe: jeder Knopf ist ein Zweig der Fallunterscheidung
- * aus satz:hesse-kriterium-fuer-kritische-punkte, das Label nennt den Fall und die Gestalt der Fläche.
+ * aus satz:hesse-kriterium-fuer-kritische-punkte, das Label nennt den Fall und die Gestalt der Fläche
+ * (der Grenzfall nur die Eigenwerte, siehe Kopfkommentar).
  * Zahlen (Spur, Determinante, Eigenwerte) stehen nur im Verdikt.
  */
 const VOREINSTELLUNGEN: { name: string; titel: string; l1: number; l2: number; grad: number }[] = [
   { name: "Minimum (Schale)", titel: "Beispiel f(x) = x₁² + 4x₂²", l1: 2, l2: 8, grad: 0 },
   { name: "Sattel", titel: "ein Eigenwert positiv, einer negativ", l1: 3, l2: -1, grad: 30 },
   { name: "Maximum (Kuppel)", titel: "beide Eigenwerte negativ", l1: -2, l2: -5, grad: 60 },
-  { name: "Rinne (halbdefinit)", titel: "ein Eigenwert genau null", l1: 3, l2: 0, grad: 20 },
+  { name: "Eigenwerte 3 und 0", titel: "λ₁ = 3, λ₂ = 0, Achsen um 20° gedreht", l1: 3, l2: 0, grad: 20 },
 ];
 
 /**

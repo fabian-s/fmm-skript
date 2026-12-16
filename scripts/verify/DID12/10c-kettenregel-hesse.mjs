@@ -102,7 +102,7 @@ const H = [[2, 3], [3, 4]];
   const ids = [...kette.matchAll(/^\s{4}id: "(\w+)"/gm)].map((m) => m[1]);
   assert.deepEqual(ids, ["potenz", "wurzel", "logistisch"], "√(x²) ist die ZWEITE Voreinstellung");
   const hesse = readFileSync(join(root, "src/chapters/10-differentialrechnung/widgets/S107Hesse.tsx"), "utf8");
-  assert.match(hesse, /name: "Rinne \(halbdefinit\)"[^}]*l1: 3, l2: 0,/, "Rinne setzt λ = (3, 0)");
+  assert.match(hesse, /name: "Eigenwerte 3 und 0"[^}]*l1: 3, l2: 0,/, "Grenzfall-Knopf setzt λ = (3, 0)");
   assert.match(hesse, /name: "Minimum \(Schale\)"[^}]*l1: 2, l2: 8, grad: 0/);
   // Selbsttest 10.6: h(x) = (2x+1)⁴ bei x = 0,3; Gegenprobe mit ε = 1e-6
   const hf = (x) => (2 * x + 1) ** 4;
