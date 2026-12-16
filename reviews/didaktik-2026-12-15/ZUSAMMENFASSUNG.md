@@ -369,3 +369,45 @@ weiteren Kandidaten.
   Offen bleibt nur das Einhängen (§3.1).
 - `rotation-matrix` und Givens-Vorzeichen: Text, Widget und Pop-up stimmen überein (C-popups §2).
 - Selbsttest S108, Faktor 8,2: richtiger Wert, kein Handlungsbedarf (10-pruefung-teil2).
+
+## 6. Entscheidungen des Dozenten vom 16.12.2026 (verbindlich für die Umsetzung)
+
+Der Dozent hat alle Empfehlungen aus dem Chat übernommen, mit zwei Abweichungen (37, 50).
+Kurzfassung je Nummer (Details in §2):
+
+- 1 c: Matrixmultiplikation auf ω < 2,3714 zurück; S11-Tabelle ≈ 1,3·10⁷, Satz darunter ≈ 3·10⁹,
+  Faktor ≈ 300 (Zahlen nachrechnen, Prüfskript), S51 entsprechend.
+- 2 a: „(Semi-)" streichen. 3 a: Tensorprodukt umformulieren (bilineare Abbildung in Z, Spann des
+  Bildes heißt V⊗W). 4 a: ein Satz mit Vorwärtsverweis in 10.2, im Kapitel ausgleichen.
+  5: gegengelesen werden muss nur. 6 a: S81 umformulieren, Schwelle „n > 1000" weg.
+  7 b: Einschränkung „umgekehrt aber nur, solange die Nebenbedingung bindet" zurück.
+  8: bleibt (Dozent prüft am Buch). 9 a: „beide unter κ·ε ≈ 10⁻⁹". 10 a: Halbsatz zu `MASS::ginv`
+  (Abschneiden bei √ε). 11 b: lassen. 12 a: Halbsatz komplexe Eigenvektoren. 13 a: Halbsatz
+  „wenn wir die Nullen ausnutzen".
+- 14 a: S115-Übersicht: je Fall 2–3 bekannte Verfahren im Haupttext, Rest in Vertiefung
+  „Zum Nachschlagen". 15 a: Beweise Produkt- und Kettenregel (S106) in Vertiefungen, je ein Satz
+  Beweisidee im Haupttext. 16 a: SGD-Beispiel S43 in Vertiefung. 17 a: ∂²-Formeln in S54 streichen,
+  in Worten auf Kap. 10 verweisen. 18 a: QR-Beispiel S74 bleibt im Haupttext. 19 b: die zwei
+  Erkennungsfragen in S71 weg. 20 a: Widget-Frage „ρ > 1" in S83 weg. 21 a: Taylor II im Haupttext
+  für ℝⁿ → ℝᵐ, allgemeine Fassung in Vertiefung. 22: erledigt. 23 b, 24 a, 25 b, 26 b: lassen.
+  27 b: S125 Vertiefung „Eckenschwelle" weg, Schattenpreis und Multinomial-ML bleiben.
+  28 a: Gram-Schmidt-Teil bis P₂ in S133 in Vertiefung. 29 a, 30 a: Vertiefungen bleiben.
+  31 a: affine Verkettung f(Ax + b) als fünfte Regel in @satz:operationen-die-konvexitaet-erhalten.
+  32: Kanten 4→13, 5→13 statt 11→13 sind richtig. 33: Memoisierung (S25) bleibt, Listenpunkt
+  „Kubisch" (S23) weg. 34: nur der Kap.-9-Tausch (S95: Lyapunov-Satz durch stationäre Kovarianz
+  Σ = AΣAᵀ + Q ersetzen, nicht länger als vorher), sonst nichts.
+- 35 a: Kettenregel überall g∘f (10.3, Selbsttest 10.9, S102, S106, S109, `S103Backprop.tsx`),
+  Überbrückungs-Halbsätze entfernen. 36 a: überall „Tschebyscheff" (auch Polynome/Knoten in Kap. 13,
+  Widgets, Pop-ups; IDs/Dateinamen bleiben). **37 b (Abweichung): „generalisiert" statt
+  „verallgemeinert" – beim GLM und auch sonst bei Fachbegriffen** (z. B. „generalisierte Inverse";
+  das Verb „verallgemeinern" in Fließtext bleibt). 38 a: Kap. 11 auf ‖y − Xβ‖² vereinheitlichen,
+  Kap. 7 lassen. 39 a: Halbsatz zur Umbenennung A y = x in Kap. 4. 40 a: IRLS, beim ersten
+  Auftreten „(in der R-Hilfe: IWLS)". 41 a: Kap. 7 einheitlich O(mn²) für m ≫ n.
+  42: „mehr dazu in der Übung" streichen, „Tikhonov" mit Verweis auf Kap. 12, Rest lassen.
+  43 a: Kap. 12: KKT-Multiplikator μ → ν (oder λ, wenn frei), Zahl der Ungleichungen p → q oder r
+  (Labels bleiben). 44 a: Kegel in S112 als kurze nummerierte Definition mit Label (Prosa fällt
+  weg), Verweis aus 11.4. 45 lassen. 46 a: neuer Wortlaut bleibt.
+- 47 a: Kehrwert-Beispiel S41 auf x = 0,01 mit Messfehler ±0,01 (nachrechnen). 48 a: erste
+  Wahr/Falsch-Frage in S41 umdrehen. 49 a: Reihenfolge lassen. **50 a (Abweichung): in S83 die
+  Vierer-Auswahl mit „Schritt kostet O(1)" und „k = O(1/εᵏ)" wiederherstellen.** 51 b, 52 Titanic,
+  53 a: lassen. 54, 55: ok.
