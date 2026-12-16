@@ -177,13 +177,14 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   (`37a2e5e`), R-Skripte in `verify:numbers` (`2d2b901`), Phase B Kap. 11–12 (`e6db7cf`), Phase B Kap. 01–06 (`89072c8`), Phase B Kap. 07–10 (`27a0e73`).
 - Phase D Teil 1 fertig (`6d9dbbf`). Entscheidungen des Dozenten zu allen 55 Punkten: `ZUSAMMENFASSUNG.md` §6
   (`d695a94`; Abweichungen von den Empfehlungen: 37 b „generalisiert" überall, 50 a).
-- Laufend: Phase D Teil 2 (Kap. 07–10; `D-teil2.md`), Entscheidungen Kap. 01–06
-  (`D-entscheidungen-01-06.md`, Port 5187), Entscheidungen Kap. 11–13 + Pop-ups
-  (`D-entscheidungen-11-13.md`, Port 5188).
-- Danach (wenn Teil 2 fertig): Entscheidungen Kap. 07–09 und Kap. 10 (je ein Agent; Nummern siehe §6:
-  07–09: 3, 6, 9, 10, 19, 20, 34 (S95), 41, 42, 50, 36/37; 10: 4, 15, 21, 35 inkl. `S103Backprop.tsx`,
-  40 (IWLS-Hinweis in S108), 36/37). Dann `gen:numbers` + voller Build + Browserprüfung,
-  PR-Beschreibung #10.
+- Fertig: Phase D Teil 2 (`9165b90`), Entscheidungen Kap. 01–06 (im Zwischenstand `4414c20`;
+  `D-entscheidungen-01-06.md`).
+- Laufend: Entscheidungen Kap. 11–13 + Pop-ups (`D-entscheidungen-11-13.md`, Port 5188),
+  Entscheidungen Kap. 07–09 + Straffung Kap. 07 (`D-entscheidungen-07-09.md`, Port 5189),
+  Entscheidungen Kap. 10 + Straffung (`D-entscheidungen-10.md`, Port 5190).
+- Danach: `gen:numbers` + alle Prüfungen + voller Build + Browserprüfung, Wortzahlen je Kapitel,
+  PR-Beschreibung #10, dann (Wunsch des Dozenten, 16.12. abends) ein Fable-Reviewer
+  (`model: "fable"`) auf den fertigen PR.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript
 
