@@ -105,7 +105,7 @@ behauptete.
    dieselbe Genauigkeit. Für ein :k[Polynom]{#polynomial} vom Grad höchstens
    drei steht rechts sogar null.
 3. Beide Faktoren sind Maxima über das *ganze* Intervall. Für Geradenstücke
-   gilt die Schranke auch Stück für Stück, mit der Länge des Teilintervalls und
+   gilt die entsprechende Schranke Stück für Stück, mit der Länge des Teilintervalls und
    dem Maximum von $\left| f'' \right|$ darauf
    (@satz:fehler-der-stueckweise-linearen unten). Beim kubischen Spline koppelt
    das Gleichungssystem die Stücke, doch der Einfluss der Nachbarn klingt
@@ -266,9 +266,7 @@ praktisch null.
 Auf gleichmäßigen Gittern mit $n + 1$ Knoten ist $\corange{h} = 1/n$, und
 @eq:approximationsfehler-kubischer-splines liefert die Schranke
 $\tfrac{5}{384} \corange{h}^4 M_4$. Die vierte Spalte haben wir selbst
-gerechnet: Wir bestimmen den eingespannten kubischen Spline über das
-tridiagonale System seiner zweiten Ableitungen an den Knoten und messen
-$\max \cred{|f - s|}$ auf einem feinen Raster.
+gerechnet, als $\max \cred{|f - s|}$ auf einem feinen Raster.
 
 | Knoten $n+1$ | Gitterweite $h$ | Schranke $C h^4 M_4$ | gemessener Fehler | Faktor |
 |:---|:---|:---|:---|:---|
@@ -285,7 +283,7 @@ Spitze nur $0{,}71$ und schwingt rechts davon bis $-0{,}056$ unter die
 Nulllinie.
 
 Die Schranke fällt bei jeder Halbierung exakt auf ein Sechzehntel, der
-gemessene Fehler erst ab $65$ Knoten ungefähr (letzte Spalte). Der Grund ist
+gemessene Fehler erst ab $65$ Knoten ungefähr so (letzte Spalte). Der Grund ist
 Punkt 3 von @bemerkung:wie-wir-die-schranke-lesen: $\left| f^{(4)} \right|$ ist fast nur
 auf der Breite $1/\sqrt{\alpha} \approx 0{,}16$ um die Spitze von null
 verschieden, und solange $\corange{h}$ von dieser Größenordnung ist, hängt der

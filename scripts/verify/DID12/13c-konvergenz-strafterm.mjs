@@ -82,7 +82,9 @@ const malV = (A, v) => A.map((z) => z.reduce((s, a, k) => s + a * v[k], 0));
   tabelle.forEach((t, i) => nah(es[i + 1].e / t, 1, 5e-3, `Fehler bei n = ${ns[i + 1]}`));
   // Widget: Spline mit drei Knoten erreicht nur 0,67
   assert.equal(es[0].hoehe.toFixed(2), "0.67");
-  // Neue Spalte „gemessene Ordnung" = log2(Faktor)
+  // Gemessene Ordnung = log2(Faktor); nicht als Spalte im Text (Längenbremse), dort nur
+  // die log-log-Lesart im Widget-Kasten: Schranke fällt je Halbierung um log10(16) ≈ 1,2 Zehnerpotenzen
+  assert.equal(Math.log10(16).toFixed(1), "1.2");
   const ordnung = [];
   for (let i = 2; i < es.length; i++) ordnung.push(Math.log2(es[i - 1].e / es[i].e));
   assert.deepEqual(ordnung.map((p) => p.toFixed(2)), ["3.76", "4.43", "4.42", "4.08", "4.03"]);

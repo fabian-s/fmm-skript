@@ -226,9 +226,9 @@ $\kappa_2(\bB^\top\bB) = \kappa_2(\bB)^2$; deshalb zieht @kap:kq die
 `qr.solve`. Für B-Splines ist der Schaden klein: Für den Datensatz unseres
 Widgets messen wir $\kappa_2(\bB) \approx 5{,}6$ bei $K = 10$ und
 $\kappa_2(\bB) \approx 65$ bei $K = 40$, die :d[Monombasis]{#monombasis-und-vandermonde-matrix} derselben Größe liegt
-viele Zehnerpotenzen darüber (@sec:polynominterpolation). Dazu kommt die
-Bandstruktur: Jede Basisfunktion lebt nur über wenigen Teilintervallen, also
-ist $\bB^\top\bB$ dünn besetzt und die Zerlegung günstig (@sec:lgs/lu).
+viele Zehnerpotenzen darüber (@sec:polynominterpolation). Weil jede
+Basisfunktion nur über wenigen Teilintervallen lebt, ist $\bB^\top\bB$
+zudem eine Bandmatrix, und die Zerlegung ist günstig (@sec:lgs/lu).
 :::
 
 :::bemerkung[#wann-die-designmatrix-vollen-spaltenrang (Wann die Designmatrix vollen Spaltenrang hat)]
