@@ -192,7 +192,9 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
 - Offen für den Dozenten: Selbsttestfragen 10.3/10.6 fragen nach der g∘f-Umstellung fast dasselbe
   (`D-entscheidungen-10.md`); ν sieht in der Widget-Schrift wie v aus (`D-entscheidungen-11-13.md`).
 - PR #10: Beschreibung aktualisiert, aus dem Entwurfsstatus genommen (16.12. spät).
-- Laufend: Fable-Reviewer (nur lesen, Bericht `FABLE-REVIEW.md`, keine Edits, keine GitHub-Kommentare).
+- Fable-Review fertig (`FABLE-REVIEW.md`, 17.12.): kein Fachfehler von Gewicht, kein Bruch; Befunde 1 (Pop-up
+  diagonalisierbar: „reelle" Eigenwerte) und 3 (Kommentar S123Armijo) behoben; Befund 2 (Rahmensatz zum
+  LU-Stepper mit Pivotierung) wartet auf den Dozenten.
   Danach: Befunde dem Dozenten vorlegen; Korrekturen erst nach seinem OK.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript

@@ -44,7 +44,7 @@ import { num, ref } from "../../numbers.generated";
  * nicht „Praxis" (Phase B, 2026-12-16).
  *
  * Schätzfrage (Phase B): Halbierungen bei c = 0,3, ρ = 0,5, x = (5; 1):
- * γ = 1 (φ = 40 > 6), γ = 0,5 (φ = 8,75 > 7,5), γ = 0,25 (φ = 7,1875 ≤ 11,25),
+ * γ = 1 (φ = 40 > 0), γ = 0,5 (φ = 8,75 > 7,5), γ = 0,25 (φ = 7,1875 ≤ 11,25),
  * also 2 Verkleinerungen (deckt sich mit dem Prüfstatus oben).
  */
 
