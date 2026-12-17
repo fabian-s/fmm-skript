@@ -24,14 +24,24 @@ Interpolation aus der folgenden Bemerkung deren Scheitel direkt anspringt. Im
 Allgemeinen dürfen wir nur die Genauigkeit des voreingestellten `tol` erwarten, und das steht auf
 `.Machine$double.eps^0.25`, also auf rund $1{,}2\cdot 10^{-4}$.
 
+:::abbildung{bild="golden-section" breit}
+Drei Schritte der Golden Section Search an einer Funktion mit einer einzigen Mulde: Grau fällt
+weg, orange ist der jeweils neue Funktionswert, blau der wiederverwendete, und das Intervall
+schrumpft von $L$ über $0{,}618\,L$ auf $0{,}618^2 L$.
+:::
+
 :::bemerkung[#golden-section-search (Golden Section Search)]
 `optimize()` verwendet die *Golden Section Search*, eine Verwandte der Bisektion aus
 @sec:nichtlineare-gleichungen, die statt eines Vorzeichenwechsels ein Minimum
-einschachtelt. Zwei innere Testpunkte teilen das Intervall im Verhältnis des
-goldenen Schnitts; in jedem Schritt fällt das Teilintervall weg, das das Minimum
-nicht enthalten kann, und weil ein Testpunkt wiederverwendet wird, genügt ein
-neuer Funktionswert. So schrumpft das Intervall ohne Ableitungen pro Schritt auf
-das $0{,}618$-fache. Verlässlich ist das für *unimodale* Funktionen, die bis zu
+einschachtelt (@abb:golden-section). Auf einem Intervall $[a, b]$ der Länge $L = b - a$
+liegen zwei innere Testpunkte bei $a + (1 - \tau)L$ und $a + \tau L$ mit
+$\tau = (\sqrt{5} - 1)/2 \approx 0{,}618$; sie teilen das Intervall im Verhältnis
+des goldenen Schnitts. In jedem Schritt fällt
+das Teilintervall weg, das das Minimum nicht enthalten kann; übrig bleibt ein Intervall der
+Länge $\tau L$. Wegen $\tau^2 = 1 - \tau$ liegt der alte innere Testpunkt darin wieder an
+einer der beiden Teilungsstellen (etwa $a + (1 - \tau)L = a + \tau \cdot \tau L$), also
+genügt ein neuer Funktionswert. So schrumpft das Intervall ohne Ableitungen pro Schritt auf
+das $\tau$-fache. Verlässlich ist das für *unimodale* Funktionen, die bis zu
 einer Minimalstelle nicht ansteigen und danach nicht mehr fallen; ein eindeutiges
 :d[globales Minimum]{#lokales-und-globales-minimum} allein genügt nicht.
 
@@ -262,7 +272,8 @@ optim(c(-1, 0.5), f, gr = grad_f, method = "L-BFGS-B",
 Der BFGS-Lauf meldet dieselben `counts` wie der Lauf ohne `gr` oben, auch `par` und
 `value` unterscheiden sich erst ab der vierten Stelle. Der Gewinn steckt hier in den
 Auswertungen: `counts` zählt die Aufrufe von `f` für finite Differenzen nicht mit.
-Zählen wir sie in `f` selbst, sind es dort $163$ Aufrufe, hier nur $47$.
+Zählen wir sie in `f` selbst, sind es dort $163$ Aufrufe ($47 + 29 \cdot 4$,
+zentrale Differenzen), hier nur $47$.
 
 `L-BFGS-B` ist die speicherschonende BFGS-Variante aus
 @sec:newton-sgd, erweitert um Box-Nebenbedingungen
@@ -275,6 +286,7 @@ Zählen wir sie in `f` selbst, sind es dort $163$ Aufrufe, hier nur $47$.
 | Methode | Wann verwenden? |
 | --- | --- |
 | Bisektion, Newton-Raphson | Nullstellen $f(x) = 0$; Bisektion nur univariat |
+| Golden Section, Brent | Minimum in einer Variablen (`optimize()`) |
 | Nelder-Mead | Keine Ableitungen, niedrige Dimension ($n \le 10$) |
 | Gradientenabstieg | Große Probleme, einfache Implementierung |
 | Quasi-Newton (BFGS) | Mittlere Probleme, guter Kompromiss |
@@ -339,8 +351,8 @@ Minimum wie die beiden Mulden der Beispielfunktion erfüllt es genauso
 In den KKT-Bedingungen müssen auch die Multiplikatoren $\lambda_i$ der
 Gleichungsnebenbedingungen nichtnegativ sein.
 
-Nur die $\mu_j$ der Ungleichungen tragen die Vorzeichenbedingung
-$\mu_j \ge 0$; die $\lambda_i$ sind frei. @beispiel:minimieren-auf-einer-geraden hat
+Nur die $\nu_j$ der Ungleichungen tragen die Vorzeichenbedingung
+$\nu_j \ge 0$; die $\lambda_i$ sind frei. @beispiel:minimieren-auf-einer-geraden hat
 $\lambda^\star = -1$.
 :::
 
@@ -348,8 +360,8 @@ $\lambda^\star = -1$.
 Ist eine Ungleichungs-Nebenbedingung im Optimum inaktiv, so ist ihr
 KKT-Multiplikator null.
 
-Das ist die Komplementarität $\mu_j h_j(\bx^\star) = 0$ aus
-@satz:karush-kuhn-tucker-bedingungen: Aus $h_j(\bx^\star) < 0$ folgt $\mu_j = 0$. In
+Das ist die Komplementarität $\nu_j h_j(\bx^\star) = 0$ aus
+@satz:karush-kuhn-tucker-bedingungen: Aus $h_j(\bx^\star) < 0$ folgt $\nu_j = 0$. In
 @beispiel:eine-box-beschraenkung gilt das für die untere Schranke.
 :::
 

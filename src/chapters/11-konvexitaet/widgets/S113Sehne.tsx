@@ -361,8 +361,8 @@ export function SehnenTest() {
   return (
     <div className="space-y-3">
       <Aufgabe>
-        Ziehen wir x und y auf der Doppelmulde in denselben Talgrund, bis das Paar die Probe
-        besteht. Danach suchen wir eines, das sie sprengt.
+        Das voreingestellte Paar auf der Doppelmulde sprengt die Probe. Ziehen wir danach x und y
+        in denselben Talgrund, bis das Paar sie besteht: Was ist damit bewiesen?
       </Aufgabe>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {KURVEN.map((k) => (
@@ -487,7 +487,7 @@ export function SehnenTest() {
         <Verdikt kind="fail" titel="Der Graph liegt über der ganzen Sehne.">
           An seiner dicksten Stelle misst der rote Streifen {fmtDe(groessteVerletzung, 3)}. So
           geht es dieser Funktion bei jedem Paar, ({num("eq:konvexitaet-als-ungleichung")}) ist also nirgends erfüllt. Mit
-          umgedrehtem Zeichen stimmt die Ungleichung dafür immer, und genau so ist konkav erklärt
+          umgedrehtem Zeichen stimmt die Ungleichung dafür immer, und so ist konkav erklärt
           ({ref("bemerkung:wie-wir-die-ungleichung-lesen")}): −f ist konvex.
         </Verdikt>
       ) : verletzt ? (
@@ -510,7 +510,7 @@ export function SehnenTest() {
             ? "Beide Endpunkte liegen im selben konvexen Ast; die Wendepunkte sitzen bei ±0,7071."
             : "Das Paar überspannt sogar den Höcker: die Sehne läuft dort schlicht hoch genug."}{" "}
           Bewiesen ist damit nichts, denn ({num("eq:konvexitaet-als-ungleichung")}) fordert alle Paare, und diese Funktion fällt
-          anderswo durch. Genau darin liegt die Asymmetrie: Widerlegen kostet ein Paar, Beweisen
+          anderswo durch. Darin liegt die Asymmetrie: Widerlegen kostet ein Paar, Beweisen
           eine Rechnung.
         </Verdikt>
       ) : (

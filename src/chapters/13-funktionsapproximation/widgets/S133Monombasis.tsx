@@ -3,7 +3,7 @@
  * schlecht konditionieren, dass dieselbe Polynomaufgabe rechnerisch kippt.
  * FARBROLLEN: Basisfunktionen orange, schlecht konditionierte Problemzonen rot.
  * PROVENIENZ: Rechen-/SVG-Code aus heath-ch7/S73 portiert; Texte und dritte
- * Chebyshev-Vergleichsbasis sind eigene Arbeit.
+ * Tschebyscheff-Vergleichsbasis sind eigene Arbeit.
  * VERIFIZIERTE ZAHLEN: Für n=5,10,15,20 werden die dargestellten κ₂-Werte und
  * für n=10 die Winkel 32,55°, 5,47°, 2,72° unabhängig nachgerechnet.
  * Geprüft mit scripts/verify/REV29/13-funktionsapproximation-S133Monombasis.mjs
@@ -20,18 +20,22 @@ import { Aufgabe, FMM_COLORS, M, Slider, Verdikt } from "../../../lib";
  * VandermondeCondWidget). Saemtliche Texte, Beschriftungen, Statuszeilen und
  * Zahlformate sind fuer dieses Skript NEU geschrieben (App-Prosa ist
  * buchadaptiert und im oeffentlichen Repo verboten); zusaetzlich eine dritte
- * Kurve (Chebyshev-Polynome als Basis) und die Winkel-Readouts, die es in
+ * Kurve (Tschebyscheff-Polynome als Basis) und die Winkel-Readouts, die es in
  * der Quelle nicht gibt.
  *
  * Nachgerechnet (node, REV29/13-funktionsapproximation-S133Monombasis.mjs,
  * 2026-08-29; die dort benutzte einseitige Jacobi-SVD kommt ohne Inverse und
  * ohne Potenziteration aus), n aequidistante Stellen:
- *   n =  5: Monom [0,1] 6,86e2 | Monom [-1,1] 2,35e1 | Chebyshev 2,22
+ *   n =  5: Monom [0,1] 6,86e2 | Monom [-1,1] 2,35e1 | Tschebyscheff 2,22
  *   n = 10: 1,52e7 | 4,63e3 | 1,46e1
  *   n = 15: 4,03e11 | 1,10e6 | 2,26e2
  *   n = 20: 1,09e16 | 2,72e8 | 4,85e3
  * Winkel benachbarter Monom-Spalten bei n = 10 auf [0,1]:
  *   (b_1, b_2) 32,55 Grad, (b_5, b_6) 5,47 Grad, (b_9, b_10) 2,72 Grad.
+ * Erste Tafel (Phase B, 2026-12-16): Punkte von x^6 und x^7 an denselben
+ * n = 10 Stellen, also die Spalten b_7 und b_8; Winkel 3,73 Grad gegen
+ * 32,55 Grad fuer (b_1, b_2) (node, scripts/verify/DID12/13-phaseB-widgets.mjs,
+ * Wortlaut in reviews/didaktik-2026-12-15/B-13.md).
  *
  * Farbcode Kapitel 13: Basisfunktionen orange, Problemzonen rot.
  * R5-Nachprüfung: scripts/verify/R5/verify-r5-claims.mjs, 2026-08-20.
@@ -104,7 +108,7 @@ function spektralnorm(A: number[][]): number {
 const stellen = (n: number, a: number, b: number) =>
   Array.from({ length: n }, (_, i) => (n === 1 ? (a + b) / 2 : a + ((b - a) * i) / (n - 1)));
 
-/** Chebyshev-Polynom T_k ueber die Drei-Term-Rekursion. */
+/** Tschebyscheff-Polynom T_k ueber die Drei-Term-Rekursion. */
 function chebT(k: number, t: number): number {
   if (k === 0) return 1;
   let a = 1;
@@ -122,7 +126,7 @@ type BasisId = "monom01" | "monom11" | "cheb";
 const BASEN: { id: BasisId; name: string; kurz: string; dash: string }[] = [
   { id: "monom01", name: "Monome auf [0, 1]", kurz: "Monome [0, 1]", dash: "" },
   { id: "monom11", name: "Monome auf [−1, 1]", kurz: "Monome [−1, 1]", dash: "7 4" },
-  { id: "cheb", name: "Chebyshev-Polynome auf [−1, 1]", kurz: "Chebyshev", dash: "2 3" },
+  { id: "cheb", name: "Tschebyscheff-Polynome auf [−1, 1]", kurz: "Tschebyscheff", dash: "2 3" },
 ];
 
 function basisMatrix(id: BasisId, n: number): number[][] {
@@ -225,6 +229,12 @@ export function MonombasisFigur() {
     }
     kurven.push(pts.join(" "));
   }
+  // Die Spalten b_7 und b_8 der Vandermonde-Matrix zu n = 10 Stellen:
+  // x^6 und x^7, ausgewertet an den Stellen 0, 1/9, ..., 1.
+  const N_PUNKTE = 10;
+  const punkte = stellen(N_PUNKTE, 0, 1);
+  const winkelHoch = spaltenwinkel(N_PUNKTE, 6);
+  const winkelTief = spaltenwinkel(N_PUNKTE, 0);
   const marken: { text: string; t: number; k: number; dy: number }[] = [
     { text: "1", t: 0.42, k: 0, dy: 14 },
     { text: "x", t: 0.38, k: 1, dy: -6 },
@@ -233,11 +243,12 @@ export function MonombasisFigur() {
     { text: "x⁷", t: 0.93, k: 7, dy: 14 },
   ];
   return (
+    <figure className="my-2">
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="max-w-full h-auto"
       role="img"
-      aria-label="Die ersten acht Monome auf dem Einheitsintervall"
+      aria-label="Die ersten acht Monome auf dem Einheitsintervall; die Werte von x hoch 6 und x hoch 7 an zehn Stellen sind als Punkte markiert und liegen fast übereinander."
     >
       <rect x={L} y={T} width={w} height={h} className="fill-none stroke-slate-400" />
       {[0, 0.5, 1].map((t) => (
@@ -283,6 +294,12 @@ export function MonombasisFigur() {
           {text}
         </text>
       ))}
+      {punkte.map((t) => (
+        <g key={`p${t}`}>
+          <circle cx={px(t)} cy={py(t ** 6)} r={3.2} fill="var(--w-bg, white)" stroke={ORANGE} strokeWidth={1.4} />
+          <circle cx={px(t)} cy={py(t ** 7)} r={2.4} fill={ORANGE} />
+        </g>
+      ))}
       <text x={L + w / 2} y={H - 3} textAnchor="middle" fontSize={11} fill={NEUTRAL}>
         x →
       </text>
@@ -297,6 +314,16 @@ export function MonombasisFigur() {
         φₖ(x) ↑
       </text>
     </svg>
+    <figcaption className="mt-1 max-w-prose text-sm">
+      Die Punkte sind die Werte von x⁶ (Ring) und x⁷ (Punkt) an n = {N_PUNKTE}{" "}
+      gleichmäßig verteilten Stellen, also die Spalten <M>{"\\bb_7"}</M> und{" "}
+      <M>{"\\bb_8"}</M> der Vandermonde-Matrix. Beide sind fast überall nahe 0 und
+      steigen erst kurz vor x = 1 an, deshalb schließen sie nur{" "}
+      <span className="font-mono">{fmt(winkelHoch, 1)}°</span> ein. Die Spalten{" "}
+      <M>{"\\bb_1"}</M> und <M>{"\\bb_2"}</M> zu 1 und x stehen noch{" "}
+      <span className="font-mono">{fmt(winkelTief, 1)}°</span> auseinander.
+    </figcaption>
+    </figure>
   );
 }
 
@@ -458,7 +485,7 @@ export function VandermondeKondition() {
         <M>{"\\,n \\times n"}</M>-Basismatrix <M>{"\\bB"}</M> und schätzen ihre
         Konditionszahl <M>{"\\kappa_2(\\bB)"}</M> über die explizit berechnete
         Inverse. Zur Wahl stehen die Monome auf [0, 1] sowie Monome und
-        Chebyshev-Polynome auf [−1, 1]; für die beiden letzten bilden wir die
+        Tschebyscheff-Polynome auf [−1, 1]; für die beiden letzten bilden wir die
         Stellen zuerst mit <M>{"x \\mapsto 2x-1"}</M> nach [−1, 1] ab. Die
         senkrechte Achse ist logarithmisch.
       </p>

@@ -183,7 +183,7 @@ Multiplizieren wir eine Matrix mit einer :k[Orthogonalmatrix]{#orthogonal-matrix
 etwa einer Drehung, dann ändern sich ihre Einträge und mit ihnen Summen- und
 Maximumsnorm. Die Streckungsfaktoren bleiben aber dieselben, nur die Richtungen
 rotieren. Schattennormen hängen allein von den Streckungsfaktoren ab und ändern sich
-deshalb nicht:
+deshalb nicht („unitär" heißt das komplexe Gegenstück zu „orthogonal"):
 
 :::satz[#unitaere-invarianz (Unitäre Invarianz)]
 Seien $\bP \in \R^{m \times m}$ und $\bQ \in \R^{n \times n}$
@@ -226,6 +226,8 @@ $\left\| \bP\bA\bQ \right\|_F = \left\| \bA \right\|_F$. Die elementweise
 Definition verrät das nicht; erst @korollar:spezialfaelle-der-schatten-p-norm macht es
 offensichtlich. Für Summen- und Maximumsnorm gilt nichts dergleichen.
 
+::::vertiefung[Namensgeber und Anwendung]
+
 :::bemerkung[#namensgeber-und-anwendung (Namensgeber und Anwendung)]
 - Benannt sind die Normen nach dem Mathematiker *Robert Schatten* (1911–1977), der sie
   für unendlichdimensionale Operatoren untersuchte.
@@ -235,6 +237,8 @@ offensichtlich. Für Summen- und Maximumsnorm gilt nichts dergleichen.
   einer Schatten-Norm gemessen, ist das garantiert. Darauf kommen wir bei der
   Niedrigrang-Approximation zurück.
 :::
+
+::::
 
 :::interaktiv[Was überlebt eine Drehung? Schattennormen gegen elementweise Normen]
 Eine Drehung ändert jeden Eintrag der Matrix. Welche Normen bleiben dabei gleich, und

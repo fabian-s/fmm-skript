@@ -38,7 +38,7 @@ const BLAU = FMM_COLORS.blau; // Simplex und seine Ecken (die Iterierten)
 const GRUEN = FMM_COLORS.gruen; // das gesuchte Minimum
 const ORANGE = FMM_COLORS.orange; // Reflexionsstrahl: die Suchrichtung des Verfahrens
 const ROT = FMM_COLORS.rot; // Warnhinweis, wenn der Simplex nur noch schrumpft
-const ACHSE = "#64748b";
+const ACHSE = "var(--w-axis)";
 
 type V2 = [number, number];
 
@@ -151,24 +151,24 @@ export function NelderMeadSimplex() {
   const bg = useMemo(() => {
     const n = 44;
     const zellen: React.ReactNode[] = [];
-    const hell: [number, number, number] = [248, 250, 252];
-    const dunkel: [number, number, number] = [71, 85, 105];
+    // Tönung in der Textfarbe (var(--w-text)): hell dunkle Bänder auf Weiß, im
+    // Dunkelmodus helle Bänder auf Schiefer. Größeres f = kräftigere Tönung.
     for (let i = 0; i < n; i++) {
       for (let j = 0; j < n; j++) {
         const x = XD[0] + ((i + 0.5) / n) * (XD[1] - XD[0]);
         const y = YD[0] + ((j + 0.5) / n) * (YD[1] - YD[0]);
         const t = Math.min(1, Math.max(0, (Math.log10(nmF([x, y]) + 0.01) + 2) / 4));
         const q = Math.round(t * 7) / 7;
-        const col = hell.map((l, m) => Math.round(l + (dunkel[m] - l) * q));
         zellen.push(
           <rect
             key={`${i}-${j}`}
             x={(i / n) * W}
             y={H - ((j + 1) / n) * H}
-            width={W / n + 0.5}
-            height={H / n + 0.5}
-            fill={`rgb(${col[0]},${col[1]},${col[2]})`}
-            opacity={0.5}
+            width={W / n}
+            height={H / n}
+            fill="var(--w-text)"
+            opacity={0.45 * q}
+            shapeRendering="crispEdges"
           />,
         );
       }
@@ -241,7 +241,7 @@ export function NelderMeadSimplex() {
             height={H}
             role="img"
             aria-label={`Der Nelder-Mead-Simplex nach ${kk} Schritten über der Höhenkarte von f; letzter Zug: ${jetzt.move}.`}
-            className="max-w-full h-auto overflow-hidden rounded border border-slate-300 bg-white dark:border-slate-600"
+            className="max-w-full h-auto overflow-hidden rounded border border-slate-300 bg-[var(--w-bg)] dark:border-slate-600"
           >
             {bg}
             {hist.map((sim, i) => (
@@ -274,15 +274,57 @@ export function NelderMeadSimplex() {
             {ecken.map((q, i) => (
               <circle key={i} cx={px(q.p[0])} cy={py(q.p[1])} r={i === 0 ? 5 : 3.5} fill={BLAU} />
             ))}
+            {/* Schwerpunkt c der beiden besseren Ecken (Bezeichner wie im Algorithmus) */}
+            <rect
+              x={px(schwer[0]) - 3.5}
+              y={py(schwer[1]) - 3.5}
+              width={7}
+              height={7}
+              fill="var(--w-bg)"
+              stroke={BLAU}
+              strokeWidth={1.8}
+            />
+            <text
+              x={px(schwer[0]) + 7}
+              y={py(schwer[1]) + 4}
+              fontSize="12"
+              fontWeight={600}
+              fill={BLAU}
+              stroke="var(--w-bg)"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              c
+            </text>
+            <text
+              x={Math.min(Math.max(px(reflex[0]) + 6, 4), W - 22)}
+              y={Math.min(Math.max(py(reflex[1]) + 13, 30), H - 16)}
+              fontSize="11"
+              fill={ORANGE}
+              stroke="var(--w-bg)"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              x_r
+            </text>
             <circle cx={px(1)} cy={py(1)} r={5} fill="none" stroke={GRUEN} strokeWidth={2} />
-            <text x={px(1) + 8} y={py(1) + 4} fontSize="10" fill={GRUEN}>
+            <text x={px(1) + 8} y={py(1) + 4} fontSize="10" fill={GRUEN} stroke="var(--w-bg)" strokeWidth={3} paintOrder="stroke">
               Minimum (1; 1)
             </text>
-            <text x={6} y={H - 6} fontSize="9" fill={ACHSE}>
-              x₁ ∈ [−2, 2], x₂ ∈ [−1, 3]; je dunkler, desto größer f
+            <text x={6} y={H - 6} fontSize="9" fill={ACHSE} stroke="var(--w-bg)" strokeWidth={3} paintOrder="stroke">
+              x₁ ∈ [−2, 2], x₂ ∈ [−1, 3]; je kräftiger getönt, desto größer f
             </text>
-            <text x={W - 6} y={14} fontSize="9" fill={ORANGE} textAnchor="end">
-              nächste Reflexion
+            <text
+              x={W - 6}
+              y={14}
+              fontSize="10"
+              fill={ORANGE}
+              textAnchor="end"
+              stroke="var(--w-bg)"
+              strokeWidth={3}
+              paintOrder="stroke"
+            >
+              nächste Reflexion x_r = c + (c − x₍₃₎)
             </text>
             {jetzt.move === "Schrumpfen" && (
               <text x={W - 6} y={28} fontSize="9" fill={ROT} textAnchor="end">

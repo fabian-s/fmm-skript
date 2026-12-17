@@ -6,6 +6,8 @@ import {
   Schaetzfrage,
   Slider,
   Verdikt,
+  W_BUTTON,
+  W_BUTTON_AKTIV,
   fmtDe,
 } from "../../../lib";
 import { ref } from "../../numbers.generated";
@@ -51,6 +53,16 @@ import { ref } from "../../numbers.generated";
  *   Sehnenprobe ueber das ganze Intervall bestanden (also konvex), auf dem
  *   Plateau mit Gleichheit (also nicht strikt). Schuessel 0,8x^2: f(2,2) =
  *   3,872, Sehnenprobe echt (also strikt konvex).
+ *
+ * Phase B (2026-12-16): Der Kasten „Drei Landschaften" war statisch. Jetzt
+ * blendet ein Knopf in jeder Tafel zwei Abstiege ein (x_{k+1} = x_k - eta f'(x_k),
+ * eta = 0,02, 400 Schritte), Start L bei -1,8 und Start R bei 1,8 (node,
+ * 2026-12-16): Plateau -> -0,8000 / 0,8000 (f = 0 beide), Schuessel ->
+ * -4,0e-6 / 4,0e-6 (beide praktisch 0), Doppelmulde -> -1,1309 (f = 1,9298) /
+ * 1,3008 (f = -0,5139). Startwerte: Doppelmulde f(-1,8) = 5,5776,
+ * f(1,8) = 1,9776 (beide unter dem neuen Fensterrand 6). Der Hoecker
+ * (-0,1699; 3,0841) ist neutral markiert. Die dritte Tafel zeigt nur noch
+ * f bis 6, damit der Hoehenunterschied 2,44 der Taeler sichtbar bleibt.
  */
 
 const BLAU = FMM_COLORS.blau; // Funktionsgraph
@@ -79,6 +91,28 @@ const dwp = (x: number) => 4 * x ** 3 - 6 * x - 1;
 const DW_LOK = { x: -1.1309, f: 1.9298 };
 const DW_GLOB = { x: 1.3008, f: -0.5139 };
 const DW_HOECKER = -0.1699;
+const DW_HOECKER_F = 3.0841;
+
+/** Gradientenabstieg für die Tafeln (eigene Schrittzahl, siehe Kopf). */
+const ETA_TAFEL = 0.02;
+const SCHRITTE_TAFEL = 400;
+const START_L = -1.8;
+const START_R = 1.8;
+/** Diese Iterierten werden als graue Zwischenstationen gezeigt. */
+const STATIONEN_TAFEL = [1, 2, 4, 8, 16, 32];
+
+function tafelLauf(fp: (x: number) => number, x0: number): number[] {
+  const bahn = [x0];
+  let x = x0;
+  for (let i = 0; i < SCHRITTE_TAFEL; i++) {
+    x -= ETA_TAFEL * fp(x);
+    bahn.push(x);
+  }
+  return bahn;
+}
+
+const plateauAbl = (x: number): number => 4 * Math.max(0, Math.abs(x) - 0.8) * Math.sign(x);
+const schuesselAbl = (x: number): number => 1.6 * x;
 
 const X_LO = -2.2;
 const X_HI = 2.2;
@@ -97,10 +131,12 @@ function Punkt({ farbe, text }: { farbe: string; text: string }) {
 }
 
 export function Landschaften() {
+  const [laeufe, setLaeufe] = useState(false);
   const panels: {
     key: string;
     titel: string;
     f: (x: number) => number;
+    fp: (x: number) => number;
     yDomain: [number, number];
     markers: { x: number; y: number; color: string; label?: string; r?: number }[];
     /** durchgezogenes Segment, wo eine ganze Strecke minimiert */
@@ -111,6 +147,7 @@ export function Landschaften() {
       key: "plateau",
       titel: "konvex, aber nicht strikt",
       f: plateau,
+      fp: plateauAbl,
       yDomain: [-0.4, 4.4],
       // Nicht drei isolierte Punkte: das ganze Intervall minimiert, also wird
       // es als durchgezogenes orangefarbenes Segment gezeichnet.
@@ -123,23 +160,26 @@ export function Landschaften() {
     },
     {
       key: "schuessel",
-      titel: "strikt konvex",
+      titel: "strikt konvex: 0,8x²",
       f: schuessel,
+      fp: schuesselAbl,
       yDomain: [-0.4, 4.4],
       markers: [{ x: 0, y: 0, color: ORANGE, label: "glob." }],
       text: "Kein gerades Stück, keine flache Stelle: Die Schüssel hat genau eine tiefste Stelle. Wer irgendwo bergab läuft, kann nur dort ankommen.",
     },
     {
       key: "doppelmulde",
-      titel: "nicht konvex",
+      titel: "nicht konvex: x⁴ − 3x² − x + 3",
       f: dw,
-      yDomain: [-1.5, 14.8],
+      fp: dwp,
+      yDomain: [-1.5, 6],
       // Zweites Merkmal neben der Farbe (E3): das Kürzel am Punkt.
       markers: [
         { x: DW_LOK.x, y: DW_LOK.f, color: ROT, label: "lok." },
         { x: DW_GLOB.x, y: DW_GLOB.f, color: ORANGE, label: "glob." },
+        { x: DW_HOECKER, y: DW_HOECKER_F, color: FMM_COLORS.grau, r: 3, label: "Höcker" },
       ],
-      text: "Zwei Täler, zwei kritische Punkte mit positiver Krümmung. Das linke Tal bei −1,13 ist ein lokales Minimum mit Wert 1,93, das rechte bei 1,30 das globale mit −0,51. Von innen sehen beide gleich aus.",
+      text: "Drei kritische Punkte, zwei davon Täler. Das linke Tal bei −1,13 ist ein lokales Minimum mit Wert 1,93, das rechte bei 1,30 das globale mit −0,51; dazwischen liegt der Höcker bei −0,17. Von innen sehen beide Täler gleich aus.",
     },
   ];
 
@@ -148,18 +188,64 @@ export function Landschaften() {
       <p className="max-w-prose text-sm text-slate-500 dark:text-slate-400">
         Drei Landschaften über demselben Bereich von −2,2 bis 2,2. Blau ist der Graph, orange
         und „glob." markieren ein globales Minimum, rot und „lok." ein nur lokales. Die beiden
-        konvexen Tafeln teilen sich eine Werteachse, die dritte reicht bis 14,8; verglichen wird
+        konvexen Tafeln teilen sich eine Werteachse, die dritte hat eine eigene; verglichen wird
         die Form, nicht die Höhe.
       </p>
+      <Aufgabe>
+        Erst vermuten, dann einblenden: Wo enden in jeder Tafel ein Abstieg von links
+        (Start L bei x₀ = −1,8) und einer von rechts (Start R bei x₀ = 1,8)?
+      </Aufgabe>
+      <button
+        type="button"
+        aria-pressed={laeufe}
+        className={laeufe ? W_BUTTON_AKTIV : W_BUTTON}
+        onClick={() => setLaeufe((v) => !v)}
+      >
+        {laeufe ? "Abstiege ausblenden" : "beide Abstiege einblenden"}
+      </button>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-        {panels.map((p) => (
+        {panels.map((p) => {
+          const links = tafelLauf(p.fp, START_L);
+          const rechts = tafelLauf(p.fp, START_R);
+          const endeL = links[links.length - 1];
+          const endeR = rechts[rechts.length - 1];
+          const zusammen = Math.abs(endeL - endeR) < 0.01;
+          const nah = Math.abs(endeL - endeR) < 2;
+          const laufMarker = laeufe
+            ? [
+                ...[links, rechts].flatMap((b) =>
+                  STATIONEN_TAFEL.map((k) => ({ x: b[k], y: p.f(b[k]), color: GRAU, r: 2.5 })),
+                ),
+                { x: START_L, y: p.f(START_L), color: GRUEN, label: "L" },
+                { x: START_R, y: p.f(START_R), color: GRUEN, label: "R" },
+                ...(zusammen
+                  ? [{ x: endeR, y: p.f(endeR), color: GRUEN, r: 6, label: "Ende L, R" }]
+                  : nah
+                    ? // Plateau: Die Beschriftungen zeigen zur Tafelmitte und
+                      // überlappten sich; eine gemeinsame Beschriftung am linken Ende.
+                      [
+                        { x: endeL, y: p.f(endeL), color: GRUEN, r: 6, label: "Enden L, R" },
+                        { x: endeR, y: p.f(endeR), color: GRUEN, r: 6 },
+                      ]
+                    : [
+                      { x: endeL, y: p.f(endeL), color: GRUEN, r: 6, label: "Ende L" },
+                      { x: endeR, y: p.f(endeR), color: GRUEN, r: 6, label: "Ende R" },
+                    ]),
+              ]
+            : [];
+          return (
           <div key={p.key} className="min-w-0">
             <p className="mb-1 text-sm font-medium">{p.titel}</p>
             <Plot
               xLabel="x"
               yLabel="f(x)"
               series={[{ f: p.f, color: BLAU }]}
-              markers={p.markers}
+              markers={
+                laeufe
+                  ? // Endpunkte zuerst (großer grüner Ring), die Minima darüber.
+                    [...laufMarker, ...p.markers.map((m) => (m.label === "Höcker" ? m : { ...m, label: undefined }))]
+                  : p.markers
+              }
               polylines={p.segmente}
               xDomain={[X_LO, X_HI]}
               yDomain={p.yDomain}
@@ -168,8 +254,16 @@ export function Landschaften() {
               ariaLabel={`Landschaft: ${p.titel}.`}
             />
             <p className="mt-1 max-w-prose text-sm">{p.text}</p>
+            {laeufe && (
+              <p className="mt-1 max-w-prose font-mono text-xs">
+                Ende L: x = {fmtDe(endeL, 2)}, f = {fmtDe(p.f(endeL), 2)}
+                <br />
+                Ende R: x = {fmtDe(endeR, 2)}, f = {fmtDe(p.f(endeR), 2)}
+              </p>
+            )}
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -304,7 +398,7 @@ export function AbstiegsBecken({
           Der Startpunkt liegt rechts der Wasserscheide, und das Verfahren läuft in das globale
           Minimum bei {fmtDe(DW_GLOB.x)} mit dem Wert {fmtDe(DW_GLOB.f)}.
           {nahAmHoecker
-            ? " Ein einziger Schritt des Reglers nach links kippt das Ergebnis in das andere Tal, obwohl sich am Startwert kaum etwas ändert."
+            ? ` Ein einziger Schritt des Reglers nach links kippt das Ergebnis in das andere Tal, obwohl sich am Startwert kaum etwas ändert. So nah am Höcker ist f′ fast null, und der Lauf kriecht: ${bisRuhe < SCHRITTE ? `${bisRuhe} Schritte` : "über 300 Schritte"} bis |f′| < 10⁻⁴.`
             : ""}
         </Verdikt>
       ) : (
@@ -315,7 +409,7 @@ export function AbstiegsBecken({
           Abbruchkriterium meldet Erfolg. {ref("satz:kritischer-punkt-und-globales-minimum")} greift hier nicht, denn die Landschaft ist
           nicht konvex.
           {nahAmHoecker
-            ? " Ein einziger Schritt des Reglers nach rechts kippt das Ergebnis in das andere Tal, obwohl sich am Startwert kaum etwas ändert."
+            ? ` Ein einziger Schritt des Reglers nach rechts kippt das Ergebnis in das andere Tal, obwohl sich am Startwert kaum etwas ändert. So nah am Höcker ist f′ fast null, und der Lauf kriecht: ${bisRuhe < SCHRITTE ? `${bisRuhe} Schritte` : "über 300 Schritte"} bis |f′| < 10⁻⁴.`
             : ""}
         </Verdikt>
       )}

@@ -195,15 +195,15 @@ export function CholeskySampler() {
             </WidgetLabel>
           </div>
           <div className="mt-3 rounded bg-slate-100 p-2 font-mono text-xs leading-5 dark:bg-slate-800">
-            L₁₁ = σ₁ = {fmtNum(L11)}
+            l₁₁ = σ₁ = {fmtNum(L11)}
             <br />
-            L₂₁ = ρσ₂ = {fmtNum(L21)}
+            l₂₁ = ρσ₂ = {fmtNum(L21)}
             <br />
-            L₂₂ = σ₂·√(1 − ρ²) = {fmtNum(L22)}
+            l₂₂ = σ₂·√(1 − ρ²) = {fmtNum(L22)}
             <br />
             Probe: max |LLᵀ − Σ| = {fmtExp(residual)}
           </div>
-          <Verdikt kind={Math.abs(rho) > 0.9 ? "warn" : Math.abs(rho) < 0.1 ? "neutral" : "ok"} className="mt-2">{Math.abs(rho) > 0.9 ? "L₂₂ wird klein; die Kovarianz ist fast singulär." : Math.abs(rho) < 0.1 ? "Die Wolke bleibt fast rund: die Korrelation ist nahe null." : `L erzeugt die sichtbare Scherung und ${ref("satz:kovarianz-unter-dem-cholesky-faktor")} garantiert die Kovarianz Σ.`}</Verdikt>
+          <Verdikt kind={Math.abs(rho) > 0.9 ? "warn" : Math.abs(rho) < 0.1 ? "neutral" : "ok"} className="mt-2">{Math.abs(rho) > 0.9 ? "l₂₂ wird klein; die Kovarianz ist fast singulär." : Math.abs(rho) < 0.1 ? (Math.abs(s1 - s2) < 1e-9 ? "Die Wolke bleibt fast rund: Die Korrelation ist nahe null, und beide Standardabweichungen sind gleich." : "Die Korrelation ist nahe null: Die Wolke wird nur entlang der Achsen gestreckt, zu einer achsenparallelen Ellipse ohne Scherung.") : `L erzeugt die sichtbare Scherung und ${ref("satz:kovarianz-unter-dem-cholesky-faktor")} garantiert die Kovarianz Σ.`}</Verdikt>
         </div>
       </div>
     </div>

@@ -10,8 +10,11 @@ Sortieren der Indizes, nicht in der Analysis.
 
 ### Skalar zu Matrix
 
-Hier hängt eine ganze Matrix an einer einzigen Zahl, etwa eine Kovarianzmatrix an einem
-Korrelationsparameter oder eine Modellmatrix an einer Bandbreite. Formal betrachten wir
+Hier hängt eine ganze Matrix an einer einzigen Zahl, etwa die
+:k[Kovarianzmatrix]{#covariance-matrix}
+$\bSigma(\rho) = \bigl(\begin{smallmatrix} 1 & \rho \\ \rho & 1 \end{smallmatrix}\bigr)$
+zweier standardisierter Merkmale an ihrer Korrelation $\rho$ oder eine Modellmatrix
+an einer Bandbreite. Formal betrachten wir
 
 $$
 \bF\colon \R \to \R^{m \times n}, \qquad
@@ -172,9 +175,12 @@ $$
 ::::
 
 Hinter dem Beweis steckt ein Prinzip: Die Spur ist linear, und lineare Abbildungen
-vertauschen mit dem Ableiten. Determinante und Inverse sind nicht linear, und ihren Formeln
-@eq:identitaeten-fuer-skalar-zu-matrix-2 und @eq:identitaeten-fuer-skalar-zu-matrix-3
-sehen wir an, dass dort mehr passiert.
+vertauschen mit dem Ableiten. Determinante und Inverse sind nicht linear, deshalb tragen
+ihre Formeln zusätzliche Faktoren. Für $n = 1$ sind beide alte Bekannte:
+@eq:identitaeten-fuer-skalar-zu-matrix-2 wird zu $f \cdot f^{-1} f' = f'$ und
+@eq:identitaeten-fuer-skalar-zu-matrix-3 zur Kehrwertregel $(1/f)' = -f'/f^2$. Im Matrixfall
+dürfen wir die beiden $\bF^{-1}$ nicht zu $\bF^{-2}$ zusammenziehen, denn Matrizen
+vertauschen im Allgemeinen nicht: $\corange{\partial \bF(x)/\partial x}$ steht in der Mitte.
 
 ::::vertiefung[Die Jacobi-Formel an einem Diagonalbeispiel nachgerechnet]
 
@@ -246,6 +252,45 @@ denn die äußere Ableitung des Logarithmus liefert den Faktor $1/\det(\bSigma)$
 sich gegen das $\det(\bSigma)$ aus @eq:identitaeten-fuer-skalar-zu-matrix-2.
 :::
 
+::::vertiefung[Beide Formeln an der Korrelationsmatrix, und woher die Reihenfolge kommt]
+
+An $\bSigma(\rho)$ vom Anfang des Abschnitts lässt sich die Formel für die Log-Determinante
+von Hand prüfen (für $\left|\rho\right| < 1$; bei $\rho = \pm 1$ ist $\bSigma(\rho)$ nicht invertierbar). Direkt ist $\det\bigl(\bSigma(\rho)\bigr) = 1 - \rho^2$, also
+$\partial \log(1 - \rho^2)/\partial \rho = -2\rho/(1 - \rho^2)$. Für die Formel brauchen wir
+
+$$
+\bSigma(\rho)^{-1} = \frac{1}{1 - \rho^2}\begin{pmatrix} 1 & -\rho \\ -\rho & 1 \end{pmatrix} ,
+\qquad
+\frac{\partial \bSigma(\rho)}{\partial \rho} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} ,
+\qquad
+\bSigma(\rho)^{-1} \frac{\partial \bSigma(\rho)}{\partial \rho}
+= \frac{1}{1 - \rho^2}\begin{pmatrix} -\rho & 1 \\ 1 & -\rho \end{pmatrix} ,
+$$
+
+und die Spur des Produkts ist ebenfalls $-2\rho/(1 - \rho^2)$. Keine der drei Matrizen ist
+diagonal; die Spur liest trotzdem nur die Diagonale des Produkts.
+
+Die Inversenformel prüfen wir am Eintrag $(1,1)$. Direkt ist
+$\partial\bigl[1/(1 - \rho^2)\bigr]/\partial \rho = 2\rho/(1 - \rho^2)^2$. Über
+@eq:identitaeten-fuer-skalar-zu-matrix-3 multiplizieren wir das Produkt von eben noch einmal
+von rechts mit $\bSigma(\rho)^{-1}$; der Eintrag $(1,1)$ wird
+$\bigl[(-\rho) \cdot 1 + 1 \cdot (-\rho)\bigr]/(1 - \rho^2)^2 = -2\rho/(1 - \rho^2)^2$, und das
+Minuszeichen der Formel macht daraus denselben Wert.
+
+Dass $\corange{\partial \bF(x)/\partial x}$ in @eq:identitaeten-fuer-skalar-zu-matrix-3
+in der Mitte steht, sehen wir, wenn wir $\cblue{\bF(x)}\,\cblue{\bF(x)}^{-1} = \bI$ nach $x$
+ableiten. Jeder Eintrag links ist eine Summe von Produkten zweier Funktionen, die
+gewöhnliche Produktregel liefert also (vorausgesetzt, auch $\bF^{-1}$ ist differenzierbar)
+
+$$
+\corange{\frac{\partial \bF(x)}{\partial x}}\, \cblue{\bF(x)}^{-1}
++ \cblue{\bF(x)}\, \frac{\partial \cblue{\bF(x)}^{-1}}{\partial x} = \bnull .
+$$
+
+Multiplikation von links mit $\cblue{\bF(x)}^{-1}$ und Umstellen ergibt die Formel.
+
+::::
+
 Zur Probe werten wir $\bF$ numerisch an $x \pm 10^{-5}$ aus und stellen den
 Differenzenquotienten neben den Formelwert.
 
@@ -257,8 +302,10 @@ jeder Eintrag anders von $x$ abhängt (einer gar nicht), und eine Drehmatrix.
 
 <IdentitaetenSkalarMatrix />
 
-Alle drei Identitäten halten über den ganzen Reglerbereich; die größte Abweichung liegt
-unter $10^{-9}$ und ist der Abbruchfehler des Differenzenquotienten. Die Drehmatrix hat die
+Spur- und Determinantenzeile stimmen über den ganzen Reglerbereich überein, bis auf
+$10^{-9}$. Die beiden Tafeln zur Inversen decken sich, außer dicht an $x = 0$
+in den ersten beiden Beispielen: Dort werden die Einträge von $\bF^{-1}$ riesig und der Differenzenquotient ungenau, die
+Formel bleibt richtig. Die Drehmatrix hat die
 konstante Determinante $1$, also muss $\tr[\bF^{-1}\, \partial \bF/\partial x]$
 verschwinden. Bei der Diagonalmatrix zeigt der Schieber die Lücke bei $x = 0$: Dort ist
 $\bF$ singulär, Determinanten- und Inversenformel setzen $\bF^{-1}$ voraus, die
@@ -319,6 +366,11 @@ nur mit zwei Indexrichtungen. Setzen wir speziell $\bH = h \cdot \bE_{ij}$, wobe
 $\bE_{ij}$ die Matrix mit einer $1$ an der Stelle $(i,j)$ und sonst lauter Nullen ist, so
 bleibt von der Summe nur $h \cdot \partial f(\bX)/\partial x_{ij}$ übrig. Das rechtfertigt,
 die Ableitung eintragsweise zu definieren.
+
+Vorsicht beim Format: $\corange{\partial f(\bX)/\partial \bX}$ ist angeordnet wie $\bX$.
+Für eine Spalte $\bX = \bx$ ist die Gradientenmatrix also die Spalte $\nabla f(\bx)^\top$,
+während der Gradient aus @definition:gradient eine Zeile ist. Das Transponierte in
+@eq:ableitung-nach-einer-matrix-2 gleicht den Unterschied aus.
 :::
 
 :::beispiel[#ableitung-von-f-x-a-xb (Ableitung von f(X) = aᵀXb)]
@@ -398,10 +450,17 @@ Alle drei Formeln lassen sich als Muster lesen. Hinter @eq:identitaeten-fuer-mat
 @eq:der-ableitungsterm-ist-ein-skalarprodukt: Dort ist $f$ das Frobenius-Skalarprodukt von $\bA$ mit $\bX$, und die Ableitung
 ist der Partner $\bA$ selbst. Das ist die Matrixfassung von
 $\partial (\ba^\top\bx)/\partial \bx = \ba^\top$ aus @beispiel:gradient-einer-linearen-funktion. In @eq:identitaeten-fuer-matrix-zu-skalar steht
-$\bX$ einmal links und einmal rechts von $\bA$. Ausgeschrieben ist
-$\tr(\bX\bA\bX^\top) = \sum_{i,j,k} x_{ij}\,a_{jk}\,x_{ik}$, und beim Ableiten nach $x_{pq}$
-liefert die Produktregel zwei Beiträge: aus dem linken Vorkommen wird $[\bX\bA^\top]_{pq}$,
-aus dem rechten $[\bX\bA]_{pq}$. Zusammen ist das $\bX(\bA + \bA^\top)$. Und @eq:identitaeten-fuer-matrix-zu-skalar-3 ist
+$\bX$ einmal links und einmal rechts von $\bA$. Am einfachsten lesen wir die Spur
+zeilenweise. Sind $\bx_1^\top, \dots, \bx_m^\top$ die Zeilen von $\bX$, so ist der $i$-te
+Diagonaleintrag von $\bX\bA\bX^\top$ die quadratische Form $\bx_i^\top\bA\bx_i$, also
+
+$$
+\tr\bigl(\bX\bA\bX^\top\bigr) = \sum_{i=1}^m \bx_i^\top\bA\bx_i .
+$$
+
+Die Einträge der Zeile $i$ kommen nur im $i$-ten Summanden vor, und dessen Gradient kennen
+wir aus @bemerkung:drei-nachtraege-zu-satz-10-2-8: $\bx_i^\top(\bA + \bA^\top)$. Diese $m$
+Zeilen untereinander ergeben $\bX(\bA + \bA^\top)$. Und @eq:identitaeten-fuer-matrix-zu-skalar-3 ist
 der Spezialfall $\bA = \bI$ von @eq:identitaeten-fuer-matrix-zu-skalar, denn
 $\tr(\bX\bI\bX^\top) = \tr(\bX\bX^\top) = \left\|\bX\right\|_F^2$ und $\bX(\bI + \bI) = 2\bX$.
 Das ist die Matrixfassung von $\partial x^2/\partial x = 2x$.
@@ -591,8 +650,8 @@ vom Rangmodell und vom Optimierungslauf gelieferten Vorhersagen.
 
 Das Pluszeichen in Schritt 2 ist kein Tippfehler: Wir gehen gegen den Gradienten, und der
 trägt nach @eq:gradienten-der-completion bereits ein Minus. Dazu zwei Vorbehalte. $L$ ist in
-$(\bU, \bV)$ nicht konvex, das Produkt $\bU\bV^\top$ ist ja quadratisch in den Unbekannten.
-Gradientenabstieg hat deshalb keine allgemeine Garantie für ein globales Minimum: Je nach
+$(\bU, \bV)$ nicht :k[konvex]{#convexity} (@kap:konvexitaet), das Produkt $\bU\bV^\top$ ist ja quadratisch in den Unbekannten.
+Gradientenabstieg hat deshalb keine allgemeine Garantie für ein globales Minimum (@definition:lokales-und-globales-minimum): Je nach
 Startpunkt und Lernrate kann er zu einem lokalen oder globalen Minimum beziehungsweise einem
 anderen stationären Punkt konvergieren, oszillieren oder divergieren. Außerdem
 ist die Zerlegung nie eindeutig, denn für jede invertierbare $\bT \in \R^{k \times k}$ ist
@@ -633,13 +692,15 @@ und die beiden Vorhersagen hängen dann nur noch am Startpunkt. Deshalb steht am
 die Annahme, dass die gesuchte Matrix kleinen Rang hat.
 :::
 
-:::zahlfrage{loesung=1,583 toleranz=0,03}
-Im Completion-Widget: Wir lassen beide Modelle mit $\alpha = 0{,}05$ so lange laufen, bis
-der Verlust bei beiden praktisch null ist. Welchen Wert sagt das Rang-2-Modell für die Lücke
-$y_{13}$ voraus?
+:::zahlfrage{loesung=2,5 toleranz=0,01}
+Die Matrix im Widget ist
+$\bY = \bigl(\begin{smallmatrix} 5 & 3 & ? \\ 4 & ? & 2 \end{smallmatrix}\bigr)$. Welchen
+Wert muss die Lücke $y_{13}$ bekommen, damit die ergänzte Matrix Rang $1$ hat?
 
-$1{,}583$, während das Rang-1-Modell $2{,}5$ vorhersagt. Beide erreichen denselben Verlust
-null auf den vier beobachteten Einträgen; über die Lücken sagt der Verlust nichts.
+$2{,}5$. Bei Rang $1$ ist die erste Zeile ein Vielfaches der zweiten. Die erste Spalte legt
+den Faktor $5/4$ fest, also ist $y_{13} = \tfrac{5}{4} \cdot 2 = 2{,}5$. Auf diesen Wert
+läuft das Rang-1-Modell im Widget zu. Das Rang-2-Modell erreicht denselben Verlust null und
+sagt dort etwa $1{,}6$ voraus: Über die Lücken sagt der Verlust nichts.
 :::
 
 ::::

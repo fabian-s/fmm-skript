@@ -116,12 +116,14 @@ und $\cred{T(5)} = 1 + 9 + 5 = \cred{15}$. $\checkmark$
 Rot markiert ist die Ursache: Der komplette Teilbaum unter $\texttt{fib\_rek}(3)$
 wird zweimal durchgerechnet, weil die Rekursion keine Zwischenergebnisse aufbewahrt.
 Bei größerem $n$ vervielfachen sich solche Wiederholungen. Die iterative Variante
-berechnet jede Zahl genau einmal.
+berechnet jede Zahl genau einmal. Langsam macht also nicht die Rekursion an sich,
+sondern das Vergessen: Legt die Funktion jedes einmal berechnete $F_k$ in einer Tabelle
+ab und schlägt dort zuerst nach (Memoisierung), kommt auch sie mit $O(n)$ Aufrufen aus.
 :::
 
 Allgemein erzeugt jeder Aufruf bis zu 2 weitere Aufrufe, diese wieder je 2, und so fort
-über bis zu $n$ Ebenen, insgesamt höchstens $1 + 2 + 4 + \dots + 2^n$ Aufrufe, also
-$O(2^n)$. Der folgende Satz macht das
+über bis zu $n$ Ebenen, insgesamt höchstens $1 + 2 + 4 + \dots + 2^n = 2^{n+1} - 1$
+Aufrufe (so wie $1 + 2 + 4 = 8 - 1$), also $O(2^n)$. Der folgende Satz macht das
 präzise und zeigt auch die Gegenrichtung: Das Wachstum ist tatsächlich exponentiell und
 nicht nur nach oben durch eine Exponentialfunktion beschränkt.
 
@@ -300,7 +302,7 @@ mit Basis $\sqrt{2} > 1$. Das ist das Argument für die untere Schranke in
 @satz:exponentielle-laufzeit-der-naiven.
 :::
 
-:::zahlfrage{loesung=2 toleranz=0}
+:::zahlfrage{loesung=2 toleranz=0.5}
 Wie viele Jahre rechnet die naive Rekursion im Modell des Widgets oben bei $n = 80$?
 
 Der Ablesekasten des Widgets nennt bei $n = 80$ rund $7{,}6 \cdot 10^{16}$ Aufrufe; bei

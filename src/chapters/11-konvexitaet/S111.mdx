@@ -7,24 +7,34 @@ Gradient, Jacobi- und :d[Hesse-Matrix]{#hesse-matrix} aus @kap:differentialrechn
 Funktion in der Nähe eines Punktes verhält; über ihr Verhalten im Großen sagen sie wenig. Diese
 Lücke füllt die Konvexität.
 
+:::abbildung{bild="konvexkombination"}
+Mit beliebigen Gewichten erreicht $w_1\bx + w_2\by$ die ganze Ebene, mit $w_1 + w_2 = 1$ die
+Gerade durch $\bx$ und $\by$ und mit zusätzlich $w_1, w_2 \ge 0$ nur die Strecke dazwischen.
+:::
+
+:::abbildung{bild="sehne"}
+Für die Gerade $\ell$ durch die beiden Endpunkte gilt die Gleichung, der Graph der konvexen
+Funktion $f$ liegt zwischen $\bx$ und $\by$ unter dieser Sehne.
+:::
+
 Der Begriff hat zwei eng verwandte Ausprägungen: *konvexe Mengen*
 (@sec:konvexe-mengen) und *konvexe Funktionen*
 (@sec:projektion-konvexe-funktionen). Beide verallgemeinern Linearität, und zwar durch eine
 Einschränkung auf der einen und eine Lockerung auf der anderen Seite. Bei einer
 :k[Linearkombination]{#linear-combination} $\sum_i w_i \bx_i$ dürfen die Koeffizienten
 beliebig sein; lassen wir nur nichtnegative mit Summe $1$ zu, entsteht der Begriff dieses
-Abschnitts. Und wo eine lineare Funktion die Gleichung
+Abschnitts (@abb:konvexkombination). Und wo eine lineare Funktion die Gleichung
 $f(\lambda \bx + (1-\lambda)\by) = \lambda f(\bx) + (1-\lambda) f(\by)$ exakt erfüllt,
-verlangt Konvexität davon nur noch die Ungleichung $\le$.
+verlangt Konvexität davon nur noch die Ungleichung $\le$ (@abb:sehne).
 
 Warum sich das lohnt, zeigt sich an zwei Stellen. In der
 :k[Optimierung]{#optimization} und damit im maschinellen Lernen und in der Statistik ist ein
 konvexes Problem eines, bei dem kein Verfahren in einem lokalen Minimum hängenbleiben kann:
 Jedes lokale Minimum ist dort ein globales. Darauf bauen viele Standardverfahren
-auf, etwa die :k[Maximum-Likelihood-Schätzung]{#likelihood} in verallgemeinerten linearen
-Modellen, Support Vector Machines und die Ridge-Regression, deren Zielfunktion wir in
+auf, etwa die :k[Maximum-Likelihood-Schätzung]{#likelihood} in :k[generalisierten linearen
+Modellen]{#generalized-linear-model}, Support Vector Machines und die Ridge-Regression, deren Zielfunktion wir in
 @sec:differentialrechnung/produkt-kettenregel abgeleitet haben. Bei der Likelihood ist auf
-das Vorzeichen zu achten: Meist ist die Log-Likelihood konkav (in verallgemeinerten linearen
+das Vorzeichen zu achten: Meist ist die Log-Likelihood konkav (in generalisierten linearen
 Modellen etwa bei kanonischem Link), konvex ist dann die *negative* Log-Likelihood, die wir
 minimieren. Eindeutig ist das Minimum eines konvexen Problems damit noch nicht, und ob es
 überhaupt angenommen wird, ist eine eigene Frage; @sec:konvexe-optimierung hält die drei
@@ -90,7 +100,7 @@ $\Xcal = T_X = \{x_1, \dots, x_k\} \subset \R$, in @definition:konvexkombination
 $V = \R$. Ihr :k[Erwartungswert]{#expected-value}
 
 $$
-\cgreen{\E(X)} = \sum_{x_j \in T_X} \cgreen{\Pr(X = x_j)}\, x_j
+\cgreen{\E[X]} = \sum_{x_j \in T_X} \cgreen{\Pr(X = x_j)}\, x_j
 $$
 
 ist eine Konvexkombination der Werte des Trägers mit den Wahrscheinlichkeiten als Gewichten,
@@ -98,13 +108,13 @@ denn diese sind nichtnegativ und summieren sich zu $1$. Bei abzählbar unendlich
 daraus eine Reihe, und wir bräuchten einen Grenzübergang.
 
 Beim fairen Würfel etwa tragen alle sechs Augenzahlen das Gewicht $\tfrac{1}{6}$, und wir
-erhalten das arithmetische Mittel $\cgreen{\E(X)} = 3{,}5$. Daran hängt eine Aussage, die
+erhalten das arithmetische Mittel $\cgreen{\E[X]} = 3{,}5$. Daran hängt eine Aussage, die
 im ganzen Kapitel wiederkehrt: Ein gewichteter Durchschnitt verlässt den Bereich seiner
-Zutaten nicht. $\E(X)$ liegt zwischen $1$ und $6$, obwohl kein einzelner Wurf jemals $3{,}5$
+Zutaten nicht. $\E[X]$ liegt zwischen $1$ und $6$, obwohl kein einzelner Wurf jemals $3{,}5$
 zeigt.
 
 Transformieren wir erst und mitteln dann, kommt etwas anderes heraus als umgekehrt:
-$\E(X^2) = \tfrac{91}{6} \approx 15{,}17$, aber $\left(\E(X)\right)^2 = 12{,}25$, und die
+$\E[X^2] = \tfrac{91}{6} \approx 15{,}17$, aber $\left(\E[X]\right)^2 = 12{,}25$, und die
 Differenz $\tfrac{35}{12} \approx 2{,}92$ ist die :k[Varianz]{#variance .hilfreich}. Dass sie nie negativ
 ist, gilt für jede Zufallsvariable; das ist die Jensen-Ungleichung aus @sec:eigenschaften.
 :::
@@ -168,11 +178,10 @@ Inneren, auf einer Kante oder in einer Ecke liegt?
 
 <KonvexkombinationsExplorer />
 
-Der grüne Punkt verlässt das Dreieck nie, weil die Gewichte nichtnegativ sind. Wird ein
+Ohne den Schalter bleibt der grüne Punkt im Dreieck. Wird ein
 Gewicht null, bleibt die Konvexkombination zweier Ecken, nach
 @satz:konvexkombinationen-zweier-vektoren also ihr Liniensegment; sind zwei Gewichte null,
-sitzt der Punkt in einer Ecke. Die Regler geben unnormierte Werte, geteilt wird durch ihre
-Summe; nur wenn alle drei auf $\cred{0}$ stehen, ist die Normierung nicht definiert.
+sitzt der Punkt in einer Ecke.
 :::
 
 ### Die konvexe Hülle
@@ -214,11 +223,15 @@ Punkten aus $\Xcal$ schreiben lässt, nämlich mit dem Gewicht $\cgreen{1}$ auf
 $\corange{\bx}$ selbst und $\cgreen{0}$ auf allen anderen Punkten von $\Xcal$.
 :::
 
+Für $\Xcal = \{0, 1, 2\} \subset \R$ ist $\cblue{\conv(\Xcal)} = [0, 2]$ mit den
+Extrempunkten $\corange{0}$ und $\corange{2}$. Die $1$ ist keiner, denn
+$1 = \cgreen{\tfrac12} \cdot 0 + \cgreen{\tfrac12} \cdot 2$.
+
 :::bemerkung[#extrempunkt-zu-sein-ist-keine (Extrempunkt zu sein ist keine Eigenschaft des Punktes allein)]
 Die Definition prüft eine Aussage über *alle* Darstellungen. Ob ein Punkt Extrempunkt ist,
 hängt deshalb an der ganzen Menge $\Xcal$, nicht am Punkt für sich. Nehmen wir zu $\Xcal$
-weitere Vektoren hinzu, so kann ein bisheriger Extrempunkt seinen Status verlieren, sobald
-er zwischen den neuen liegt. Das Widget im nächsten Kasten führt das vor.
+weitere Vektoren hinzu, so kann ein bisheriger Extrempunkt seinen Status verlieren: In
+$\{0, 1\}$ war die $1$ noch Extrempunkt. Das Widget im nächsten Kasten führt das vor.
 
 Für beliebige konvexe Mengen führt @sec:konvexe-mengen mit
 @definition:konvexe-mengen-extrempunkt eine allgemeinere Fassung ein; für endliches $\Xcal$
@@ -237,9 +250,9 @@ nur größer werden; gilt das auch für die Liste ihrer Extrempunkte?
 
 <HuellenSchaetzung />
 
-Die Fläche wächst monoton, die Liste der Extrempunkte nicht: Immer wieder fällt eine alte
-Ecke heraus, während der neue Punkt nachrückt, und schließt ein neuer Punkt zwei alte Ecken
-ein, sinkt ihre Anzahl sogar (@bemerkung:extrempunkt-zu-sein-ist-keine).
+Die Fläche wächst monoton, die Liste der Extrempunkte nicht: Bei $k = 5$ fällt
+$(1{,}5;\ 1{,}4)$ heraus, während der neue Punkt $(2{,}6;\ 1{,}5)$ nachrückt
+(@bemerkung:extrempunkt-zu-sein-ist-keine).
 
 Der grüne Punkt ist der Mittelwert der freigeschalteten Punkte, also die Konvexkombination
 mit lauter Gewichten $\tfrac{1}{k}$. Er bleibt immer in der blauen Fläche, so wie der
@@ -286,6 +299,11 @@ $$
 $$
 
 der Schwerpunkt des Dreiecks. Er liegt im Inneren, denn alle drei Gewichte sind positiv.
+
+*Beide Bedingungen zählen.* Die Gewichte $\tfrac12, \tfrac14, \tfrac14$ geben den Punkt
+$\cgreen{(0{,}75;\ 0{,}5)^\top}$ im Dreieck. Die Gewichte $1, 1, -1$
+(Summe $1$, aber eines negativ) geben $\cred{(1, -2)^\top}$ unter dem Dreieck, die Gewichte
+$0, 1, 1$ (nichtnegativ, aber Summe $2$) geben $\cred{(3, 2)^\top}$ rechts daneben.
 :::
 
 :::bemerkung[#rand-und-inneres-an-den-gewichten (Rand und Inneres an den Gewichten ablesen)]
@@ -369,7 +387,7 @@ Der Erwartungswert einer diskreten Zufallsvariablen mit endlichem Träger ist ei
 Konvexkombination der Trägerwerte.
 
 Die Gewichte sind die Wahrscheinlichkeiten $\Pr(X = x_j)$, nichtnegativ und mit Summe $1$
-(@beispiel:der-erwartungswert-ist-eine). Deshalb liegt $\E(X)$ zwischen dem kleinsten und
+(@beispiel:der-erwartungswert-ist-eine). Deshalb liegt $\E[X]$ zwischen dem kleinsten und
 dem größten Trägerwert.
 :::
 
@@ -382,13 +400,14 @@ verschieden ausfallen, und $\Xcal$ darf unendlich sein; nur jede einzelne Kombin
 endlich viele Punkte (@bemerkung:warum-endlich-viele).
 :::
 
-:::zahlfrage{loesung=7 toleranz=0}
-Schieben wir im Hüllen-Widget den Regler ganz nach rechts, also auf $k = 14$. Wie viele der
-vierzehn Punkte sind dann noch Extrempunkte?
+:::zahlfrage{loesung=4 toleranz=0}
+Zu den Dreiecksecken $(0,0)^\top$, $(2,0)^\top$ und $(1,2)^\top$ nehmen wir die Punkte
+$(1,1)^\top$, $(1,0)^\top$ und $(3,1)^\top$ hinzu. Wie viele der sechs Punkte sind
+Extrempunkte der konvexen Hülle?
 
-Sieben. Die anderen sieben liegen im Inneren der Hülle und sind Konvexkombinationen der
-Ecken; zur Fläche $7{,}46$ tragen sie nichts bei. Die Extrempunkte allein beschreiben die
-Hülle also vollständig.
+Vier. $(1,1)^\top$ liegt im Inneren des Dreiecks, $(1,0)^\top$ mitten auf der unteren Kante;
+beide sind Konvexkombinationen der Ecken. $(3,1)^\top$ liegt außerhalb und wird eine vierte
+Ecke, schließt aber keine der drei alten ein. Die Extrempunkte allein beschreiben die Hülle.
 :::
 
 ::::

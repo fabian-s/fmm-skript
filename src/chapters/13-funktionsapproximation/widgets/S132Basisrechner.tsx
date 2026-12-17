@@ -36,6 +36,12 @@ import { fmtExp } from "./S134BSpline";
  * Reglerzustaende in [-2,64; 8,64] (per node), die einzelnen Bausteine
  * a_k phi_k dagegen nicht (bis +-29); das steht in der Bildunterschrift.
  *
+ * Spaltensicht (Phase B, 2026-12-16): Ueberfahren oder Antippen einer
+ * Spalte von B zeichnet die Basisfunktion phi_k selbst (orange, durchgezogen)
+ * und markiert ihre drei Werte an den Knoten; das sind genau die Eintraege
+ * der Spalte. Werte (Hand): Monom (1,1,1), (0,1,2), (0,1,4); Newton (1,1,1),
+ * (0,1,2), (0,0,2); alle im Fenster [-3; 9].
+ *
  * Farbcode Kapitel 13: Daten blau, Interpolant gruen, Basisfunktionen
  * orange.
  * R5-Nachprüfung: scripts/verify/R5/verify-r5-claims.mjs, 2026-08-20.
@@ -79,6 +85,10 @@ export function BasisRechner() {
   const [basisId, setBasisId] = useState<BasisId>("monom");
   const [y, setY] = useState([1, 2, 5]);
   const [zeigeBausteine, setZeigeBausteine] = useState(false);
+  // Spaltensicht: angetippte (festgehaltene) und ueberfahrene Spalte von B
+  const [spalteFest, setSpalteFest] = useState<number | null>(null);
+  const [spalteHover, setSpalteHover] = useState<number | null>(null);
+  const spalte = spalteHover ?? spalteFest;
 
   const basis = BASEN[basisId];
   const B = KNOTEN.map((x) => basis.phi.map((p) => p(x)));
@@ -98,7 +108,12 @@ export function BasisRechner() {
           dash: [2 + 2 * k, 3],
         }))
       : []),
+    ...(spalte !== null ? [{ f: basis.phi[spalte], color: ORANGE }] : []),
     { f, color: GRUEN },
+  ];
+  const marker = [
+    ...KNOTEN.map((x, i) => ({ x, y: y[i], color: BLAU })),
+    ...(spalte !== null ? KNOTEN.map((x) => ({ x, y: basis.phi[spalte](x), color: ORANGE, r: 4 })) : []),
   ];
 
   const dreiecksform = B[0][1] === 0 && B[0][2] === 0 && B[1][2] === 0;
@@ -170,7 +185,7 @@ export function BasisRechner() {
             xLabel="x"
             yLabel="y"
             series={serien}
-            markers={KNOTEN.map((x, i) => ({ x, y: y[i], color: BLAU }))}
+            markers={marker}
             xDomain={[-0.2, 2.2]}
             yDomain={[-3, 9]}
             width={320}
@@ -180,7 +195,8 @@ export function BasisRechner() {
             Blau die Daten, grün der Interpolant. Sind die orangen Bausteine{" "}
             <M>{"a_k \\phi_k"}</M> eingeschaltet, summieren sie sich punktweise
             zur grünen Kurve; bei starker Reglerstellung laufen sie oben und
-            unten aus dem Bild.
+            unten aus dem Bild. Durchgezogen orange: die angewählte Spalte von{" "}
+            <M>{"\\bB"}</M> als Funktion.
           </p>
         </div>
 
@@ -194,11 +210,24 @@ export function BasisRechner() {
               <tr className="text-slate-500 dark:text-slate-400">
                 <th className="pr-2 text-left font-normal">Zeile</th>
                 {[1, 2, 3].map((k) => (
-                  <th key={k} className="px-2 font-normal" style={{ color: ORANGE }}>
-                    <M>{`\\phi_${k}(x_i)`}</M>
+                  <th key={k} className="px-0 font-normal sm:px-1">
+                    <button
+                      type="button"
+                      aria-pressed={spalteFest === k - 1}
+                      title="Spalte als Funktion im Bild zeigen"
+                      onClick={() => setSpalteFest((alt) => (alt === k - 1 ? null : k - 1))}
+                      onMouseEnter={() => setSpalteHover(k - 1)}
+                      onMouseLeave={() => setSpalteHover(null)}
+                      className={`rounded border border-dashed border-orange-300 px-0.5 py-0.5 sm:px-1 dark:border-orange-700 ${
+                        spalte === k - 1 ? "bg-orange-100 dark:bg-orange-900/40" : ""
+                      }`}
+                      style={{ color: ORANGE }}
+                    >
+                      <M>{`\\phi_${k}(x_i)`}</M>
+                    </button>
                   </th>
                 ))}
-                <th className="pl-3 font-normal" style={{ color: BLAU }}>
+                <th className="pl-2 font-normal sm:pl-3" style={{ color: BLAU }}>
                   <M>{"y_i"}</M>
                 </th>
               </tr>
@@ -206,15 +235,21 @@ export function BasisRechner() {
             <tbody>
               {KNOTEN.map((x, i) => (
                 <tr key={x}>
-                  <td className="pr-2 text-slate-500 dark:text-slate-400">
-                    i = {i + 1}, x = {x}
+                  <td className="whitespace-nowrap pr-2 text-slate-500 dark:text-slate-400">
+                    x{["₁", "₂", "₃"][i]} = {x}
                   </td>
                   {B[i].map((b, k) => (
-                    <td key={k} className="px-2 text-center" style={{ color: ORANGE }}>
+                    <td
+                      key={k}
+                      className={`px-0.5 text-center sm:px-2 ${spalte === k ? "bg-orange-100 font-semibold dark:bg-orange-900/40" : ""}`}
+                      style={{ color: ORANGE }}
+                      onMouseEnter={() => setSpalteHover(k)}
+                      onMouseLeave={() => setSpalteHover(null)}
+                    >
                       {fmt(b, 0)}
                     </td>
                   ))}
-                  <td className="pl-3 text-center" style={{ color: BLAU }}>
+                  <td className="pl-2 text-center sm:pl-3" style={{ color: BLAU }}>
                     {fmt(y[i], 1)}
                   </td>
                 </tr>
@@ -222,6 +257,23 @@ export function BasisRechner() {
             </tbody>
           </table>
           </div>
+          <p className="mb-2 max-w-[20rem] text-xs text-slate-500 dark:text-slate-400">
+            {spalte === null ? (
+              <>Eine Spalte antippen oder überfahren: Das Bild zeigt dann die Basisfunktion dazu.</>
+            ) : (
+              <>
+                Spalte {spalte + 1} von <M>{"\\bB"}</M> ist{" "}
+                <span style={{ color: ORANGE }}>
+                  <M>{`\\phi_${spalte + 1}(x) = ${basis.tex[spalte]}`}</M>
+                </span>
+                , ausgewertet an den drei Knoten: die orangen Punkte im Bild,{" "}
+                <span className="font-mono" style={{ color: ORANGE }}>
+                  ({KNOTEN.map((x) => fmt(basis.phi[spalte](x), 0)).join("; ")})
+                </span>
+                .
+              </>
+            )}
+          </p>
 
           <p>
             Lösung des Systems <M>{"\\bB\\ba = \\by"}</M>:{" "}

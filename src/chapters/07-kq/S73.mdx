@@ -52,7 +52,7 @@ mit Substitution löst dasselbe System direkter. Grundsätzlich instabil ist das
 Invertieren nicht, die Inverse ist hier nur das falsche Zwischenprodukt. Außerdem
 zerstört sie Struktur: Die Inverse einer :k[dünnbesetzten]{#sparse-matrix} Matrix ist
 typischerweise voll besetzt. Wie beim :k[Gauß-Verfahren]{#gaussian-elimination} mit
-seiner :k[LR-Zerlegung]{#lu-decomposition} gilt also: zerlegen und substituieren statt
+seiner :k[LU-Zerlegung]{#lu-decomposition} gilt also: zerlegen und substituieren statt
 invertieren.
 
 ### Das Cholesky-Verfahren :id[das-cholesky-verfahren]
@@ -82,20 +82,25 @@ existiert. Damit zerfällt das :d[KQ-Problem]{#kleinste-quadrate-problem-kq-prob
 :::
 
 Schritt 1 ersetzt das $m \times n$-Ausgangsproblem durch ein quadratisches
-$n \times n$-System, die Schritte 2 bis 4 lösen es wie bei der LR-Zerlegung: zerlegen,
+$n \times n$-System, die Schritte 2 bis 4 lösen es wie bei der LU-Zerlegung: zerlegen,
 dann zweimal substituieren.
+
+:::abbildung{bild="kq-ausgleichsgerade"}
+Die Punkte $(1, 2)$, $(2, 3)$, $(3, 5)$ und ihre KQ-Gerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$
+(blau); die Residuen (violett) summieren sich zu $0$.
+:::
 
 :::beispiel[#beispiel-7-3-6]
 Wir legen eine :k[Regressionsgerade]{#linear-regression}
-$y = \beta_0 + \beta_1 x$ wie in @beispiel:lineare-regression durch die
-drei Punkte $(1, 2),\ (2, 3),\ (3, 5)$:
+wie in @beispiel:lineare-regression durch die
+drei Punkte $(t_i, b_i) = (1, 2),\ (2, 3),\ (3, 5)$. Passend zum Algorithmus
+schreiben wir sie als $b = x_1 + x_2\,t$ mit Achsenabschnitt $x_1$ und Steigung $x_2$:
 
 $$
 \bA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}, \qquad \bb = \begin{pmatrix} 2 \\ 3 \\ 5 \end{pmatrix}.
 $$
 
-Die $x$-Werte stehen in der *zweiten* Spalte von $\bA$, die Einser-Spalte gehört zum
-Achsenabschnitt $\beta_0$.
+Die $t$-Werte stehen in der *zweiten* Spalte von $\bA$, die Einser-Spalte gehört zu $x_1$.
 
 **Schritt 1:** $\cbred{\bM}$ und $\cbgreen{\bc}$
 aufstellen.
@@ -137,7 +142,7 @@ $$
 
 Die KQ-Lösung ist also
 $\cblue{\wh{\bx}} = \left(\tfrac{1}{3}, \tfrac{3}{2}\right)^\top$, die
-Regressionsgerade $\wh{y} = \tfrac{1}{3} + \tfrac{3}{2}\,x$. Probe mit den
+Regressionsgerade $\wh{b} = \tfrac{1}{3} + \tfrac{3}{2}\,t$ (@abb:kq-ausgleichsgerade). Probe mit den
 Normalengleichungen:
 
 $$
@@ -155,7 +160,7 @@ Spalten von $\bA$.
 Das Cholesky-Verfahren ist effizient: Ab Schritt 2 rechnen wir nur noch mit der kleinen
 $n \times n$-Matrix $\bA^\top\bA$ statt mit der
 $m \times n$-Matrix $\bA$, und die Cholesky-Zerlegung nutzt deren
-Symmetrie aus und kostet nur etwa halb so viel wie eine LR-Zerlegung. Für gut
+Symmetrie aus und kostet nur etwa halb so viel wie eine LU-Zerlegung. Für gut
 konditionierte Probleme ist das Verfahren in der Praxis brauchbar. Sein Schwachpunkt
 liegt im ersten Schritt.
 
@@ -172,9 +177,11 @@ liegt im ersten Schritt.
 
 Woher kommt das Quadrat? Ab Schritt 2 rechnen wir mit $\bA^\top\bA$, deren
 :d[Singulärwerte]{#singulaerwerte .hilfreich} die Quadrate der Singulärwerte von $\bA$ sind; also ist
-$\kappa_2(\bA^\top\bA) = \kappa_2(\bA)^2$. Diese quadrierte Kondition erben alle
+$\kappa_2(\bA^\top\bA) = \kappa_2(\bA)^2$, in @beispiel:beispiel-7-3-6 etwa
+$46{,}1$ statt $6{,}79$. Diese quadrierte Kondition erben alle
 weiteren Schritte, gleich wie empfindlich das KQ-Problem selbst ist. Bei kleinem
-Residuum gilt $\kappa \approx \kappa_2(\bA)$, der Algorithmus verstärkt Fehler aber
+Residuum ist das Problem nur mit etwa $\kappa_2(\bA)$ konditioniert
+(@satz:stoerung-der-designmatrix-erste-ordnung), der Algorithmus verstärkt Fehler aber
 trotzdem mit $\kappa_2(\bA)^2$: Er ist deutlich fehleranfälliger, als die Kondition des
 Problems erzwingt, also *instabil*. Dazu kommt ein zweiter Effekt, den die
 Konditionszahl nicht erfasst: Schon beim Ausrechnen von $\bA^\top\bA$ in
@@ -215,8 +222,7 @@ $$
 Die erste Gleichheit ist Ausklammern, die zweite die Norminvarianz orthogonaler
 Matrizen:
 $\left\| \bQ\bz \right\|_2 = \sqrt{\bz^\top\bQ^\top\bQ\bz} = \sqrt{\bz^\top\bz} = \left\| \bz \right\|_2$.
-Jedes $\bx$ liefert im transformierten Problem also denselben Zielfunktionswert wie im
-ursprünglichen; insbesondere stimmen die Minimierer überein.
+Also stimmen auch die Minimierer überein.
 
 Nicht jede Transformation, die ein System „einfacher“ macht, ist hier erlaubt. Das
 :k[Gauß-Verfahren]{#gaussian-elimination .hilfreich} bringt $\bA$ zwar auf Dreiecksform, seine
@@ -238,14 +244,15 @@ $\bQ\bA$ gezielt auf Dreiecksform bringen (die *QR-Zerlegung*), zeigen @sec:qr u
 
 ::::quiz
 
-:::zahlfrage{loesung=8 toleranz=0.7}
-Im Widget oben lässt sich $\eps = 10^{-k}$ einstellen. Ab welchem $k$ speichert der Rechner
-$\operatorname{fl}(1 + \eps^2)$ als glatte 1?
+:::zahlfrage{loesung=8 toleranz=1}
+Eine Designmatrix hat $\kappa_2(\bA) = 10^4$. Auf etwa wie viele Dezimalstellen dürfen wir
+beim Cholesky-Verfahren in doppelter Genauigkeit ($\eps_{\text{mach}} \approx 10^{-16}$)
+hoffen?
 
-Sobald $\eps^2$ höchstens $2^{-53}$ ist, die Hälfte von $\eps_{\text{mach}} = 2^{-52}$,
-verschwindet es in der Addition. Das passiert ab $\eps \le 2^{-26{,}5} \approx 1{,}05\cdot 10^{-8}$, also ab
-$k \approx 8$. Ab dort sind die beiden Spalten der gespeicherten Matrix identisch, ihr Rang
-ist 1, und die Cholesky-Zerlegung aus @algorithmus:cholesky-verfahren-fuer-das-kq-problem bricht ab.
+$\kappa_2(\bA)^2\,\eps_{\text{mach}} \approx 10^{8} \cdot 10^{-16} = 10^{-8}$, also etwa 8
+Stellen (@bemerkung:stabilitaet-des-cholesky-verfahrens). Bei kleinem Residuum ließe das
+Problem selbst $\kappa_2(\bA)\,\eps_{\text{mach}} \approx 10^{-12}$ zu: Der Weg über
+$\bA^\top\bA$ kostet 4 Stellen.
 :::
 
 :::frage{falsch}

@@ -122,6 +122,12 @@ vollem Rang die einzige Lösung.
 ::::
 :::::
 
+:::abbildung{bild="kq-rangdefizit"}
+Alle KQ-Lösungen liegen auf der Geraden $x_1 + x_2 = 2$; die Pseudoinverse wählt das Lot vom Ursprung,
+$\wh{\bx} = (1, 1)^\top$ mit Norm $\sqrt{2}$, in Richtung $\cblue{\bv_1}$. Jede andere Lösung wie $(2, 0)^\top$
+liegt um ein $\cpurp{\bz} \in \operatorname{Kern}(\bA)$ daneben und ist länger.
+:::
+
 :::beispiel[#rangdefizientes-kq-problem (rangdefizientes KQ-Problem)]
 Betrachten wir
 
@@ -154,8 +160,9 @@ $$
 Probe: $\bA\wh{\bx} = (2, 2, 2)^\top$ ist die Projektion von
 $\bb$ auf $\col(\bA) = \spann\{(1,1,1)^\top\}$ (der Mittelwert
 von $\bb$ ist $2$). Alle KQ-Lösungen erfüllen
-$x_1 + x_2 = 2$, etwa auch $(2, 0)^\top$ mit Norm $2$.
-Unsere Lösung $\wh{\bx} = (1,1)^\top$ hat Norm
+$x_1 + x_2 = 2$ (@abb:kq-rangdefizit), etwa auch $(2, 0)^\top$ mit Norm $2$: Bei zwei identischen Kovariablen
+legen die Daten nur die Summe der Koeffizienten fest. Die Pseudoinverse teilt sie
+gleichmäßig auf; $\wh{\bx} = (1,1)^\top$ hat Norm
 $\sqrt{2} \approx 1{,}41$, die kleinste, wie @satz:svd-loesung-des-kq-problems sagt.
 :::
 
@@ -165,12 +172,13 @@ Der SVD-Zugang $\wh{\bx} = \bA\pinv\bb$ vermeidet die Schwächen der
 Normalengleichungen (@sec:normalengleichungen): Er arbeitet direkt mit $\bA$ statt mit
 $\bA^\top\bA$, quadriert die :k[Konditionszahl]{#condition-number} also nicht, und
 behandelt rangdefiziente Probleme automatisch (@beispiel:rangdefizientes-kq-problem).
-Außerdem *konstruiert* @eq:svd-loesung-des-kq-problems die Lösung explizit: Liegt die SVD
-vor, bleiben nur Matrix-Vektor-Produkte. Ein Vorbehalt: Die Pseudoinverse regularisiert
-exakt unidentifizierte Nullraumanteile, aber *keine* kleinen positiven :d[Singulärwerte]{#singulaerwerte .hilfreich}:
-Die Anteile längs der zugehörigen Singulärrichtungen verstärkt sie sogar um den Faktor
-$1/\sigma_i$. Gegen einen Fast-Rangdefekt helfen erst die
-abgeschnittene SVD oder die Tikhonov-Regularisierung.
+Ein Vorbehalt: Die Pseudoinverse lässt nur die Richtungen weg, deren
+:d[Singulärwert]{#singulaerwerte .hilfreich} *exakt* null ist. Durch jeden positiven
+Singulärwert teilt sie, auch durch einen winzigen: Den Anteil von $\bb$ längs $\bu_i$
+verstärkt sie um den Faktor $1/\sigma_i$, bei $\sigma_i = 10^{-10}$ also samt Messfehler um
+$10^{10}$. Gegen einen solchen Fast-Rangdefekt helfen erst die abgeschnittene SVD
+(@bemerkung:anmerkungen-zur-methodenwahl) oder die Tikhonov-Regularisierung
+(Ridge-Regression, @beispiel:kkt-stationaritaet-fuer-ridge).
 
 <h3 id="sec-7.6-vergleich">Praktischer Methodenvergleich</h3>
 
@@ -187,7 +195,7 @@ Warum dann nicht immer die SVD? Weil sie am teuersten ist.
   @kap:svd, hier als gezielte Glättung eines fast singulären Problems.
 - Alle drei Methoden haben für $m \gg n$ eine
   :k[Komplexität]{#big-o-notation .hilfreich} von
-  $O(mn^2 + n^3)$, aber die Konstanten unterscheiden sich deutlich: Cholesky auf
+  $O(mn^2)$, aber die Konstanten unterscheiden sich deutlich: Cholesky auf
   $\bA^\top\bA$ braucht etwa halb so viele Operationen wie Householder-QR, die SVD ein
   Mehrfaches davon.
 :::
@@ -200,6 +208,7 @@ Warum dann nicht immer die SVD? Weil sie am teuersten ist.
 <p className="mt-2 text-sm">Für $m \gg n$ läuft QR gegen das Doppelte der Normalengleichungen: Stabilität kostet einen konstanten Faktor, keine Größenordnung.</p>
 :::
 
+::::vertiefung[In R: ein KQ-Problem, drei Verfahren]
 :::beispiel[(Ein KQ-Problem, drei Verfahren)]
 Wir rechnen eine Regression mit *fast kollinearen* Spalten, deren wahre Lösung wir kennen:
 
@@ -235,17 +244,18 @@ sapply(list("Normalengl." = beta_ne, QR = beta_qr, SVD = beta_svd), fehler)
 Die Normalengleichungen liefern einen Fehler von etwa $10^{-2}$, passend zu
 $\kappa_2(\bA)^2\,\eps_{\text{mach}} \approx 4 \cdot 10^{13} \cdot 2 \cdot 10^{-16} \approx 10^{-2}$.
 Es bleiben nur zwei bis drei korrekte Stellen, obwohl wir die Matrixinversion vermieden
-haben: Das Problem ist die quadrierte Konditionszahl, nicht (nur) `solve(M)`. QR und SVD
-liefern Fehler von rund $10^{-11}$ und $10^{-10}$, im Rahmen von
-$\kappa_2(\bA)\,\eps_{\text{mach}} \approx 10^{-9}$, also rund zehn korrekte Stellen.
+haben: Das Problem ist die quadrierte Konditionszahl, nicht (nur) `solve(M)`. Die Fehler
+von QR und SVD liegen beide unter
+$\kappa_2(\bA)\,\eps_{\text{mach}} \approx 10^{-9}$, also bleiben mindestens neun korrekte Stellen.
 :::
+::::
 
 :::interaktiv[Wie viele der 16 Stellen überleben?]
-<p className="mb-2 text-sm">Wie viele Stellen eine berechnete Lösung behält, hängt von der :k[Maschinengenauigkeit]{#machine-epsilon .hilfreich} $\eps$, von $\kappa_2(\bA)$ und vom relativen Residuum $\rho = \left\|\br\right\|_2 / \left\|\proj_{\col(\bA)}\bb\right\|_2 = \tan(\theta)$ ab. Im Beispiel war das Residuum null; was ändert sich, wenn es groß ist? Erst schätzen, dann im Widget nachsehen.</p>
+<p className="mb-2 text-sm">Wie viele Stellen eine berechnete Lösung behält, hängt von der :k[Maschinengenauigkeit]{#machine-epsilon .hilfreich} $\eps$, von $\kappa_2(\bA)$ und vom relativen Residuum $\rho = \left\|\br\right\|_2 / \left\|\proj_{\col(\bA)}\bb\right\|_2 = \tan(\theta)$ ab, mit dem Winkel $\theta$ zwischen $\bb$ und $\col(\bA)$ aus @sec:kondition. Was ändert sich, wenn das Residuum groß ist? Erst schätzen, dann im Widget nachsehen.</p>
 
 <AccuracyWidget />
 
-<p className="mt-2 text-sm">Bei den Normalengleichungen wirkt $\corange{\kappa_2(\bA)}^2$ auch dort, wo das Problem selbst nur $\corange{\kappa_2(\bA)}$ verlangt; das trennt sie bei kleinem Residuum von QR.</p>
+<p className="mt-2 text-sm">Bei den Normalengleichungen wirkt $\corange{\kappa_2(\bA)}^2$ auch dort, wo das Problem selbst nur $\corange{\kappa_2(\bA)}$ verlangt; das trennt sie bei kleinem Residuum von QR. Bei großem Residuum ($\rho\,\corange{\kappa_2(\bA)} > 1$) verlangt schon das Problem $\corange{\kappa_2(\bA)}^2$, und auch QR verliert entsprechend viele Stellen.</p>
 :::
 
 <h3 id="sec-7.6-zusammenfassung">Zusammenfassung: das Kapitel im Überblick</h3>
@@ -263,7 +273,7 @@ Die Bausteine des Kapitels:
   $O(\kappa_2(\bA)^2)$, also die quadrierte Konditionszahl.
 - **Normalengleichungen + Cholesky** (@sec:normalengleichungen): löse
   $\bA^\top\bA\,\bx = \bA^\top\bb$ per Cholesky, möglich, weil $\bA^\top\bA$ für
-  $\rang(\bA) = n$ :k[SPD]{#positive-definite} ist; $O(mn^2 + n^3)$. Schnell, aber
+  $\rang(\bA) = n$ :k[SPD]{#positive-definite} ist; $O(mn^2)$ für $m \gg n$. Schnell, aber
   wegen $\kappa_2(\bA^\top\bA) = \kappa_2(\bA)^2$ potenziell instabil. Und: keine
   Matrix explizit invertieren.
 - **QR-Zerlegung** (Abschnitte @num:kq/qr–@num:kq/givens-householder):
@@ -272,7 +282,7 @@ Die Bausteine des Kapitels:
   $\bQ^\top\bb = \left(\begin{smallmatrix} \bc_1 \\ \bc_2 \end{smallmatrix}\right)$;
   $O(mn^2)$. Stabil, quadriert die Kondition nicht und ist die Standardwahl.
 - **SVD und Pseudoinverse** (dieser Abschnitt):
-  $\wh{\bx} = \bA\pinv\bb$; $O(\min(m^2n,\, mn^2))$ mit großen
+  $\wh{\bx} = \bA\pinv\bb$; $O(mn^2)$ mit großen
   Konstanten. Am stabilsten, funktioniert auch für rangdefiziente $\bA$ und
   liefert dann die Minimal-Norm-Lösung.
 
@@ -289,12 +299,13 @@ Die Bausteine des Kapitels:
 ::::quiz
 
 :::zahlfrage{loesung=1.87 toleranz=0.1}
-Stellen wir im Aufwands-Widget das Seitenverhältnis auf $m/n = 10$. Welchen Wert zeigt der
-Marker für $W(\text{QR}) / W(\text{NE})$?
+Householder-QR kostet etwa $W_{\text{QR}} = mn^2 - n^3/3$ Operationen, der Weg über die
+Normalengleichungen $W_{\text{NE}} = mn^2/2 + n^3/6$. Um
+welchen Faktor ist QR bei $m = 10\,n$ teurer?
 
-Mit $W_{\text{NE}} = mn^2/2 + n^3/6$ und $W_{\text{QR}} = mn^2 - n^3/3$ ist das Verhältnis
-$(r - 1/3)/(r/2 + 1/6)$ mit $r = m/n$, für $r = 10$ also $9{,}667/5{,}167 = 1{,}87$. Es
-hängt nur von $r$ ab, nicht von $n$; der $n$-Regler ändert daran nichts.
+Mit $m = 10\,n$ ist $W_{\text{QR}} = (10 - \tfrac{1}{3})\,n^3$ und
+$W_{\text{NE}} = (5 + \tfrac{1}{6})\,n^3$, das Verhältnis also $9{,}667/5{,}167 = 1{,}87$.
+$n$ kürzt sich heraus: Der Faktor hängt nur vom Seitenverhältnis $m/n$ ab.
 :::
 
 :::frage{falsch}
@@ -306,13 +317,14 @@ bis 18). Für gut konditionierte Probleme ist dieser Aufwand nicht zu
 rechtfertigen; sinnvoll wird die SVD bei (fast) rangdefizientem $\bA$ (@bemerkung:anmerkungen-zur-methodenwahl).
 :::
 
-:::frage{wahr}
-Die Pseudoinverse regularisiert exakt unidentifizierte Nullraumanteile, aber keine kleinen
-positiven Singulärwerte.
+:::frage{falsch}
+Hat $\bA$ die Singulärwerte $1$ und $10^{-10}$, so lässt die Pseudoinverse die Richtung
+zum kleinen Singulärwert weg.
 
-Für $\sigma_i > 0$ steht in $\bSigma_r^{-1}$ der Faktor $1/\sigma_i$, und der wird bei
-kleinem $\sigma_i$ riesig. Gegen einen Fast-Rangdefekt helfen erst die abgeschnittene SVD oder
-Tikhonov-Regularisierung.
+Weggelassen werden nur Singulärwerte, die exakt null sind (erst Routinen wie `MASS::ginv`
+schneiden schon unter $\sqrt{\eps_{\text{mach}}}\,\sigma_1 \approx 1{,}5 \cdot 10^{-8}$ ab). Hier ist $r = 2$, und in
+$\bSigma_r^{-1}$ steht der Faktor $1/\sigma_2 = 10^{10}$. Dagegen müssen wir selbst etwas
+tun: abschneiden (abgeschnittene SVD) oder dämpfen (Tikhonov-Regularisierung).
 :::
 
 :::frage{wahr}

@@ -105,25 +105,8 @@ f(c\,\cblue{x}, \cgreen{y})
 $$
 
 Halten wir umgekehrt $\cblue{x}$ fest, läuft dieselbe Rechnung im zweiten
-Argument:
-
-$$
-\begin{aligned}
-f(\cblue{x}, \cgreen{y_1} + \cgreen{y_2})
-&= \cblue{x}\,(\cgreen{y_1} + \cgreen{y_2})
- = \cblue{x}\cgreen{y_1} + \cblue{x}\cgreen{y_2}
- = f(\cblue{x}, \cgreen{y_1}) + f(\cblue{x}, \cgreen{y_2}) , \\
-f(\cblue{x}, c\,\cgreen{y})
-&= \cblue{x}\,(c\,\cgreen{y}) = c\,(\cblue{x}\cgreen{y})
- = c\,f(\cblue{x}, \cgreen{y}) .
-\end{aligned}
-$$
-
-Die Funktion ist also **in jedem Argument einzeln** linear. Dieselbe Rechnung
-ohne die geometrische Deutung zeigt zugleich, dass die Multiplikation reeller
-Zahlen $(\cblue{x_1}, \cgreen{x_2}) \mapsto \cblue{x_1}\cgreen{x_2}$ bilinear
-ist; gebraucht haben wir nur Distributiv-, Assoziativ- und Kommutativgesetz in
-$\R$.
+Argument. Die Funktion ist also **in jedem Argument einzeln** linear; gebraucht
+haben wir nur Distributiv-, Assoziativ- und Kommutativgesetz in $\R$.
 :::
 
 :::interaktiv[Verdoppeln, einmal beide Seiten und einmal nur eine]
@@ -181,10 +164,29 @@ $(c\cblue{\bA})(c\cgreen{\bB}) = \cred{c^2}\,\corange{\bA\bB}$, wie es
 @bemerkung:bilinear-und-eine-warnung für $n = 2$ vorhersagt.
 :::
 
+:::beispiel[#kovarianz-ist-bilinear (Die Kovarianz ist bilinear)]
+Die Kovarianz zweier Zufallsvariablen ist bilinear:
+$\cov(\cblue{aX + bY}, \cgreen{Z}) = a\,\cov(\cblue{X}, \cgreen{Z}) + b\,\cov(\cblue{Y}, \cgreen{Z})$,
+ebenso im zweiten Argument. Die Regel
+$\var(cX) = \cov(cX, cX) = \cred{c^2}\,\var(X)$ ist der Fall $n = 2$ von
+@bemerkung:bilinear-und-eine-warnung.
+:::
+
 ### Darstellung durch Koeffizienten
 
 Sind die beteiligten Räume Koordinatenräume, lässt sich jede multilineare
-Abbildung durch eine endliche Liste von Zahlen vollständig beschreiben.
+Abbildung durch eine endliche Liste von Zahlen vollständig beschreiben. Für
+bilineares $T\colon \R^2 \times \R^2 \to \R$ sehen wir das direkt: Wir schreiben
+$\bx = x_1\be_1 + x_2\be_2$, $\by = y_1\be_1 + y_2\be_2$ und ziehen erst die
+eine, dann die andere Summe aus $T$ heraus:
+
+$$
+T(\bx, \by) = x_1 y_1\,\corange{T(\be_1, \be_1)} + x_1 y_2\,\corange{T(\be_1, \be_2)}
++ x_2 y_1\,\corange{T(\be_2, \be_1)} + x_2 y_2\,\corange{T(\be_2, \be_2)} .
+$$
+
+Die vier Zahlen $\corange{T(\be_{i_1}, \be_{i_2})}$ legen $T$ also fest. Der
+Satz sagt dasselbe für $k$ Argumente und Werte im $\R^m$.
 
 :::satz[#darstellung-multilinearer-abbildungen (Darstellung multilinearer Abbildungen)]
 Eine Abbildung $T\colon \R^{n_1} \times \cdots \times \R^{n_k} \to \R^m$ ist
@@ -239,20 +241,21 @@ an der hier die $j$-te Komponente von $T(\be_{i_1}, \dots, \be_{i_k})$ auftaucht
 
 Es sind $n_1 n_2 \cdots n_k \cdot m$ Koeffizienten. Die Flächenfunktion aus
 @beispiel:flaeche-eines-rechtecks ($k = 2$, $n_1 = n_2 = m = 1$) kommt mit der
-einzigen Zahl $a_{1,1,1} = 1$ aus, ein bilineares
-$T\colon \R^2 \times \R^2 \to \R$ braucht schon $2 \cdot 2 \cdot 1 = 4$. Wie wir
-diese Zahlen anordnen, ist das Thema von @sec:tensoren.
+einzigen Zahl $a_{1,1,1} = 1$ aus, das bilineare $T$ von oben braucht
+$2 \cdot 2 \cdot 1 = 4$. Wie wir diese Zahlen anordnen, ist das Thema von
+@sec:tensoren.
 
 ### Selbsttest
 
 ::::quiz
 
-:::frage{wahr}
-Wenn im Rechteck-Widget eine Seite null ist, ist das Verhältnis der Flächen vor
-und nach dem Verdoppeln nicht definiert.
+:::frage{falsch}
+Die Addition $f\colon \R \times \R \to \R$, $(x, y) \mapsto x + y$, ist bilinear.
 
-Das Widget zeigt dann zwei Flächen mit Wert null. Der Quotient wäre $0/0$;
-darum entscheidet dieser Randfall nicht zwischen Linearität und Bilinearität.
+Halten wir $y$ fest, so ist $x \mapsto x + y$ für $y \neq 0$ nicht linear:
+$f(2 \cdot 1, 1) = 3$, aber $2\,f(1, 1) = 4$. Die Addition ist linear auf dem
+Paar $(x, y)$, die Multiplikation aus @beispiel:flaeche-eines-rechtecks linear
+in jedem Argument einzeln.
 :::
 
 :::frage{wahr}

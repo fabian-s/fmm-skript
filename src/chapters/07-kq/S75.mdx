@@ -9,13 +9,13 @@ import { GivensWidget, HouseholderWidget, AusloeschungWidget } from "./widgets/S
 
 Sobald eine :d[QR-Zerlegung]{#qr-zerlegung .hilfreich} von $\bA$ vorliegt, schrumpft das
 :d[Kleinste-Quadrate-Problem]{#kleinste-quadrate-problem-kq-problem} auf das Dreieckssystem $\bR\,\wh{\bx} = \bc_1$ (@sec:qr).
-Offen blieb, wie wir die :k[Orthogonalmatrix]{#orthogonal-matrix .wichtig} $\bQ$ finden. Die
+Offen blieb, wie wir die :k[Orthogonalmatrix]{#orthogonal-matrix .wichtig} $\bQ$ stabil finden. Die
 Strategie kennen wir vom :k[Gauß-Verfahren]{#gaussian-elimination .hilfreich}: Wir gehen von links
 nach rechts durch die Spalten von $\bA$ und erzeugen Nullen unter der Diagonalen, diesmal
 durch Multiplikation von links mit Orthogonalmatrizen $\bQ_k$. Sie erhalten die
 :k[euklidische Norm]{#euclidean-norm} und damit das KQ-Kriterium; ihr Produkt ist
 $\bQ^\top$. Die beiden gängigsten Bausteine sind die *Givens-Rotation* und die
-*Householder-Spiegelung* (engl. *Householder reflection*).
+*Householder-Spiegelung*.
 
 <h3 id="sec-7.5-aufgabe">Die Eliminationsaufgabe</h3>
 
@@ -31,8 +31,8 @@ $$
 
 Der Wert $\alpha$ ist dabei nicht frei wählbar: Orthogonale Abbildungen erhalten Normen,
 also muss die gesamte „Länge“ des hinteren Teilvektors $(a_k, \ldots, a_n)^\top$ in der
-$k$-ten Komponente landen. Es genügt deshalb, das Problem für diesen Teilvektor zu lösen:
-Gesucht ist zu gegebenem $\ba$ ein orthogonales $\bQ$ mit
+$k$-ten Komponente landen. Es genügt deshalb, das Problem für diesen Teilvektor zu lösen,
+den wir wieder $\ba$ nennen: Gesucht ist ein orthogonales $\bQ$ mit
 
 $$
 \bQ\ba = \alpha\,\be_1 = \alpha \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \qquad \alpha = \pm\left\|\ba\right\|_2.
@@ -42,7 +42,7 @@ Für $n = 2$ und $k = 1$ heißt das: Wir müssen $\ba$ längentreu auf die erste
 Koordinatenachse bringen. Dafür gibt es zwei naheliegende Bewegungen:
 
 - **Givens:** wir *drehen* $\ba$ auf $\alpha\,\be_1$ (eine :k[Rotation]{#rotation-matrix}),
-- **Householder:** wir *spiegeln* $\ba$ auf $\alpha\,\be_1$ (eine :k[Spiegelung]{#reflection}; mehr dazu in der Übung).
+- **Householder:** wir *spiegeln* $\ba$ auf $\alpha\,\be_1$ (eine :k[Spiegelung]{#reflection}).
 
 <h3 id="sec-7.5-givens">Givens-Rotationen</h3>
 
@@ -72,6 +72,8 @@ $$
 
 gilt $\bG\ba = \begin{pmatrix} \alpha \\ 0 \end{pmatrix} \text{ mit } \alpha = \left\|\ba\right\|_2.$
 :::
+
+:::::vertiefung[Beweis der Wahl von c und s]
 
 ::::beweis
 
@@ -109,10 +111,12 @@ $$
 
 ::::
 
-Dass $\alpha = \left\|\ba\right\|_2$ herauskommt, muss so sein, denn eine
-Orthogonalmatrix erhält die Norm. Den Drehwinkel brauchen wir nicht, $c$ und $s$ ergeben
-sich direkt aus $a_1$ und $a_2$. (Gedreht wird um $-\operatorname{atan2}(a_2, a_1)$,
-also um den Polarwinkel von $\ba$ zurück auf die Achse.)
+:::::
+
+Einen Drehwinkel brauchen wir dafür nicht. Ist $\theta$ der Winkel von der $x_1$-Achse zu $\ba$,
+so ist $c = \cos\theta$, $s = \sin\theta$, und $\bG$ dreht um $-\theta$ zurück auf
+die Achse. Deshalb steht das Minuszeichen unten links und nicht oben rechts wie in der
+gewohnten Drehmatrix.
 
 :::beispiel[#givens-rotation-beispiel (Givens-Rotation)]
 Wir eliminieren die zweite Komponente von $\ba = (\cblue{4}, \cred{3})^\top$. Zuerst die
@@ -157,9 +161,10 @@ $$
 $$
 
 Alle übrigen Komponenten bleiben unberührt. Pro Rotation gewinnen wir aber nur eine
-Null; eine ganze Spalte räumen wir mit einer Folge von Rotationen leer. Dabei ist auf die
-Reihenfolge zu achten: Schon erzeugte Nullen dürfen die nachfolgenden Rotationen nicht
-wieder auffüllen.
+Null; eine ganze Spalte räumen wir mit einer Folge von Rotationen leer. Damit spätere
+Rotationen diese Nullen nicht wieder auffüllen, gehen wir spaltenweise von links nach
+rechts vor und kombinieren in Spalte $k$ nur Zeilen ab der $k$-ten: Links davon stehen
+dort schon Nullen, und zwei Nullen bleiben unter jeder Rotation Nullen.
 
 :::bemerkung[#wann-givens (Wann Givens?)]
 Eine Givens-Rotation ändert nur zwei Zeilen; alle anderen Einträge der Matrix bleiben,
@@ -241,9 +246,15 @@ $$
 ::::
 :::::
 
+:::abbildung{bild="householder-spiegel"}
+Der Spiegel $\spann(\cbred{\bv})^\perp$ mit $\cbred{\bv} = \ba - \alpha\,\be_1$ halbiert den Winkel zwischen $\ba$
+und $\alpha\,\be_1$ und bildet $\ba$ darauf ab; für $\alpha = -\sign(a_1)\left\|\ba\right\|_2$ ist das das fernere der
+beiden Ziele (blass gestrichelt der Spiegel zum näheren).
+:::
+
 $\bH$ ist damit symmetrisch, orthogonal und selbstinvers: Eine Spiegelung, zweimal
 ausgeführt, ist die Identität. *Welchen* Spiegelvektor $\bv$ brauchen wir, damit $\ba$
-auf $\alpha\,\be_1$ landet? Das geometrische Bild zeigt es: Der Spiegel muss den Winkel
+auf $\alpha\,\be_1$ landet? Das geometrische Bild zeigt es (@abb:householder-spiegel): Der Spiegel muss den Winkel
 zwischen $\ba$ und dem Ziel halbieren, also muss $\bv$ in Richtung der Differenz
 $\ba - \alpha\,\be_1$ zeigen.
 
@@ -298,12 +309,10 @@ $$
 :::::
 
 Beide Vorzeichen von $\alpha$ erfüllen den Satz. Numerisch wählen wir
-$\alpha = -\sign(a_1)\left\|\ba\right\|_2$: Dann ist
-$v_1 = a_1 - \alpha = a_1 + \sign(a_1)\left\|\ba\right\|_2$ eine Summe zweier Zahlen
+$\alpha = -\sign(a_1)\left\|\ba\right\|_2$ mit $\sign(0) := 1$: Dann ist
+$v_1 = a_1 + \sign(a_1)\left\|\ba\right\|_2$ eine Summe zweier Zahlen
 gleichen Vorzeichens, und es droht keine :k[Auslöschung]{#cancellation .hilfreich}
-(@bemerkung:vorzeichenwahl). Dabei gilt $\sign(0) := 1$, sonst wäre für $a_1 = 0$ auch
-$\alpha = 0$ und die Spiegelung träfe nicht mehr die Achse. Für $\ba = \bnull$ ist nichts
-zu eliminieren.
+(@bemerkung:vorzeichenwahl).
 
 :::beispiel[#householder-spiegelung-beispiel (Householder-Spiegelung)]
 Wir suchen die Householder-Spiegelung, die in $\ba = (1, 2, 2)^\top$ alle Komponenten außer
@@ -337,7 +346,7 @@ beide Komponenten unterhalb der ersten sind mit *einer* Spiegelung verschwunden.
 :::
 
 :::interaktiv[Warum wird der v-Anteil zweimal abgezogen?]
-<p className="mb-2 text-sm">Der Faktor 2 in $\bH = \bI - 2\bP$ ist wesentlich. Zerlegen wir die Spiegelung in ihre beiden Hälften: Der Wanderpunkt $\bw(t) = \ba - t\,\bv\,\frac{\bv^\top\ba}{\bv^\top\bv}$ startet bei $t = 0$ in $\ba$. Wo liegt er bei $t = 1$, und was ist dort mit seiner Länge?</p>
+<p className="mb-2 text-sm">Der Faktor 2 in $\bH = \bI - 2\bP$ ist wesentlich. Zerlegen wir die Spiegelung in ihre beiden Hälften: Der Wanderpunkt $\bw(\tau) = \ba - \tau\,\bv\,\frac{\bv^\top\ba}{\bv^\top\bv}$ startet bei $\tau = 0$ in $\ba$. Wo liegt er bei $\tau = 1$, und was ist dort mit seiner Länge?</p>
 
 <HouseholderWidget />
 
@@ -358,7 +367,7 @@ $$
 $$
 
 (mit $\sign(0) := 1$) kann das nicht passieren. Geometrisch spiegeln wir damit stets auf das Ziel, das
-*weiter* von $\ba$ entfernt liegt.
+*weiter* von $\ba$ entfernt liegt (@abb:householder-spiegel).
 :::
 
 :::interaktiv[Zwei Vorzeichen für α im Vergleich]
@@ -415,8 +424,7 @@ anschließend $\bR\,\wh{\bx} = \bc_1$ per :k[Rücksubstitution]{#triangular-solv
 
 Für voll besetzte Matrizen ist **Householder** die Standardwahl: weniger Operationen,
 sehr gute numerische Stabilität; so arbeiten die QR-Löser gängiger Software (etwa hinter
-`lm()` in R). **Givens** lohnt sich, wenn :k[Dünnbesetztheit]{#sparse-matrix}
-(sparsity) erhalten bleiben soll oder nur einzelne Einträge zu eliminieren sind. Beide
+`lm()` in R). **Givens** lohnt sich für einzelne Nullen (@bemerkung:wann-givens). Beide
 vermeiden das Quadrieren der :k[Konditionszahl]{#condition-number}, das den Weg über die
 Normalengleichungen belastet; den Methodenvergleich zieht @sec:pseudoinverse.
 
@@ -442,13 +450,13 @@ Das ist die Arbeitsteilung: Givens fasst nur zwei Zeilen an und erhält deshalb
 (@bemerkung:wann-givens).
 :::
 
-:::frage{wahr}
-$\alpha = -\sign(a_1)\left\|\ba\right\|_2$ ist die numerisch sichere Wahl, weil dann
-$v_1$ aus einer Addition gleicher Vorzeichen entsteht.
+:::zahlfrage{loesung=8 toleranz=0.01}
+Wir spiegeln $\ba = (3, 4)^\top$ mit der numerisch sicheren Vorzeichenwahl auf die erste
+Achse. Wie groß ist die erste Komponente $v_1$ des Spiegelvektors $\bv = \ba - \alpha\,\be_1$?
 
-Dann ist $v_1 = a_1 + \sign(a_1)\left\|\ba\right\|_2$, und bei einer Addition zweier
-Zahlen gleichen Vorzeichens kann keine :k[Auslöschung]{#cancellation} auftreten
-(@bemerkung:vorzeichenwahl).
+Es ist $\left\|\ba\right\|_2 = 5$ und $a_1 > 0$, also $\alpha = -5$ und
+$v_1 = 3 - (-5) = 8$, eine Summe ohne :k[Auslöschung]{#cancellation}
+(@bemerkung:vorzeichenwahl). Mit $\alpha = +5$ wäre $v_1 = 3 - 5 = -2$ eine Differenz.
 :::
 
 ::::

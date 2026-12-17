@@ -69,7 +69,12 @@ Beweis des folgenden Satzes braucht @eq:beschraenkte-bilineare-abbildung für de
 Kreuzterm.
 :::
 
-Die Regel selbst sieht aus wie die aus der Schule.
+Die Regel selbst sieht aus wie die aus der Schule (@abb:produktregel-rechteck).
+
+:::abbildung{bild="produktregel-rechteck"}
+Skalarer Fall: Wächst $x$ um $h$, so wächst die Fläche $\cblue{f(x)\,g(x)}$ um die beiden
+grünen Streifen; die rote Ecke ist von der Ordnung $h^2$.
+:::
 
 :::satz[#produktregel (Produktregel)]
 Seien $\D$, $\E_1$, $\E_2$ und $\mathbb{B}$ normierte Vektorräume,
@@ -84,6 +89,13 @@ $$ {#eq-produktregel}
 + \inner{\cblue{f(\bx)},\, \cgreen{D_{\bx} g(\bh)}} .
 $$
 :::
+
+Zum Beweis ersetzen wir $f$ und $g$ durch ihre linearen Approximationen und
+multiplizieren aus: Die beiden gemischten Terme bilden die Ableitung, das Produkt
+der beiden Zuwächse ist von der Ordnung $\left\|\bh\right\|^2$, wie die rote Ecke
+in @abb:produktregel-rechteck.
+
+:::::vertiefung[Beweis der Produktregel]
 
 ::::beweis
 
@@ -132,7 +144,7 @@ $$
 :::
 
 :::schritt
-Der Kreuzterm ist von der Ordnung $\left\|\bh\right\|^2$:
+Der Kreuzterm ist von der Ordnung $\left\|\bh\right\|^2$ (@abb:produktregel-rechteck):
 
 $$
 \left\|\inner{\cgreen{D_{\bx} f(\bh)},\, \cgreen{D_{\bx} g(\bh)}}\right\|
@@ -183,6 +195,8 @@ und das ist @definition:frechet-ableitung mit $\cgreen{D_{\bx} b} = \cgreen{L}$.
 
 ::::
 
+:::::
+
 Die Reihenfolge in @eq:produktregel ist verbindlich. Sobald das Produkt nicht
 kommutativ ist, etwa beim Matrixprodukt, steht der abgeleitete Faktor dort, wo
 vorher der ursprüngliche stand.
@@ -217,8 +231,11 @@ b(\bx) = \cblue{f(\bx)^\top g(\bx)}
 + \cblue{f(\bx)^\top}\corange{\bJ_g(\bx)} .
 $$
 
-Die Formate passen: $1 \times m$ mal $m \times n$ ergibt $1 \times n$, das Format
-eines :d[Gradienten]{#gradient} auf dem $\R^n$.
+Denn mit $\cgreen{D_{\bx} f(\bh)} = \corange{\bJ_f(\bx)}\bh$ steht in @eq:produktregel
+$(\bJ_f\bh)^\top g + f^\top\bJ_g\bh$, und die Zahl $(\bJ_f\bh)^\top g$ ist gleich ihrer
+Transponierten $g^\top\bJ_f\bh$. Die Formate passen: $1 \times m$ mal
+$m \times n$ ergibt $1 \times n$, das Format eines :d[Gradienten]{#gradient} auf dem
+$\R^n$.
 
 *Spur eines Matrixprodukts*, $\D = \R$:
 
@@ -290,7 +307,8 @@ $$
 \end{aligned}
 $$
 
-Der Strafterm ist derselbe Fall mit $\cblue{f(\bbeta)} = \bbeta$ und
+Ausmultipliziert liefern @beispiel:gradient-einer-linearen-funktion und
+@satz:gradient-der-quadratischen-form dasselbe. Der Strafterm ist derselbe Fall mit $\cblue{f(\bbeta)} = \bbeta$ und
 $\corange{\bJ_f(\bbeta)} = \bI_p$, sein Gradient also $2\lambda\bbeta^\top$.
 Zusammen ergibt die Linearität aus @sec:stetigkeit
 
@@ -302,12 +320,12 @@ $$
 Nullsetzen führt auf $(\bX^\top\bX + \lambda\bI_p)\bbeta = \bX^\top\by$, also
 auf die Normalengleichungen aus
 @sec:kq/normalengleichungen mit einem Zuschlag auf der Diagonalen. Für
-$\lambda > 0$ ist $\bX^\top\bX + \lambda\bI_p$ stets
+$\lambda > 0$ ist $\bX^\top\bX + \lambda\bI_p$
 :k[positiv definit]{#positive-definite .hilfreich} und invertierbar, das gestrafte System
 also *eindeutig* lösbar. Ohne Strafterm haben die Normalengleichungen auch bei
 Rangdefizit von $\bX$ Lösungen, aber keine eindeutige.
 
-Ein Zahlenbeispiel zur Kontrolle: Mit
+Zur Kontrolle: Mit
 
 $$
 \bX = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3\end{pmatrix} , \qquad
@@ -316,12 +334,12 @@ $$
 
 ist $\bX^\top\bX = \bigl(\begin{smallmatrix} 3 & 6 \\ 6 & 14\end{smallmatrix}\bigr)$
 und $\bX^\top\by = (5, 11)^\top$. An der Stelle $\bbeta = (0{,}5,\ 0{,}4)^\top$
-liefert @eq:ridge-regression den Gradienten $(-0{,}7,\ -3{,}6)$, was ein numerischer
+liefert @eq:ridge-regression den Gradienten $(-0{,}7,\ -3{,}6)$, was ein
 Differenzenquotient bestätigt. Die Lösung des gestraften Systems ist
 $\bbeta = (0{,}341,\ 0{,}578)^\top$ gegenüber $(0{,}667,\ 0{,}500)^\top$ ohne
-Strafterm. Die Länge des Koeffizientenvektors sinkt dabei von $0{,}833$ auf
+Strafterm. Die Länge des Koeffizientenvektors sinkt von $0{,}833$ auf
 $0{,}671$, die zweite Komponente wächst dagegen leicht: Der Strafterm verkürzt
-den Vektor, nicht jede einzelne Komponente.
+den Vektor, nicht jede Komponente.
 :::
 
 ### Die Kettenregel
@@ -342,8 +360,15 @@ $$
 :::
 
 Rechts steht die Verkettung zweier linearer Abbildungen. In Koordinaten wird
-daraus ein Matrixprodukt, dessen Reihenfolge die Verkettung spiegelt: Zuerst
-wirkt $\cgreen{D_{\bx} f}$, also steht es rechts.
+daraus ein Matrixprodukt:
+$\cgreen{(D_{\by} g \circ D_{\bx} f)(\bh)} = \corange{\bJ_g(\by)}\bigl(\corange{\bJ_f(\bx)}\bh\bigr)$.
+Die Matrix, die zuerst wirkt, steht direkt vor $\bh$, also rechts.
+
+Die Beweisidee: Der Zuwachs $\bk = f(\bx + \bh) - f(\bx)$ ist höchstens ein festes
+Vielfaches von $\left\|\bh\right\|$, deshalb bleibt der Rest von $g$, der an
+$\bk$ gemessen klein ist, auch an $\bh$ gemessen klein.
+
+:::::vertiefung[Beweis der Kettenregel]
 
 ::::beweis
 
@@ -423,6 +448,8 @@ Schranke $M_g M_f$, also ist @definition:frechet-ableitung erfüllt.
 
 ::::
 
+:::::
+
 :::beispiel[#die-kettenregel-in-fuenf-bauformen (Die Kettenregel in fünf Bauformen)]
 Wie bei der Produktregel hängt das Aussehen an den beteiligten Räumen.
 
@@ -474,7 +501,23 @@ $\cgreen{D_{\bY} g(\bH)} = \tr\bigl((\partial g/\partial\bY)^\top\bH\bigr)$,
 hier mit der Richtung $\bH = \partial\bF(x)/\partial x$.
 :::
 
-Die dritte Voreinstellung des folgenden Widgets, $h(x) = \sqrt{x^2}$, ist ein
+:::beispiel[#kettenregel-kurve-dann-feld (Formate und Reihenfolge)]
+Seien $f\colon \R \to \R^2$, $f(t) = (t,\ t^2)^\top$, und $g\colon \R^2 \to \R$,
+$g(\by) = y_1y_2$ mit $\corange{\bJ_g(\by)} = (y_2,\ y_1)$. Dann ist
+$(g \circ f)(t) = t^3$ mit Ableitung $3t^2$, und die dritte Bauform gibt dasselbe:
+
+$$
+\corange{\bJ_g\bigl(f(t)\bigr)}\,\corange{\bJ_f(t)}
+= \underbrace{\begin{pmatrix} t^2 & t \end{pmatrix}}_{1 \times 2}
+\underbrace{\begin{pmatrix} 1 \\ 2t \end{pmatrix}}_{2 \times 1}
+= t^2 + 2t^2 = 3t^2 .
+$$
+
+In vertauschter Reihenfolge wäre das Produkt auch definiert, aber eine
+$2 \times 2$-Matrix und keine Zahl.
+:::
+
+Die zweite Voreinstellung des folgenden Widgets, $h(x) = \sqrt{x^2}$, ist ein
 Grenzfall: Zum Nullpunkt hin wächst die äußere Rate über jede Grenze, während die
 innere gegen null geht. Was kommt dann heraus, und was passiert bei $x = 0$ selbst?
 
@@ -571,7 +614,7 @@ und damit $\corange{\nabla\ell(\bbeta)} = \wh{y}\,\bx^\top$. Das Vorzeichen ist
 hier positiv, und erst so fügen sich beide Fälle zusammen zu
 
 $$ {#eq-gradient-des-logistischen-verlusts-2}
-\corange{\nabla \ell(\bbeta)} = \bigl(\wh{y} - y\bigr)\bx^\top .
+\corange{\nabla \ell(\bbeta)} = \bigl(\wh{y} - y\bigr)\bx^\top \in \R^{1 \times p} .
 $$
 
 Ein Zahlenbeispiel, beide Fälle numerisch geprüft: Für
@@ -662,6 +705,12 @@ $$
 Bevor wir weiterlesen, lohnt der eigene Versuch: Welche innere und welche äußere
 Funktion bieten sich an?
 
+:::abbildung{bild="norm-kegel"}
+Graph von $\left\|\bx\right\|_2$: ein Kegel. Über $\bx = (3, 4)^\top$ steigt die Mantellinie
+mit Steigung $1$ radial nach außen, in Richtung des Gradienten $(0{,}6,\ 0{,}8)$ (orange);
+in der Spitze gibt es keinen Gradienten.
+:::
+
 :::beispiel[#gradient-der-euklidischen-norm (Gradient der euklidischen Norm)]
 Wir zerlegen $\cblue{h} = \cblue{g} \circ \cblue{f}$ mit
 
@@ -681,7 +730,7 @@ $$
 $$
 
 Der Gradient der Norm ist also der auf Länge $1$ normierte Vektor selbst, als
-Zeile geschrieben. Er zeigt radial vom Ursprung weg: Am schnellsten wächst der Abstand zum Ursprung, wenn wir uns direkt von ihm
+Zeile geschrieben. Er zeigt radial vom Ursprung weg (@abb:norm-kegel): Am schnellsten wächst der Abstand zum Ursprung, wenn wir uns direkt von ihm
 entfernen. Für $\bx = (3, 4)^\top$ etwa ist
 $\corange{\nabla h(\bx)} = (0{,}6,\ 0{,}8)$, für $\bx = (1, -2, 2)^\top$
 entsprechend $(1/3,\ -2/3,\ 2/3)$.

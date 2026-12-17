@@ -119,7 +119,7 @@ function ZahlenTensor() {
           const aktiv = nummer === k;
           return (
             <g key={nummer} onClick={() => setK(nummer)} style={{ cursor: "pointer" }}>
-              <text x={x} y={y - 7} fill={aktiv ? ORANGE : "var(--w-muted)"} fontSize="12">k = {nummer}</text>
+              <text x={x} y={y - 7} fill={aktiv ? ORANGE : "var(--w-muted)"} fontSize="12">ℓ = {nummer}</text>
               <rect x={x} y={y} width="120" height="120" fill="var(--w-bg)" stroke={aktiv ? ORANGE : GRAU} strokeWidth={aktiv ? 3 : 1} />
               <MatrixZellen matrix={SCHEIBEN[nummer - 1]} farbe={aktiv ? ORANGE : GRAU} x={x} y={y} groesse={120} />
             </g>
@@ -136,11 +136,11 @@ function ZahlenTensor() {
           azimuth={sicht.azimuth}
           elevation={sicht.elevation}
           onViewChange={setSicht}
-          labels={{ x: "j", y: "i", z: `Tᵢⱼ${k}` }}
-          ariaLabel={`Höhenfeld der ausgewählten Matrixscheibe k gleich ${k}.`}
+          labels={{ x: "j", y: "i", z: `Tᵢⱼ,${k}` }}
+          ariaLabel={`Höhenfeld der ausgewählten Matrixscheibe ℓ gleich ${k}.`}
         />
       </div>
-      <Slider label="Scheibe k" value={k} onChange={(wert) => setK(Math.round(wert))} min={1} max={4} step={1} accent={ORANGE} fmt={(wert) => String(Math.round(wert))} />
+      <Slider label="Scheibe ℓ" value={k} onChange={(wert) => setK(Math.round(wert))} min={1} max={4} step={1} accent={ORANGE} fmt={(wert) => String(Math.round(wert))} />
       <ViewControls value={sicht} onChange={setSicht} />
       <div className="mt-2 flex flex-wrap gap-x-4 text-xs" aria-label="Legende">
         <span style={{ color: ORANGE }}>Orange: gewählte Scheibe und ihr Höhenfeld</span>
@@ -148,12 +148,12 @@ function ZahlenTensor() {
       </div>
       <Verdikt kind={k === 1 ? "neutral" : "ok"}>
         {k === 1
-          ? "Für k = 1 ist die Scheibe ohne besondere Struktur: Das Höhenfeld ist eine zerklüftete Treppe, jeder Eintrag ein Plateau."
+          ? "Für ℓ = 1 ist die Scheibe ohne besondere Struktur: Das Höhenfeld ist eine zerklüftete Treppe, jeder Eintrag ein Plateau."
           : k === 2
             ? "Die dritte Zeile dieser Scheibe ist konstant 3. Im Höhenfeld liegt dort ein waagerechtes Band auf Höhe 3 – der Index i ändert nichts mehr, sobald i = 3 ist."
             : k === 3
-              ? "Diese Scheibe ist symmetrisch, Tᵢⱼ₃ = Tⱼᵢ₃. Das Höhenfeld ist deshalb spiegelbildlich zur Diagonalen i = j; Vertauschen der ersten beiden Indizes ändert nichts."
-              : "Ein einziger Ausreißer T₂₃₄ = 5 ragt heraus, alle übrigen Einträge liegen zwischen −1 und 1: ein Turm auf flachem Feld. Der dritte Index wählt also nicht nur andere Zahlen, sondern eine andere Gestalt."}
+              ? "Diese Scheibe ist symmetrisch, Tᵢⱼ,₃ = Tⱼᵢ,₃. Das Höhenfeld ist deshalb spiegelbildlich zur Diagonalen i = j; Vertauschen der ersten beiden Indizes ändert nichts."
+              : "Ein einziger Ausreißer T₂₃,₄ = 5 ragt heraus, alle übrigen Einträge liegen zwischen −1 und 1: ein Turm auf flachem Feld. Der dritte Index wählt also nicht nur andere Zahlen, sondern eine andere Gestalt."}
       </Verdikt>
     </div>
   );

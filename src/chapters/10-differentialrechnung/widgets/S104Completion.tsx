@@ -15,7 +15,7 @@ import { ref } from "../../numbers.generated";
 /**
  * §10.4, Anwendung: Matrix Completion auf einer 2x3-Matrix mit vier
  * beobachteten Einträgen. Der alternierende Gradientenabstieg benutzt genau
- * die beiden Gradienten aus Satz 10.4.12.
+ * die beiden Gradienten aus satz:gradienten-der-completion.
  *
  * EINE EINSICHT: Zwei Modelle können denselben Verlust null erreichen und
  * trotzdem völlig verschiedene Werte für die Lücken vorhersagen — mehr Rang

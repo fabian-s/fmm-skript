@@ -181,7 +181,7 @@ export function KruemmungsVergleich() {
 
   return (
     <div className="space-y-3">
-      <Aufgabe>Stellen wir zuerst eine Vermutung für die minimale Krümmung auf und verschieben dann t.</Aufgabe>
+      <Aufgabe>Schätzen wir zuerst J bei t = −1 und schieben erst dann den Regler dorthin.</Aufgabe>
 
       <div className="flex flex-wrap gap-2">
         {ANSICHTEN.map((a) => (

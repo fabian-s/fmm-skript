@@ -12,8 +12,8 @@ Nullstelle in $(a, b)$.
 In jedem Schritt wird der Mittelpunkt $m = (a + b)/2$ ausgewertet, und die
 Hälfte, in der der Vorzeichenwechsel liegt, wird zum neuen Intervall. Die
 Intervalllänge halbiert sich also pro Schritt, der Fehler fällt garantiert
-wie $2^{-k}$: Für die Genauigkeit $\epsilon$ genügen
-$\lceil \log_2((b - a)/\epsilon) \rceil$ Halbierungen.
+wie $2^{-k}$: Für die Genauigkeit $\eps$ genügen
+$\lceil \log_2((b - a)/\eps) \rceil$ Halbierungen.
 
 Ein Zahlenbeispiel: $f(x) = x^2 - 2$ auf $[1, 2]$ hat $f(1) = -1 < 0$ und
 $f(2) = 2 > 0$. Nach einem Schritt bleibt $[1;\ 1{,}5]$, nach zweien

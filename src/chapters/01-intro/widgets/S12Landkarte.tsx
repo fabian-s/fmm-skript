@@ -1,5 +1,6 @@
 import { Aufgabe, ConceptFlow, FMM_COLORS, type FlowEdge, type FlowNode } from "../../../lib";
 import { chapters } from "../../index";
+import { num } from "../../numbers.generated";
 
 /**
  * Einsicht: Ein angeklicktes Kapitel macht seine unmittelbaren Voraussetzungen
@@ -10,10 +11,11 @@ import { chapters } from "../../index";
  * Provenienz: Kantenstruktur aus conceptmap.qmd des Kurs-Repos, Darstellung
  * mit der lokalen ConceptFlow-Komponente.
  * Verifizierte Zahlen (scripts/verify/REV29/01-intro-S12Landkarte.mjs,
- * 2026-08-29): 13 Kapitel (Anzahl kommt aus der Registry
- * src/chapters/index.ts), 3 Vorwissensknoten und 30 Abhängigkeiten in der
- * Kantenliste unten (5 Vorwissenskanten + 11 Lesereihenfolge + 7 Vorgriffe +
- * 7 Anker); genau 3 Kapitel bauen laut Karte direkt auf Kapitel 6 auf.
+ * 2026-08-29, Kanten nach Kap. 13 korrigiert 2026-12-16): 13 Kapitel (Anzahl
+ * kommt aus der Registry src/chapters/index.ts), 3 Vorwissensknoten und 31
+ * Abhängigkeiten in der Kantenliste unten (5 Vorwissenskanten + 11
+ * Lesereihenfolge + 7 Vorgriffe + 8 Anker); genau 3 Kapitel bauen laut Karte
+ * direkt auf Kapitel 6 auf.
  */
 
 // Kurztitel für die Kästen — der volle Titel steht in der Detailzeile.
@@ -84,8 +86,11 @@ const edges: FlowEdge[] = [
   { from: "3", to: "10", side: "left" },
   { from: "4", to: "12", side: "left" },
   { from: "10", to: "12", side: "right" },
-  { from: "11", to: "13", side: "right" },
+  // Kap. 13 stützt sich auf 1, 4, 5, 7 und 9 (Text in S12 und Konzeptkarte S131);
+  // auf Kap. 11 verweist es nirgends.
   { from: "1", to: "13", side: "left" },
+  { from: "4", to: "13", side: "left" },
+  { from: "5", to: "13", side: "left" },
   { from: "7", to: "13", side: "left" },
   { from: "9", to: "13", side: "left" },
 ];
@@ -107,9 +112,9 @@ export function KursKarte() {
           edges={edges}
           groups={[
             { key: "vor", label: "Vorwissen", color: FMM_COLORS.grau },
-            { key: "teil1", label: "Einführung und Teil 1 · Numerische lineare Algebra (Kap. 1–9)", color: FMM_COLORS.blau },
-            { key: "teil2", label: "Teil 2 · Analysis & Optimierung (Kap. 10–12)", color: FMM_COLORS.orange },
-            { key: "teil3", label: "Teil 3 · Funktionsapproximation (Kap. 13)", color: FMM_COLORS.violett },
+            { key: "teil1", label: `Einführung und Teil 1 · Numerische lineare Algebra (Kap. ${num("kap:intro")}–${num("kap:tensoren")})`, color: FMM_COLORS.blau },
+            { key: "teil2", label: `Teil 2 · Analysis & Optimierung (Kap. ${num("kap:differentialrechnung")}–${num("kap:optim")})`, color: FMM_COLORS.orange },
+            { key: "teil3", label: `Teil 3 · Funktionsapproximation (Kap. ${num("kap:funktionsapproximation")})`, color: FMM_COLORS.violett },
           ]}
           openLabel="Kapitel öffnen"
         />

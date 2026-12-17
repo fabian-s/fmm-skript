@@ -164,8 +164,8 @@ und das heißt gerade $\cblue{f(x+h)} - \cgreen{T_k(h)} = \cred{o(\left|h\right|
 *Zwei Restglieder.* Die Fassung @eq:taylorentwicklung-i-2 mit der Zwischenstelle heißt
 *Lagrange-Restglied*; sie ist eine Gleichung und liefert konkrete Schranken, sobald
 wir $f^{(k+1)}$ abschätzen können. Die $o$-Fassung @eq:taylorentwicklung-i sagt nur etwas
-über $h \to 0$. Sie ist unsere Arbeitsform, weil sie sich auf normierte Vektorräume mit
-vollständigem Zielraum überträgt.
+über $h \to 0$. Sie ist unsere Arbeitsform, weil sie auch für Funktionen mehrerer
+Variablen gilt (@satz:taylorentwicklung-ii).
 
 *Warum $\left|h\right|^k$ und nicht $\left|h\right|^{k+1}$.* Nach
 @eq:taylorentwicklung-i-2 ist der Rest sogar von der Ordnung $\left|h\right|^{k+1}$. Die
@@ -192,21 +192,6 @@ $$
 
 Die $h$-Fassung zeigt die Struktur „Näherung plus Rest", die $x_0$-Fassung eignet
 sich zum Zeichnen.
-:::
-
-:::bemerkung[#hoeher-ist-nicht-automatisch-besser (Höher ist nicht automatisch besser)]
-Oft heißt es: je höher der Grad $k$, desto besser und globaler die
-Approximation. Nahe am Entwicklungspunkt stimmt das meist, und @eq:taylorentwicklung-i-2
-erklärt, warum: Der Faktor $\left|h\right|^{k+1}/(k+1)!$ wird mit wachsendem
-$k$ rasch klein. Eine Garantie ist es nicht, denn der andere Faktor
-$f^{(k+1)}(\xi)$ kann mindestens ebenso rasch wachsen.
-
-Das Standardbeispiel ist $f(x) = 1/(1+x^2)$ mit Entwicklungspunkt $0$. Bei
-$x = 0{,}5$ fallen die Fehler der Ordnungen $k = 2, 4, 8, 16$ von
-$5{,}0 \cdot 10^{-2}$ über $1{,}3 \cdot 10^{-2}$ und $7{,}8 \cdot 10^{-4}$ auf
-$3{,}1 \cdot 10^{-6}$. Bei $x = 1{,}5$ dagegen wachsen sie: $1{,}6$, $3{,}5$, $17{,}7$ und $455$. Die :k[Taylorreihe]{#taylor-series}
-dieser Funktion konvergiert nur für $\left|x\right| < 1$, obwohl $f$ auf ganz
-$\R$ beliebig oft differenzierbar ist. Höhere Ordnung hilft also lokal, nicht global.
 :::
 
 :::beispiel[#taylorapproximation-der (Taylorapproximation der Exponentialfunktion)]
@@ -260,8 +245,28 @@ Für $x \to -\infty$ geht $e^x$ gegen null, jedes Taylorpolynom positiven Grades
 $\pm\infty$, und bei $x = -3$ wächst der Fehler beim Schritt von $T_0$ auf $T_1$ von
 $0{,}950$ auf $2{,}050$. Der Faustwert $\left|x\right|/(k+1)$, mit dem sich der Fehler
 beim Schritt auf die Ordnung $k$ multipliziert, gilt nur für kleine $\left|x\right|$;
-solange $\left|x\right|$ groß gegen $k+1$ ist, gewinnt zunächst die Potenz. Das ist @bemerkung:hoeher-ist-nicht-automatisch-besser in
-Zahlen.
+solange $\left|x\right|$ groß gegen $k+1$ ist, gewinnt zunächst die Potenz.
+:::
+
+:::abbildung{bild="taylor-konvergenzradius" breit}
+Taylorpolynome um $0$ der Ordnungen $2$, $4$ und $8$ für $\cblue{f(x)} = 1/(1+x^2)$:
+Innerhalb von $\left|x\right| < 1$ schmiegen sie sich an, außerhalb laufen sie mit
+wachsender Ordnung immer weiter weg.
+:::
+
+:::bemerkung[#hoeher-ist-nicht-automatisch-besser (Höher ist nicht automatisch besser)]
+Oft heißt es: je höher der Grad $k$, desto besser und globaler die
+Approximation. Nahe am Entwicklungspunkt stimmt das meist, und @eq:taylorentwicklung-i-2
+erklärt, warum: Der Faktor $\left|h\right|^{k+1}/(k+1)!$ wird mit wachsendem
+$k$ rasch klein. Eine Garantie ist es nicht, denn der andere Faktor
+$f^{(k+1)}(\xi)$ kann mindestens ebenso rasch wachsen.
+
+Das Standardbeispiel ist $f(x) = 1/(1+x^2)$ mit Entwicklungspunkt $0$ (@abb:taylor-konvergenzradius). Bei
+$x = 0{,}5$ fallen die Fehler der Ordnungen $k = 2, 4, 8, 16$ von
+$5{,}0 \cdot 10^{-2}$ über $1{,}3 \cdot 10^{-2}$ und $7{,}8 \cdot 10^{-4}$ auf
+$3{,}1 \cdot 10^{-6}$. Bei $x = 1{,}5$ dagegen wachsen sie: $1{,}6$, $3{,}5$, $17{,}7$ und $455$. Die :k[Taylorreihe]{#taylor-series}
+dieser Funktion konvergiert nur für $\left|x\right| < 1$, obwohl $f$ auf ganz
+$\R$ beliebig oft differenzierbar ist. Höhere Ordnung hilft also lokal, nicht global.
 :::
 
 ### Der allgemeine Fall
@@ -273,10 +278,9 @@ $\cgreen{D_{\bx}^j f}$ überall denselben Zuwachs $\bh$ ein, so entsteht das Geg
 zu $f^{(j)}(x)h^j$.
 
 :::satz[#taylorentwicklung-ii (Taylorentwicklung II)]
-Seien $V$ ein normierter Vektorraum, $W$ ein Banachraum, $U\subseteq V$ offen,
-$k\ge 1$ und $f\colon U \to W$ in einer Umgebung von $\bx\in U$ $k$-mal
-stetig Fréchet-differenzierbar; kurz $f\in\Ccal^k$. Dann gibt es einen Rest
-$\cred{r_k(\bh)}\in W$ mit
+Seien $U\subseteq \R^n$ offen, $k\ge 1$ und $f\colon U \to \R^m$ in einer Umgebung
+von $\bx\in U$ $k$-mal stetig differenzierbar; kurz $f\in\Ccal^k$. Dann gibt es einen
+Rest $\cred{r_k(\bh)}\in \R^m$ mit
 
 $$ {#eq-taylorentwicklung-ii}
 \cblue{f(\bx + \bh)} = \cblue{f(\bx)}
@@ -288,7 +292,12 @@ $$ {#eq-taylorentwicklung-ii}
 $$
 :::
 
-:::::vertiefung[Beweis der allgemeinen Taylorentwicklung]
+:::::vertiefung[Allgemeine Fassung und Beweis der Taylorentwicklung II]
+
+@satz:taylorentwicklung-ii gilt wörtlich auch für $f\colon U \to W$ mit $U$ offen in
+einem normierten Vektorraum $V$ und einem *Banachraum* $W$, also einem vollständigen
+normierten Raum wie $\R^m$; die Ableitungen sind dann Fréchet-Ableitungen. Der folgende
+Beweis führt ihn in dieser Allgemeinheit.
 
 ::::beweis
 
@@ -432,15 +441,40 @@ Die ersten beiden Zeilen kommen mit $f \in \Ccal^1$ bzw. $f \in \Ccal^2$ aus.
 Gradient und Hesse-Matrix tauchen auf, weil @satz:erste-und-zweite-ableitung-in
 $\cgreen{D_{\bx} f(\bh)}$ in $\corange{\nabla f(\bx)}\bh$ und
 $\cgreen{D^2_{\bx} f(\bh, \bh)}$ in die :k[quadratische Form]{#quadratic-form}
-$\bh^\top \corange{\bH_f(\bx)}\bh$ übersetzt; beides sind Zahlen. Die dritte Ordnung
+$\bh^\top \corange{\bH_f(\bx)}\bh$ übersetzt. Beides sind Zahlen mit den Formaten
+$(1 \times n)(n \times 1)$ und $(1 \times n)(n \times n)(n \times 1)$; für $n = 1$ stehen
+dort $f'(x)h$ und $f''(x)h^2$. Die dritte Ordnung
 ist ein :k[Tensor]{#tensor} (@sec:tensoren/tensoren), deshalb steht dort die
-ausgeschriebene Summe. Praktisch verwendet werden fast nur die ersten beiden Zeilen.
+ausgeschriebene Summe. Praktisch verwendet werden fast nur die ersten beiden Zeilen; ohne
+Restterm nennen wir sie wieder $\cgreen{T_1(\bh)}$ und $\cgreen{T_2(\bh)}$.
+
+:::beispiel[#taylor-zweiter-ordnung-von-hand (Taylorpolynom zweiter Ordnung von Hand)]
+Für $\cblue{f(\bx)} = x_1 e^{x_2}$ ist im Entwicklungspunkt $\bx = (1, 0)^\top$
+
+$$
+\cblue{f(\bx)} = 1 ,
+\qquad
+\corange{\nabla f(\bx)} = \begin{pmatrix} e^{x_2} & x_1 e^{x_2} \end{pmatrix}
+= \begin{pmatrix} 1 & 1 \end{pmatrix} ,
+\qquad
+\corange{\bH_f(\bx)} = \begin{pmatrix} 0 & e^{x_2} \\ e^{x_2} & x_1 e^{x_2} \end{pmatrix}
+= \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} .
+$$
+
+Für $\bh = (0{,}1;\ 0{,}2)^\top$ ist $\corange{\nabla f(\bx)}\bh = 0{,}3$ und
+$\bh^\top\corange{\bH_f(\bx)}\bh = 2h_1h_2 + h_2^2 = 0{,}08$, also
+$\cgreen{T_1(\bh)} = 1{,}3$ und
+$\cgreen{T_2(\bh)} = 1{,}3 + \tfrac{1}{2} \cdot 0{,}08 = 1{,}34$. Der wahre Wert ist
+$\cblue{f(\bx + \bh)} = 1{,}1\,e^{0{,}2} \approx 1{,}3435$; $\cgreen{T_1}$ liegt um
+$\cred{0{,}0435}$ daneben, $\cgreen{T_2}$ um $\cred{0{,}0035}$.
+:::
 
 :::bemerkung[#ebene-und-quadrik (Ebene und Quadrik)]
 Der Graph von $\cgreen{T_1}$ ist die *Tangentialebene* an den Graphen von $f$ im
 Punkt $(\bx, \cblue{f(\bx)})$; für $\corange{\nabla f(\bx)} \neq \bnull^\top$ sind ihre
 :k[Höhenlinien]{#level-sets} parallele Geraden senkrecht zum Gradienten
-(@sec:gradient). Der Graph von $\cgreen{T_2}$ ist eine Quadrik, und ihre Höhenlinien
+(@sec:gradient). Der Graph von $\cgreen{T_2}$ ist eine *Quadrik* (Fläche zweiten
+Grades), und ihre Höhenlinien
 zeigen die Definitheit der Hesse-Matrix: Ellipsen bei definiter, Hyperbeln bei
 indefiniter. Das ist der Anschluss an @satz:hesse-kriterium-fuer-kritische-punkte.
 
@@ -450,9 +484,8 @@ $\cgreen{T_2} = \cblue{f}$ gilt exakt, an jeder Stelle und für jedes $\bh$. Auf
 dieser Beobachtung beruht das Verfahren im nächsten Unterabschnitt.
 :::
 
-Nach @korollar:taylorapproximation-fuer-vektor-zu wächst der Restterm von $\cgreen{T_1}$
-wie $\left\|\bh\right\|^2$, der von $\cgreen{T_2}$ wie $\left\|\bh\right\|^3$. Um welchen
-Faktor fällt der Fehler, wenn wir den Abstand zum Entwicklungspunkt halbieren?
+Was folgt aus @korollar:taylorapproximation-fuer-vektor-zu für den Fehler von
+$\cgreen{T_2}$, wenn wir den Abstand zum Entwicklungspunkt halbieren?
 
 :::interaktiv[Tangentialebene und Quadrik im Höhenlinienbild]
 Die Tafel zeigt die Höhenlinien von $f$ und des Taylorpolynoms im selben Fenster und auf
@@ -507,8 +540,9 @@ $$
 
 Der letzte Schritt setzt voraus, dass $\corange{\bH_f(\bx^{(k)})}$ invertierbar
 ist; sonst hat $\cgreen{T_2}$ keinen oder unendlich viele kritische Punkte. Beide Seiten
-sind Zeilenvektoren (Konvention aus @sec:gradient); Transponieren führt zurück zu
-Spalten.
+sind Zeilenvektoren (Konvention aus @sec:gradient). Transponieren führt zurück zu
+Spalten: $\bx - \bx^{(k)} = -\corange{\bH_f(\bx^{(k)})^{-1}}\,\corange{\nabla f(\bx^{(k)})}^\top$,
+weil $\corange{\bH_f}$ symmetrisch ist. Für $n = 1$ ist das $-f'(x^{(k)})/f''(x^{(k)})$.
 
 :::algorithmus[#newton-raphson-verfahren (Newton-Raphson-Verfahren)]
 Gegeben seien $f\colon \R^n \to \R$ zweimal stetig differenzierbar und ein
@@ -525,6 +559,27 @@ $\corange{\bH_f(\bx^{(k)})}$ invertierbar ist:
 3. Brich ab, wenn $\left\|\corange{\nabla f(\bx^{(k)})}\right\|$ oder die
    Schrittlänge $\left\|\bx^{(k+1)} - \bx^{(k)}\right\|$ unter eine vorgegebene
    Schranke fällt.
+:::
+
+:::abbildung{bild="newton-parabel"}
+Newton-Schritt in $x^{(0)} = 2$: Die Parabel $\cgreen{T_2}$ schmiegt sich an $\cblue{f}$ an,
+ihr Scheitel $x^{(1)} = 1{,}25$ ist der nächste Iterationspunkt; blass der Schritt danach.
+:::
+
+:::beispiel[#newton-schritte-von-hand (Newton-Schritte von Hand)]
+Für $\cblue{f(x)} = x^3/3 - x$ ist $f'(x) = x^2 - 1$ und $f''(x) = 2x$; in $x^* = 1$ liegt
+ein lokales Minimum. Der Newton-Schritt und sein Abstand zu $x^*$ sind
+
+$$
+x^{(k+1)} = x^{(k)} - \frac{(x^{(k)})^2 - 1}{2x^{(k)}} ,
+\qquad
+x^{(k+1)} - 1 = \frac{\bigl(x^{(k)} - 1\bigr)^2}{2x^{(k)}} .
+$$
+
+Von $x^{(0)} = 2$ aus entstehen $1{,}25$, $1{,}025$ und $1{,}0003$ (@abb:newton-parabel). Der Abstand zu $x^*$
+wird je Schritt quadriert und durch $2x^{(k)}$ geteilt, also durch $4$, $2{,}5$ und
+$2{,}05$: $1$, $0{,}25$, $0{,}025$, $0{,}0003$. Das heißt *quadratische Konvergenz*
+(:k[Konvergenzordnung]{#rate-of-convergence}).
 :::
 
 :::bemerkung[#drei-vorbehalte (Drei Vorbehalte)]
@@ -548,15 +603,33 @@ Schrittweitensteuerung und Trust-Region, gehören zur :k[Optimierung]{#optimizat
 in @kap:optim.
 :::
 
+::::vertiefung[Ein Newton-Schritt in zwei Variablen von Hand]
+Für $\cblue{f(\bx)} = 2x_1^2 + 2x_1x_2 + 3x_2^2 - 4x_1 - 6x_2$ ist
+$\corange{\nabla f(\bx)} = (4x_1 + 2x_2 - 4,\ 2x_1 + 6x_2 - 6)$ und
+$\corange{\bH_f} = \bigl(\begin{smallmatrix} 4 & 2 \\ 2 & 6 \end{smallmatrix}\bigr)$. Vom
+Start $\bx^{(0)} = \bnull$ aus lösen wir
+$\corange{\bH_f}\bd = -\corange{\nabla f(\bnull)}^\top = (4, 6)^\top$, also
+
+$$
+4d_1 + 2d_2 = 4 , \quad 2d_1 + 6d_2 = 6
+\qquad\Longrightarrow\qquad
+\bd = (0{,}6;\ 0{,}8)^\top = \bx^{(1)} .
+$$
+
+Dort ist der Gradient $(2{,}4 + 1{,}6 - 4,\ 1{,}2 + 4{,}8 - 6) = \bnull^\top$: Ein Schritt
+genügt, weil $f$ quadratisch und damit $\cgreen{T_2} = \cblue{f}$ ist
+(@bemerkung:ebene-und-quadrik). Das ist der zweite Menüpunkt des Widgets unten.
+::::
+
 :::bemerkung[#warum-statistik-und-ml-voll-davon-sind (Newton in Statistik und ML)]
 Die :k[Maximum-Likelihood-Schätzung]{#likelihood} maximiert die Log-Likelihood
 $\ell(\btheta)$, sucht also eine Nullstelle der Score-Funktion
 $\corange{\nabla \ell(\btheta)}$. Dafür ist @eq:newton-raphson-verfahren gebaut, und die dabei
 gebrauchte Hesse-Matrix ist bis aufs Vorzeichen die beobachtete
 Fisher-Information aus @definition:fisher-informationsmatrix. Ersetzen wir sie durch ihren
-Erwartungswert, so heißt das Verfahren *Fisher-Scoring*; für verallgemeinerte
+Erwartungswert, so heißt das Verfahren *Fisher-Scoring*; für generalisierte
 lineare Modelle fällt es mit den *iterativ gewichteten kleinsten Quadraten*
-(IRLS) zusammen, in denen jeder Schritt ein gewichtetes
+(IRLS, in der R-Hilfe: IWLS) zusammen, in denen jeder Schritt ein gewichtetes
 :d[Kleinste-Quadrate-Problem]{#kleinste-quadrate-problem-kq-problem} im Sinne von @kap:kq ist.
 :::
 
@@ -581,9 +654,8 @@ Wie schnell ist „quadratisch konvergent" in Zahlen?
 
 :::interaktiv[Newton Schritt für Schritt]
 Die Tafel zeigt die Höhenlinien, den Weg der Iterierten und eine Tabelle mit
-Gradientennorm, Fehler und dem Quotienten $e_k / e_{k-1}^2$; bleibt dieser beschränkt, so
-wird der Fehler je Schritt im Wesentlichen quadriert, das ist die *quadratische
-Konvergenz* (:k[Konvergenzordnung]{#rate-of-convergence}). Voreingestellt ist
+Gradientennorm, Fehler $e_k$ und dem Quotienten $e_k / e_{k-1}^2$, der bei quadratischer
+Konvergenz beschränkt bleibt. Voreingestellt ist
 $f(\bx) = x_1^3/3 - x_1 + x_2^2/2$ mit Start $(2; 1{,}5)$; der Schrittregler fährt die
 Iteration vor und zurück. Drei Versuche: ein Start mit $x_1 < 0$, ein Start mit
 $x_1 = 0$ und der zweite Menüpunkt, die Quadrik aus @bemerkung:ebene-und-quadrik.
@@ -591,8 +663,8 @@ $x_1 = 0$ und der zweite Menüpunkt, die Quadrik aus @bemerkung:ebene-und-quadri
 <NewtonSchaetzung />
 
 In der $x_2$-Richtung sitzt der erste Schritt sofort exakt, denn dort ist $f$ quadratisch.
-In der $x_1$-Richtung läuft die Iteration gegen $x_1^* = 1$; der Fehler wird je Schritt
-im Wesentlichen quadriert, und der Quotient $e_k/e_{k-1}^2$ läuft gegen
+In der $x_1$-Richtung stehen die Zahlen aus @beispiel:newton-schritte-von-hand; der
+Quotient $e_k/e_{k-1}^2$ ist dort ab dem zweiten Schritt $1/(2x_1^{(k-1)})$ und läuft gegen
 $1/(2x_1^*) = 0{,}5$. Ein Start mit $x_1 < 0$ führt
 in den Sattelpunkt $(-1; 0)$ statt ins Minimum (@bemerkung:drei-vorbehalte), bei
 $x_1 = 0$ ist die Hesse-Matrix $\diag(0, 1)$ singulär und der Schritt nicht definiert.
@@ -626,9 +698,8 @@ Je größer der Grad $k$, desto kleiner der Fehler, gleichgültig an welcher Ste
 wir auswerten.
 
 Lokal stimmt die Faustregel, global nicht. Für $f(x) = 1/(1+x^2)$ mit
-Entwicklungspunkt $0$ fallen die Fehler bei $x = 0{,}5$ von $5{,}0\cdot 10^{-2}$
-auf $3{,}1\cdot 10^{-6}$, wenn wir von $k = 2$ auf $k = 16$ gehen, bei $x = 1{,}5$
-wachsen sie im selben Schritt von $1{,}6$ auf $455$ (@bemerkung:hoeher-ist-nicht-automatisch-besser). Im
+Entwicklungspunkt $0$ wachsen die Fehler bei $x = 1{,}5$ von $1{,}6$ auf $455$, wenn wir
+von $k = 2$ auf $k = 16$ gehen (@bemerkung:hoeher-ist-nicht-automatisch-besser). Im
 Lagrange-Restglied kann der Faktor $f^{(k+1)}(\xi)$ schneller wachsen, als
 $(k+1)!$ ihn drückt.
 :::
@@ -659,18 +730,18 @@ etwa ein Viertel, der Fehler der quadratischen Näherung auf etwa ein Achtel.
 
 Nach @korollar:taylorapproximation-fuer-vektor-zu ist der erste Rest von der Größenordnung
 $\left\|\bh\right\|^2$ und der zweite von der Größenordnung
-$\left\|\bh\right\|^3$. Das Widget misst diesen Quotienten auf einem Kreis: In
-der Voreinstellung stehen dort $4{,}34$ und $8{,}07$ für
-$\sin(x_1) + \cos(x_2)$, für die Glockenfunktion an derselben Stelle $3{,}99$
-und $8{,}78$.
+$\left\|\bh\right\|^3$. In @beispiel:taylor-zweiter-ordnung-von-hand fallen die Fehler
+mit dem halben Zuwachs $(0{,}05;\ 0{,}1)^\top$ von $0{,}0435$ auf $0{,}0104$ und von
+$0{,}0035$ auf $0{,}00043$, um die Faktoren $4{,}2$ und $8{,}2$; das Widget misst
+denselben Quotienten auf einem Kreis.
 :::
 
 :::zahlfrage{loesung=5 toleranz=0}
-Fahren wir den Schrittregler im Newton-Widget von der Voreinstellung aus hoch. In welchem
-Schritt unterschreitet der Abstand zum Minimum zum ersten Mal $10^{-10}$?
+In @beispiel:newton-schritte-von-hand liegt der Abstand zum Minimum nach drei Schritten
+bei $3{,}05 \cdot 10^{-4}$. In welchem Schritt unterschreitet er erstmals $10^{-10}$?
 
-In Schritt $5$. Die Fehlerspalte fällt von $4{,}65\cdot 10^{-8}$ auf
-$1{,}1\cdot 10^{-15}$, überspringt also sieben Größenordnungen auf einmal. Das ist
+In Schritt $5$. Quadrieren und Halbieren macht daraus erst $4{,}65\cdot 10^{-8}$ und
+dann $1{,}1\cdot 10^{-15}$; der letzte Schritt überspringt sieben Größenordnungen. Das ist
 quadratische Konvergenz in Zahlen: Sobald der Fehler klein genug ist, verdoppelt sich die
 Zahl der gültigen Stellen mit jedem Schritt.
 :::

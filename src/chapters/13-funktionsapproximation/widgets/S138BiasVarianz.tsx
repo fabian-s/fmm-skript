@@ -347,7 +347,7 @@ export function BiasVarianzExplorer({ zeigeOptimum = true }: { zeigeOptimum?: bo
       `${kopf} Vom MSE trägt der Bias hier nur noch ${fmt(anteilBias * 100, 1)} %, die Varianz ` +
       `${fmt(anteilVar * 100, 1)} %. Das Optimum liegt also nicht dort, wo beide Anteile gleich ` +
       `groß sind, sondern dort, wo eine weitere Verfeinerung mehr Varianz kostet als sie an Bias ` +
-      `spart.${lauf.K === daten.besteK ? ` Das liegt hier zufällig nahe beim Ein-Neuntel-Verhältnis des Proxy-Modells aus ${ref("bemerkung:heuristisches-balance-modell-fuer-die")}; allgemein erzwingt die Theorie diesen Anteil nicht.` : ""} ` +
+      `spart.${lauf.K === daten.besteK ? ` Das liegt hier zufällig nahe beim Ein-Neuntel-Verhältnis des Balance-Modells aus ${ref("bemerkung:heuristisches-balance-modell-fuer-die")}; allgemein erzwingt die Theorie diesen Anteil nicht.` : ""} ` +
       `Innerhalb von zehn Prozent gleichwertig sind ${plateauText}. ${varAbgleich}`;
   } else if (lauf.K < daten.besteK && anteilBias > 0.5) {
     status =
@@ -372,7 +372,7 @@ export function BiasVarianzExplorer({ zeigeOptimum = true }: { zeigeOptimum?: bo
 
   return (
     <div className="space-y-3">
-      <Aufgabe>Schätzen wir erst die Knotenzahl mit kleinstem grauen MSE und prüfen sie dann.</Aufgabe>
+      <Aufgabe>Schätzen wir erst das K mit kleinstem grauen MSE und prüfen es dann am Regler.</Aufgabe>
 
       <Slider label="Basisfunktionen K" min={K_MIN} max={K_MAX} step={1} value={K} onChange={setK} accent={ORANGE} />
 

@@ -12,7 +12,7 @@ Schrittweite $\corange{\gamma}$ und der Zickzack in engen Tälern.
 
 Die nächstbessere Näherung liefert die :k[Taylorentwicklung]{#taylor-theorem .hilfreich}
 zweiter Ordnung. Für zweimal stetig differenzierbares $f$ gilt sie mit einem
-Restterm $o(\left\|\bh\right\|^2)$ (@satz:taylorentwicklung-ii), in :d[Gradient]{#gradient} und
+Restterm $o(\left\|\bh\right\|^2)$ (@korollar:taylorapproximation-fuer-vektor-zu), in :d[Gradient]{#gradient} und
 Hesse-Matrix ausgeschrieben:
 
 $$ {#eq-eq-12-4-1}
@@ -26,23 +26,17 @@ Statt einer Geraden legen wir also eine Parabel an, im $\R^n$ eine
 Gerade hat eine nach oben geöffnete Parabel einen tiefsten Punkt, und den können
 wir ausrechnen.
 
-Dazu leiten wir @eq:eq-12-4-1 nach dem Zuwachs $\bh$ ab. Der Gradient ist in unserer
-Konvention eine Zeile (@sec:differentialrechnung/gradient); der lineare
-Term steuert $\corange{\nabla f(\bx)}$ bei, und die quadratische Form hat nach
-@beispiel:gradient-einer-quadratischen-form den Gradienten
-$\bh^\top(\corange{\bH_f} + \corange{\bH_f^\top})/2 = \bh^\top \corange{\bH_f}$,
-denn die :k[Hesse-Matrix]{#hessian-matrix} ist nach dem Satz von Schwarz
-(@satz:satz-von-schwarz) symmetrisch:
+Diese Rechnung haben wir für @algorithmus:newton-raphson-verfahren schon
+ausgeführt: Der Gradient von @eq:eq-12-4-1 nach dem Zuwachs $\bh$ ist, mit der
+symmetrischen :k[Hesse-Matrix]{#hessian-matrix},
 
 $$
 \corange{\nabla_\bh\, T_2(\bh)} = \corange{\nabla f(\bx)} + \bh^\top \corange{\bH_f(\bx)}
-\overset{!}{=} \bnull^\top .
+\overset{!}{=} \bnull^\top ,
 $$
 
-Beide Seiten sind Zeilenvektoren; Auflösen nach $\bh^\top$ und Transponieren liefert
-den gesuchten Schritt. In Spalten gerechnet, als
-$\corange{\nabla f(\bx)^\top} + \corange{\bH_f(\bx)}\bh = \bnull$, kommt derselbe
-Schritt heraus, nur mischen dürfen wir die beiden Konventionen nicht.
+und Auflösen nach dem Zeilenvektor $\bh^\top$ und Transponieren liefert den
+gesuchten Schritt.
 
 :::algorithmus[#newton-verfahren-fuer-die-optimierung (Newton-Verfahren für die Optimierung)]
 Gegeben seien $f\colon \R^n \to \R$ zweimal stetig differenzierbar und ein
@@ -68,25 +62,15 @@ Startpunkt $\cblue{\bx^{(0)}}$. Für $k = 0, 1, 2, \dots$ wiederhole:
 keinen kritischen Punkt oder einen ganzen affinen Unterraum davon, und
 @eq:newton-verfahren-fuer-die-optimierung ist nicht definiert. Konvexität sichert das
 nicht: Sie liefert nur positive *Semi*definitheit (@sec:konvexitaet/eigenschaften),
-und selbst :d[strikte Konvexität]{#strikte-konvexitaet} reicht nicht, wie $f(x) = x^4$ im Nullpunkt zeigt.
+und selbst :d[strikte Konvexität]{#strikte-konvexitaet} reicht nicht, wie $f(x) = x^4$ mit $f''(0) = 0$ zeigt.
 Invertierbarkeit, bei konvexem $f$ also eine :k[positiv definite]{#positive-definite .hilfreich}
 Hesse-Matrix, ist eine eigene Annahme.
 
-*Die Inverse ist eine Schreibweise, keine Rechenanweisung.* Gerechnet wird nicht
-$\corange{\bH_f^{-1}}$, sondern das :k[lineare Gleichungssystem]{#linear-system}
-
-$$
-\corange{\bH_f(\bx^{(k)})}\,\corange{\bd^{(k)}} = -\corange{\nabla f(\bx^{(k)})^\top} ,
-\qquad
-\cblue{\bx^{(k+1)}} = \cblue{\bx^{(k)}} + \corange{\bd^{(k)}} .
-$$
-
-Das ist billiger und stabiler (@bemerkung:fuer-ein-lgs-keine-explizite-inverse). Ist
-$\corange{\bH_f}$ positiv definit, so ist die
-:k[Cholesky-Zerlegung]{#cholesky-factorization .hilfreich} aus
-@sec:lgs/cholesky das Standardverfahren, und ob sie gelingt, ist zugleich
-die Probe auf Definitheit. Kurz:
-*Invertiere niemals eine Matrix.*
+*Die Inverse ist eine Schreibweise, keine Rechenanweisung.* Gerechnet wird wie in
+@bemerkung:drei-vorbehalte das :k[lineare Gleichungssystem]{#linear-system}
+$\corange{\bH_f(\bx^{(k)})}\,\corange{\bd^{(k)}} = -\corange{\nabla f(\bx^{(k)})^\top}$, bei positiv
+definiter Hesse-Matrix mit der :k[Cholesky-Zerlegung]{#cholesky-factorization .hilfreich}.
+Kurz: *Invertiere niemals eine Matrix.*
 :::
 
 ### Newton-Raphson und Newton-Optimierung sind dasselbe Verfahren
@@ -264,10 +248,23 @@ trifft derselbe Schritt den Sattel oder das Maximum
 (@bemerkung:newton-bei-nicht-konvexen-funktionen).
 :::
 
+:::abbildung{bild="newton-tal"}
+Dasselbe Tal und derselbe Gradientenabstieg (blau) wie beim Zickzack: Der Newton-Schritt
+$\corange{\bd}$ führt vom Start direkt ins Minimum.
+:::
+
 :::bemerkung[#warum-newton-die-kondition-nicht-spuert (Kondition und Kosten des Newton-Schritts)]
 Die Schrittzahl des Gradientenabstiegs hängt an der
 :k[Konditionszahl]{#condition-number} $\kappa(\corange{\bH_f})$
-(@sec:nelder-mead-gradient), die des Newton-Verfahrens nicht. Newton benutzt die Krümmung, statt sie zu schätzen: Sein Schritt ist gegen
+(@sec:nelder-mead-gradient), die des Newton-Verfahrens nicht. Auf dem Tal
+$\cblue{f(\bx)} = \tfrac12\bigl(x_1^2 + 10\,x_2^2\bigr)$ aus
+@beispiel:zwei-kruemmungen-eine-schrittweite ist am Start $(5, 1)^\top$ der Gradient
+$\corange{(5,\ 10)}$ und $\corange{\bH_f} = \diag(1; 10)$, der Newton-Schritt also
+$\corange{\bd} = (-5/1,\ -10/10)^\top = (-5, -1)^\top$. Newton teilt jede
+Gradientenkomponente durch ihre eigene Krümmung und trifft $\cgreen{\bnull}$ sofort
+(@abb:newton-tal);
+der Gradientenabstieg stand nach
+drei Schritten erst bei $(2{,}76;\ -0{,}51)^\top$. Allgemein ist der Newton-Schritt gegen
 lineare Koordinatenwechsel unempfindlich, und schlechte Kondition ist ein ungünstig
 gewähltes Koordinatensystem.
 
@@ -275,7 +272,8 @@ Die Kosten liegen an anderer Stelle. Ein Newton-Schritt braucht die
 $n(n+1)/2$ zweiten Ableitungen, ihren Speicher der Größenordnung $n^2$ und eine
 Zerlegung der Größenordnung $n^3$ (@sec:lgs/lu). Für
 $n = 10\,000$ Parameter, in der Statistik keine ungewöhnliche Zahl, sind das
-$10^8$ Einträge allein für die Matrix.
+$10^8$ Einträge allein für die Matrix und rund $n^3/6 \approx 1{,}7 \cdot 10^{11}$
+Multiplikationen je Cholesky-Zerlegung (@sec:lgs/cholesky).
 :::
 
 :::vertiefung[Warum Newton die Kondition nicht spürt: affine Invarianz]
@@ -287,11 +285,13 @@ diesen Fehler weiter (@sec:fehler/kondition).
 
 Dass die Schrittzahl nicht an $\kappa$ hängt, liegt an der affinen Invarianz.
 Rechnen wir in neuen Koordinaten $\bx = \bA\by$ mit invertierbarem $\bA$, so wird
-aus dem Gradienten $\corange{\nabla f}\bA$ und aus der Hesse-Matrix
-$\bA^\top \corange{\bH_f} \bA$. Im Newton-Schritt heben sich die Faktoren weg,
+nach der Kettenregel aus dem Gradienten $\corange{\nabla f}\bA$ und aus der
+Hesse-Matrix $\bA^\top \corange{\bH_f} \bA$. Im Newton-Schritt heben sich die
+Faktoren weg,
 
 $$
 -\bigl(\bA^\top \corange{\bH_f} \bA\bigr)^{-1}\bigl(\corange{\nabla f}\bA\bigr)^\top
+= -\bA^{-1}\corange{\bH_f^{-1}}\,(\bA^\top)^{-1}\bA^\top\corange{\nabla f^\top}
 = -\bA^{-1}\corange{\bH_f^{-1}}\,\corange{\nabla f^\top} ,
 $$
 
@@ -299,6 +299,12 @@ und übrig bleibt das Bild des alten Schrittes. Beim Gradientenschritt
 $-\gamma\bigl(\corange{\nabla f}\bA\bigr)^\top
 = -\gamma\,\bA^\top\corange{\nabla f^\top}$ bleibt der Faktor $\bA^\top$ dagegen
 stehen, und er trägt die Kondition.
+
+Das Umrechnen von Kovariablen in andere Maßeinheiten ist ein solcher
+Koordinatenwechsel mit diagonalem $\bA$. Einem Newton-Verfahren ist es deshalb
+gleich, ob das Einkommen in Euro oder in Tausend Euro gemessen wird; der
+Gradientenabstieg braucht das Standardisieren
+(@bemerkung:warum-standardisieren-hilft).
 :::
 
 ### Quasi-Newton: die Krümmung schätzen statt rechnen
@@ -336,7 +342,8 @@ lässt.
 
 Woher kommt $\corange{\bB_k}$? In einer Dimension ist die zweite Ableitung die
 Ableitung der ersten, und die schätzen wir durch einen Differenzenquotienten aus
-zwei benachbarten Werten:
+zwei benachbarten Werten, die Steigung der Sekante durch zwei Punkte des Graphen
+von $\corange{f'}$:
 
 $$
 \corange{f''(x)} \approx
@@ -380,6 +387,10 @@ $$
 
 das *BFGS-Update*, benannt nach Broyden, Fletcher, Goldfarb und Shanno.
 :::
+
+Zur Probe $n = 1$: Dort ist $\rho_k\,\cblue{s_k}\corange{y_k} = 1$, beide Klammern
+sind null, und es bleibt $\rho_k\,\cblue{s_k}^2 = \cblue{s_k}/\corange{y_k}$, der
+Kehrwert des Differenzenquotienten von oben.
 
 Den Nenner von $\rho_k$ können wir deuten. Auf einer Quadrik mit
 Hesse-Matrix $\corange{\bH}$ ist $\corange{\by_k} = \corange{\bH}\cblue{\bs_k}$, also
@@ -479,9 +490,11 @@ Hunderttausend.
 :::interaktiv[BFGS Schritt für Schritt]
 Minimiert wird die Quadrik
 $\cblue{f(\bx)} = 0{,}5\,x_1^2 + 2{,}5\,x_2^2$ mit der Hesse-Matrix
-$\diag(1; 5)$, gestartet wird bei $(5; 1)$ mit $\corange{\bB_0} = \bI$; der erste
+$\corange{\bH} = \diag(1; 5)$, also $\corange{\bH^{-1}} = \diag(1; 0{,}2)$,
+gestartet wird bei $(5; 1)$ mit $\corange{\bB_0} = \bI$; der erste
 Schritt ist also ein reiner Gradientenschritt. Die letzte Zeile des Ablesefelds
-prüft in jedem Schritt die Sekantenbedingung nach.
+prüft in jedem Schritt die Sekantenbedingung nach. Nach wie vielen Schritten hat
+$\corange{\bB_k}$ diese Inverse gelernt?
 
 <BfgsStepper />
 
@@ -532,12 +545,14 @@ $$
 sind also allesamt Fixpunktiterationen für $\corange{\nabla f(\bx)} = \bnull^\top$
 im Sinne von @sec:nichtlineare-gleichungen. Die Wahl von $\corange{\bM_k}$ ist
 die Wahl zwischen Rechenzeit und Schrittqualität.
+:::
 
-*Wo sie eingesetzt werden.* Nelder-Mead ist die Rückfalloption ohne Ableitungen
+:::vertiefung[Wo die vier Verfahren eingesetzt werden]
+Nelder-Mead ist die Rückfalloption ohne Ableitungen
 (@sec:nelder-mead-gradient), der Gradientenabstieg die Grundlage der Optimierer für
 :k[neuronale Netze]{#neural-network}, BFGS der Standardkompromiss für mittelgroße glatte Probleme, und Newton steckt in der
-:k[Likelihood]{#likelihood}-Inferenz, etwa als Fisher-Scoring (IWLS) für
-verallgemeinerte lineare Modelle
+:k[Likelihood]{#likelihood}-Inferenz, etwa als Fisher-Scoring (IRLS) für
+:k[generalisierte lineare Modelle]{#generalized-linear-model} in `glm()`
 (@bemerkung:warum-statistik-und-ml-voll-davon-sind), und im Boosting-Verfahren
 XGBoost. In `R` bekommen wir BFGS mit `method = "BFGS"`; die Voreinstellung von
 `optim()` ist es nicht (@sec:optim-in-r).
@@ -576,7 +591,9 @@ Für $\alpha = 0$ ist das der gewöhnliche Gradientenabstieg.
 :::bemerkung[#was-der-schwung-bewirkt (Was der Schwung bewirkt)]
 *Gleichgerichtete Gradienten summieren sich auf.* Bleibt der Gradient über mehrere
 Schritte ungefähr gleich, so wird aus @eq:gradientenabstieg-mit-heavy-ball eine
-geometrische Reihe, und die Geschwindigkeit läuft gegen
+geometrische Reihe,
+$\bv^{(k)} = -\corange{\gamma}\,\corange{\nabla f^\top}\,(1 + \alpha + \dots + \alpha^{k-1})$,
+und die Geschwindigkeit läuft gegen
 $\bv \to -\corange{\gamma}\,\corange{\nabla f^\top}/(1 - \alpha)$. Der effektive
 Schritt in einer flachen, aber konsistenten Richtung ist also um den Faktor
 $1/(1-\alpha)$ größer als beim reinen Gradientenabstieg; für den üblichen Wert
@@ -584,7 +601,9 @@ $\alpha = 0{,}9$ ist das ein Faktor $10$.
 
 *Wechselnde Gradienten mitteln sich weg.* Wechselt die Gradientenrichtung dagegen
 in jedem Schritt, so heben sich die Beiträge in @eq:gradientenabstieg-mit-heavy-ball
-weitgehend auf; das dämpft den Zickzack. In der mechanischen Analogie ist
+weitgehend auf: Bei strengem Vorzeichenwechsel wird aus dem Faktor $1/(1-\alpha)$
+ein $1/(1+\alpha)$, für $\alpha = 0{,}9$ rund $0{,}53$ statt $10$. Das dämpft den
+Zickzack. In der mechanischen Analogie ist
 $1 - \alpha$ die Reibung: Je größer $\alpha$, desto weniger Reibung und desto mehr
 Gedächtnis.
 
@@ -649,9 +668,7 @@ $\alpha = 0{,}9$.
 Bei $\kappa = 25$ steht es $103$ Schritte mit gegen $161$ ohne Momentum, bei
 $\kappa = 100$ schon $121$ zu $608$: Je schlechter die Kondition, desto größer der
 Gewinn. Bei $\corange{\gamma} L = 2{,}5$ divergiert der blaue Weg, der violette
-bleibt stabil, denn seine Grenze liegt bei $2 \cdot 1{,}9 = 3{,}8$. Der Standardwert
-$0{,}9$ stammt aus dem Deep Learning, wo die Konditionszahlen um Größenordnungen
-höher liegen als hier.
+bleibt stabil, denn seine Grenze liegt bei $2 \cdot 1{,}9 = 3{,}8$.
 
 Eine [Shiny-App](https://fabian-s.shinyapps.io/gradient-descent-shiny/) zeigt
 Gradientenabstieg und Momentum auf weiteren Landschaften.
@@ -843,15 +860,16 @@ und keine Lösung: Der Aufwand wächst linear, die Genauigkeit mit der Wurzel.
 :::
 
 :::zahlfrage{loesung=31 toleranz=5 einheit="Schritte"}
-Wie viele Schritte braucht der reine Gradientenabstieg im Momentum-Widget bei
-$\kappa = 5$ und $\corange{\gamma} L = 1$ für einen Faktor $10^{-6}$ im
-Funktionswert?
+Der reine Gradientenabstieg läuft auf $\cblue{f(\bx)} = \tfrac12(x_1^2 + 5\,x_2^2)$
+vom Start $(5; 1)$ mit $\corange{\gamma} = 1/L = 1/5$. Nach wie vielen Schritten ist
+$\cblue{f}$ auf ein Millionstel des Startwerts $15$ gefallen?
 
-Es sind $31$. Der Abstieg *mit* Momentum ($\alpha = 0{,}9$) braucht dafür $106$,
-also mehr als dreimal so viele. Bei guter Kondition schadet der Schwung, weil die
-Iterierten über das Tal hinausschießen; bei schlechterer Kondition dreht sich das
-Verhältnis um, bei $\kappa = 100$ auf $121$ gegen $608$
-(@bemerkung:was-der-schwung-bewirkt).
+Es sind $31$. Ein Schritt multipliziert $x_2$ mit $1 - 5\corange{\gamma} = 0$ und
+$x_1$ mit $1 - \corange{\gamma} = 0{,}8$; ab dem ersten Schritt ist
+$\cblue{f(\bx^{(k)})} = \tfrac12(5 \cdot 0{,}8^k)^2 = 12{,}5 \cdot 0{,}64^k$. Das liegt
+unter $1{,}5 \cdot 10^{-5}$, sobald
+$k \ge \ln(1{,}2 \cdot 10^{-6})/\ln 0{,}64 \approx 30{,}5$ ist. Das Momentum-Widget
+zählt bei $\kappa = 5$ dieselbe $31$.
 :::
 
 :::frage{wahr}

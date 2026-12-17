@@ -38,17 +38,17 @@ import { ref } from "../../numbers.generated";
  * Beide stimmen genau im Optimum überein.
  *
  * Drei Modi zeigen den Unterschied zwischen Gleichung und Ungleichung; die
- * Readouts wechseln mit (lambda bei der Gleichung, mu bei den Ungleichungen):
+ * Readouts wechseln mit (lambda bei der Gleichung, nu bei den Ungleichungen):
  *  - „x + y = 1": grad g = (1, 1), lambda aus 2x + lambda = 0 bzw.
  *    2y + lambda = 0. Optimum (0,5; 0,5), lambda* = -1, f* = 0,5.
- *  - „x + y >= 1", also h = 1 - x - y <= 0 mit grad h = (-1, -1): mu aus
- *    2x - mu = 0 bzw. 2y - mu = 0. Beide Gleichungen stimmen nur in
- *    (0,5; 0,5) überein, dort ist mu = 1 > 0 und h = 0: AKTIVE Ungleichung.
- *  - „x + y <= 1", also h = x + y - 1 <= 0 mit grad h = (1, 1): mu aus
- *    2x + mu = 0 bzw. 2y + mu = 0, beide fordern in (0,5; 0,5) mu = -1 < 0.
+ *  - „x + y >= 1", also h = 1 - x - y <= 0 mit grad h = (-1, -1): nu aus
+ *    2x - nu = 0 bzw. 2y - nu = 0. Beide Gleichungen stimmen nur in
+ *    (0,5; 0,5) überein, dort ist nu = 1 > 0 und h = 0: AKTIVE Ungleichung.
+ *  - „x + y <= 1", also h = x + y - 1 <= 0 mit grad h = (1, 1): nu aus
+ *    2x + nu = 0 bzw. 2y + nu = 0, beide fordern in (0,5; 0,5) nu = -1 < 0.
  *    Kein Randpunkt ist also KKT-Punkt; das unbeschränkte Minimum (0,0) ist
- *    zulässig, die Nebenbedingung INAKTIV, mu = 0, h(0,0) = -1 < 0.
- *    Komplementarität mu*h = 0 gilt in allen drei Fällen.
+ *    zulässig, die Nebenbedingung INAKTIV, nu = 0, h(0,0) = -1 < 0.
+ *    Komplementarität nu*h = 0 gilt in allen drei Fällen.
  *
  * Farbrollen (Farbcode Kapitel 12): grau die Höhenlinienschar von f (wie in
  * S133/S134), violett die gerade erreichte Höhenlinie, rot die Nebenbedingung
@@ -69,18 +69,19 @@ import { ref } from "../../numbers.generated";
  *    mit f = 0,500000; das Kreuzprodukt von grad f = (2t, 2(1-t)) mit (1, 1)
  *    ist 4t - 2 und verschwindet nur dort (bei t = 1,2 etwa 2,80).
  *  - lambda* = -1 und f* = 0,5 wie auf der Folie.
- *  - Modus „x + y >= 1": grad h = (-1, -1), also mu = 2t, in t = 0,5 also
- *    mu = 1,00 > 0 und h = 0 — die Ungleichung ist AKTIV.
- *  - Modus „x + y <= 1": grad h = (1, 1), also mu = -2t, in t = 0,5 also
- *    mu = -1,00 < 0. Kein Randpunkt ist KKT-Punkt; das unbeschraenkte Minimum
+ *  - Modus „x + y >= 1": grad h = (-1, -1), also nu = 2t, in t = 0,5 also
+ *    nu = 1,00 > 0 und h = 0 — die Ungleichung ist AKTIV.
+ *  - Modus „x + y <= 1": grad h = (1, 1), also nu = -2t, in t = 0,5 also
+ *    nu = -1,00 < 0. Kein Randpunkt ist KKT-Punkt; das unbeschraenkte Minimum
  *    (0; 0) ist zulaessig mit f = 0 und h(0, 0) = -1 < 0, die Ungleichung also
- *    INAKTIV und mu = 0.
+ *    INAKTIV und nu = 0.
  */
 
 const HILFS = "#94a3b8"; // Höhenlinienschar von f
 const VIOLETT = FMM_COLORS.violett; // die gerade erreichte Höhenlinie
 const GRUEN = FMM_COLORS.gruen; // Optimum
 const ROT = FMM_COLORS.rot; // Nebenbedingung und zulässiger Bereich
+const PROJ = "#475569"; // Anteil von ∇f längs der Tangente (neutral, kein Farbrollen-Objekt)
 const ORANGE = FMM_COLORS.orange; // Gradientenpfeile
 
 const fmt = (v: number, d = 2) => fmtDe(v, d);
@@ -130,7 +131,7 @@ const MODI: {
     formel: "h(x, y) = 1 − x − y ≤ 0",
     nb: "h",
     grad: [-1, -1],
-    mult: "μ",
+    mult: "ν",
     vz: -1,
   },
   {
@@ -139,7 +140,7 @@ const MODI: {
     formel: "h(x, y) = x + y − 1 ≤ 0",
     nb: "h",
     grad: [1, 1],
-    mult: "μ",
+    mult: "ν",
     vz: 1,
   },
 ];
@@ -162,8 +163,10 @@ export function LagrangeGeometrie() {
   // Kreuzprodukt von grad f mit dem Nebenbedingungsgradienten misst die
   // Abweichung von Parallelität
   const kreuz = gf[0] * gg[1] - gf[1] * gg[0];
-  // Richtungsableitung entlang der Nebenbedingung, Richtung (1; −1)
-  const richtung = gf[0] - gf[1];
+  // Richtungsableitung entlang der Nebenbedingung in der normierten Richtung
+  // d = (1; −1)/√2 (@definition:richtungsableitung verlangt ‖d‖₂ = 1; Phase B,
+  // 2026-12-16: vorher ohne Normierung, also um √2 zu groß).
+  const richtung = (gf[0] - gf[1]) / Math.SQRT2;
   // Stationarität grad f + mult * grad NB = 0, komponentenweise aufgelöst
   const multAusX = -gf[0] / gg[0];
   const multAusY = -gf[1] / gg[1];
@@ -217,6 +220,12 @@ export function LagrangeGeometrie() {
   const pfeil = (g: [number, number]): [number, number] => [x + SKALA * g[0], y + SKALA * g[1]];
   const zielF = pfeil(gf);
   const zielG = pfeil(gg);
+  // Anteil von ∇f längs der Tangente: (∇f·d) d mit d = (1; −1)/√2
+  const zielD: [number, number] = [
+    x + (SKALA * richtung) / Math.SQRT2,
+    y - (SKALA * richtung) / Math.SQRT2,
+  ];
+  const projSichtbar = Math.abs(richtung) > 0.02;
 
   // zulässige Halbebene als Polygon im Sichtfenster
   const ecken =
@@ -237,21 +246,21 @@ export function LagrangeGeometrie() {
   let status: string;
   if (modus === "eq") {
     if (parallel) {
-      status = `Die beiden Pfeile decken sich: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) ist ein Vielfaches von ${gradText}. Beide Stationaritätsgleichungen liefern denselben Multiplikator λ = ${fmt(multAusX)}. Entlang der Geraden ändert sich f hier nicht mehr, die Richtungsableitung ist ${fmt(richtung)}. Die Höhenlinie f = ${fmt(wert)} berührt die Gerade, statt sie zu kreuzen: das ist das Optimum. Das ist genau die notwendige Bedingung von ${ref("satz:notwendige-bedingung-von-lagrange")}; das Vorzeichen von λ ist bei einer Gleichungsnebenbedingung frei.`;
+      status = `Die beiden Pfeile decken sich: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) ist ein Vielfaches von ${gradText}. Beide Stationaritätsgleichungen liefern denselben Multiplikator λ = ${fmt(multAusX)}. Entlang der Geraden ändert sich f hier nicht mehr, die Richtungsableitung ist ${fmt(richtung)}. Die Höhenlinie f = ${fmt(wert)} berührt die Gerade, statt sie zu kreuzen: das ist das Optimum. Das ist die notwendige Bedingung von ${ref("satz:notwendige-bedingung-von-lagrange")}; das Vorzeichen von λ ist bei einer Gleichungsnebenbedingung frei.`;
     } else {
       status = `∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) und ${gradText} zeigen in verschiedene Richtungen; das Kreuzprodukt beträgt ${fmt(kreuz)}. ${uneinig} Hier kann also kein Optimum liegen. ${tiefer}`;
     }
   } else if (modus === "ge") {
     if (parallel) {
-      status = `Zulässig ist die rote Halbebene x + y ≥ 1, das unbeschränkte Minimum (0; 0) liegt außerhalb. Hier stimmen beide Stationaritätsgleichungen überein und liefern μ = ${fmt(multAusX)} > 0, und wegen h(${fmt(x)}; ${fmt(y)}) = 0 ist auch die Komplementarität erfüllt. Alle vier Bedingungen von ${ref("satz:karush-kuhn-tucker-bedingungen")} sind damit erfüllt, die Ungleichung ist aktiv, sie bindet: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) und ${gradText} zeigen in entgegengesetzte Richtungen, und diese Gegenläufigkeit ist es, die μ positiv macht.`;
+      status = `Zulässig ist die rote Halbebene x + y ≥ 1, das unbeschränkte Minimum (0; 0) liegt außerhalb. Hier stimmen beide Stationaritätsgleichungen überein und liefern ν = ${fmt(multAusX)} > 0, und wegen h(${fmt(x)}; ${fmt(y)}) = 0 ist auch die Komplementarität erfüllt. Alle vier Bedingungen von ${ref("satz:karush-kuhn-tucker-bedingungen")} sind damit erfüllt, die Ungleichung ist aktiv, sie bindet: ∇f = (${fmt(gf[0])}; ${fmt(gf[1])}) und ${gradText} zeigen in entgegengesetzte Richtungen, und diese Gegenläufigkeit ist es, die ν positiv macht.`;
     } else {
-      status = `Zulässig ist die rote Halbebene x + y ≥ 1. ${uneinig} Hier kann also kein Optimum liegen. ${tiefer} Im Punkt (0,50; 0,50) werden sich beide auf μ = 1 einigen, und weil das positiv ist, darf die Ungleichung dort binden.`;
+      status = `Zulässig ist die rote Halbebene x + y ≥ 1. ${uneinig} Hier kann also kein Optimum liegen. ${tiefer} Im Punkt (0,50; 0,50) werden sich beide auf ν = 1 einigen, und weil das positiv ist, darf die Ungleichung dort binden.`;
     }
   } else {
     const rand = parallel
-      ? `Im einzigen Punkt der Geraden, in dem sich die beiden Stationaritätsgleichungen einigen, fordern sie μ = ${fmt(multAusX)} < 0.`
-      : `${uneinig} Und selbst dort, wo sie sich einigen, nämlich in (0,50; 0,50), fordern sie μ = −1 < 0.`;
-    status = `Jetzt zeigt die Ungleichung in die andere Richtung, zulässig ist die rote Halbebene x + y ≤ 1. ${rand} Die duale Zulässigkeit aus ${ref("satz:karush-kuhn-tucker-bedingungen")} verbietet das: Kein Randpunkt ist ein KKT-Punkt. Stattdessen gewinnt das unbeschränkte Minimum x* = (0; 0) mit f* = 0. Dort ist h(0; 0) = −1 < 0, die Ungleichung ist inaktiv, die Komplementarität μ·h = 0 erzwingt μ = 0, und die Stationarität wird trivial erfüllt, weil ∇f(0; 0) = (0; 0) ist.`;
+      ? `Im einzigen Punkt der Geraden, in dem sich die beiden Stationaritätsgleichungen einigen, fordern sie ν = ${fmt(multAusX)} < 0.`
+      : `${uneinig} Und selbst dort, wo sie sich einigen, nämlich in (0,50; 0,50), fordern sie ν = −1 < 0.`;
+    status = `Jetzt zeigt die Ungleichung in die andere Richtung, zulässig ist die rote Halbebene x + y ≤ 1. ${rand} Die duale Zulässigkeit aus ${ref("satz:karush-kuhn-tucker-bedingungen")} verbietet das: Kein Randpunkt ist ein KKT-Punkt. Stattdessen gewinnt das unbeschränkte Minimum x* = (0; 0) mit f* = 0. Dort ist h(0; 0) = −1 < 0, die Ungleichung ist inaktiv, die Komplementarität ν·h = 0 erzwingt ν = 0, und die Stationarität wird trivial erfüllt, weil ∇f(0; 0) = (0; 0) ist.`;
   }
 
   return (
@@ -263,7 +272,8 @@ export function LagrangeGeometrie() {
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
         Grau die Höhenlinien von f(x, y) = x² + y², violett die gerade erreichte, rot die
         Nebenbedingung. Orange die beiden Gradienten: ∇f durchgezogen, der Gradient der
-        Nebenbedingung gestrichelt. Die drei Knöpfe wechseln zwischen Gleichung und den beiden
+        Nebenbedingung gestrichelt. Der dunkelgraue Pfeil ist der Anteil von ∇f längs der
+        Geraden, die Richtungsableitung ∇f·d; im Optimum verschwindet er. Die drei Knöpfe wechseln zwischen Gleichung und den beiden
         Ungleichungen; die Ablesetafel wechselt mit.
       </p>
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -315,6 +325,9 @@ export function LagrangeGeometrie() {
               </clipPath>
               <marker id="s135l-pf" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
                 <path d="M0,0 L7,3 L0,6 z" fill={ORANGE} />
+              </marker>
+              <marker id="s135l-pd" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L7,3 L0,6 z" fill={PROJ} />
               </marker>
               <marker id="s135l-pg" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
                 <path d="M0,0 L7,3 L0,6 z" fill={ORANGE} opacity={0.6} />
@@ -382,6 +395,28 @@ export function LagrangeGeometrie() {
                 strokeWidth={1.8}
                 markerEnd="url(#s135l-pf)"
               />
+              {projSichtbar && (
+                <>
+                  <line
+                    x1={px(x)}
+                    y1={py(y)}
+                    x2={px(zielD[0])}
+                    y2={py(zielD[1])}
+                    stroke={PROJ}
+                    strokeWidth={1.6}
+                    markerEnd="url(#s135l-pd)"
+                  />
+                  <line
+                    x1={px(zielF[0])}
+                    y1={py(zielF[1])}
+                    x2={px(zielD[0])}
+                    y2={py(zielD[1])}
+                    stroke={PROJ}
+                    strokeWidth={0.8}
+                    strokeDasharray="2 3"
+                  />
+                </>
+              )}
               <circle cx={px(opt[0])} cy={py(opt[1])} r={8} fill="none" stroke={GRUEN} strokeWidth={2.4} />
               <DragHandle
                 x={px(x)}
@@ -453,7 +488,9 @@ export function LagrangeGeometrie() {
                 </td>
               </tr>
               <tr>
-                <td className="pr-3 align-top">∇f entlang (1; −1)</td>
+                <td className="pr-3 align-top" style={{ color: PROJ }}>
+                  ∇f·d, d = (1; −1)/√2
+                </td>
                 <td className="font-mono">{fmt(richtung)}</td>
               </tr>
               <tr>
@@ -476,7 +513,7 @@ export function LagrangeGeometrie() {
         </div>
       </div>
       {/* Im „le"-Modus ist ein paralleler Randpunkt gerade KEIN KKT-Punkt (die
-          duale Zulässigkeit verbietet μ < 0). Ein grünes Häkchen dazu widerspräche
+          duale Zulässigkeit verbietet ν < 0). Ein grünes Häkchen dazu widerspräche
           dem eigenen Statustext, deshalb hängt die Verdikt-Art auch am Modus. */}
       <Verdikt
         kind={parallel ? (kkt ? "ok" : "warn") : "neutral"}
@@ -484,7 +521,7 @@ export function LagrangeGeometrie() {
           parallel
             ? kkt
               ? "die Pfeile sind parallel"
-              : "parallel, aber μ < 0: kein KKT-Punkt"
+              : "parallel, aber ν < 0: kein KKT-Punkt"
             : "die Pfeile sind nicht parallel"
         }
       >

@@ -1,0 +1,27 @@
+export const title = "Generalisiertes lineares Modell (GLM)";
+
+{/* Konzept-Tooltip: generalisiertes lineares Modell, Linkfunktion, glm() in R. */}
+
+Die :k[lineare Regression]{#linear-regression} setzt
+$\E[Y \mid \bx] = \bx^\top\bbeta$ mit normalverteilten Fehlern an. Ein
+*generalisiertes lineares Modell* (generalized linear model, GLM; seltener
+„verallgemeinertes“) lockert beides: $Y$ darf gegeben $\bx$ einer anderen
+Verteilung folgen, etwa Bernoulli für 0/1-Daten oder Poisson für Zählungen,
+und linear in $\bbeta$ ist erst eine Transformation $g$ des Erwartungswerts,
+die *Linkfunktion*:
+
+$$
+g\bigl(\E[Y \mid \bx]\bigr) = \bx^\top\bbeta .
+$$
+
+Mit $g(t) = t$ entsteht wieder die lineare Regression, mit dem Logit
+$g(\pi) = \log\bigl(\pi/(1-\pi)\bigr)$ die logistische Regression und mit
+$g(t) = \log t$ die Poisson-Regression. In der logistischen Regression gehört
+etwa zum linearen Prädiktor $\bx^\top\bbeta = 2$ die Wahrscheinlichkeit
+$\pi = 1/(1 + e^{-2}) \approx 0{,}88$.
+
+Geschätzt wird $\bbeta$ per Maximum-:k[Likelihood]{#likelihood}. Außer im
+Normalfall gibt es dafür keine geschlossene Formel; `glm()` in R löst eine
+Folge gewichteter Kleinste-Quadrate-Probleme (IRLS, eine Variante des Newton-Verfahrens). Mit
+dem *kanonischen* Link der Verteilung (Logit bei Bernoulli, Log bei Poisson)
+ist die negative Log-Likelihood :k[konvex]{#convexity}.

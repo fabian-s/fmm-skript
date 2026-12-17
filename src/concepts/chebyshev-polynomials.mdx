@@ -1,0 +1,32 @@
+export const title = "Tschebyscheff-Polynome und Tschebyscheff-Knoten";
+
+{/* Konzept-Tooltip: Tschebyscheff-Polynome T_k auf [-1, 1], ihre Nullstellen als Interpolationsknoten. */}
+
+Die *Tschebyscheff-Polynome* (Chebyshev polynomials) $T_0, T_1, T_2, \ldots$
+sind :k[Polynome]{#polynomial} auf dem Intervall $[-1, 1]$. Sie beginnen mit
+$T_0(x) = 1$ und $T_1(x) = x$, und jedes weitere entsteht aus den beiden
+vorigen:
+
+$$
+T_{k+1}(x) = 2x\,T_k(x) - T_{k-1}(x), \qquad T_2(x) = 2x^2 - 1, \quad T_3(x) = 4x^3 - 3x .
+$$
+
+Für $x \in [-1, 1]$ gilt $T_k(x) = \cos(k \arccos x)$. Deshalb pendelt $T_k$
+dort zwischen $-1$ und $1$, anders als das Monom $x^k$, das bei großem $k$
+fast überall nahe null liegt. Bezüglich des
+:k[Skalarprodukts von Funktionen]{#inner-product-functions} mit dem Gewicht
+$w(x) = 1/\sqrt{1 - x^2}$ sind die $T_k$ paarweise orthogonal. Als Basis
+ähneln sie einander also wenig, und das hält die Kondition der zugehörigen
+Gleichungssysteme klein.
+
+Die $n$ Nullstellen von $T_n$,
+
+$$
+x_i = \cos\!\left(\frac{(2i-1)\pi}{2n}\right), \qquad i = 1, \ldots, n,
+$$
+
+heißen *Tschebyscheff-Knoten*. Sie liegen zu den Rändern hin dichter, für $n = 4$
+bei $\pm 0{,}383$ und $\pm 0{,}924$. Als Interpolationsknoten vermeiden sie
+das Runge-Phänomen (@sec:funktionsapproximation/polynominterpolation). Für
+ein anderes Intervall $[a, b]$ verschieben und strecken wir die Knoten
+linear.

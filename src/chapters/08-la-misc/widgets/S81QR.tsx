@@ -305,7 +305,7 @@ export function QrIterationsDemo() {
               ? symmetrisch
                 ? `Die Nebendiagonale ist auf Rechengenauigkeit verschwunden: A⁽ᵏ⁾ ist diagonal, auf der Diagonalen stehen die Eigenwerte. ${reihenfolge} Weil A symmetrisch ist, sind die Spalten von Q_k jetzt Eigenvektoren, bis aufs Vorzeichen.`
                 : `Die Nebendiagonale ist auf Rechengenauigkeit verschwunden: A⁽ᵏ⁾ ist obere Dreiecksmatrix mit den Eigenwerten auf der Diagonalen. ${reihenfolge} Der Eintrag rechts oben bleibt stehen, denn eine unsymmetrische Matrix wird nur dreieckig, nicht diagonal.`
-              : "Der rote Eintrag schrumpft in jedem Schritt ungefähr um den Faktor |λ₂/λ₁|, die Diagonale wandert dabei auf die Eigenwerte zu. Klicken wir uns weiter, bis der Schrumpffaktor die vorhergesagte Rate trifft."}
+              : `Der rote Eintrag schrumpft in jedem Schritt ungefähr um den Faktor |λ₂/λ₁|, die Diagonale wandert dabei auf die Eigenwerte zu.${symmetrisch ? "" : " Der Eintrag rechts oben schrumpft dagegen nicht: Eine unsymmetrische Matrix wird nur dreieckig, nicht diagonal."} Klicken wir uns weiter, bis der Schrumpffaktor die vorhergesagte Rate trifft.`}
       </Verdikt>
     </div>
   );

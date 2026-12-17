@@ -11,6 +11,11 @@ die die Nebenbedingungen erfüllen. Ist sie konvex, so darf ein Verfahren, das z
 Punkte kennt, jeden Punkt dazwischen ausprobieren; sonst kann schon der Weg zwischen zwei guten
 Lösungen durch verbotenes Gebiet führen.
 
+:::abbildung{bild="konvexe-menge"}
+Bei einer konvexen Menge liegt die Strecke zwischen je zwei Punkten in der Menge (links); ein
+Paar, dessen Strecke herausragt, widerlegt die Konvexität (rechts).
+:::
+
 :::definition[#konvexe-menge (Konvexe Menge)]
 Sei $V$ ein :k[Vektorraum]{#vector-space}. Eine Menge $\cblue{\Xcal} \subseteq V$ heißt
 *konvex* (convex), falls für alle $\bx, \by \in \cblue{\Xcal}$ und alle $\lambda \in [0,1]$ gilt:
@@ -24,12 +29,14 @@ $$
 Der grüne Ausdruck ist die Konvexkombination zweier Punkte aus
 @sec:konvexkombinationen. Läuft $\lambda$ von $0$ nach $1$, so wandert er von $\by$ nach
 $\bx$ und durchläuft dabei die ganze Verbindungsstrecke. Konvex heißt also: Mit je zwei Punkten
-liegt auch die Strecke zwischen ihnen in der Menge. Anschaulich hat eine konvexe Menge weder
+liegt auch die Strecke zwischen ihnen in der Menge (@abb:konvexe-menge). Anschaulich hat eine konvexe Menge weder
 Einbuchtungen noch Löcher.
 
 Nachweis und Widerlegung sind ungleich schwer. Ein einziges Paar, dessen Strecke heraushängt,
 widerlegt die Konvexität. Für den Nachweis dagegen müssen wir über *alle* Paare und alle
-$\lambda$ argumentieren, und dazu brauchen wir eine Rechnung, keine Beispiele.
+$\lambda$ argumentieren. Das Muster ist jedes Mal dasselbe: zwei beliebige Punkte
+$\bx, \by$ der Menge und ein $\lambda \in [0,1]$ nehmen und nachrechnen, dass
+$\cgreen{\lambda\bx + (1-\lambda)\by}$ die definierende Bedingung wieder erfüllt.
 :::
 
 :::interaktiv[Welche Mengen sind konvex?]
@@ -44,8 +51,7 @@ Bei Kreisscheibe und Dreieck findet sich kein solches Paar, beim Kreisring und b
 Parabelunterseite schnell. Der vorbereitete Knopf setzt beim Ring die Punkte
 $(1{,}1;\ 0)^\top$ und $(0;\ 1{,}1)^\top$; ihr Mittelpunkt hat die Norm
 $1{,}1/\sqrt2 \approx 0{,}778$ und unterschreitet den Innenradius $0{,}8$. Bei der Parabel
-verlässt die Strecke die Menge sogar auf ganzer Länge. Der Ring vertritt im Selbsttest die
-Einheitssphäre, die als Kurve ohne Dicke nicht anklickbar wäre.
+verlässt die Strecke die Menge sogar auf ganzer Länge.
 :::
 
 Die Definition spricht nur über zwei Punkte; für die :d[konvexe Hülle]{#konvexe-huelle .hilfreich} brauchen wir beliebig
@@ -113,7 +119,9 @@ $$
 \conv(\cblue{\Xcal}) = \cblue{\Xcal} .
 $$
 
-Eine Menge ist also genau dann konvex, wenn sie mit ihrer konvexen Hülle übereinstimmt.
+Eine konvexe Menge stimmt also mit ihrer konvexen Hülle überein. Die Umkehrung gilt auch,
+weil $\conv(\Xcal)$ immer konvex ist (erster Schritt im Beweis von
+@satz:konvexe-huelle-als-durchschnitt).
 
 ::why[der Satz liefert $\conv(\Xcal) \subseteq \Xcal$, die Einerkombination die umgekehrte Inklusion; die Definition der konvexen Hülle steht in @sec:konvexkombinationen]
 :::
@@ -190,10 +198,13 @@ $x \mapsto x^2$ eine konvexe Funktion ist (@sec:projektion-konvexe-funktionen).
 :::
 
 :::zahlfrage{loesung=0.38 toleranz=0.01}
-Setzen wir im Widget oben den Kreisring und drücken auf „Gegenbeispiel setzen". Ab welchem
-$\lambda$ verlässt die Strecke die Menge?
+Im Kreisring des Widgets oben verbinden wir $\bx = (1{,}1;\ 0)^\top$
+und $\by = (0;\ 1{,}1)^\top$ („Gegenbeispiel setzen"). Ab welchem $\lambda$
+verlässt die Strecke die Menge?
 
 Ab $\lambda \approx 0{,}380$, und sie kehrt bei $0{,}620$ zurück; dazwischen liegt sie im Loch.
+Die Grenzen lösen
+$\left\|\lambda\bx + (1-\lambda)\by\right\|^2 = 1{,}1^2\left(\lambda^2 + (1-\lambda)^2\right) = 0{,}8^2$.
 Für die Widerlegung genügt ein einziges $\lambda$.
 :::
 
@@ -219,6 +230,12 @@ Extrempunkte haben wir in @sec:konvexkombinationen über die Gewichte eingeführ
 Mengen, die nicht als Hülle einer Punktwolke gegeben sind, brauchen wir eine allgemeinere
 Fassung.
 
+:::abbildung{bild="extrempunkte" breit}
+Extrempunkte (orange): bei der Kreisscheibe jeder Randpunkt, beim Quadrat $[-1,1]^2$ und beim
+Dreieck nur die Ecken; der Randpunkt $(1, 0)^\top$ ist Mittelpunkt der grünen Strecke und
+deshalb nicht extrem.
+:::
+
 :::definition[#konvexe-mengen-extrempunkt (Extrempunkt)]
 Sei $\cblue{\Kcal} \subseteq V$ konvex. Ein Punkt $\corange{\bz} \in \cblue{\Kcal}$ heißt
 *Extrempunkt* (extreme point) von $\cblue{\Kcal}$, falls aus
@@ -233,7 +250,7 @@ stets $\bu = \bw = \corange{\bz}$ folgt.
 :::
 
 Ein Extrempunkt liegt also auf keiner Strecke, die ganz in der Menge verläuft und ihn im Inneren
-trifft.
+trifft (@abb:extrempunkte).
 
 :::vertiefung[Extrempunkte: beide Fassungen und Beispiele]
 Für endliches $\Xcal$ und $\cblue{\Kcal} = \conv(\Xcal)$ stimmt
@@ -261,13 +278,13 @@ vier Ecken.
 :::
 
 :::beispiel[#der-simplex (Der Simplex)]
-Der *Simplex*
+Die Gewichtsvektoren aus @definition:konvexkombination bilden selbst eine Menge, den *Simplex*
 
 $$
-\cblue{\Delta^N} = \left\{\bx \in \R^N\colon x_i \ge 0 \text{ für alle } i, \ \sum_{i=1}^N x_i = 1\right\}
+\cblue{\Delta^N} = \left\{\bx \in \R^N\colon x_i \ge 0 \text{ für alle } i, \ \sum_{i=1}^N x_i = 1\right\} .
 $$
 
-ist konvex. Seien $\bx, \by \in \cblue{\Delta^N}$ und $\lambda \in [0,1]$. Die Komponenten von
+Er ist konvex. Seien $\bx, \by \in \cblue{\Delta^N}$ und $\lambda \in [0,1]$. Die Komponenten von
 $\cgreen{\lambda\bx + (1-\lambda)\by}$ sind als Summe nichtnegativer Zahlen wieder
 nichtnegativ, und für die Gesamtsumme gilt
 
@@ -284,9 +301,7 @@ $x_i$ sind gerade nichtnegative Gewichte mit Summe eins. Also ist $\cblue{\Delta
 
 *Geometrie.* $\cblue{\Delta^2}$ ist die Strecke von $(1,0)^\top$ nach $(0,1)^\top$,
 $\cblue{\Delta^3}$ das Dreieck mit den Ecken $\corange{\be_1}, \corange{\be_2}, \corange{\be_3}$
-im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder. Der Simplex ist außerdem
-:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
-nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$.
+im $\R^3$, $\cblue{\Delta^4}$ ein Tetraeder.
 
 *Bedeutung in der Statistik.* Ein Punkt von $\cblue{\Delta^N}$ ist eine
 Wahrscheinlichkeitsverteilung über $N$ Ereignisse. Der Vektor $\bp = (0{,}2;\ 0{,}5;\ 0{,}3)^\top$
@@ -300,12 +315,10 @@ $$
 $$
 
 deren Werte nichtnegativ sind und sich nach Konstruktion zu eins addieren. Für
-$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$. Dieselbe
-Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
-$\cblue{\Delta^N}$ beschreibt.
+$\bz = (1;\ 2;\ 0{,}5)^\top$ etwa liefert sie $(0{,}231;\ 0{,}629;\ 0{,}140)^\top$.
 :::
 
-:::vertiefung[Warum die Ecken des Simplex seine Extrempunkte sind]
+:::vertiefung[Der Simplex: Extrempunkte und weitere Eigenschaften]
 Gilt $\corange{\be_1} = \lambda\bu + (1-\lambda)\bw$ mit $\bu, \bw \in \cblue{\Delta^N}$ und
 $\lambda \in (0,1)$, so ist für jedes $i \ge 2$ die Zahl $\lambda u_i + (1-\lambda) w_i = 0$ eine
 Summe zweier nichtnegativer Terme mit positiven Vorfaktoren, also $u_i = w_i = 0$; weil sich die
@@ -314,6 +327,12 @@ für die übrigen $\corange{\be_i}$ läuft das Argument genauso. Umgekehrt ist j
 zwei positiven Komponenten $x_j, x_k > 0$, $j \neq k$, der Mittelpunkt von
 $\bx \pm \varepsilon(\be_j - \be_k)$ mit $0 < \varepsilon \le \min\{x_j, x_k\}$, zweier Punkte
 von $\cblue{\Delta^N}$, und deshalb nicht extrem.
+
+Der Simplex ist außerdem
+:k[abgeschlossen und beschränkt]{#closed-bounded-set}, denn er ist durch Gleichungen und
+nichtstrikte Ungleichungen beschrieben und erfüllt $\left\|\bx\right\|_1 = 1$. Dieselbe
+Menge trägt die multinomiale Regression und die Dirichlet-Verteilung, die Verteilungen über
+$\cblue{\Delta^N}$ beschreibt.
 :::
 
 ### Der Kegel der positiv semidefiniten Matrizen
@@ -340,6 +359,18 @@ Die Symmetrie ist dabei wesentlich: Die :k[quadratische Form]{#quadratic-form .h
 $\bx^\top\bA\bx$ sieht von $\bA$ nur den symmetrischen Anteil $(\bA + \bA^\top)/2$, und nur für
 symmetrische Matrizen gibt der :k[Spektralsatz]{#spectral-theorem .hilfreich} die Äquivalenz zu „alle
 :k[Eigenwerte]{#eigenvalue-eigenvector} sind nichtnegativ" her.
+
+Ein Beispiel: Für
+$\bA_b = \bigl(\begin{smallmatrix} 1 & b \\ b & 1\end{smallmatrix}\bigr)$ gibt quadratische
+Ergänzung
+
+$$
+\bx^\top\bA_b\bx = x_1^2 + 2b\,x_1x_2 + x_2^2 = (x_1 + b\,x_2)^2 + (1 - b^2)\,x_2^2 .
+$$
+
+Für $|b| \le 1$ ist das nie negativ, also $\bA_b \succeq 0$. Für $b = 2$ dagegen liefert
+$\cred{\bx = (-2, 1)^\top}$ den Wert $\cred{-3}$: Lauter positive Einträge machen eine Matrix
+nicht positiv semidefinit.
 
 :::satz[#die-positiv-semidefiniten-matrizen (Die positiv semidefiniten Matrizen bilden eine konvexe Menge)]
 $\cblue{\Pcal_n}$ ist konvex.
@@ -377,6 +408,15 @@ Damit ist $\bA_\lambda \in \cblue{\Pcal_n}$.
 
 ::::
 
+:::definition[#kegel (Kegel)]
+Eine Teilmenge $\Kcal$ eines Vektorraums heißt *Kegel* (cone), wenn mit $\bx \in \Kcal$ auch
+$t\bx \in \Kcal$ für alle $t \ge 0$ gilt.
+:::
+
+$\cblue{\Pcal_n}$ ist ein Kegel, denn $\bx^\top(t\bA)\bx = t\,\bx^\top\bA\bx \ge 0$. Eine
+Kreisscheibe ist konvex, aber kein Kegel; die beiden Koordinatenachsen des $\R^2$ zusammen
+sind ein Kegel, aber nicht konvex.
+
 :::bemerkung[#kovarianzmatrizen-sind-semidefinit-nicht (Kovarianzmatrizen sind semidefinit, nicht immer definit)]
 Kovarianzmatrizen sind stets symmetrisch und positiv *semi*definit und bilden die konvexe
 Menge $\cblue{\Pcal_n}$. Für einen Zufallsvektor $\bX$ mit
@@ -404,12 +444,18 @@ exakt linear zusammenhängen oder eine empirische Kovarianzmatrix aus zu wenigen
 geschätzt wird. Der Unterschied hat Folgen: Das Cholesky-Verfahren aus
 @sec:lgs/cholesky verlangt positive Definitheit und scheitert im degenerierten
 Fall.
+:::
 
+:::vertiefung[Positiv definite Matrizen und Mischungen von Kovarianzmatrizen]
 Die positiv definiten Matrizen bilden ebenfalls eine konvexe Menge, mit demselben Beweis und
-strikten Ungleichungen; sie ist das Innere von $\cblue{\Pcal_n}$ *innerhalb des Raums der
+strikten Ungleichungen für $\bx \neq \bnull$; sie ist das Innere von $\cblue{\Pcal_n}$ *innerhalb des Raums der
 symmetrischen Matrizen*. Im vollen $\R^{n \times n}$ hat $\cblue{\Pcal_n}$ für $n \ge 2$ gar
 kein Inneres, denn die Forderung $\bA = \bA^\top$ sperrt die Menge in einen echten
 Untervektorraum.
+
+Statistisch heißt Konvexität: Jede Mischung $\lambda\bSigma_1 + (1-\lambda)\bSigma_2$ zweier
+Kovarianzmatrizen ist wieder eine. Schrumpfungsschätzer (shrinkage) nutzen das:
+Mit $\cred{\bSigma}$ von oben ist $0{,}9\,\cred{\bSigma} + 0{,}1\,\bI = \bA_{0{,}9}$ positiv definit.
 :::
 
 Für $n = 2$ besteht eine symmetrische Matrix
@@ -418,7 +464,8 @@ und $\cblue{\Pcal_2}$ lässt sich vollständig zeichnen. Wie sieht diese Menge a
 erkennen wir ihren Rand?
 
 :::interaktiv[Der Kegel im Fall zweier Dimensionen]
-Die Bedingung aus @definition:positiv-semidefinit lässt sich für $n = 2$ in drei Ungleichungen übersetzen:
+Die Bedingung aus @definition:positiv-semidefinit lässt sich für $n = 2$ mit derselben
+quadratischen Ergänzung wie bei $\bA_b$ in drei Ungleichungen übersetzen:
 $a \ge 0$, $c \ge 0$ und $ac \ge b^2$. Die linke Tafel zeigt davon den Schnitt bei festem $b$.
 Die rechte zeigt dieselbe Menge im Raum der drei Zahlen, aber in gedrehten Koordinaten:
 waagerecht $\tfrac{a-c}{2}$ und $b$, senkrecht die halbe :d[Spur]{#spur} $\tfrac{a+c}{2}$. Darin ist
@@ -427,12 +474,12 @@ $\tfrac{a+c}{2} \ge \sqrt{\bigl(\tfrac{a-c}{2}\bigr)^2 + b^2}$.
 
 <PsdKegel />
 
-$\cblue{\Pcal_2}$ ist ein Kegel mit gekrümmtem Rand: Mit $\bA$ gehört der ganze Halbstrahl
-$t\bA$, $t \ge 0$, dazu, denn alle drei Bedingungen sind homogen. Der Rand $ac = b^2$ besteht
+$\cblue{\Pcal_2}$ ist ein Kegel mit gekrümmtem Rand; der grüne Halbstrahl $t\bA$, $t \ge 0$,
+zeigt die Kegeleigenschaft. Der Rand $ac = b^2$ besteht
 aus den semidefiniten Matrizen mit Determinante $0$, also vom Rang $1$ oder $0$; innen liegen
 die positiv definiten, außen die indefiniten und die negativ semidefiniten Matrizen. In den
-drei Voreinstellungen mit Spur $2$ wandert der kleinere Eigenwert von $b = 0$ über $b = 1$ zu
-$b = 2$ von positiv über null ins Negative. @satz:die-positiv-semidefiniten-matrizen sagt im
+Voreinstellungen „Einheitsmatrix", „Rang 1" und „indefinit", also $\bA_b$ mit $b = 0, 1, 2$,
+wandert der kleinere Eigenwert $1 - b$ von positiv über null ins Negative. @satz:die-positiv-semidefiniten-matrizen sagt im
 Bild: Die Strecke zwischen zwei Punkten des Kegels taucht nie unter die gekrümmte Randfläche.
 :::
 
@@ -451,10 +498,10 @@ $(Z, Z)^\top$ aus @bemerkung:kovarianzmatrizen-sind-semidefinit-nicht.
 :::frage{falsch}
 Weil $\cblue{\Pcal_2}$ ein Kegel ist, gehört mit $\bA$ auch $-\bA$ dazu.
 
-Ein Kegel im hier gemeinten Sinn ist unter Multiplikation mit *nichtnegativen* Skalaren
-abgeschlossen, nicht unter Vorzeichenwechsel. Wäre $\cblue{\Pcal_2}$ unter $t < 0$
-abgeschlossen, so wäre die Menge ein Untervektorraum, und $\bx^\top\bA\bx \ge 0$ könnte
-nur für $\bA = \bnull$ gelten.
+Ein Kegel ist unter Multiplikation mit *nichtnegativen* Skalaren abgeschlossen, nicht unter
+Vorzeichenwechsel. Schon die Einheitsmatrix zeigt es: $\bI \in \cblue{\Pcal_2}$, aber
+$\bx^\top(-\bI)\bx = -\left\|\bx\right\|^2 < 0$ für $\bx \neq \bnull$. Mit $\bA$ und $-\bA$
+zugleich liegt nur $\bA = \bnull$ im Kegel.
 :::
 
 ::::
@@ -543,6 +590,12 @@ gerade $\cblue{\Xcal_1} \oplus \cblue{\Xcal_2}$.
 Die beliebige Indexmenge beim Schnitt brauchen wir für @satz:konvexe-huelle-als-durchschnitt,
 der über *alle* konvexen Obermengen einer Menge schneidet.
 
+:::abbildung{bild="dreieck-halbebenen"}
+Das Dreieck ist der Schnitt der drei Halbräume $\cblue{\Xcal_1}$, $\cblue{\Xcal_2}$ und
+$\cblue{\Xcal_3}$; getönt ist je die zulässige Seite der Randgeraden, der Pfeil zeigt
+$\ba = (-1, 0)^\top$ für $\cblue{\Xcal_2}$.
+:::
+
 :::beispiel[#ein-dreieck-als-schnitt-dreier (Ein Dreieck als Schnitt dreier Halbräume)]
 Im $\R^2$ betrachten wir die drei Mengen
 
@@ -569,7 +622,8 @@ $$
 = \{(x,y)\colon x \ge 0,\ y \ge 0,\ x + y \le 1\} ,
 $$
 
-also das Dreieck mit den Ecken $\corange{(0,0)}$, $\corange{(1,0)}$ und $\corange{(0,1)}$.
+also das Dreieck mit den Ecken $\corange{(0,0)}$, $\corange{(1,0)}$ und $\corange{(0,1)}$
+(@abb:dreieck-halbebenen).
 
 Endliche Schnitte von Halbräumen heißen *Polyeder*, und die zulässigen
 Mengen linearer Optimierungsprobleme sind von dieser Bauart: endlich viele lineare
@@ -643,7 +697,7 @@ kleinste.
 
 ### Anwendung: lineare Ziele werden in Ecken angenommen
 
-Sei $\cblue{\Xcal} \subseteq \N^n$ eine Menge von Zusammenstellungen: Ein Vektor
+Sei $\cblue{\Xcal} \subseteq \N_0^n$ eine Menge von Zusammenstellungen: Ein Vektor
 $\bx \in \cblue{\Xcal}$ sagt mit $x_i = k$, dass $k$ Einheiten des $i$-ten Gegenstands vorhanden
 sind. Jeder Gegenstand hat einen Wert $v_i$, und gesucht ist die wertvollste zulässige
 Zusammenstellung,
@@ -655,6 +709,10 @@ $$
 
 Das Elementzeichen steht, weil das Argmax nicht eindeutig sein muss. Ist $\cblue{\Xcal}$ groß,
 so ist das Absuchen aller Vektoren aussichtslos; der folgende Satz verkleinert die Suche.
+
+Im Bild: Punkte mit gleichem Zielwert $\bv^\top\bx = c$ liegen auf einer Geraden senkrecht zu
+$\bv$. Schieben wir sie in Richtung $\bv$, bis sie die konvexe Hülle gerade noch berührt,
+bleibt eine Ecke oder eine ganze Kante.
 
 :::satz[#lineare-ziele-und-extrempunkte (Lineare Ziele und Extrempunkte)]
 Sei $\cblue{\Xcal} \subset \R^n$ endlich und nichtleer, sei $\bv \in \R^n$ und
@@ -739,7 +797,7 @@ Zwei Gegenstände, der erste kostet $2$ und ist $5$ wert, der zweite kostet $3$ 
 Das Budget beträgt $12$, ganze Einheiten sind zu wählen:
 
 $$
-\cblue{\Xcal} = \left\{\bx \in \N^2\colon 2x_1 + 3x_2 \le 12\right\} ,
+\cblue{\Xcal} = \left\{\bx \in \N_0^2\colon 2x_1 + 3x_2 \le 12\right\} ,
 \qquad
 \bv = (5, 8)^\top .
 $$
@@ -771,7 +829,7 @@ nötig: Der offene Ball aus @beispiel:offener-ball hat gar keine Extrempunkte, u
 $\bv \neq \bnull$ erreicht $\bv^\top\bx$ dort sein Supremum nie.
 
 *Die Hülle muss bekannt sein.* Der Satz nützt nur, wenn wir $\conv(\cblue{\Xcal})$ beschreiben
-können; für allgemeine Teilmengen von $\N^n$ ist das selbst schwer, und darin liegt die
+können; für allgemeine Teilmengen von $\N_0^n$ ist das selbst schwer, und darin liegt die
 Schwierigkeit der ganzzahligen Optimierung. Ist die zulässige Menge ein Polyeder wie in
 @beispiel:ein-dreieck-als-schnitt-dreier, so ist die Suche über die Ecken die Grundidee der
 linearen Programmierung, die wir nicht behandeln; @sec:optim/beschraenkt geht Nebenbedingungen

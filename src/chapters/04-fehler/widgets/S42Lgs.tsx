@@ -53,6 +53,15 @@ import { ref } from "../../numbers.generated";
  *   κ_rel = 82,031, also 99,99 % der Schranke κ₂ = 82,038 — die ungünstigste
  *   Richtung liegt bei 45,7°. Für x = (1; −1) dagegen ist y = (41; −40) und
  *   κ_rel = 1,00008: dieselbe Matrix, harmlose rechte Seite.
+ *
+ * Phase B (2026-12-16): Ein einzelner gestörter Input x̃ = x + r·(cos φ; sin φ)
+ * auf dem Störkreis samt Bild ỹ = A⁻¹x̃ (Regler „Richtung der Störung",
+ * Start φ = 90°, also wie im Beispiel @beispiel:lgs-kleine-stoerung-grosse-
+ * wirkung nur die zweite Komponente gestört). Seine Verstärkung
+ * (‖ỹ − y‖/‖y‖) / (‖x̃ − x‖/‖x‖) = ‖A⁻¹u‖·‖x‖/‖y‖ hängt nicht vom Radius ab:
+ * bei φ = 90° ist A⁻¹(0; 1) = (−20; 20), also 28,284 · 2,86400 / 1,41421
+ * = 57,28 wie im Beispiel; das Maximum über φ ist κ_rel = 82,03, angenommen
+ * bei φ = 135,7° (und 315,7°), Rechnung in node nachvollzogen, 2026-12-16.
  */
 
 type Mat = [[number, number], [number, number]];
@@ -145,6 +154,7 @@ export function LgsKonditionWidget() {
   const [presetId, setPresetId] = useState("schlecht");
   const [x, setX] = useState<[number, number]>([2, 2.05]);
   const [delta, setDelta] = useState(0.05);
+  const [phi, setPhi] = useState(90); // Richtung der einen gezeigten Störung (Grad)
 
   const A = (PRESETS.find((p) => p.id === presetId) ?? PRESETS[2]).A;
   const Ainv = useMemo(() => inverse(A), [A]);
@@ -157,6 +167,13 @@ export function LgsKonditionWidget() {
   const kappaRel = nx > 1e-9 && ny > 1e-9 ? ((1 / sMin) * nx) / ny : NaN;
   const r = delta * nx; // Radius des Kreises plausibler rechter Seiten
   const relOut = Number.isFinite(kappaRel) ? kappaRel * delta : NaN;
+  // Die eine gezeigte Störung: x̃ auf dem Kreis, ỹ = A⁻¹x̃ ihr Bild.
+  const u: [number, number] = [Math.cos((phi * Math.PI) / 180), Math.sin((phi * Math.PI) / 180)];
+  const xt: [number, number] = [x[0] + r * u[0], x[1] + r * u[1]];
+  const yt = anwenden(Ainv, xt);
+  const Au = anwenden(Ainv, u);
+  const faktorPhi = nx > 1e-9 && ny > 1e-9 ? (Math.hypot(Au[0], Au[1]) * nx) / ny : NaN;
+  const relOutPhi = Number.isFinite(faktorPhi) ? faktorPhi * delta : NaN;
 
   // Bild des Störkreises unter A⁻¹ (exakt, 72 Punkte)
   const ellipse = useMemo(() => {
@@ -246,7 +263,7 @@ export function LgsKonditionWidget() {
 
   // Beide Balken teilen sich denselben Maßstab (der größere füllt die Zeile),
   // sonst wäre die Verstärkung oberhalb von 100 % nicht mehr ablesbar.
-  const balkenMax = Math.max(delta, Number.isFinite(relOut) ? relOut : 0, 1e-9);
+  const balkenMax = Math.max(delta, Number.isFinite(relOut) ? relOut : 0, Number.isFinite(relOutPhi) ? relOutPhi : 0, 1e-9);
   const balken = (wert: number, farbe: string) => (
     <div className="relative h-4 grow overflow-hidden rounded bg-slate-200/70 dark:bg-slate-800/70">
       <div
@@ -262,8 +279,9 @@ export function LgsKonditionWidget() {
   return (
     <div className="my-3 space-y-3">
       <Aufgabe>
-        Ziehen wir <M>{"\\bx"}</M> im linken Feld im Kreis herum und beobachten, wie sich die
-        rote Ellipse rechts dabei streckt und staucht.
+        Drehen wir zuerst die Störung <M>{"\\wt{\\bx} - \\bx"}</M> einmal herum: In welcher
+        Richtung wandert <M>{"\\wt{\\by}"}</M> am weitesten? Dann ziehen wir <M>{"\\bx"}</M>{" "}
+        im linken Feld herum und beobachten, wie sich die rote Ellipse streckt und staucht.
       </Aufgabe>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -294,6 +312,8 @@ export function LgsKonditionWidget() {
             <text x={pxIn(x[0]) + 10} y={pyIn(x[1]) - 8} fontSize={12} fontWeight={600} fill={COL.x} pointerEvents="none">
               x
             </text>
+            <line x1={pxIn(x[0])} y1={pyIn(x[1])} x2={pxIn(xt[0])} y2={pyIn(xt[1])} stroke={COL.pert} strokeWidth={1.4} pointerEvents="none" />
+            <circle cx={pxIn(xt[0])} cy={pyIn(xt[1])} r={3} fill={COL.pert} pointerEvents="none" />
             <DragHandle x={pxIn(x[0])} y={pyIn(x[1])} r={2.5} strichbreite={1.5} farbe={COL.x} aktiv={zieh.dragging === "x"} {...zieh.handleProps("x")} />
           </svg>
         </div>
@@ -329,6 +349,13 @@ export function LgsKonditionWidget() {
             <text x={pxOut(y[0]) + 10} y={pyOut(y[1]) - 8} fontSize={12} fontWeight={600} fill={COL.out}>
               y
             </text>
+            <g clipPath={`url(#${CLIP_OUT})`}>
+              <line x1={pxOut(y[0])} y1={pyOut(y[1])} x2={pxOut(yt[0])} y2={pyOut(yt[1])} stroke={COL.pert} strokeWidth={1.4} strokeDasharray="4 3" />
+              <circle cx={pxOut(yt[0])} cy={pyOut(yt[1])} r={4} fill={COL.pert} />
+              <text x={pxOut(yt[0]) + 8} y={pyOut(yt[1]) + 14} fontSize={12} fontWeight={600} fill={COL.pert}>
+                ỹ
+              </text>
+            </g>
           </svg>
         </div>
       </div>
@@ -350,6 +377,17 @@ export function LgsKonditionWidget() {
       <Slider label="x₁" value={x[0]} onChange={(v) => setX([v, x[1]])} min={-3} max={3} step={0.01} accent={COL.x} />
       <Slider label="x₂" value={x[1]} onChange={(v) => setX([x[0], v])} min={-3} max={3} step={0.01} accent={COL.x} />
       <Slider
+        label="Richtung der Störung x̃ − x"
+        value={phi}
+        onChange={(v) => setPhi(Math.round(v))}
+        min={0}
+        max={360}
+        step={1}
+        unit="°"
+        accent={COL.pert}
+        fmt={(v) => `${Math.round(v)}`}
+      />
+      <Slider
         label="rel. Inputfehler"
         value={delta}
         onChange={setDelta}
@@ -369,8 +407,17 @@ export function LgsKonditionWidget() {
           <span className="w-16 shrink-0 text-right font-mono text-xs">{fmtDe(100 * delta, 1)} %</span>
         </div>
         <div className="flex items-center gap-2">
+          <span className="w-40 shrink-0 text-right text-xs" style={{ color: COL.pert }}>
+            rel. Outputfehler bei x̃
+          </span>
+          {balken(relOutPhi, COL.pert)}
+          <span className="w-16 shrink-0 text-right font-mono text-xs">
+            {Number.isFinite(relOutPhi) ? `${fmtDe(100 * relOutPhi, relOutPhi > 1 ? 0 : 1)} %` : "–"}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
           <span className="w-40 shrink-0 text-right text-xs" style={{ color: COL.out }}>
-            rel. Outputfehler
+            schlimmstenfalls
           </span>
           {balken(relOut, COL.out)}
           <span className="w-16 shrink-0 text-right font-mono text-xs">
@@ -387,8 +434,14 @@ export function LgsKonditionWidget() {
           <span style={{ color: COL.out }}>
             y = A⁻¹x = ({fmtDe(y[0], 2)}; {fmtDe(y[1], 2)})
           </span>
+          <span style={{ color: COL.pert }}>
+            ỹ = A⁻¹x̃ = ({fmtDe(yt[0], 2)}; {fmtDe(yt[1], 2)})
+          </span>
+          <span style={{ color: COL.pert }}>
+            Verstärkung dieser Störung = {fmtDe(faktorPhi, 2)}
+          </span>
           <span style={{ color: COL.amp }}>
-            κ_rel(f, x) = {fmtDe(kappaRel, 2)}
+            κ_rel(f, x) = {fmtDe(kappaRel, 2)} (ungünstigste Richtung)
           </span>
           <span className="sm:col-span-2" style={{ color: COL.amp }}>
             Schranke κ(A) = σ_max/σ_min = {fmtDe(kappaA, 2)} · ausgeschöpft zu{" "}

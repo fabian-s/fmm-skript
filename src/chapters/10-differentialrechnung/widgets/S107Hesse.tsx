@@ -42,9 +42,10 @@ import { ref } from "../../numbers.generated";
  * violetten kritischen Punkt, rechts die beiden Parabeln der Hauptachsen-
  * schnitte. Die 3D-Tafel behauptet keine eigenen Zahlen.
  *
- * Vier Voreinstellungen = die vier Zweige von Satz 10.7.9 samt Grenzfall,
+ * Vier Voreinstellungen = die vier Zweige von satz:hesse-kriterium-fuer-kritische-punkte samt Grenzfall,
  * mit didaktischem Namen und der Gestalt der Fläche: Minimum (Schale),
- * Sattel, Maximum (Kuppel), Rinne (halbdefinit).
+ * Sattel, Maximum (Kuppel); der Grenzfall heißt neutral „Eigenwerte 3 und 0",
+ * damit der Knopf die Selbsttestfrage in S107 nicht vorwegnimmt (Dozent, 16.12.).
  *
  * Der Höhenlinien-Code (Marching Squares, Achsenraster aus niceTicks) folgt
  * dem Muster von 10-differentialrechnung/widgets/S102Gradient.tsx; alle Texte,
@@ -77,10 +78,10 @@ import { ref } from "../../numbers.generated";
  * Grenzfall“): Ziehen wir λ₂ von 8 auf 0, so ist H = diag(2, 0) singulär, f auf
  * dem ganzen Fenster nichtnegativ (kleinster Wert 0) und entlang der Achse v₂
  * konstant null — der Nullpunkt bleibt also ein Minimum, aber kein STRIKTES,
- * und Satz 10.7.9 entscheidet den Fall nicht mehr. Zur Gegenprobe im
+ * und satz:hesse-kriterium-fuer-kritische-punkte entscheidet den Fall nicht mehr. Zur Gegenprobe im
  * semidefiniten Grenzfall: x⁴, −x⁴ und x³ haben in 0 alle die zweite Ableitung
  * null und dort ein Minimum, ein Maximum beziehungsweise keins von beidem
- * (Bemerkung 10.7.10).
+ * (bemerkung:wenn-die-hesse-matrix-nichts-entscheidet).
  */
 
 const BLAU = FMM_COLORS.blau; // Funktion, Höhenlinien, Fläche
@@ -164,15 +165,32 @@ function hesse(l1: number, l2: number, phi: number): [[number, number], [number,
 
 /**
  * Die vier Fälle als Knöpfe: jeder Knopf ist ein Zweig der Fallunterscheidung
- * aus Satz 10.7.9, das Label nennt den Fall und die Gestalt der Fläche.
+ * aus satz:hesse-kriterium-fuer-kritische-punkte, das Label nennt den Fall und die Gestalt der Fläche
+ * (der Grenzfall nur die Eigenwerte, siehe Kopfkommentar).
  * Zahlen (Spur, Determinante, Eigenwerte) stehen nur im Verdikt.
  */
 const VOREINSTELLUNGEN: { name: string; titel: string; l1: number; l2: number; grad: number }[] = [
   { name: "Minimum (Schale)", titel: "Beispiel f(x) = x₁² + 4x₂²", l1: 2, l2: 8, grad: 0 },
   { name: "Sattel", titel: "ein Eigenwert positiv, einer negativ", l1: 3, l2: -1, grad: 30 },
   { name: "Maximum (Kuppel)", titel: "beide Eigenwerte negativ", l1: -2, l2: -5, grad: 60 },
-  { name: "Rinne (halbdefinit)", titel: "ein Eigenwert genau null", l1: 3, l2: 0, grad: 20 },
+  { name: "Eigenwerte 3 und 0", titel: "λ₁ = 3, λ₂ = 0, Achsen um 20° gedreht", l1: 3, l2: 0, grad: 20 },
 ];
+
+/**
+ * Fünfter Knopf: die Hesse-Matrix (2 3; 3 4) des durchlaufenden Beispiels
+ * f = x₁² + 3x₁x₂ + 2x₂² aus sec:hoehere-ableitungen bzw. sec:gradient, auf die Text und Kastenprosa
+ * verweisen. Eigenwerte 3 ± √10 = 6,1623 und −0,1623, v₁ ∥ (3; 1 + √10),
+ * Winkel 54,2175° (node, Phase B 2026-12-16: R diag R^T ergibt (2 3; 3 4) auf
+ * 15 Stellen). Liegt außerhalb des Reglerrasters, deshalb eigener Knopf und
+ * nicht Teil von VOREINSTELLUNGEN (deren Raster prüft das REV29-Skript).
+ */
+const BEISPIEL_GRADIENT = {
+  name: "Beispiel (2 3; 3 4)",
+  titel: "Hesse-Matrix von f = x₁² + 3x₁x₂ + 2x₂²",
+  l1: 3 + Math.sqrt(10),
+  l2: 3 - Math.sqrt(10),
+  grad: (Math.atan2(1 + Math.sqrt(10), 3) * 180) / Math.PI,
+};
 
 /** Gestalt der Fläche je Klassifikation, für Legende und aria-label. */
 const GESTALT: Record<string, string> = {
@@ -312,7 +330,7 @@ export function HesseDefinitheit() {
     },
   };
   const status = klassifikation[artDesPunktes];
-  // ok = Satz 10.7.9 entscheidet, warn = entschieden, aber kein Extremum,
+  // ok = satz:hesse-kriterium-fuer-kritische-punkte entscheidet, warn = entschieden, aber kein Extremum,
   // fail = das Kriterium entscheidet gar nichts mehr (semidefiniter Grenzfall).
   const verdiktArt: "ok" | "warn" | "fail" | "neutral" =
     artDesPunktes === "minimum" || artDesPunktes === "maximum"
@@ -353,14 +371,14 @@ export function HesseDefinitheit() {
   return (
     <div className="space-y-3">
       <Aufgabe>
-        Gehen wir die vier Voreinstellungen durch und ziehen danach λ₂ langsam durch die Null.
+        Gehen wir die Voreinstellungen durch und ziehen danach λ₂ langsam durch die Null.
       </Aufgabe>
       <p className={`max-w-prose text-xs ${W_MUTED}`}>
         Blau: Höhenlinien von f(x) = ½·xᵀH x und die Fläche darüber. Orange: die Eigenwerte λ₁, λ₂
         und die Hauptachsen v₁, v₂. Violett: der kritische Punkt x* = 0.
       </p>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        {VOREINSTELLUNGEN.map((v) => {
+        {[...VOREINSTELLUNGEN, BEISPIEL_GRADIENT].map((v) => {
           const aktiv = l1 === v.l1 && l2 === v.l2 && grad === v.grad;
           return (
             <button
@@ -592,7 +610,7 @@ export function HesseDefinitheit() {
 
 /**
  * Der Abschnitts-Baustein: erst tippen, dann schieben. Die Schätzfrage zielt auf
- * den Grenzfall, den Satz 10.7.9 gerade nicht mehr entscheidet.
+ * den Grenzfall, den satz:hesse-kriterium-fuer-kritische-punkte gerade nicht mehr entscheidet.
  */
 export function HesseSchaetzung() {
   return (

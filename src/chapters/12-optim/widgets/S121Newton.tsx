@@ -151,6 +151,21 @@ const BEISPIELE: Beispiel[] = [
     nullstellen: [0],
     flach: [],
   },
+  {
+    // Phase B (2026-12-16): doppelte Nullstelle aus @bemerkung:quadratische-konvergenz.
+    // Schritt x -> x/2, ab 3: 3 / 1,5 / 0,75 / ... / 3·2^-12 = 7,32e-4;
+    // e_{k+1}/e_k = 0,5 exakt, e_{k+1}/e_k^2 = 1/(2 e_k) = 1/3, 2/3, 4/3, ...
+    id: "doppelt",
+    label: "x²",
+    formel: "f(x) = x², f′(x) = 2x (doppelte Nullstelle 0)",
+    f: (x) => x * x,
+    df: (x) => 2 * x,
+    xd: [-0.6, 3.4],
+    yd: [-1.2, 10],
+    start: 3,
+    nullstellen: [0],
+    flach: [],
+  },
 ];
 
 /** Schwelle, ab der Newton auf arctan auseinanderläuft (bisektiert). */
@@ -254,7 +269,15 @@ export function NewtonNullstelle() {
   let art: "neutral" | "ok" | "warn" | "fail";
   let titel: string;
   let text: string;
-  if (Math.abs(dfx) < 1e-13) {
+  if (b.id === "doppelt" && Math.abs(x) < 1e-13) {
+    art = "ok";
+    titel = "auf der Nullstelle";
+    text = "Der Startwert ist schon die Nullstelle 0. Dort ist auch f′ = 0, ein Newton-Schritt ist also gar nicht mehr nötig.";
+  } else if (b.id === "doppelt" && kk >= 1) {
+    art = "warn";
+    titel = "doppelte Nullstelle: nur linear";
+    text = `Hier ist auch f′(x*) = 0, die Nullstelle 0 ist doppelt. Der Schritt lautet x⁽ᵏ⁺¹⁾ = x⁽ᵏ⁾/2: Die Spalte eₖ/eₖ₋₁ zeigt in jeder Zeile 0,5, der Fehler halbiert sich nur, wie bei der Bisektion. Der Quotient eₖ/eₖ₋₁² dagegen verdoppelt sich von Zeile zu Zeile und bleibt nicht beschränkt. Das ist der Vorbehalt aus ${ref("bemerkung:quadratische-konvergenz")}: Quadratisch konvergiert Newton nur gegen eine einfache Nullstelle.`;
+  } else if (Math.abs(dfx) < 1e-13) {
     art = "fail";
     titel = "die Tangente ist waagerecht";
     text = `An dieser Stelle ist f′ = 0, die Tangente schneidet die x-Achse also nirgends, und ${ref("algorithmus:newton-raphson-verfahren-fuer")} lässt sich nicht ausführen. Genau diese Voraussetzung steht dort in der Bedingung „solange f′(x⁽ᵏ⁾) ≠ 0".`;
@@ -278,7 +301,7 @@ export function NewtonNullstelle() {
     // Nicht die Reglerstellung, sondern der erste Schritt, in dem der Fehler
     // unter die Schwelle fällt: sonst zählt das Verdikt das Scrubben mit.
     titel = `am Ziel nach ${ankunft} Schritten`;
-    text = `Die Iteration steht auf der Nullstelle ${fmt(naeheste)}. Die Fehlerspalte zeigt, was ${ref("bemerkung:quadratische-konvergenz")} mit quadratischer Konvergenz meint: Der Quotient e_{k+1}/e_k² bleibt beschränkt, die Zahl der richtigen Stellen verdoppelt sich also grob von Schritt zu Schritt. Bei f(x) = x² − 2 läuft dieser Quotient gegen f″/(2f′) = 0,3536. Zum Vergleich: Die Bisektion aus ${ref("satz:schrittzahl-der-bisektion")} gewinnt pro Schritt ein Bit, also rund 0,3 Dezimalstellen.`;
+    text = `Die Iteration steht auf der Nullstelle ${fmt(naeheste)}. Die Fehlerspalte zeigt, was ${ref("bemerkung:quadratische-konvergenz")} mit quadratischer Konvergenz meint: Der Quotient eₖ/eₖ₋₁² bleibt beschränkt, während eₖ/eₖ₋₁ gegen null geht; die Zahl der richtigen Stellen verdoppelt sich also grob von Schritt zu Schritt. Bei f(x) = x² − 2 läuft dieser Quotient gegen f″/(2f′) = 0,3536. Zum Vergleich: Die Bisektion aus ${ref("satz:schrittzahl-der-bisektion")} gewinnt pro Schritt ein Bit, also rund 0,3 Dezimalstellen.`;
   } else {
     art = "neutral";
     titel = `Schritt ${kk} von ${bahn.length - 1}`;
@@ -286,7 +309,7 @@ export function NewtonNullstelle() {
   }
 
   const knopf = (aktiv: boolean) => (aktiv ? W_BUTTON_AKTIV : W_BUTTON);
-  const tabelle = bahn.slice(0, kk + 1).map((v, i) => ({ i, v, fv: b.f(v), e: fehler[i] }));
+  const tabelle = bahn.slice(0, kk + 1).map((v, i) => ({ i, v, e: fehler[i] }));
 
   return (
     <div className="space-y-3">
@@ -446,26 +469,34 @@ export function NewtonNullstelle() {
             narration={`x⁽${kk}⁾ = ${fmt(x, 8)}`}
           />
           <p className="font-mono text-xs">{b.formel}</p>
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">eₖ = |x⁽ᵏ⁾ − x*|</p>
+          {/* Unter 640 px fällt die x-Spalte weg (x⁽ᵏ⁾ steht in der Schrittzeile darüber),
+              damit beide Quotientenspalten ohne Seitwärts-Scrollen sichtbar bleiben. */}
+          <div className="overflow-x-auto">
           <table className="w-full text-right font-mono text-xs">
             <thead>
               <tr className="text-slate-500 dark:text-slate-400">
-                <th className="pr-2 text-left">k</th>
-                <th className="pr-2">x⁽ᵏ⁾</th>
-                <th className="pr-2">f(x⁽ᵏ⁾)</th>
-                <th>|x⁽ᵏ⁾ − x*|</th>
+                <th className="pr-1.5 text-left">k</th>
+                <th className="hidden pr-1.5 sm:table-cell">x⁽ᵏ⁾</th>
+                <th className="pr-1.5">eₖ</th>
+                <th className="pr-1.5">eₖ/eₖ₋₁</th>
+                <th>eₖ/eₖ₋₁²</th>
               </tr>
             </thead>
             <tbody>
               {tabelle.map((z) => (
                 <tr key={z.i}>
-                  <td className="pr-2 text-left">{z.i}</td>
-                  <td className="pr-2">{fmt(z.v, 8)}</td>
-                  <td className="pr-2">{fmtE(Math.abs(z.fv))}</td>
-                  <td>{fmtE(z.e)}</td>
+                  <td className="pr-1.5 text-left">{z.i}</td>
+                  <td className="hidden pr-1.5 sm:table-cell">{fmt(z.v, 8)}</td>
+                  <td className="pr-1.5">{fmtE(z.e)}</td>
+                  {/* Quotienten nur oberhalb des Rundungsniveaus; darunter sind sie Rauschen. */}
+                  <td className="pr-1.5">{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1], 4)}</td>
+                  <td>{z.i === 0 || !(z.e > 1e-13) ? "–" : fmt(z.e / fehler[z.i - 1] ** 2, 4)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
       <Verdikt kind={art} titel={titel}>

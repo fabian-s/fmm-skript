@@ -11,12 +11,12 @@ import { FMM_COLORS } from "../../../lib";
  * und ein Umschalter hätte nur verdeckt, was ohnehin gleichzeitig sichtbar sein
  * soll. Die frühere Knopfversion (drei Fälle nacheinander) ist damit abgelöst;
  * die Interaktivität dieses Abschnitts steckt jetzt im Zoom-Widget
- * `S111Zoom.tsx`. Die Fallunterscheidung trägt der Fließtext.
+ * `S105Zoom.tsx`. Die Fallunterscheidung trägt der Fließtext.
  *
  * Eigenbau, kein portierter Code. Nichts zu rechnen: drei fest verdrahtete
  * Beispielfunktionen an der Stelle 0, keine Auswertung, kein Zufall, kein
  * Zeitverhalten. Die einzigen Zahlen im Bild sind die einseitigen
- * Differenzenquotienten ±1 von |x| aus Beispiel 10.5.3, nachgerechnet in
+ * Differenzenquotienten ±1 von |x| aus beispiel:die-betragsfunktion-am-nullpunkt, nachgerechnet in
  * scripts/verify/REV29/10-differentialrechnung-S105Zoom.mjs (2026-08-29): für
  * h = 0,5, 0,01 und 10⁻⁸ steht rechts exakt +1 und links exakt −1.
  *

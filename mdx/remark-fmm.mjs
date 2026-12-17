@@ -25,6 +25,10 @@
  *   ::::quiz / :::frage{wahr}  -> <Quiz> / <Frage wahr>
  *   ::::quiz / :::zahlfrage{loesung=0,433 toleranz=0,01} -> <Zahlfrage>
  *   ::quelle[…]                -> kleine graue Quellenzeile
+ *   :::abbildung{bild="sehne"} Unterschrift :::
+ *                              -> <Abbildung svgs={[…]} lage="rand">  (statisches SVG aus
+ *                                 ./figures/sehne.svg, erzeugt von npm run gen:figures;
+ *                                 {breit}: im Textfluss statt am Rand; bild="a b": nebeneinander)
  *   ### 2.2.1 Titel            -> <h3 id="sec-2.2.1">
  *
  * NUMMERN: Handnummern (2.4, {#eq-2.3}, ### 2.2.1) werden unverändert
@@ -43,6 +47,7 @@
  * Jede Regel unten existiert, weil die Vorgängerfassung an dieser Stelle
  * grün durchkompiliert und dabei Inhalt verloren oder verfälscht hat.
  */
+import fs from "node:fs";
 import path from "node:path";
 import { visit } from "unist-util-visit";
 import { Parser } from "acorn";
@@ -105,6 +110,7 @@ const LIB = [
   "Quiz",
   "Frage",
   "Zahlfrage",
+  "Abbildung",
 ];
 
 /* Lese-Priorität eines Begriffs an dieser Textstelle (KONVENTIONEN.md):
@@ -131,11 +137,12 @@ const ALLOWED_ATTRS = {
   frage: ["wahr", "falsch", "true", "false"],
   zahlfrage: ["loesung", "toleranz", "einheit"],
   quelle: [],
+  abbildung: ["bild", "breit"],
 };
 for (const name of Object.keys(ENV)) ALLOWED_ATTRS[name] = ["label"];
 
 /** Attribute, die als reine Flags geschrieben werden MÜSSEN */
-const BARE_FLAGS = new Set(["wahr", "falsch", "ohne-qed", "true", "false", "no-qed"]);
+const BARE_FLAGS = new Set(["wahr", "falsch", "ohne-qed", "true", "false", "no-qed", "breit"]);
 
 /** im why-Prop unterstützte Inline-Knoten (alles andere scheitert) */
 const WHY_OK = new Set([
@@ -290,6 +297,8 @@ export default function remarkFmm(options = {}) {
   const libRoot = path.resolve(options.root ?? process.cwd(), "src/lib");
 
   return (tree, file) => {
+    /** Importe der statischen Abbildungen: Variablenname -> Pfad */
+    const figImports = new Map();
     const fail = (node, msg, rule = "remark-fmm") => file.fail(msg, node?.position, rule);
     const source = String(file.value ?? "");
     const lines = source.split("\n");
@@ -372,7 +381,7 @@ export default function remarkFmm(options = {}) {
         (node.type === "leafDirective" && (name === "quelle" || name === "why")) ||
         (node.type === "containerDirective" &&
           (ENV[name] ||
-            ["vertiefung", "interaktiv", "beweis", "schritt", "quiz", "frage", "zahlfrage"].includes(name)));
+            ["vertiefung", "interaktiv", "beweis", "schritt", "quiz", "frage", "zahlfrage", "abbildung"].includes(name)));
       if (!known) {
         const sigil = node.type === "textDirective" ? ":" : node.type === "leafDirective" ? "::" : ":::";
         const hint = node.type === "textDirective" && name === "id" ? " — :id[…] ist nur am Ende einer Überschrift erlaubt" : "";
@@ -631,6 +640,51 @@ export default function remarkFmm(options = {}) {
         return;
       }
 
+      if (name === "abbildung") {
+        if (node.children?.some((c) => c.data?.directiveLabel))
+          fail(node, `:::abbildung hat keinen Titel in [ … ] — die Unterschrift steht im Block`, "remark-fmm:abbildung");
+        if (!("breit" in a) && parent.type !== "root")
+          fail(
+            node,
+            `Randbilder (:::abbildung ohne {breit}) stehen auf oberster Ebene, VOR dem Absatz oder Kasten, neben dem sie erscheinen sollen — nicht in einem anderen Block`,
+            "remark-fmm:abbildung"
+          );
+        const names = String(a.bild ?? "").trim().split(/\s+/).filter(Boolean);
+        if (!names.length)
+          fail(node, `:::abbildung braucht bild="name" (Datei ./figures/name.svg)`, "remark-fmm:abbildung");
+        if (!node.children?.length)
+          fail(node, `:::abbildung braucht eine Bildunterschrift (ein Satz)`, "remark-fmm:abbildung");
+        const vars = names.map((n) => {
+          if (!/^[a-z0-9][a-z0-9-]*$/.test(n))
+            fail(node, `Abbildungsname „${n}": a-z, 0-9, - (nicht am Anfang)`, "remark-fmm:abbildung");
+          const svgFile = path.join(path.dirname(file.path ?? "."), "figures", `${n}.svg`);
+          if (!fs.existsSync(svgFile))
+            fail(
+              node,
+              `Abbildung ${path.relative(process.cwd(), svgFile)} fehlt — ./figures/${n}.fig.mjs anlegen und npm run gen:figures`,
+              "remark-fmm:abbildung"
+            );
+          const v = `__abb_${n.replace(/-/g, "_")}`;
+          figImports.set(v, `./figures/${n}.svg?raw`);
+          return v;
+        });
+        const fig = numbers.figs?.[names[0]];
+        if (!fig)
+          fail(node, `Abbildung „${names[0]}" steht nicht in der Nummerntabelle — npm run gen:numbers`, "remark-fmm:unknown-id");
+        parent.children[index] = el(
+          "Abbildung",
+          [
+            attrExpr("svgs", `[${vars.join(", ")}]`),
+            attr("lage", "breit" in a ? "text" : "rand"),
+            attr("nummer", fig.num),
+            attr("anker", fig.anchor),
+          ],
+          node.children,
+          node
+        );
+        return;
+      }
+
       if (name === "interaktiv") {
         const title = takeLabel(node, fail) ?? a.title;
         if (!title)
@@ -829,6 +883,44 @@ export default function remarkFmm(options = {}) {
       );
     });
 
+    /* ---- 5b. Randbilder: zwei Fassungen --------------------------- */
+    // Ein Float muss VOR dem Text stehen, neben dem er beginnt. Gelesen wird
+    // das Bild aber NACH der Stelle, die es zeigt. Deshalb wird jede Folge
+    // aufeinanderfolgender Randbilder zweimal ausgegeben:
+    //   .fmm-abb-weit   an der Quellstelle (breites Fenster: Floats im Rand)
+    //   .fmm-abb-schmal nach dem NÄCHSTEN Block, also nach dem Absatz oder
+    //                   Kasten, zu dem die Bilder gehören (schmal: nebeneinander)
+    // Sichtbar ist je nach Fensterbreite genau eine (index.css). Die
+    // Druckfassung (scripts/pdf) setzt die Bilder ebenfalls nach diesen Block.
+    {
+      const isRand = (n) =>
+        n?.type === "mdxJsxFlowElement" &&
+        n.name === "Abbildung" &&
+        n.attributes.some((x) => x.name === "lage" && x.value === "rand");
+      const kids = tree.children;
+      const out = [];
+      for (let i = 0; i < kids.length; i++) {
+        if (!isRand(kids[i])) {
+          out.push(kids[i]);
+          continue;
+        }
+        const run = [];
+        while (i < kids.length && isRand(kids[i])) run.push(kids[i++]);
+        // Anker nicht an eine der beiden Fassungen (eine ist immer ausgeblendet),
+        // sondern als leere Marke an die Quellstelle = Anfang des zugehörigen Texts
+        for (const f of run) {
+          const k = f.attributes.findIndex((x) => x.name === "anker");
+          const [anker] = f.attributes.splice(k, 1);
+          out.push(el("span", [attr("id", anker.value), attr("className", "fmm-abb-anker")], [], f));
+        }
+        out.push(el("div", [attr("className", "fmm-abb-weit")], run, run[0]));
+        // der Block, zu dem die Bilder gehören (Leerzeilen sind keine Knoten)
+        if (i < kids.length) out.push(kids[i]);
+        out.push(el("div", [attr("className", "fmm-abb-schmal")], structuredClone(run), run[0]));
+      }
+      tree.children = out;
+    }
+
     /* ---- 6. Komponenten: bindungsbewusste Prüfung ------------------ */
     const esm = tree.children.filter((c) => c.type === "mdxjsEsm");
     const body = tree.children.filter((c) => c.type !== "mdxjsEsm");
@@ -910,6 +1002,10 @@ export default function remarkFmm(options = {}) {
       ...(needed.length
         ? [{ type: "mdxjsEsm", value: importSrc, data: { estree: parse(importSrc) } }]
         : []),
+      ...[...figImports].map(([v, p]) => {
+        const src = `import ${v} from ${JSON.stringify(p)};`;
+        return { type: "mdxjsEsm", value: src, data: { estree: parse(src) } };
+      }),
       ...esm,
       ...body,
     ];

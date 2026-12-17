@@ -10,13 +10,18 @@ Abbildung, also eine Zahl, einen Vektor oder eine Matrix.
 Alle Ableitungen, die wir aus der Analysis kennen, sind Spezialfälle der Fréchet-Ableitung.
 Neu und für die Statistik wichtig sind die Fälle, in denen Skalare, Vektoren oder Matrizen
 als Eingabe oder als Ausgabe auftreten. Wir ordnen sie in einer Tabelle an, die zugleich
-die nächsten drei Abschnitte gliedert.
+die nächsten drei Abschnitte gliedert (@abb:ableitungsformate).
 
 | Eingabe ↓ / Ausgabe → | Skalar $y$ | Vektor $\by$ | Matrix $\bY$ |
 | --- | --- | --- | --- |
 | Skalar $x$ | $\dfrac{dy}{dx}$ | $\dfrac{d\by}{dx}$ | $\dfrac{d\bY}{dx}$ |
 | Vektor $\bx$ | $\dfrac{\partial y}{\partial \bx}$ | $\dfrac{\partial \by}{\partial \bx}$ | |
 | Matrix $\bX$ | $\dfrac{\partial y}{\partial \bX}$ | | |
+
+:::abbildung{bild="ableitungsformate" breit}
+Gestalt des Ableitungsobjekts (orange) je nach Format von Eingabe und Ausgabe; die drei
+leeren Zellen bräuchten einen Tensor.
+:::
 
 Die Einträge lesen sich so:
 
@@ -27,18 +32,44 @@ Die Einträge lesen sich so:
 - Skalar zu Matrix und Matrix zu Skalar behandelt @sec:matrixableitungen.
 - Die drei leeren Zellen lassen wir aus: Matrix nach Vektor, Vektor nach Matrix und
   Matrix nach Matrix bräuchten ein Objekt mit mindestens drei Indexpositionen, also einen
-  :k[Tensor]{#tensor} (@sec:tensoren/tensoren). @sec:zusammenfassung kommt kurz darauf
-  zurück.
+  :k[Tensor]{#tensor} (@sec:tensoren/tensoren).
 
 ### Der Gradient
 
 Der wichtigste Fall in der Statistik ist der zweite: Eine Verlust- oder
 :k[Zielfunktion]{#objective-function} bewertet ein ganzes Bündel von Parametern und gibt
-dafür eine einzige Zahl zurück. Wie leiten wir nach einem ganzen Bündel ab? Die Analysis
-geht Koordinate für Koordinate vor: Sie friert alle bis auf eine ein und leitet die
-übrig bleibende Funktion einer Variablen gewöhnlich ab. Jede solche
-:k[partielle Ableitung]{#partial-derivative} misst die Steigung von $f$ entlang einer
-Koordinatenachse, und der Gradient ist die Liste dieser $n$ Steigungen.
+dafür eine einzige Zahl zurück. Wie leiten wir nach einem ganzen Bündel ab? Koordinate für
+Koordinate: Wir frieren alle Variablen bis auf eine ein und leiten die übrig bleibende
+Funktion einer Variablen gewöhnlich ab.
+
+:::abbildung{bild="partielle-ableitungen"}
+Über dem Punkt $(1, 1)$ steigt $f$ in $x_1$-Richtung mit $5$ (roter Schnitt $x_2 = 1$) und
+in $x_2$-Richtung mit $7$ (grüner Schnitt $x_1 = 1$); gestrichelt die Tangenten.
+:::
+
+Nehmen wir $f(\bx) = x_1^2 + 3x_1x_2 + 2x_2^2$ an der Stelle $\bx = (1, 1)^\top$. Halten wir
+$x_2 = 1$ fest, bleibt $x_1 \mapsto x_1^2 + 3x_1 + 2$ mit der Ableitung $2x_1 + 3$, bei
+$x_1 = 1$ also $5$. Halten wir stattdessen $x_1 = 1$ fest, bleibt
+$x_2 \mapsto 1 + 3x_2 + 2x_2^2$ mit der Ableitung $3 + 4x_2$, bei $x_2 = 1$ also $7$. Der
+Graph von $f$ ist eine Fläche über der $(x_1, x_2)$-Ebene (@abb:partielle-ableitungen); $5$ und $7$ sind ihre
+Steigungen über dem Punkt $(1, 1)$ in $x_1$- und in $x_2$-Richtung.
+
+:::definition[#partielle-ableitung (Partielle Ableitung)]
+Seien $f\colon \R^n \to \R$, $\bx \in \R^n$ und $\be_j$ der $j$-te Einheitsvektor. Die
+*partielle Ableitung* von $f$ nach $x_j$ an der Stelle $\bx$ ist
+
+$$
+\frac{\partial f(\bx)}{\partial x_j}
+:= \lim_{t \to 0} \frac{f(\bx + t\,\be_j) - f(\bx)}{t} ,
+$$
+
+falls der Grenzwert existiert. Sie ist die gewöhnliche Ableitung nach $x_j$, bei der alle
+anderen Variablen wie Konstanten behandelt werden.
+:::
+
+Der Gradient sammelt diese $n$ :k[partiellen Ableitungen]{#partial-derivative} ein. Dass
+sie alle existieren, macht $f$ allein noch nicht differenzierbar (Gegenbeispiel im Selbsttest
+von @sec:zusammenfassung); die Definition setzt das deshalb voraus.
 
 :::definition[#gradient (Gradient)]
 Sei $f\colon \R^n \to \R$ eine in $\bx \in \R^n$
@@ -52,12 +83,16 @@ $$
 $$
 :::
 
-Dieser Zeilenvektor ist die Ableitung im Sinne von @sec:linearisierung. Die Formate
+Im Beispiel oben ist $\corange{\nabla f(1, 1)} = (5, 7)$. Dieser Zeilenvektor ist die
+Ableitung im Sinne von @sec:linearisierung. Die Formate
 passen, denn eine $1 \times n$-Zeile mal eine $n \times 1$-Spalte ergibt eine Zahl, und
-$\bh \mapsto \corange{\nabla f(\bx)}\bh$ ist linear in $\bh$. Dass keine andere lineare
-Abbildung in Frage kommt, zeigt @lemma:die-matrix-der-linearen-naeherung in @sec:jacobi für
-beliebige Ausgabeformate: Mit $\bh = t\,\be_j$ und $t \to 0$ liefert die Definition gerade
-die $j$-te partielle Ableitung. Die lineare Approximation lautet damit
+$\bh \mapsto \corange{\nabla f(\bx)}\bh$ ist linear in $\bh$. Eine andere Zeile
+$\bg = (g_1, \dots, g_n)$ kommt nicht in Frage: Setzen wir
+$\cgreen{D_{\bx} f(\bh)} = \bg\bh$ und $\bh = t\,\be_j$ in @eq:frechet-ableitung ein
+und teilen durch $t$, so steht dort
+$\bigl(f(\bx + t\be_j) - f(\bx)\bigr)/t = g_j + \cred{r(t\be_j)}/t$, und für $t \to 0$
+wird daraus $\partial f(\bx)/\partial x_j = g_j$ (allgemein in
+@lemma:die-matrix-der-linearen-naeherung). Die lineare Approximation lautet damit
 
 $$ {#eq-eq-10-2-1}
 \cblue{f(\bx + \bh)} = \cblue{f(\bx)} + \cgreen{D_{\bx} f(\bh)} + \cred{o(\left\|\bh\right\|)}
@@ -77,13 +112,53 @@ praktischer, und zwar an zwei Stellen der nächsten Abschnitte.
 
 Die Jacobimatrix aus @sec:jacobi hat für $f\colon \R^n \to \R^m$ das Format
 $m \times n$, im Fall $m = 1$ also $\R^{1 \times n}$. In der Zeilenkonvention sind Gradient
-und Jacobimatrix damit dasselbe Objekt, und wir müssen die beiden Fälle weder unterscheiden
-noch ineinander umrechnen. In der Kettenregel dürfen wir die Faktoren außerdem in der
-Reihenfolge hinschreiben, in der die Funktionen hintereinander ausgeführt werden; in der
+und Jacobimatrix damit dasselbe Objekt. In der Kettenregel stehen die Faktoren außerdem in derselben
+Reihenfolge wie die Funktionen in $g \circ f$; in der
 Spaltenkonvention kehrt sich diese Reihenfolge um und die Faktoren tragen Transponierte.
 
 Im Gegenzug steht dort, wo der Gradient als Schritt im $\R^n$ auftritt, der
 :k[transponierte]{#transpose} Gradient, etwa im Gradientenabstieg weiter unten.
+:::
+
+### Eine quadratische Funktion als Beispiel
+
+:::beispiel[#gradient-einer-quadratischen-funktion (Gradient einer quadratischen Funktion)]
+Dieselbe Funktion wie oben, jetzt an beliebiger Stelle:
+
+$$
+\cblue{f(\bx)} = x_1^2 + 3x_1x_2 + 2x_2^2 .
+$$
+
+**Schritt 1: partielle Ableitungen.** Beim Ableiten nach $x_1$ ist $x_2$ eine Konstante und
+umgekehrt:
+
+$$
+\frac{\partial f(\bx)}{\partial x_1} = 2x_1 + 3x_2 ,
+\qquad\qquad
+\frac{\partial f(\bx)}{\partial x_2} = 3x_1 + 4x_2 .
+$$
+
+**Schritt 2: als Zeile zusammensetzen.**
+
+$$
+\corange{\nabla f(\bx)} = \begin{pmatrix} 2x_1 + 3x_2 & 3x_1 + 4x_2 \end{pmatrix} \in \R^{1 \times 2} .
+$$
+
+Beachten wir das Format: $\nabla f$ bildet $\R^2$ nicht nach $\R^2$ ab, sondern nach
+$\R^{1 \times 2}$.
+
+**Probe an einer Stelle.** In $\bx = (1, 1)^\top$ ist $\cblue{f(\bx)} = 6$ und
+$\corange{\nabla f(\bx)} = (5, 7)$. Für $\bh = (0{,}1;\, 0{,}1)^\top$ sagt @eq:eq-10-2-1
+
+$$
+\cblue{f(\bx + \bh)} \approx \cblue{6} + \cgreen{5 \cdot 0{,}1 + 7 \cdot 0{,}1} = 7{,}2 ,
+\qquad\text{tatsächlich}\qquad
+\cblue{f(1{,}1;\, 1{,}1)} = 7{,}26 .
+$$
+
+Der Restterm ist $\cred{0{,}06}$. Ausmultiplizieren von $f(\bx + \bh)$ gibt ihn exakt als
+$\cred{h_1^2 + 3h_1h_2 + 2h_2^2}$; er ist quadratisch in $\bh$ und damit
+$\cred{o(\left\|\bh\right\|)}$.
 :::
 
 ### Was der Gradient über $f$ verrät
@@ -163,6 +238,10 @@ das negative den Wert $-\left\|\bg\right\|_2$.
 
 ::::
 
+In @beispiel:gradient-einer-quadratischen-funktion ist $\corange{\nabla f(1, 1)} = (5, 7)$:
+Längs $\be_1$ steigt $f$ dort mit $5$, längs $\be_2$ mit $7$ und längs
+$\bd^\ast = (5, 7)^\top/\sqrt{74}$ mit $\sqrt{74} \approx 8{,}60$.
+
 :::::
 
 :::bemerkung[#der-gradient-steht-senkrecht-auf-der (Der Gradient steht senkrecht auf der Höhenlinie)]
@@ -178,47 +257,6 @@ Ecke haben; ein Beispiel folgt gleich.
 Beide Beobachtungen zusammen: Der Gradient steht senkrecht auf der Höhenlinie und zeigt
 bergauf, und je enger die Höhenlinien beieinander liegen, desto größer ist
 $\left\|\corange{\nabla f(\bx)}\right\|_2$.
-:::
-
-### Eine quadratische Funktion als Beispiel
-
-:::beispiel[#gradient-einer-quadratischen-funktion (Gradient einer quadratischen Funktion)]
-Wir betrachten $f\colon \R^2 \to \R$ mit
-
-$$
-\cblue{f(\bx)} = x_1^2 + 3x_1x_2 + 2x_2^2 .
-$$
-
-**Schritt 1: partielle Ableitungen.** Beim Ableiten nach $x_1$ ist $x_2$ eine Konstante und
-umgekehrt:
-
-$$
-\frac{\partial f(\bx)}{\partial x_1} = 2x_1 + 3x_2 ,
-\qquad\qquad
-\frac{\partial f(\bx)}{\partial x_2} = 3x_1 + 4x_2 .
-$$
-
-**Schritt 2: als Zeile zusammensetzen.**
-
-$$
-\corange{\nabla f(\bx)} = \begin{pmatrix} 2x_1 + 3x_2 & 3x_1 + 4x_2 \end{pmatrix} \in \R^{1 \times 2} .
-$$
-
-Beachten wir das Format: $\nabla f$ bildet $\R^2$ nicht nach $\R^2$ ab, sondern nach
-$\R^{1 \times 2}$.
-
-**Probe an einer Stelle.** In $\bx = (1, 1)^\top$ ist $\cblue{f(\bx)} = 6$ und
-$\corange{\nabla f(\bx)} = (5, 7)$. Für $\bh = (0{,}1;\, 0{,}1)^\top$ sagt @eq:eq-10-2-1
-
-$$
-\cblue{f(\bx + \bh)} \approx \cblue{6} + \cgreen{5 \cdot 0{,}1 + 7 \cdot 0{,}1} = 7{,}2 ,
-\qquad\text{tatsächlich}\qquad
-\cblue{f(1{,}1;\, 1{,}1)} = 7{,}26 .
-$$
-
-Der Restterm ist $\cred{0{,}06}$. Ausmultiplizieren von $f(\bx + \bh)$ gibt ihn exakt als
-$\cred{h_1^2 + 3h_1h_2 + 2h_2^2}$; er ist quadratisch in $\bh$ und damit
-$\cred{o(\left\|\bh\right\|)}$.
 :::
 
 :::interaktiv[Gradient und Höhenlinie]
@@ -366,10 +404,12 @@ $$
 2\bx^\top\bA = \begin{pmatrix} 2x_1 + 3x_2 & 3x_1 + 4x_2 \end{pmatrix} ,
 $$
 
-also den Gradienten, den wir dort partiell ausgerechnet haben. Diese Matrix ist allerdings
-*nicht* :k[positiv definit]{#positive-definite .hilfreich}: Ihre Determinante ist $-1/4 < 0$, ihre
-beiden Eigenwerte haben also verschiedene Vorzeichen. Im Nullpunkt hat $f$ deshalb kein
-Minimum, sondern einen Sattel; im Widget oben kreuzen sich dort die beiden Geraden zum
+also den Gradienten, den wir dort partiell ausgerechnet haben. Im Nullpunkt verschwindet
+er, ein Minimum hat $f$ dort trotzdem nicht: Für $t \neq 0$ ist längs der $x_1$-Achse
+$f(t, 0) = t^2 > 0$, längs der Geraden durch $(3, -2)^\top$ dagegen $f(3t, -2t) = -t^2 < 0$. Der Nullpunkt ist
+ein *Sattel*, und $\bA$ ist nicht :k[positiv definit]{#positive-definite .hilfreich}
+(ihre Determinante ist $-1/4 < 0$, ihre
+beiden Eigenwerte haben also verschiedene Vorzeichen); im Widget oben kreuzen sich dort die beiden Geraden zum
 Niveau $0$. Wie die :k[Hesse-Matrix]{#hessian-matrix} solche Punkte
 unterscheidet, klärt @sec:hoehere-ableitungen.
 :::
@@ -404,9 +444,7 @@ Das $^\top$ in @eq:gradient-gradientenabstieg ist eine Formatfrage. Die Paramete
 $\btheta^{(t)}$ bilden einen Spaltenvektor in $\R^p$, der Gradient
 $\corange{\nabla L(\btheta^{(t)})}$ nach @definition:gradient dagegen eine Zeile in
 $\R^{1 \times p}$. Eine Zeile von einer Spalte abzuziehen ist nicht definiert. Erst
-$\corange{\nabla L(\btheta^{(t)})^\top} \in \R^p$ passt zum Rest der Gleichung. Wer den
-Gradienten von vornherein als Spalte definiert, spart hier das $^\top$ und braucht es
-dafür in der Kettenregel (@bemerkung:zeilenvektor-nicht-spaltenvektor).
+$\corange{\nabla L(\btheta^{(t)})^\top} \in \R^p$ passt zum Rest der Gleichung.
 :::
 
 Die Lernrate $\alpha$ ist der einzige freie Parameter des Verfahrens. Gibt es eine beste
@@ -423,12 +461,13 @@ ist $\corange{\nabla L(\btheta)} = \btheta^\top\bA$, der Schritt also $-\alpha\b
 
 <AbstiegStepper />
 
-Über den Erfolg entscheidet allein die Rate
+Ein Schritt lautet hier $\btheta^{(t+1)} = (\bI - \alpha\bA)\,\btheta^{(t)}$. Längs eines
+Eigenvektors von $\bA$ zum Eigenwert $\lambda_i$ multipliziert er mit $1 - \alpha\lambda_i$,
+und über den Erfolg entscheidet allein die Rate
 $\rho(\alpha) = \max_i \left|1 - \alpha\lambda_i\right|$; am besten ist die Lernrate, bei der
 beide Eigenrichtungen gleich schnell schrumpfen. Bei zu kleinem $\alpha$ kommen die
 Iterierten kaum voran, oberhalb des Grenzfalls $\alpha = 2/\lambda_{\max}$ (eigener Knopf)
-divergieren sie. Wie eng dieser Spielraum ist, hängt an der Hesse-Matrix
-(@sec:hoehere-ableitungen); @kap:optim nimmt die Konvergenzanalyse als eigenes Thema auf.
+divergieren sie. @kap:optim nimmt die Konvergenzanalyse als eigenes Thema auf.
 :::
 
 ### Selbsttest
@@ -456,10 +495,8 @@ verschwindet exakt.
 Für jede Matrix $\bA \in \R^{n \times n}$ gilt $\nabla\bigl(\bx^\top\bA\bx\bigr) = 2\bx^\top\bA$.
 
 @satz:gradient-der-quadratischen-form verlangt Symmetrie, und die wird im dritten Beweisschritt gebraucht. Allgemein
-gilt $\nabla(\bx^\top\bA\bx) = \bx^\top(\bA + \bA^\top)$. Für
-$\bA = \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr)$ ist
-$f(\bx) = x_1x_2$ mit $\nabla f(\bx) = (x_2, x_1)$, während $2\bx^\top\bA = (0, 2x_1)$ ist.
-In $\bx = (1,1)^\top$ steht $(1,1)$ gegen $(0,2)$.
+gilt $\nabla(\bx^\top\bA\bx) = \bx^\top(\bA + \bA^\top)$; das Gegenbeispiel
+$f(\bx) = x_1x_2$ steht in @bemerkung:drei-nachtraege-zu-satz-10-2-8.
 :::
 
 :::frage{wahr}
@@ -487,17 +524,18 @@ Verschwindet der Gradient in einem Punkt, so liegt dort ein Minimum von $f$.
 
 Ein verschwindender Gradient sagt nur, dass die lineare Näherung flach ist. Für
 $f(\bx) = x_1^2 + 3x_1x_2 + 2x_2^2$ aus @beispiel:gradient-einer-quadratischen-funktion ist $\nabla f(\bnull) = (0,0)$,
-und der Nullpunkt ist ein Sattel (@bemerkung:drei-nachtraege-zu-satz-10-2-8): Die
-Hesse-Matrix $\bigl(\begin{smallmatrix} 2 & 3 \\ 3 & 4 \end{smallmatrix}\bigr)$ hat die
-Eigenwerte $6{,}162$ und $-0{,}162$, also einen positiven und einen negativen. Entlang der einen Eigenrichtung steigt $f$, entlang der anderen fällt es.
+und der Nullpunkt ist ein Sattel: Längs der $x_1$-Achse steigt $f$ von dort aus, längs der
+Geraden durch $(3, -2)^\top$ fällt es (@bemerkung:drei-nachtraege-zu-satz-10-2-8).
 :::
 
 :::zahlfrage{loesung=50 toleranz=2 einheit="Prozent"}
-Im Kompass-Widget: Wir setzen $\bd$ mit dem Knopf „d 60° daneben“ und lesen im Verdikt den
-Anteil am maximalen Anstieg ab. Wie viel Prozent sind es?
+Die Richtung $\bd$ mit $\left\|\bd\right\|_2 = 1$ schließe mit $\nabla f(\bx)^\top$ einen
+Winkel von $60^\circ$ ein. Wie viel Prozent des maximalen Anstiegs
+$\left\|\nabla f(\bx)\right\|_2$ erreicht die Richtungsableitung $\nabla f(\bx)\bd$?
 
-Nach @satz:richtung-des-staerksten-anstiegs ist $\nabla f(\bx)\bd = \left\|\nabla f(\bx)\right\|_2 \cos\theta$, hier
-also $\cos 60^\circ = 0{,}5$, und zwar an jeder Stelle, an der der Gradient nicht verschwindet.
+Für das Skalarprodukt gilt
+$\nabla f(\bx)\bd = \left\|\nabla f(\bx)\right\|_2 \left\|\bd\right\|_2 \cos\theta$, der
+Anteil ist also $\cos 60^\circ = 0{,}5$. Im Kompass-Widget stellt der Knopf „d 60° daneben“ diese Richtung ein.
 :::
 
 :::zahlfrage{loesung=0,4 toleranz=0,03}

@@ -19,7 +19,7 @@ import { num, ref } from "../../numbers.generated";
 
 const { blau: BLUE, gruen: GREEN, rot: RED } = FMM_COLORS;
 
-/** Der Stepper: Standardbeispiel ist das 3×3-System aus dem Text (x = (2,1,2)). */
+/** Der Stepper: Standardbeispiel ist ein eigenes 3×3-Dreieckssystem mit x = (2, 1, 2); im Text steht es nicht (das LU-Beispiel kommt erst im LU-Abschnitt). */
 export function RueckSubStepper() {
   const [U, setU] = useState<number[][]>([
     [2, 1, -1],

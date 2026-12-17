@@ -10,7 +10,7 @@ alle die :k[Länge]{#euclidean-norm} eins
 haben:
 
 $$
-\bq_i^T \bq_j = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases}
+\bq_i^\top \bq_j = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases}
 $$
 
 Im $\R^2$ sind das die Standardbasis und jede gedrehte Kopie davon.
@@ -18,16 +18,16 @@ Um einen Vektor $\bw$ aus dem aufgespannten Raum in einer solchen Basis
 auszudrücken, müssen wir kein Gleichungssystem lösen: Der Koeffizient von
 $\bq_i$ ist das
 :k[Skalarprodukt]{#dot-product}
-$\bq_i^T \bw$. Für ein $\bw$ von außerhalb liefern dieselben Skalarprodukte
+$\bq_i^\top \bw$. Für ein $\bw$ von außerhalb liefern dieselben Skalarprodukte
 die Koeffizienten seiner orthogonalen Projektion auf den Unterraum. Stellen
 wir orthonormale Vektoren als Spalten in eine Matrix $\bQ$, fasst
-$\bQ^T \bQ = \bI$ alle Bedingungen zusammen; ist $\bQ$ außerdem
+$\bQ^\top \bQ = \bI$ alle Bedingungen zusammen; ist $\bQ$ außerdem
 quadratisch, ist sie eine
 :k[orthogonale Matrix]{#orthogonal-matrix}.
 Mit einer Orthonormalbasis von
-:k[$\operatorname{span}(\bA)$]{#span}
+:k[$\col(\bA)$]{#span}
 ist der orthogonale Projektor der Kleinste-Quadrate-Methode
-$\bP = \bQ\bQ^T$.
+$\bP = \bQ\bQ^\top$.
 
 Wie kommen wir an diese Koeffizienten heran, wenn die Basis nicht die
 Standardbasis ist?

@@ -11,10 +11,11 @@
  *     κ₂(A)²·ε_mach, das modifizierte nur wie κ₂(A)·ε_mach; ein zweiter
  *     Durchlauf repariert beide.
  *
- * FARBROLLEN Kapitel 7 (durchgehend): Ausgangsdaten rot (a₁, a₂), das
- * Ergebnis der Orthogonalisierung grün (q₁, q₂), der abgezogene
- * Projektionsanteil violett (er ist das „Residuum" dieses Schrittes), blau
- * der transformierte Vektor Qx, orange die Konditionszahl κ₂(A).
+ * FARBROLLEN: Das GramSchmidtWidget folgt dem gerechneten Beispiel
+ * `qr-zerlegung-via-gram-schmidt` und der Abbildung `gram-schmidt-beispiel`
+ * in S74.mdx (Phase B, 2026-12-16): q₁ rot, a₂ blau, R₁₂ bzw. R₁₂q₁ grün,
+ * unnormierter Rest q̃₂ orange, q₂ violett, a₁ neutral grau. Sonst: blau der
+ * transformierte Vektor Qx, orange die Konditionszahl κ₂(A).
  *
  * PROVENIENZ: Zeichen- und Rechengerüst aus der internen App
  * interactive/heath-ch3 portiert (Labels deutsch); Ziehgriffe, Schätzfrage,
@@ -57,7 +58,15 @@ import {
   useDrag,
   type Vec2,
 } from "../../../lib";
-import { ref } from "../../numbers.generated";
+import { num, ref } from "../../numbers.generated";
+
+/** Dezimalkomma in MathJax ({,}) und im Fließtext (Exponentialschreibweise). */
+const tex = (v: number, d: number) => fmtDe(v, d).replace(",", "{,}");
+const expDe = (v: number, d = 1) => v.toExponential(d).replace(".", ",").replace(/-/g, "−");
+const texExp = (v: number, d: number) => {
+  const [m, e] = v.toExponential(d).split("e");
+  return `${m.replace(".", "{,}")} \\cdot 10^{${Number(e)}}`;
+};
 
 /* ---------------------------------------------------------------- Helfer */
 
@@ -119,11 +128,11 @@ export function OrthoWidget() {
       />
       <div className="my-2 text-sm">
         <MD>
-          {`\\bQ = \\begin{pmatrix} ${Q[0][0].toFixed(3)} & ${Q[0][1].toFixed(3)} \\\\ ${Q[1][0].toFixed(3)} & ${Q[1][1].toFixed(3)} \\end{pmatrix}, \\quad \\det \\bQ = ${det.toFixed(0)}`}
+          {`\\bQ = \\begin{pmatrix} ${tex(Q[0][0], 3)} & ${tex(Q[0][1], 3)} \\\\ ${tex(Q[1][0], 3)} & ${tex(Q[1][1], 3)} \\end{pmatrix}, \\quad \\det \\bQ = ${tex(det, 0)}`}
         </MD>
-        <MD>{`\\bQ\\bx = \\begin{pmatrix} ${Qx[0].toFixed(3)} \\\\ ${Qx[1].toFixed(3)} \\end{pmatrix}`}</MD>
+        <MD>{`\\bQ\\bx = \\begin{pmatrix} ${tex(Qx[0], 3)} \\\\ ${tex(Qx[1], 3)} \\end{pmatrix}`}</MD>
         <MD>
-          {`\\|\\bx\\|_2 = \\|\\bQ\\bx\\|_2 = ${norm2(Qx).toFixed(4)}, \\quad \\kappa_2(\\bQ) = 1`}
+          {`\\|\\bx\\|_2 = \\|\\bQ\\bx\\|_2 = ${tex(norm2(Qx), 4)}, \\quad \\kappa_2(\\bQ) = 1`}
         </MD>
       </div>
       {det > 0 ? (
@@ -287,39 +296,39 @@ export function GramSchmidtWidget() {
             />
           </>
         )}
-        {svgArrow([0, 0], a1, FMM_COLORS.rot, 2, "a1")}
-        {svgArrow([0, 0], a2, FMM_COLORS.rot, 2, "a2")}
-        {svgArrow([0, 0], proj, FMM_COLORS.violett, 2, "proj")}
-        {svgArrow([0, 0], q1, FMM_COLORS.gruen, 3.2, "q1")}
-        {!kollinear && svgArrow([0, 0], res, FMM_COLORS.gruen, 1.8, "res")}
-        {!kollinear && svgArrow([0, 0], q2, FMM_COLORS.gruen, 3.2, "q2")}
-        {label(a1, "a₁", FMM_COLORS.rot, -22, 0)}
-        {label(a2, "a₂", FMM_COLORS.rot)}
-        {label(q1, "q₁", FMM_COLORS.gruen, -20, 14)}
-        {label(proj, "(q₁ᵀa₂)q₁", FMM_COLORS.violett, -12, 20)}
-        {!kollinear && label(q2, "q₂", FMM_COLORS.gruen, 10, 12)}
-        {!kollinear && label(res, "a₂ − (q₁ᵀa₂)q₁", FMM_COLORS.gruen, 8, 4)}
+        {svgArrow([0, 0], a1, FMM_COLORS.grau, 2, "a1")}
+        {svgArrow([0, 0], a2, FMM_COLORS.blau, 2, "a2")}
+        {svgArrow([0, 0], proj, FMM_COLORS.gruen, 2, "proj")}
+        {svgArrow([0, 0], q1, FMM_COLORS.rot, 3.2, "q1")}
+        {!kollinear && svgArrow([0, 0], res, FMM_COLORS.orange, 1.8, "res")}
+        {!kollinear && svgArrow([0, 0], q2, FMM_COLORS.violett, 3.2, "q2")}
+        {label(a1, "a₁", FMM_COLORS.grau, -22, 0)}
+        {label(a2, "a₂", FMM_COLORS.blau)}
+        {label(q1, "q₁", FMM_COLORS.rot, -20, 14)}
+        {label(proj, "R₁₂q₁", FMM_COLORS.gruen, -12, 20)}
+        {!kollinear && label(q2, "q₂", FMM_COLORS.violett, 10, 12)}
+        {!kollinear && label(res, "q̃₂ = a₂ − R₁₂q₁", FMM_COLORS.orange, 8, 4)}
         {kollinear && (
           <text x={16} y={24} fontSize={12} fill={FMM_COLORS.rot}>
             a₂ ist kollinear zu a₁: Das Residuum verschwindet, es gibt kein q₂.
           </text>
         )}
-        <DragHandle x={gpx(a1)[0]} y={gpx(a1)[1]} r={5} farbe={FMM_COLORS.rot} aktiv={zieh.dragging === "a1"} {...zieh.handleProps("a1")} />
-        <DragHandle x={gpx(a2)[0]} y={gpx(a2)[1]} r={5} farbe={FMM_COLORS.rot} aktiv={zieh.dragging === "a2"} {...zieh.handleProps("a2")} />
+        <DragHandle x={gpx(a1)[0]} y={gpx(a1)[1]} r={5} farbe={FMM_COLORS.grau} aktiv={zieh.dragging === "a1"} {...zieh.handleProps("a1")} />
+        <DragHandle x={gpx(a2)[0]} y={gpx(a2)[1]} r={5} farbe={FMM_COLORS.blau} aktiv={zieh.dragging === "a2"} {...zieh.handleProps("a2")} />
       </svg>
       <div className="mt-2">
-        <Slider label="Winkel a₁ (°)" value={phi1} onChange={setPhi1} min={95} max={175} step={1} accent={FMM_COLORS.rot} fmt={(v) => fmtDe(v, 0) + "°"} />
-        <Slider label="Winkel a₂ (°)" value={phi2} onChange={setPhi2} min={0} max={180} step={1} accent={FMM_COLORS.rot} fmt={(v) => fmtDe(v, 0) + "°"} />
-        <Slider label="Länge a₂" value={len2} onChange={setLen2} min={0.5} max={2.8} step={0.05} accent={FMM_COLORS.rot} fmt={(v) => fmtDe(v, 2)} />
+        <Slider label="Winkel a₁ (°)" value={phi1} onChange={setPhi1} min={95} max={175} step={1} accent={FMM_COLORS.grau} fmt={(v) => fmtDe(v, 0) + "°"} />
+        <Slider label="Winkel a₂ (°)" value={phi2} onChange={setPhi2} min={0} max={180} step={1} accent={FMM_COLORS.blau} fmt={(v) => fmtDe(v, 0) + "°"} />
+        <Slider label="Länge a₂" value={len2} onChange={setLen2} min={0.5} max={2.8} step={0.05} accent={FMM_COLORS.blau} fmt={(v) => fmtDe(v, 2)} />
       </div>
       <div className="my-2 text-sm">
         <MD>
-          {`\\cgreen{\\bq_1} = \\begin{pmatrix} ${q1[0].toFixed(4)} \\\\ ${q1[1].toFixed(4)} \\end{pmatrix}, \\quad R_{12} = \\cgreen{\\bq_1}^\\top \\ba_2 = ${gamma.toFixed(4)}`}
+          {`\\cbred{\\bq_1} = \\begin{pmatrix} ${tex(q1[0], 4)} \\\\ ${tex(q1[1], 4)} \\end{pmatrix}, \\quad \\cgreen{R_{12}} = \\cbred{\\bq_1}^\\top \\cblue{\\ba_2} = \\cgreen{${tex(gamma, 4)}}`}
         </MD>
-        <MD>{`\\left\\| \\wt{\\bq}_2 \\right\\|_2 = ${nr.toFixed(4)}`}</MD>
+        <MD>{`\\left\\| \\cborange{\\wt{\\bq}_2} \\right\\|_2 = ${tex(nr, 4)}`}</MD>
         {!kollinear && (
           <MD>
-            {`\\cgreen{\\bq_2} = \\begin{pmatrix} ${q2[0].toFixed(4)} \\\\ ${q2[1].toFixed(4)} \\end{pmatrix}, \\qquad \\cgreen{\\bq_1}^\\top \\cgreen{\\bq_2} = ${Math.abs(q1q2) < 1e-14 ? "0" : q1q2.toExponential(1)}`}
+            {`\\cbpurp{\\bq_2} = \\begin{pmatrix} ${tex(q2[0], 4)} \\\\ ${tex(q2[1], 4)} \\end{pmatrix}, \\qquad \\cbred{\\bq_1}^\\top \\cbpurp{\\bq_2} = ${Math.abs(q1q2) < 1e-14 ? "0" : texExp(q1q2, 1)}`}
           </MD>
         )}
       </div>
@@ -343,7 +352,7 @@ export function GramSchmidtWidget() {
         <Verdikt kind="ok" titel="Der bequeme Fall:">
           Die beiden Spalten stehen fast senkrecht aufeinander (
           <span className="font-mono">{fmtDe(winkel, 0)}°</span>),{" "}
-          <M>{`R_{12} = ${gamma.toFixed(3).replace(".", "{,}")}`}</M> ist klein und der Rest
+          <M>{`\\cgreen{R_{12}} = ${tex(gamma, 3)}`}</M> ist klein und der Rest
           praktisch <M>{"\\ba_2"}</M> selbst. Hier ist an Gram-Schmidt nichts auszusetzen; die
           Probleme kommen erst, wenn wir die Vektoren zusammenschieben.
         </Verdikt>
@@ -352,9 +361,9 @@ export function GramSchmidtWidget() {
           Der senkrechte Anteil hat die Länge <span className="font-mono">{fmtDe(nr, 3)}</span>,
           das ist <M>{"\\left\\|\\ba_2\\right\\|_2 \\sin(\\angle(\\ba_1, \\ba_2))"}</M> mit{" "}
           <span className="font-mono">{fmtDe(winkel, 0)}°</span>. Er wird zu{" "}
-          <M>{"\\cgreen{\\bq_2}"}</M> normiert, und <M>{"R_{12}"}</M> ={" "}
+          <M>{"\\cbpurp{\\bq_2}"}</M> normiert, und <M>{"\\cgreen{R_{12}}"}</M> ={" "}
           <span className="font-mono">{fmtDe(gamma, 3)}</span> protokolliert, wie viel von{" "}
-          <M>{"\\cgreen{\\bq_1}"}</M> in <M>{"\\ba_2"}</M> steckte.
+          <M>{"\\cbred{\\bq_1}"}</M> in <M>{"\\cblue{\\ba_2}"}</M> steckte.
         </Verdikt>
       )}
     </div>
@@ -469,14 +478,15 @@ function CgsVsMgsTafel({ p, setP }: { p: number; setP: (v: number) => void }) {
             <tr key={name}>
               <td className="py-1 pr-6">{name}</td>
               <td className="py-1 font-mono tabular-nums" style={{ color: lossColor(v) }}>
-                {v.toExponential(2).replace(".", ",").replace("-", "−")}
+                {expDe(v, 2)}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">
-        Fehlermaß ist der betragsgrößte Eintrag von <M>{"\\bQ_1^\\top \\bQ_1 - \\bI"}</M>, gerechnet
+        Fehlermaß ist der betragsgrößte Eintrag von <M>{"\\bQ_1^\\top \\bQ_1 - \\bI"}</M> mit den
+        drei berechneten Spalten <M>{"\\bQ_1 = (\\bq_1\\ \\bq_2\\ \\bq_3)"}</M>, gerechnet
         in doppelter Genauigkeit (
         <ConceptLink id="machine-epsilon">
           <M>{"\\eps_{\\text{mach}} \\approx 2{,}2 \\cdot 10^{-16}"}</M>
@@ -486,22 +496,22 @@ function CgsVsMgsTafel({ p, setP }: { p: number; setP: (v: number) => void }) {
       {p >= 8 ? (
         <Verdikt kind="fail" titel="Das klassische Verfahren ist ausgestiegen:">
           Bei <M>{`p = ${p.toFixed(1).replace(".", "{,}")}`}</M> liegt der Fehler von CGS bei{" "}
-          <span className="font-mono">{lossCgs.toExponential(1)}</span> – von Orthogonalität keine
+          <span className="font-mono">{expDe(lossCgs)}</span> – von Orthogonalität keine
           Spur mehr, es bleiben <span className="font-mono">{fmtDe(stellen(lossCgs), 1)}</span>{" "}
-          Stellen. MGS steht bei <span className="font-mono">{lossMgs.toExponential(1)}</span> (
+          Stellen. MGS steht bei <span className="font-mono">{expDe(lossMgs)}</span> (
           <span className="font-mono">{fmtDe(stellen(lossMgs), 1)}</span> Stellen), der zweite
-          Durchlauf bei <span className="font-mono">{lossRe.toExponential(1)}</span>. Vorsicht ab
+          Durchlauf bei <span className="font-mono">{expDe(lossRe)}</span>. Vorsicht ab
           hier: Der Rechner rundet <M>{"1 + \\varepsilon^2"}</M> bereits zu <M>{"1"}</M> (siehe{" "}
-          <a className="underline" href="#sec-7.3">
+          <a className="underline" href={`#sec-${num("sec:kq/normalengleichungen")}`}>
             {ref("sec:kq/normalengleichungen")}
           </a>
           ), die Messwerte springen und bilden die Theorie nicht mehr sauber ab.
         </Verdikt>
       ) : lossCgs > 1e-8 ? (
         <Verdikt kind="warn" titel="Die Schere geht auf:">
-          CGS verliert <span className="font-mono">{lossCgs.toExponential(1)}</span>, MGS nur{" "}
-          <span className="font-mono">{lossMgs.toExponential(1)}</span> – ein Faktor{" "}
-          <span className="font-mono">{(lossCgs / lossMgs).toExponential(1)}</span> bei
+          CGS verliert <span className="font-mono">{expDe(lossCgs)}</span>, MGS nur{" "}
+          <span className="font-mono">{expDe(lossMgs)}</span> – ein Faktor{" "}
+          <span className="font-mono">{expDe((lossCgs / lossMgs))}</span> bei
           identischer Eingabe. Der Fehler des klassischen Verfahrens wächst wie{" "}
           <M>{"\\corange{\\kappa_2(\\bA)}^2\\,\\eps_{\\text{mach}}"}</M>, der des modifizierten
           nur wie <M>{"\\corange{\\kappa_2(\\bA)}\\,\\eps_{\\text{mach}}"}</M>.
@@ -510,9 +520,9 @@ function CgsVsMgsTafel({ p, setP }: { p: number; setP: (v: number) => void }) {
         <Verdikt kind="ok" titel="Noch sind alle drei brauchbar:">
           Bei <M>{`\\corange{\\kappa_2(\\bA)} \\approx ${zehnerpotenz(kappa)}`}</M>{" "}
           liegen alle drei Verfahren nahe an der Maschinengenauigkeit (
-          <span className="font-mono">{lossCgs.toExponential(1)}</span>,{" "}
-          <span className="font-mono">{lossMgs.toExponential(1)}</span>,{" "}
-          <span className="font-mono">{lossRe.toExponential(1)}</span>). Der Unterschied zeigt
+          <span className="font-mono">{expDe(lossCgs)}</span>,{" "}
+          <span className="font-mono">{expDe(lossMgs)}</span>,{" "}
+          <span className="font-mono">{expDe(lossRe)}</span>). Der Unterschied zeigt
           sich erst, wenn die Spalten näher zusammenrücken.
         </Verdikt>
       )}

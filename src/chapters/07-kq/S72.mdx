@@ -22,7 +22,8 @@ der Datenvektor $\bb$ und die Matrix $\bA$; wir behandeln beide Fälle getrennt.
 Wir betrachten :d[KQ-Probleme]{#kleinste-quadrate-problem-kq-problem} $\bA\bx \approx \bb$ mit
 $\bA \in \R^{m \times n}$, $\bb \in \R^m$ und beschränken uns auf den Fall
 $m \ge n$ und $\rang(\bA) = n$. Dann ist die Lösung nach @sec:problem eindeutig,
-$\wh{\bx} = \bA\pinv\bb$ mit der *Pseudoinversen* $\bA\pinv$. Als Norm verwenden
+$\wh{\bx} = \bA\pinv\bb$ mit der :k[Pseudoinversen]{#pseudoinverse}
+$\bA\pinv = (\bA^\top\bA)^{-1}\bA^\top$. Als Norm verwenden
 wir stets $\left\|\cdot\right\| = \left\|\cdot\right\|_2$, denn das KQ-Problem
 minimiert einen Abstand in der :k[euklidischen Norm]{#euclidean-norm}. Damit
 übertragen wir die vertraute Definition der :d[Konditionszahl]{#eigenschaften-konditionszahl-einer-matrix .wichtig} auf rechteckige Matrizen:
@@ -49,7 +50,9 @@ $$
 \kappa_2(\bA) = \frac{\sigma_{\max}}{\sigma_{\min}},
 $$
 
-denn $\left\|\bA\right\|_2 = \sigma_{\max}$ und
+denn $\left\|\bA\right\|_2 = \sigma_{\max}$, und
+$\bA\pinv = \bV_r\bSigma_r^{-1}\bU_r^\top$ (@definition:moore-penrose-pseudoinverse)
+hat die Singulärwerte $1/\sigma_i$, den größten bei $\sigma_{\min}$:
 $\left\|\bA\pinv\right\|_2 = 1/\sigma_{\min}$. Die
 Fallunterscheidung in @definition:definition-7-2-1 ist konsistent: Nähert
 sich $\bA$ dem :k[Rang]{#rank}defekt,
@@ -57,12 +60,17 @@ geht $\sigma_{\min} \to 0$ und damit
 $\kappa_2(\bA) \to \infty$.
 :::
 
+Die Regression mit drei Wohnungen von $50$, $75$ und $100$ m² hat
+die Spalten $(1, 1, 1)^\top$ und $(50, 75, 100)^\top$ und damit
+$\kappa_2(\bA) \approx 134{,}6 / 0{,}455 \approx 296$. Zentrieren wir die Flächen zu
+$-25$, $0$, $25$, fällt sie auf $\sqrt{1250/3} \approx 20{,}4$, bei derselben Geraden.
+
 :::interaktiv[Wie schnell wächst κ₂(A), wenn die Spalten zusammenrücken?]
 <p className="mb-3 text-sm">Nehmen wir zwei Einheitsspalten im Winkel α zueinander. Für $\alpha \to 0$ werden sie linear abhängig, für $\alpha = 90^\circ$ stehen sie senkrecht. Dazwischen: Wie schnell wächst $\kappa_2(\bA)$, wenn wir α halbieren?</p>
 
 <FastRangdefektWidget />
 
-<p className="mt-3 text-sm">Hier ist $\corange{\kappa_2(\bA)} = \cot(\alpha/2)$: Jede Halbierung von α verdoppelt sie ungefähr, und rangdefekt ist $\bA$ erst bei $\alpha = 0$, nicht schon davor.</p>
+<p className="mt-3 text-sm">Hier ist $\corange{\kappa_2(\bA)} = \cot(\alpha/2)$: Für kleine α verdoppelt jede Halbierung sie ungefähr, und rangdefekt ist $\bA$ erst bei $\alpha = 0$, nicht schon davor.</p>
 :::
 
 ### Kondition bezüglich $\bb$
@@ -71,7 +79,8 @@ Der statistisch wichtigste Fall: $\bA$ ist fix, aber der Datenvektor $\bb$ ist g
 Messfehler oder durch :k[Rundungsfehler]{#rounding-error} beim Einlesen. Das Problem ist dann die Abbildung
 $f(\bb) = \bA\pinv\bb$, und wir fragen: Wie stark ändert
 sich $f(\bb)$ relativ, wenn wir $\bb$ durch ein
-gestörtes $\tilde{\bb}$ ersetzen?
+gestörtes $\tilde{\bb}$ ersetzen? Das misst die
+:d[relative Konditionszahl]{#konditionszahl} $\kappa_{rel}$.
 
 :::satz[#satz-7-2-3]
 Sei $\bA \in \R^{m \times n}$ fix mit
@@ -93,8 +102,8 @@ $$
 $$
 :::
 
-Die exakte Formel folgt daraus, dass die Ableitung der linearen Abbildung $f$ die
-Matrix $\bA\pinv$ ist. Die obere Schranke muss für ein festes $\bb$ nicht scharf sein,
+Die exakte Formel ist die aus @satz:kondition-der-loesung-eines-lgs, mit $\bA\pinv$
+an der Stelle von $\bA^{-1}$. Die obere Schranke muss für ein festes $\bb$ nicht scharf sein,
 zeigt aber, worauf es ankommt: wie viel von $\bb$ im Spaltenraum
 (:k[Bild]{#image}) $\col(\bA)$ liegt.
 
@@ -150,6 +159,12 @@ $$
 
 #### Geometrische Interpretation
 
+:::abbildung{bild="kq-theta-dreieck"}
+In der Ebene durch $\bb$ und $\col(\bA)$ hat die Projektion $\cgreen{\proj_{\col(\bA)} \bb}$ die Länge
+$\cos(\theta)\left\|\bb\right\|$ und das Residuum $\cpurp{\br}$ die Länge $\sin(\theta)\left\|\bb\right\|$;
+gestrichelt die Grenzlagen $\theta = 0$ und $\theta = 90^\circ$.
+:::
+
 Nach dem Satz des Pythagoras zerlegt sich $\bb$ orthogonal in seinen Anteil
 im Spaltenraum und seinen Anteil im
 :k[orthogonalen Komplement]{#orthogonal-complement .hilfreich},
@@ -162,7 +177,7 @@ also ist der Faktor $\left\|\bb\right\| / \left\|\cgreen{\proj_{\col(\bA)} \bb}\
 stets $\ge 1$ und die obere Schranke mindestens $\corange{\kappa_2(\bA)}$.
 Bezeichnet
 $\theta$ den Winkel zwischen $\bb$ und
-$\col(\bA)$ (siehe die Abbildung in @sec:problem), dann ist
+$\col(\bA)$ (@abb:kq-theta-dreieck), dann ist
 $\left\|\cgreen{\proj_{\col(\bA)} \bb}\right\| = \cos(\theta) \left\|\bb\right\|$
 und damit
 
@@ -181,12 +196,13 @@ $$
   winzige Störung mit Anteil in $\col(\bA)$ erzeugt einen beliebig großen *relativen*
   Fehler.
 
-Für die Regression heißt das: Ein kleiner Projektionsanteil kann die Koeffizienten
-relativ empfindlich machen. Wie empfindlich genau, hängt zusätzlich von der Richtung von
-$\bb$ innerhalb des Spaltenraums und von den Singulärrichtungen von $\bA$ ab.
+Für die Regression heißt das: $\cos^2(\theta)$ ist der Anteil von
+$\left\|\bb\right\|^2$, den das Modell erklärt (das Bestimmtheitsmaß ohne Zentrierung).
+Erklärt das Modell wenig, können die Koeffizienten relativ empfindlich auf Rauschen in
+$\bb$ reagieren.
 
 :::interaktiv[Wann ist die obere Schranke scharf?]
-<p className="mb-3 text-sm">Nehmen wir das einfachste nichttriviale KQ-Problem: $m = 2$, $n = 1$, $\bA = (1, 0)^\top$, also $\corange{\kappa_2(\bA)} = 1$ und $\col(\bA)$ gleich der horizontalen Achse. Die ganze Empfindlichkeit steckt dann im Winkel θ. Bei welcher Richtung der Störung $\cblue{\Delta\bb}$ wird die Schranke angenommen, und bei welcher ändert sich die Lösung gar nicht?</p>
+<p className="mb-3 text-sm">Nehmen wir das einfachste nichttriviale KQ-Problem: $m = 2$, $n = 1$, $\bA = (1, 0)^\top$, also $\corange{\kappa_2(\bA)} = 1$ und $\col(\bA)$ gleich der horizontalen Achse. Die ganze Empfindlichkeit steckt dann im Winkel θ. Bei welcher Richtung $\varphi$ der Störung $\cblue{\Delta\bb}$ (Winkel zu $\col(\bA)$) wird die Schranke angenommen, und bei welcher ändert sich die Lösung gar nicht?</p>
 
 <WinkelWidget />
 
@@ -220,7 +236,8 @@ des ungestörten Problems bezeichnet.
 :::
 
 Der Beweis ist, anders als der von @satz:satz-7-2-3, eine sehr aufwändige
-Rechnung; wir verzichten darauf (vgl. Heath §3.3).
+Rechnung; wir verzichten darauf (vgl. Heath §3.3). Der Term $o(1)$ verschwindet für
+$\bDelta\bA \to \bnull$ (@sec:klein-o-und-gross-o).
 
 #### Interpretation
 
@@ -230,7 +247,7 @@ $\theta$ von oben ist
 $\left\|\cpurp{\br}\right\| = \sin(\theta) \left\|\bb\right\|$
 (das Residuum ist gerade die zu $\col(\bA)$
 :k[orthogonale]{#orthogonality} Komponente
-von $\bb$), also
+von $\bb$), und der Vorfaktor der Schranke wird zu
 
 $$
 \kappa_{lok}^{oben} = \corange{\kappa_2(\bA)} + \corange{\kappa_2(\bA)}^2 \tan(\theta).
@@ -241,11 +258,8 @@ $$
   lokale obere Schranke reduziert sich auf $\corange{\kappa_2(\bA)}$, wie bei einem
   gewöhnlichen
   :k[linearen Gleichungssystem]{#linear-system}.
-- **Worst case:** $\cgreen{\proj_{\col(\bA)} \bb} = \bnull$, aber
-  $\cpurp{\br} \ne \bnull$: Dann ist $\bA\bx = \bb$ nicht lösbar,
-  $\bb \perp \col(\bA)$ und $\theta = 90^\circ$. Wie oben ist
-  $\wh{\bx} = \bnull$, und die relative Kondition wird konventionsgemäß als
-  $\infty$ behandelt.
+- **Worst case:** $\bb \perp \col(\bA)$, also $\theta = 90^\circ$ und
+  $\wh{\bx} = \bnull$. Wie oben gilt die relative Kondition dann als $\infty$.
 - **Normalfall:** $\cpurp{\br} \ne \bnull$
   und $\cgreen{\proj_{\col(\bA)} \bb} \ne \bnull$, in der Statistik praktisch immer.
   Dann kann eine Störung von $\bA$ mit dem Quadrat $\corange{\kappa_2(\bA)}^2$
@@ -273,21 +287,22 @@ $$
 
 ::::quiz
 
-:::zahlfrage{loesung=9.51 toleranz=0.4}
-Stellen wir im Rangdefekt-Widget den Spaltenwinkel auf $\alpha = 12^\circ$. Welchen Wert
-zeigt es dann für $\corange{\kappa_2(\bA)}$?
+:::zahlfrage{loesung=10100 toleranz=50}
+Es sei $\corange{\kappa_2(\bA)} = 100$, und $\bb$ bilde mit $\col(\bA)$ den Winkel
+$\theta = 45^\circ$. Um welchen Faktor kann eine kleine relative Störung von $\bA$ den
+relativen Fehler von $\wh{\bx}$ höchstens verstärken?
 
-Für diese Matrizenfamilie ist $\corange{\kappa_2(\bA)} = \cot(\alpha/2)$, bei
-$\alpha = 12^\circ$ also $\cot(6^\circ) \approx 9{,}51$. Das entspricht knapp einer
-verlorenen Dezimalstelle: $\log_{10}(9{,}51) \approx 0{,}98$.
+$\corange{\kappa_2(\bA)} + \corange{\kappa_2(\bA)}^2\tan(\theta) = 100 + 100^2 \cdot 1 = 10\,100$.
+Der quadrierte Term trägt 99 % davon; bei $\theta = 0$ blieben $100$.
 :::
 
 :::frage{falsch}
 Eine Störung von $\bb$ senkrecht zu $\col(\bA)$ verändert $\wh{\bx}$ genauso stark wie
 eine gleich große Störung längs $\col(\bA)$.
 
-Sie verändert $\wh{\bx}$ gar nicht. Das Winkel-Widget zeigt es: Bei
-$\varphi = 90^\circ$ bleibt $\Delta\wh{x} = 0$, die ganze Störung landet im Residuum.
+Sie verändert $\wh{\bx}$ gar nicht: Aus $\Delta\bb \perp \col(\bA)$ folgt
+$\bA^\top\Delta\bb = \bnull$, also $\bA\pinv\Delta\bb = \bnull$. Die ganze Störung
+landet im Residuum (im Winkel-Widget $\varphi = 90^\circ$).
 Ausgeschöpft wird von der Schranke aus @satz:satz-7-2-3 der Anteil $\left|\cos(\varphi)\right|$.
 :::
 
@@ -312,6 +327,5 @@ ein Verfahren an diese unvermeidbare Empfindlichkeit herankommt (Stabilität).
 ::::
 
 *Vertiefung:* Heath §3.1–3.3, insbesondere §3.3 („Sensitivity
-and Conditioning") mit der vollständigen Störungsanalyse inklusive des
-Beweises von @satz:stoerung-der-designmatrix-erste-ordnung; zum KQ-Problem als Optimierungsproblem und
-seiner Rolle in der Regression außerdem MML §7.1 und §9.2.
+and Conditioning") mit dem Beweis von @satz:stoerung-der-designmatrix-erste-ordnung;
+zum KQ-Problem in der Regression MML §7.1 und §9.2.

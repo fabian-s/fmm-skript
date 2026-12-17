@@ -6,7 +6,8 @@ import { ref } from "../../numbers.generated";
  * Einsicht: vec(AXB)=(B^T⊗_KA)vec(X) macht aus einer Matrixgleichung ein
  * gewöhnliches lineares Gleichungssystem in vec(X), nicht bloß eine Notation.
  * Farbrollen: A blau, B grün, beide Ergebnisvektoren orange, LGS-Operator rot.
- * Provenienz: Eigenbau nach Satz 9.5.3, mit dem Beispiel 9.5.4 als Vorgabe.
+ * Provenienz: Eigenbau nach satz:vektorisierung-eines-matrixprodukts, mit
+ * beispiel:die-identitaet-an-2-2-matrizen als Vorgabe.
  * Per node verifiziert: Gleichung für das Beispiel sowie 24 deterministische
  * mulberry32-Fälle in scripts/verify/KAP09/kronecker-vektorisierung.mjs
  * (2026-08-20). Dass der zweite Knopf (A ⊗_K Bᵀ) wirklich einen anderen Vektor
@@ -26,7 +27,7 @@ const column = (v: number[]): Mat => v.map((entry) => [entry]);
 type Reihenfolge = "richtig" | "vertauscht";
 
 const BEISPIEL: { name: string; A: Mat; X: Mat; B: Mat }[] = [
-  { name: "Beispiel 9.5.4", A: [[1, 2], [0, 1]], X: [[1, 0], [2, 3]], B: [[1, 1], [0, 2]] },
+  { name: ref("beispiel:die-identitaet-an-2-2-matrizen"), A: [[1, 2], [0, 1]], X: [[1, 0], [2, 3]], B: [[1, 1], [0, 2]] },
   { name: "B = I", A: [[1, 2], [0, 1]], X: [[1, 0], [2, 3]], B: [[1, 0], [0, 1]] },
   { name: "A = I", A: [[1, 0], [0, 1]], X: [[1, 0], [2, 3]], B: [[1, 1], [0, 2]] },
 ];
@@ -36,7 +37,7 @@ export function VektorisierungMatrixgleichung() {
   const [X, setX] = useState<Mat>(BEISPIEL[0].X);
   const [B, setB] = useState<Mat>(BEISPIEL[0].B);
   const [reihenfolge, setReihenfolge] = useState<Reihenfolge>("richtig");
-  const [operatorVisible, setOperatorVisible] = useState(false);
+  const [operatorVisible, setOperatorVisible] = useState(true);
   const AXB = useMemo(() => multiply(multiply(A, X), B), [A, X, B]);
   // Der zweite Knopf baut BEWUSST den falschen Operator: nur so kann die
   // Prüfung „Eintrag für Eintrag" überhaupt scheitern (F6/F8).
@@ -83,7 +84,7 @@ export function VektorisierungMatrixgleichung() {
     </div>
     <div className="mt-3 flex flex-wrap items-start gap-4">
       <label><span className="block text-sm" style={{ color: blau }}>A</span><MatrixInput value={A} onChange={setA} step={1} min={-4} max={4} /></label>
-      <label><span className="block text-sm">X (unbekannt)</span><MatrixInput value={X} onChange={setX} step={1} min={-4} max={4} /></label>
+      <label><span className="block text-sm">X</span><MatrixInput value={X} onChange={setX} step={1} min={-4} max={4} /></label>
       <label><span className="block text-sm" style={{ color: gruen }}>B</span><MatrixInput value={B} onChange={setB} step={1} min={-4} max={4} /></label>
       <button type="button" className={W_BUTTON} onClick={() => setOperatorVisible((visible) => !visible)}>
         {operatorVisible ? "Operator verbergen" : `Operator ${operatorName} zeigen`}

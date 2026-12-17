@@ -10,33 +10,33 @@ $\bA$ auf den Nullvektor schickt, in
 :k[Mengenschreibweise]{#set-builder-notation}:
 
 $$
-\operatorname{null}(\bA) = \{\, \bz : \bA\bz = \bzero \,\}.
+\operatorname{Kern}(\bA) = \{\, \bz : \bA\bz = \bnull \,\}.
 $$
 
-Im Skript schreiben wir meist $\operatorname{Kern}(\bA)$. Er ist immer ein
+Er ist immer ein
 :k[Unterraum]{#subspace}: Der Nullvektor
 liegt darin, und Summen und Vielfache von Lösungen von
-$\bA\bz = \bzero$ lösen die Gleichung ebenfalls. Beispiel: Für
+$\bA\bz = \bnull$ lösen die Gleichung ebenfalls. Beispiel: Für
 $\bA = \begin{pmatrix}1 & 1\\ 1 & 1\end{pmatrix}$
-erfüllt $\bz = (1,-1)^T$ die Gleichung
-$\bA\bz = \bzero$, und der Nullraum ist der
+erfüllt $\bz = (1,-1)^\top$ die Gleichung
+$\bA\bz = \bnull$, und der Nullraum ist der
 :k[Spann]{#span} dieses einen Vektors. Allgemein ergänzen sich die
 :k[Dimensionen]{#dimension}: Hat $\bA$ $n$ Spalten, so ist
 :k[Rang]{#rank} plus Dimension des Nullraums gleich $n$.
 
 Außerdem ist das
 :k[orthogonale Komplement]{#orthogonal-complement}
-von $\operatorname{span}(\bA)$ der Nullraum von
-$\bA^T$ (vgl. Heath §3.4.5): Ein Vektor steht genau dann senkrecht auf
+des Spaltenraums $\col(\bA)$ der Nullraum von
+$\bA^\top$ (vgl. Heath §3.4.5): Ein Vektor steht genau dann senkrecht auf
 allen Spalten von $\bA$, wenn
-$\bA^T$ ihn auf null abbildet.
+$\bA^\top$ ihn auf null abbildet.
 
 Für welche Richtung von $\bv$ verschwindet $\bA\bv$, und warum ist der Kern
 eine ganze Gerade?
 
 <NullSpaceWidget />
 
-Jedes Bild $\bA\bv$ landet auf der Geraden durch $(1, 1)^T$, dem Spann der
-Spalten. Nur in Richtung $(1, -1)^T$ und ihrer Gegenrichtung schrumpft es auf
+Jedes Bild $\bA\bv$ landet auf der Geraden durch $(1, 1)^\top$, dem Spann der
+Spalten. Nur in Richtung $(1, -1)^\top$ und ihrer Gegenrichtung schrumpft es auf
 den Ursprung, und mit $\bv$ liegt jedes Vielfache im Kern. Rang $1$ plus
 Kerndimension $1$ ergibt $2$, die Spaltenzahl von $\bA$.

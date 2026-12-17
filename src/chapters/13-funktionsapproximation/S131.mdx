@@ -95,6 +95,9 @@ $\cblue{y_i}-\cgreen{\wh{f}(x_i)}$ sind dagegen aus den Daten berechenbare
 Abweichungen und nicht mit den unbeobachteten Fehlern gleichzusetzen.
 :::
 
+Der Spezialfall $f(x) = \beta_0 + \beta_1 x$ ist die einfache lineare
+Regression; hier darf $f$ eine beliebige glatte Funktion sein.
+
 :::bemerkung[#daten-oder-funktion (Daten oder Funktion?)]
 Die Interpolationsbedingung wird mal als
 $f(x_i) = \cgreen{\wh{f}(x_i)}$ geschrieben, mal als
@@ -192,9 +195,13 @@ Interpolation stellt $n$ Gleichungen an eine Funktion. Eine Funktion hat
 unendlich viele Freiheitsgrade, und deshalb bleibt nach diesen $n$ Gleichungen
 sehr viel offen.
 
+:::abbildung{bild="interpolanten-vier" breit}
+Vier Funktionen, die alle durch $\cblue{(0, 1)}$, $\cblue{(1, 2)}$ und $\cblue{(2, 5)}$ laufen und dazwischen verschieden aussehen.
+:::
+
 :::beispiel[#vier-interpolanten-durch-drei-punkte (Vier Interpolanten durch drei Punkte)]
 Betrachten wir die $n = 3$ Punkte $\cblue{(0, 1)}$, $\cblue{(1, 2)}$,
-$\cblue{(2, 5)}$. Die folgenden vier Funktionen interpolieren sie alle:
+$\cblue{(2, 5)}$. Die folgenden vier Funktionen interpolieren sie alle (@abb:interpolanten-vier):
 
 $$
 \begin{aligned}
@@ -318,7 +325,7 @@ und verschiedene $c$ liefern verschiedene Funktionen.
 :::
 
 :::frage{falsch}
-Aus $\cgreen{\wh{f}(x_i)} = \cblue{y_i}$ für $i = 1, \dots, n$ folgt
+Aus $\cgreen{\wh{f}(x_i)} = \cblue{y_i} = f(x_i)$ für $i = 1, \dots, n$ folgt
 $\left\|f - \cgreen{\wh{f}}\right\| \approx 0$.
 
 Die Interpolationsbedingung sagt über die Stellen zwischen den Stützstellen

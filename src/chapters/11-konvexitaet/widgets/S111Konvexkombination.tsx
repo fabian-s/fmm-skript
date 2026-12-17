@@ -45,6 +45,15 @@ import { ref } from "../../numbers.generated";
  * 0,05-Rasters liefert die Rückrechnung der baryzentrischen Gewichte aus dem
  * gemischten Punkt wieder die normierten Reglerwerte (Abweichung ≤ 1e−12), und
  * die drei Gewichte summieren sich auf 1.
+ *
+ * Phase B (2026-12-16): Schalter „Bedingungen lösen". Dann gelten die Regler
+ * (−1 bis 2) unnormiert als Gewichte, x = w₁x₁ + w₂x₂ + w₃x₃, das Fenster
+ * wächst auf [−2,5; 3,5], und das Verdikt nennt die verletzte Bedingung.
+ * Die Zahlenfälle des Textes (S111, Beispiel im Dreieck) als Voreinstellungen,
+ * von Hand: w = (1; 1; −1) gibt (0,0) + (2,0) − (1,2) = (1; −2), Summe 1,
+ * eines negativ; w = (0; 1; 1) gibt (2,0) + (1,2) = (3; 2), nichtnegativ,
+ * Summe 2. Beide liegen außerhalb des Dreiecks (baryzentrisch (1; 1; −1)
+ * bzw. (−1; 1; 1)).
  */
 
 const GRUEN = FMM_COLORS.gruen; // Konvexkombination, Verbindungsstrecken
@@ -72,8 +81,9 @@ const PAD_R = 12;
 const VB_W = PAD_L + SIZE + PAD_R;
 const VB_H = SIZE + PAD_B;
 
-const px = (x: number) => PAD_L + ((x - LO) / (HI - LO)) * SIZE;
-const py = (y: number) => SIZE - ((y - LO) / (HI - LO)) * SIZE;
+// Fenster im Modus „Bedingungen gelöst": groß genug für (1; −2) und (3; 2).
+const LO_FREI = -2.5;
+const HI_FREI = 3.5;
 
 /** Fläche eines Dreiecks über die Determinantenformel. */
 function flaeche(p: P2, q: P2, r: P2): number {
@@ -97,14 +107,30 @@ const VOREINSTELLUNGEN: { name: string; titel: string; w: [number, number, numbe
   { name: "alle Regler null", titel: "Normierung nicht definiert", w: [0, 0, 0] },
 ];
 
+/** Die beiden Zahlenfälle aus dem Text, nur im Modus „Bedingungen gelöst". */
+const VOREINSTELLUNGEN_FREI: { name: string; titel: string; w: [number, number, number] }[] = [
+  { name: "w = (1; 1; −1)", titel: "Summe 1, ein Gewicht negativ", w: [1, 1, -1] },
+  { name: "w = (0; 1; 1)", titel: "nichtnegativ, Summe 2", w: [0, 1, 1] },
+  { name: "w = (1/2; 1/4; 1/4)", titel: "beide Bedingungen erfüllt", w: [0.5, 0.25, 0.25] },
+];
+
 export function KonvexkombinationsExplorer() {
   const [roh, setRoh] = useState<[number, number, number]>([1, 1, 1]);
+  const [frei, setFrei] = useState(false);
+
+  const lo = frei ? LO_FREI : LO;
+  const hi = frei ? HI_FREI : HI;
+  const px = (x: number) => PAD_L + ((x - lo) / (hi - lo)) * SIZE;
+  const py = (y: number) => SIZE - ((y - lo) / (hi - lo)) * SIZE;
 
   const summe = roh[0] + roh[1] + roh[2];
-  const definiert = summe > 1e-12;
-  const w: [number, number, number] = definiert
-    ? [roh[0] / summe, roh[1] / summe, roh[2] / summe]
-    : [NaN, NaN, NaN];
+  // Im freien Modus wird NICHT normiert: die Regler sind die Gewichte selbst.
+  const definiert = frei || summe > 1e-12;
+  const w: [number, number, number] = frei
+    ? [roh[0], roh[1], roh[2]]
+    : definiert
+      ? [roh[0] / summe, roh[1] / summe, roh[2] / summe]
+      : [NaN, NaN, NaN];
 
   const x: P2 = definiert
     ? [
@@ -118,9 +144,15 @@ export function KonvexkombinationsExplorer() {
   // Punkt beim Ziehen im Dreieck und degenerierte Zustände sind unerreichbar.
   const zieh = useDrag<"x">({
     feld: { x0: PAD_L, y0: 0, w: SIZE, h: SIZE },
-    welt: { x0: LO, x1: HI, y0: LO, y1: HI },
+    welt: { x0: lo, x1: hi, y0: lo, y1: hi },
     greifPosition: () => (definiert ? x : ECKEN[0]),
     onDrag: (p) => {
+      if (frei) {
+        // Ziehen liefert die baryzentrischen Gewichte (Summe 1), auch negative.
+        const g = bary(p).map((v) => clamp(Math.round(v * 100) / 100, -1, 2));
+        setRoh([g[0], g[1], g[2]]);
+        return;
+      }
       const b = bary(p).map((v) => Math.max(0, v)) as [number, number, number];
       const s = b[0] + b[1] + b[2];
       setRoh(s > 1e-12 ? [b[0] / s, b[1] / s, b[2] / s] : [1, 1, 1]);
@@ -158,7 +190,13 @@ export function KonvexkombinationsExplorer() {
   const eckIndex = definiert ? w.findIndex((v) => v > 1 - eps) : -1;
   const freieKante = definiert && nullen === 1 ? w.findIndex((v) => v < eps) : -1;
 
-  const ticks = niceTicks(LO, HI);
+  // Modus „Bedingungen gelöst": welche der beiden Bedingungen ist verletzt?
+  const negativ = frei && w.some((v) => v < -1e-9);
+  const summeFalsch = frei && Math.abs(summe - 1) > 1e-9;
+  const imDreieck = definiert && bary(x).every((v) => v > -1e-9);
+  const farbeX = frei && !imDreieck ? ROT : GRUEN;
+
+  const ticks = niceTicks(lo, hi);
   const tickStep = ticks.length > 1 ? ticks[1] - ticks[0] : undefined;
   const setzePreset = (v: [number, number, number]) => setRoh([v[0], v[1], v[2]]);
   const istAktiv = (v: [number, number, number]) =>
@@ -168,7 +206,8 @@ export function KonvexkombinationsExplorer() {
     <div className="space-y-3">
       <Aufgabe>
         Ziehen wir den grünen Punkt durch das Dreieck und lesen wir ab, wie sich die drei
-        Gewichte dabei verhalten.
+        Gewichte dabei verhalten. Danach lösen wir die beiden Bedingungen: Wohin kann der Punkt
+        dann wandern?
       </Aufgabe>
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 grow basis-[300px]">
@@ -239,7 +278,7 @@ export function KonvexkombinationsExplorer() {
               stroke={BLAU}
               strokeWidth={1.8}
             />
-            {definiert && (
+            {definiert && !frei && (
               <>
                 <polygon
                   points={`${px(x[0]).toFixed(1)},${py(x[1]).toFixed(1)} ${px(ECKEN[1][0])},${py(ECKEN[1][1])} ${px(ECKEN[2][0])},${py(ECKEN[2][1])}`}
@@ -301,7 +340,7 @@ export function KonvexkombinationsExplorer() {
                 x={px(x[0])}
                 y={py(x[1])}
                 r={5}
-                farbe={GRUEN}
+                farbe={farbeX}
                 strichbreite={2.4}
                 aktiv={zieh.dragging === "x"}
                 label="x"
@@ -311,8 +350,19 @@ export function KonvexkombinationsExplorer() {
           </svg>
         </div>
         <div className="min-w-[15rem] grow basis-[15rem] space-y-2 text-sm">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={frei}
+              onChange={(e) => {
+                setFrei(e.target.checked);
+                setRoh(e.target.checked ? [1, 1, -1] : [1, 1, 1]);
+              }}
+            />
+            <span>Bedingungen lösen (Gewichte von −1 bis 2, ohne Normierung)</span>
+          </label>
           <div className="flex flex-wrap items-center gap-2">
-            {VOREINSTELLUNGEN.map((v) => (
+            {(frei ? VOREINSTELLUNGEN_FREI : VOREINSTELLUNGEN).map((v) => (
               <button
                 key={v.name}
                 type="button"
@@ -328,17 +378,17 @@ export function KonvexkombinationsExplorer() {
           {[0, 1, 2].map((i) => (
             <Slider
               key={i}
-              label={`Gewicht w${GEWICHT_INDEX[i]} (unnormiert)`}
+              label={frei ? `Gewicht w${GEWICHT_INDEX[i]}` : `Gewicht w${GEWICHT_INDEX[i]} (unnormiert)`}
               value={roh[i]}
               onChange={(v) =>
                 setRoh((r) => {
                   const n: [number, number, number] = [r[0], r[1], r[2]];
-                  n[i] = clamp(v, 0, 1);
+                  n[i] = frei ? clamp(v, -1, 2) : clamp(v, 0, 1);
                   return n;
                 })
               }
-              min={0}
-              max={1}
+              min={frei ? -1 : 0}
+              max={frei ? 2 : 1}
               step={0.01}
               accent={GRUEN}
               fmt={(v) => fmtDe(v, 2)}
@@ -347,35 +397,67 @@ export function KonvexkombinationsExplorer() {
           <table className="text-sm">
             <tbody>
               <tr>
-                <td className="pr-3">Reglersumme</td>
-                <td className="font-mono text-xs">{fmtDe(summe)}</td>
+                <td className="pr-3">{frei ? "Summe w₁ + w₂ + w₃" : "Reglersumme"}</td>
+                <td className="font-mono text-xs" style={{ color: summeFalsch ? ROT : undefined }}>
+                  {fmtDe(summe)}
+                </td>
               </tr>
               <tr>
-                <td className="pr-3">normierte Gewichte</td>
+                <td className="pr-3">{frei ? "Gewichte" : "normierte Gewichte"}</td>
                 <td className="font-mono text-xs" style={{ color: GRUEN }}>
                   ({fmtDe(w[0])}; {fmtDe(w[1])}; {fmtDe(w[2])})
                 </td>
               </tr>
               <tr>
                 <td className="pr-3">Kombination x</td>
-                <td className="font-mono text-xs" style={{ color: GRUEN }}>
+                <td className="font-mono text-xs" style={{ color: farbeX }}>
                   ({fmtDe(x[0])}; {fmtDe(x[1])})
                 </td>
               </tr>
-              <tr>
-                <td className="pr-3">Flächenanteile</td>
-                <td className="font-mono text-xs">
-                  {fmtDe(anteile[0])}; {fmtDe(anteile[1])}; {fmtDe(anteile[2])}
-                </td>
-              </tr>
+              {!frei && (
+                <tr>
+                  <td className="pr-3">Flächenanteile</td>
+                  <td className="font-mono text-xs">
+                    {fmtDe(anteile[0])}; {fmtDe(anteile[1])}; {fmtDe(anteile[2])}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
       </div>
-      {lage === "undefiniert" ? (
+      {frei ? (
+        !negativ && !summeFalsch ? (
+          <Verdikt kind="ok" titel="Beide Bedingungen erfüllt: eine Konvexkombination.">
+            Alle Gewichte sind nichtnegativ und summieren sich zu 1, wie es{" "}
+            {ref("definition:konvexkombination")} verlangt. Der Punkt liegt deshalb im Dreieck.
+          </Verdikt>
+        ) : (
+          <Verdikt
+            kind={imDreieck ? "warn" : "fail"}
+            titel={
+              negativ && summeFalsch
+                ? "Beide Bedingungen verletzt."
+                : negativ
+                  ? "Summe 1, aber ein Gewicht negativ."
+                  : "Gewichte nichtnegativ, aber Summe ≠ 1."
+            }
+          >
+            {negativ && !summeFalsch
+              ? "Mit Summe 1, aber negativen Gewichten erreichen wir die ganze Ebene durch die drei Ecken, nicht nur das Dreieck."
+              : !negativ
+                ? `Nichtnegative Gewichte mit der Summe ${fmtDe(summe)} strecken das Dreieck vom Ursprung (0; 0) aus um diesen Faktor.`
+                : "Ohne beide Bedingungen ist w₁x₁ + w₂x₂ + w₃x₃ eine beliebige Linearkombination."}{" "}
+            x = ({fmtDe(x[0])}; {fmtDe(x[1])}) ist deshalb keine Konvexkombination dieser Gewichte
+            {imDreieck
+              ? "; dass der Punkt trotzdem im Dreieck liegt, verdankt er anderen Gewichten: Jeder Punkt des Dreiecks hat auch eine Darstellung, die beide Bedingungen erfüllt."
+              : " und liegt außerhalb des Dreiecks (rot)."}
+          </Verdikt>
+        )
+      ) : lage === "undefiniert" ? (
         <Verdikt kind="fail" titel="Summe null, Normierung nicht definiert.">
           Alle drei Regler stehen auf null. Wir müssten durch die Summe 0 teilen, und das ergibt
-          keine Zahl, auch keine unendlich große. Die Bedingung w₁ + w₂ + w₃ = 1 aus
+          keine Zahl, auch keine unendlich große. Die Bedingung w₁ + w₂ + w₃ = 1 aus{" "}
           {ref("definition:konvexkombination")} lässt sich hier nicht erfüllen, also zeichnen wir keinen Punkt. Jede
           andere Reglerstellung ist zulässig, denn durch eine positive Summe dürfen wir immer
           teilen.

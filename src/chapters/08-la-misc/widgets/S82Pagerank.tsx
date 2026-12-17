@@ -169,8 +169,10 @@ export function PagerankDemo() {
                 <span style={{ color: GREEN, fontWeight: 600 }}>
                   Der Abstand zu x* ist unter 5 · 10⁻⁴ gefallen: auf vier
                   Nachkommastellen erreicht ist x* = (1/3, 1/6, 1/3, 1/6), der auf Summe 1
-                  normierte Eigenvektor von A zum Eigenwert 1. Auf a und c zeigen je zwei
-                  Links, auf b und d nur einer – deshalb der Faktor 2.
+                  normierte Eigenvektor von A zum Eigenwert 1. Probe für a: a erbt die
+                  Hälfte von c (c verteilt auf zwei Links) und alles von d, also
+                  x_c/2 + x_d = 1/6 + 1/6 = 1/3. Gezählt werden keine Links, sondern
+                  die Scores der verweisenden Seiten.
                 </span>
               </>
             ) : (

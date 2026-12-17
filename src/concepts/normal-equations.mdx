@@ -11,25 +11,25 @@ minimiert die quadrierte Residuenlänge
 $\phi(\bx) = \| \bb - \bA\bx \|_2^2$.
 An ihrem Minimum muss der :k[Gradient]{#gradient}
 verschwinden, bei uns ein Zeilenvektor:
-$\nabla \phi(\bx) = 2(\bA\bx - \bb)^{T}\bA$.
+$\nabla \phi(\bx) = 2(\bA\bx - \bb)^\top\bA$.
 Auf null gesetzt und transponiert sind das die
 *Normalengleichungen* (engl. *normal equations*):
 
 $$
-\bA^{T} \bA \, \bx = \bA^{T} \bb,
+\bA^\top \bA \, \bx = \bA^\top \bb,
 $$
 
 ein quadratisches $n \times n$-System, obwohl
 $\bA$ selbst hoch und schmal ist. Der Name kommt aus der
 Geometrie: Mit dem Residuum $\br = \bb - \bA\bx$ lautet das System
-$\bA^{T}\br = \bzero$, also steht $\br$
+$\bA^\top\br = \bnull$, also steht $\br$
 :k[orthogonal]{#orthogonality} („normal“) auf
 jeder Spalte von $\bA$. Das beste
 $\bA\bx$ ist der Fußpunkt des Lots von
 $\bb$ auf den :k[Spann]{#span} der
 Spalten.
 
-Die Matrix $\bA^{T}\bA$ ist
+Die Matrix $\bA^\top\bA$ ist
 :k[symmetrisch]{#symmetric-matrix} und
 :k[positiv definit]{#positive-definite},
 sobald die Spalten von $\bA$
@@ -38,9 +38,9 @@ sind; die
 :k[Cholesky-Zerlegung]{#cholesky-factorization}
 löst das System dann effizient. Allerdings ist die
 :k[Konditionszahl]{#condition-number} von
-$\bA^{T}\bA$ das *Quadrat* von
-$\operatorname{cond}(\bA)$: Das Aufstellen von
-$\bA^{T}\bA$ kann
+$\bA^\top\bA$ das *Quadrat* der von $\bA$,
+$\kappa_2(\bA^\top\bA) = \kappa_2(\bA)^2$: Das Aufstellen von
+$\bA^\top\bA$ kann
 :k[Rundungsfehler]{#rounding-error} kräftig
 verstärken, eine
 :k[QR-Zerlegung]{#qr-factorization} von
@@ -52,4 +52,4 @@ $\bb - x\ba$ senkrecht auf ihr?
 <ProjectionWidget />
 
 Bei $x = 4/5$. Dort ist das Residuum am kürzesten, und
-$\ba^T(\bb - x\ba) = 0$ ist die Normalengleichung dieser einen Spalte.
+$\ba^\top(\bb - x\ba) = 0$ ist die Normalengleichung dieser einen Spalte.

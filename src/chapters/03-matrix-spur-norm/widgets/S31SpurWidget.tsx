@@ -69,8 +69,11 @@ function eigen2x2(m: Mat): Eigen {
 }
 
 const VOREINSTELLUNGEN: { name: string; titel: string; m: Mat }[] = [
-  { name: "zwei reelle Eigenwerte", titel: "obere Dreiecksmatrix, λ = 3 und 2", m: [[2, -1], [0, 3]] },
+  // Phase B (2026-12-16): „symmetrisch" steht vorn und ist der Startzustand.
+  // In der Dreiecksmatrix (a₂₁ = 0) bewegte der Regler a₁₂ die Eigenwerte gar
+  // nicht; hier fallen sie bei a₁₂ = −0,25 zusammen und werden darunter komplex.
   { name: "symmetrisch", titel: "λ = 3,618 und 1,382, beide reell", m: [[2, 1], [1, 3]] },
+  { name: "Dreiecksmatrix", titel: "obere Dreiecksmatrix, λ = 3 und 2", m: [[2, -1], [0, 3]] },
   { name: "Drehung um 90°", titel: "komplexes Paar λ = ±i", m: [[0, -1], [1, 0]] },
   { name: "defekt (Jordan)", titel: "doppelter Eigenwert 2, nur eine Eigenrichtung", m: [[2, 1], [0, 2]] },
 ];
@@ -364,9 +367,9 @@ export function S31SpurWidget() {
         {art === "reell" && (
           <>
             Die beiden Realteile {fmtDe(re1, 2)} und {fmtDe(re2, 2)} ergeben aneinandergelegt genau{" "}
-            {fmtDe(e.tr, 2)}, die Spur aus den Diagonaleinträgen. Genau das behauptet {ref("satz:spur-als-summe-der-eigenwerte")} –
-            und die Nebendiagonale, die beide Eigenwerte verschiebt, taucht in der Spur nirgends
-            auf.
+            {fmtDe(e.tr, 2)}, die Spur aus den Diagonaleinträgen. Das behauptet {ref("satz:spur-als-summe-der-eigenwerte")}.
+            Die Nebendiagonale verschiebt die Eigenwerte im Allgemeinen, in der Spur kommt sie
+            nicht vor.
           </>
         )}
         {art === "fastdoppelt" && (

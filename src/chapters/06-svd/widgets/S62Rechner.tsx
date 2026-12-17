@@ -14,7 +14,8 @@ import { num, ref } from "../../numbers.generated";
 /**
  * DIE EINE EINSICHT: Der Weg AᵀA → charakteristisches Polynom → Eigenwerte →
  * Singulärwerte → v → u ist an jeder 3×2-Matrix derselbe; die Vorzeichenwahl
- * bei den v_i ändert U und V, nicht aber A = UΣVᵀ (Bemerkung 6.2.10).
+ * bei den v_i ändert U und V, nicht aber A = UΣVᵀ
+ * (@bemerkung:singulaervektoren-sind-nicht-eindeutig).
  *
  * FARBROLLEN (Kapitel 6): orange = Singulärwerte σ, blau = rechte
  * Singulärvektoren v, grün = linke Singulärvektoren u, grau = Nebenrechnung
@@ -31,8 +32,12 @@ import { num, ref } from "../../numbers.generated";
  *   Av₁ = (−2,073; −2,161; −0,750), u₁ = (−0,672; −0,700; −0,243),
  *   u₂ = (−0,691; 0,474; 0,546); u₁ᵀu₂ = 0 und ‖u_i‖ = 1 auf 1e−12 genau;
  *   max |UΣVᵀ − A| = 2,2e−16.
- * Der Text von Beispiel 6.2.9 rechnet mit gerundeten v_i weiter und schreibt
- * deshalb −2,074 statt −2,073; das Widget rechnet mit voller Genauigkeit.
+ * Der Text von @beispiel:singulaervektoren-der-beispielmatrix rechnet mit
+ * gerundeten v_i weiter und schreibt deshalb −2,074 statt −2,073; das Widget
+ * rechnet mit voller Genauigkeit.
+ * Phase B (2026-12-16): Schritt 5 zeigt den Rechenweg zu v₁ wie das Beispiel:
+ * erste Zeile von (AᵀA − λ₁I)v = 0, also v₂₁ = (λ₁ − 6)/4 · v₁₁ = 0,883 · v₁₁,
+ * Länge von (1; 0,883) = 1,334 (node, 2026-12-16).
  */
 
 const BLUE = FMM_COLORS.blau;
@@ -210,6 +215,20 @@ export function SingulaerwertRechner() {
       titel: "Schritt 5: rechte Singulärvektoren",
       inhalt: (
         <>
+          <Zeile>
+            {Math.abs(F) > 1e-12 ? (
+              <span className="font-mono text-xs" style={{ color: GREY }}>
+                erste Zeile von (AᵀA − λ₁I)v₁ = 0: ({fmtKurz(E)} − {fmt(lam[0])}) v₁₁ + {fmtKurz(F)} v₂₁ = 0
+                {"  ⇒  "}v₂₁ = {fmt((lam[0] - E) / F)} · v₁₁; (1, {fmt((lam[0] - E) / F)}) hat die Länge{" "}
+                {fmt(Math.hypot(1, (lam[0] - E) / F))}, durch sie teilen; das Vorzeichen ist frei
+                (Knöpfe unten)
+              </span>
+            ) : (
+              <span className="font-mono text-xs" style={{ color: GREY }}>
+                AᵀA ist diagonal: Die Eigenvektoren sind die beiden Achsenrichtungen.
+              </span>
+            )}
+          </Zeile>
           <Zeile>
             <span className="font-mono text-xs" style={{ color: BLUE }}>
               v₁ = {vecStr(v[0])} &nbsp;&nbsp; v₂ = {vecStr(v[1])}

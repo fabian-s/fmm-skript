@@ -421,12 +421,19 @@ export function NewtonStepper() {
               })}
             </tbody>
           </table>
+          {aufgabe.id === "kubisch" && sichtbar.length > 1 && Math.abs(sichtbar[0].x[1]) > 1e-12 && (
+            <p className="mt-1 max-w-xs text-xs" style={{ color: "var(--w-muted)" }}>
+              Der erste Quotient fällt aus der Reihe: e₀ enthält noch den x₂-Anteil, den
+              Newton bei x₂²/2 in einem Schritt tilgt. Ab k = 2 rechnet nur noch die
+              x₁-Richtung, und der Quotient strebt gegen 1/2.
+            </p>
+          )}
         </div>
       </div>
 
       <div className="max-w-prose font-mono text-sm">
         <div style={{ color: ORANGE }}>
-          H_f in Zeile k = {sichtbar.length - 1}: ({fmt(H[0][0], 3)}, {fmt(H[0][1], 3)}; {fmt(H[1][0], 3)},{" "}
+          H_f in Zeile k = {sichtbar.length - 1}: ({fmt(H[0][0], 3)} {fmt(H[0][1], 3)}; {fmt(H[1][0], 3)}{" "}
           {fmt(H[1][1], 3)}), det = {fmt(aktuell.detH, 3)} → {definitheit}
         </div>
         <div style={{ color: BLAU }}>
@@ -447,7 +454,7 @@ export function NewtonStepper() {
 export function NewtonSchaetzung() {
   return (
     <Schaetzfrage
-      frage="Vom Startpunkt (2; 1,5) aus: Nach wie vielen Newton-Schritten liegt der Abstand zum Minimum unter 10⁻¹⁰?"
+      frage="Vom Startpunkt (2; 1,5) aus: x₂ ist nach dem ersten Schritt null, x₁ läuft wie im Handbeispiel (1,25; 1,025; 1,000305). Nach wie vielen Newton-Schritten liegt der Abstand zum Minimum unter 10⁻¹⁰?"
       loesung={5}
       toleranz={0}
       einheit="Schritte"

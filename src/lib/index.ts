@@ -6,6 +6,7 @@ export type { TooltipLabels } from "./tooltip/TooltipEngine";
 export { ExpandedReading } from "./ExpandedReading";
 export { useFragmentNavigation } from "./useFragmentNavigation";
 export { Interaktiv } from "./Interaktiv";
+export { Abbildung } from "./Abbildung";
 export { M, MD, Eq, EnvBlock } from "./Math";
 export { Quiz, Frage, QuizLabelsProvider } from "./Quiz";
 export type { QuizLabels } from "./Quiz";

@@ -224,9 +224,9 @@ function Tafel({
         </Verdikt>
       ) : (
         <Verdikt kind="neutral">
-          Beide Punktfolgen liegen sauber auf Geraden, die rote steigt deutlich steiler an.
-          Welche Steigung sie hat, entscheidet sich am Vergleich mit den gestrichelten
-          Vorhersagen.
+          Die roten Punkte liegen auf einer Geraden, die blauen flachen ab und bleiben weit darunter.
+          Welche Steigung die rote Gerade hat, entscheidet sich am Vergleich mit den
+          gestrichelten Vorhersagen.
         </Verdikt>
       )}
     </div>

@@ -4,7 +4,11 @@ import { BasisRechner } from "./widgets/S132Basisrechner";
 dieselben drei Punkte laufen eine Parabel, ein Polygonzug, ein kubisches
 Polynom und eine wellige Sinuskurve, und alle vier erfüllen die
 Interpolationsbedingungen exakt. Wir suchen den Interpolanten deshalb nur
-noch in einem kleinen, endlichdimensionalen Ansatzraum. Aus der Suche nach
+noch in einem kleinen, endlichdimensionalen Ansatzraum. Lassen wir nur
+Parabeln $\cgreen{\wh{f}(x)} = a_1 + a_2 x + a_3 x^2$ zu, so wird etwa
+die Bedingung $\cgreen{\wh{f}(2)} = \cblue{5}$ zur linearen Gleichung
+$a_1 + 2a_2 + 4a_3 = \cblue{5}$ für die drei Zahlen $a_1, a_2, a_3$
+(@beispiel:basisdarstellung-konkret). Aus der Suche nach
 einer Funktion wird damit die Suche nach endlich vielen Zahlen, und dafür
 haben wir seit @kap:lgs die Werkzeuge.
 
@@ -25,7 +29,9 @@ $$
 ist $\Fcal$ ein :k[Vektorraum]{#vector-space} über $\R$.
 :::
 
-Nachzurechnen ist daran wenig: Assoziativität, Kommutativität
+Ein Vektor im $\R^3$ hat drei Einträge; eine Funktion hat zu jedem
+$x \in [a, b]$ einen „Eintrag" $f(x)$, und gerechnet wird jeweils
+eintragsweise. Nachzurechnen ist daran wenig: Assoziativität, Kommutativität
 und die Distributivgesetze erbt $\Fcal$ punktweise von $\R$, die Nullfunktion
 $x \mapsto 0$ ist das neutrale Element, und $-f$ ist das Inverse zu $f$.
 Anders als der $\R^n$ ist $\Fcal$ aber unendlichdimensional, und deshalb
@@ -158,9 +164,6 @@ Zweifelsfall nach.
 
 ### Der Ansatz und sein Gleichungssystem
 
-Gesucht ist jetzt nicht mehr eine Funktion, sondern ein Vektor aus $K$
-Zahlen.
-
 :::algorithmus[#interpolation-durch-basisdarstellung (Interpolation durch Basisdarstellung)]
 Gegeben seien Daten $(x_i, \cblue{y_i})$, $i = 1, \dots, n$, mit paarweise
 verschiedenen $x_i$.
@@ -203,7 +206,10 @@ Zeile der Gleichung ist also die $i$-te Interpolationsbedingung.
 
 :::bemerkung[#was-in-b-steckt-und-was-nicht (Was in B steckt und was nicht)]
 Die Matrix $\bB$ liest sich zeilenweise wie eine Datentabelle: *eine Zeile je
-Datenpunkt, eine Spalte je Basisfunktion*.
+Datenpunkt, eine Spalte je Basisfunktion*. Spaltenweise gelesen ist die $k$-te
+Spalte die Basisfunktion $\corange{\phi_k}$, ausgewertet an den $n$
+Stützstellen: Aus jeder Funktion wird so ein Vektor im $\R^n$, und $\bB\ba = \cblue{\by}$ verlangt, $\cblue{\by}$ aus diesen Spalten zu
+kombinieren. In der Regression heißt $\bB$ *Designmatrix* (@sec:glaettung).
 
 - $\bB$ hängt nur von den Stellen $x_i$ und vom Basissystem ab, nicht von den
   gemessenen Werten $\cblue{y_i}$. Kommen neue Messwerte an denselben Stellen
@@ -214,8 +220,10 @@ Datenpunkt, eine Spalte je Basisfunktion*.
   (@sec:lgs/lgs). Das ist der Normalfall der Interpolation; die
   folgenden Abschnitte fragen, wie gut $\bB$ dann konditioniert ist.
 - Für $n > K$ gibt es in der Regel keinen exakten Interpolanten, und wir
-  minimieren stattdessen die Residuen, also
-  :k[Kleinste Quadrate]{#linear-least-squares} (@kap:kq); das ist der
+  minimieren stattdessen die Summe der quadrierten Residuen
+  $\|\cblue{\by} - \bB\ba\|_2^2$, also
+  :k[Kleinste Quadrate]{#linear-least-squares} (@kap:kq); mit den
+  Spalten $1$ und $x$ ist das die Regressionsgerade. Das ist der
   Übergang zur Glättung. Für $n < K$ ist das Problem unterbestimmt.
 :::
 

@@ -11,6 +11,7 @@ sich in Voraussetzungen, Aufwand und Stabilität (@sec:fehler/stabilitaet).
 | geeignet für | jede invertierbare Matrix | SPD-Matrizen |
 | Pivotierung | für die Stabilität nötig | nicht nötig |
 | Aufwand | rund $n^3/3$ Multiplikationen | rund $n^3/6$, also halb so viel |
+| in R | `solve(A, b)` | `chol(A)`, liefert $\bR = \bL^\top$ |
 | scheitert | ohne Pivotierung an Nullpivots; kleine Pivots machen sie instabil | in exakter Arithmetik bei nicht-SPD-Matrizen; numerisch eventuell nahe der Semidefinitheitsgrenze |
 
 Die Stabilität der :d[LU-Zerlegung]{#lu-zerlegung} entscheidet sich am Pivot (@sec:lu).

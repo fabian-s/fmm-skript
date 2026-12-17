@@ -49,9 +49,14 @@ import { ref } from "../../numbers.generated";
  * Oktaeder 4/3 = 1,3333, Kugel 4π/3 = 4,1888, Würfel 8 – der Würfel ist genau
  * 3! = 6-mal so voluminös wie das Oktaeder (per Gitterintegration gegengeprüft:
  * 1,3333 und 4,1888). ‖(1, 1, 1)‖ = 3 / 1,7321 / 1 für p = 1 / 2 / ∞.
- * Das Widget zeigt dieses Volumen jetzt live unter der Raumtafel
- * (V_p = 8·Γ(1+1/p)³/Γ(1+3/p)), damit die Schätzfrage nach dem
- * Volumenverhältnis eine Ablesehandlung hat und nicht geraten werden muss.
+ *
+ * Phase B (2026-12-16): Die Volumenzeile und die Schätzfrage nach dem
+ * Volumenverhältnis Würfel/Oktaeder sind entfallen (Nebenschauplatz, der die
+ * eine Einsicht verdeckte; die Prosa erwähnte das Volumen nie). Die Schätzfrage
+ * fragt jetzt, welche der drei Normen von x = (−1,2; 0,9) am größten ist:
+ * ‖x‖₁ = 2,1 > ‖x‖₂ = 1,5 > ‖x‖∞ = 1,2 (Prüfskript oben, Startzustand), und
+ * allgemein ‖x‖∞ ≤ ‖x‖₂ ≤ ‖x‖₁, weil die Raute im Kreis und der Kreis im
+ * Quadrat liegt.
  */
 
 const BLAU = FMM_COLORS.blau; // Einheitskugel
@@ -62,31 +67,6 @@ const ROT = FMM_COLORS.rot; // der Vektor x
 function pNorm2d(x: number, y: number, p: number): number {
   if (!Number.isFinite(p)) return Math.max(Math.abs(x), Math.abs(y));
   return Math.pow(Math.pow(Math.abs(x), p) + Math.pow(Math.abs(y), p), 1 / p);
-}
-
-/** ln Γ(z) nach Lanczos (g = 7, n = 9); genügt hier auf ~1e-13 genau. */
-function lnGamma(z: number): number {
-  const g = [
-    0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
-    -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6,
-    1.5056327351493116e-7,
-  ];
-  let x = g[0];
-  for (let i = 1; i < 9; i++) x += g[i] / (z - 1 + i);
-  const t = z - 1 + 7.5;
-  return 0.5 * Math.log(2 * Math.PI) + (z - 0.5) * Math.log(t) - t + Math.log(x);
-}
-
-/**
- * Volumen der Einheitskugel der p-Norm im R³:
- *   V_p = 8 · Γ(1 + 1/p)³ / Γ(1 + 3/p).
- * p = 1 → 4/3 (Oktaeder), p = 2 → 4π/3 (Kugel), p → ∞ → 8 (Würfel).
- * Nachgerechnet in scripts/verify/REV29/03-matrix-spur-norm-S32NormBall.mjs,
- * dort zusätzlich gegen eine Gitterintegration gehalten.
- */
-function ballVolumen3d(p: number): number {
-  if (!Number.isFinite(p)) return 8;
-  return 8 * Math.exp(3 * lnGamma(1 + 1 / p) - lnGamma(1 + 3 / p));
 }
 
 /** Punkte der Kurve {x : ‖x‖_p = radius} in Weltkoordinaten. */
@@ -112,7 +92,7 @@ const GRENZE = 1.5; // Klemmung für x (identisch mit den Reglergrenzen)
 const px = (x: number) => SIZE / 2 + x * SC;
 const py = (y: number) => SIZE / 2 - y * SC;
 
-function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
+function Normkugeln({ vergleichZeigen }: { vergleichZeigen: boolean }) {
   const [p, setP] = useState(2);
   const [inf, setInf] = useState(false);
   const [x1, setX1] = useState(-1.2);
@@ -212,9 +192,9 @@ function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
   return (
     <div className="space-y-3 text-sm">
       <Aufgabe>
-        Ziehen wir <M>{"\\bx"}</M> im Bild umher, schieben wir danach <M>{"p"}</M> von 0,5 bis 6
-        durch und lesen wir dabei das Volumen unter der Raumtafel ab – einmal bei{" "}
-        <M>{"p = 1"}</M> und einmal mit dem Kästchen <M>{"p = \\infty"}</M>.
+        Ziehen wir <M>{"\\bx"}</M> im Bild umher und vergleichen wir <M>{"p = 1"}</M>,{" "}
+        <M>{"p = 2"}</M> und <M>{"p = \\infty"}</M> (Kästchen). Danach schieben wir{" "}
+        <M>{"p"}</M> unter 1.
       </Aufgabe>
       <p className={`max-w-prose text-xs ${W_MUTED}`}>
         <span style={{ color: BLAU }}>blau</span> die Einheitskugel{" "}
@@ -353,10 +333,6 @@ function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
               </div>
             </>
           )}
-          <p className="mt-1 max-w-[260px] text-sm">
-            Volumen dieser Einheitskugel im <M>{"\\R^3"}</M>:{" "}
-            <span className="font-mono tabular-nums">{fmtDe(ballVolumen3d(pEff), 2)}</span>
-          </p>
           {!nichtKonvex && (
             <p className={`mt-1 max-w-[260px] text-xs ${W_MUTED}`}>
               Dieselbe Einheitskugel im <M>{"\\R^3"}</M>, obere Hälfte. Ihr Schnitt mit dem Boden
@@ -372,10 +348,13 @@ function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
           <>
             Für <M>{"p < 1"}</M> beult sich die „Kugel" nach innen, und mit der Konvexität fällt die
             Dreiecksungleichung: Hier ist{" "}
+            {/* in zwei Formeln geteilt: am Stück lief sie bei 390 px aus dem Kasten */}
             <M>
-              {`\\left\\| \\be_1 + \\be_2 \\right\\|_{${de(p)}} = 2^{1/${de(p)}} = ${de(Math.pow(2, 1 / p))} > 2 = \\left\\| \\be_1 \\right\\|_{${de(p)}} + \\left\\| \\be_2 \\right\\|_{${de(p)}}`}
+              {`\\left\\| \\be_1 + \\be_2 \\right\\|_{${de(p)}} = 2^{1/${de(p)}} = ${de(Math.pow(2, 1 / p))}`}
             </M>
-            . Genau das fordert das dritte Normaxiom (für Matrizen steht es in {ref("definition:matrixnorm")},
+            , das ist mehr als{" "}
+            <M>{`\\left\\| \\be_1 \\right\\|_{${de(p)}} + \\left\\| \\be_2 \\right\\|_{${de(p)}} = 2`}</M>
+            . Das verletzt das dritte Normaxiom (für Matrizen steht es in {ref("definition:matrixnorm")},
             für Vektoren lautet es wörtlich gleich); die <M>{"\\,p"}</M>-Normen sind deshalb nur
             für <M>{"p \\ge 1"}</M> erklärt.
           </>
@@ -385,13 +364,12 @@ function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
             <M>{"\\bx"}</M>. Für <M>{"p \\ge 1"}</M> ist sie
             konvex, und diese Konvexität ist das geometrische Gesicht der Dreiecksungleichung,
             also des dritten Normaxioms ({ref("definition:matrixnorm")}).
-            {volumenZeigen && (
+            {vergleichZeigen && (
               <>
                 {" "}
-                Im <M>{"\\R^3"}</M> haben die drei Standardkugeln die Volumina 4/3 ≈ 1,33
-                (Oktaeder), 4π/3 ≈ 4,19 (Kugel) und 8 (Würfel): Der Würfel ist genau 6-mal so
-                voluminös wie das Oktaeder, im <M>{"\\R^n"}</M> sogar <M>{"n!"}</M>-mal. So weit
-                liegen dieselben drei Normen auseinander, sobald die Dimension wächst.
+                Hier ist <M>{`\\|\\bx\\|_\\infty = ${de(pNorm2d(x1, x2, Infinity))} \\le \\|\\bx\\|_2 = ${de(pNorm2d(x1, x2, 2))} \\le \\|\\bx\\|_1 = ${de(pNorm2d(x1, x2, 1))}`}</M>,
+                und das gilt für jedes <M>{"\\bx"}</M>: Die Raute liegt im Kreis, der Kreis im
+                Quadrat. Die kleinste Kugel muss am weitesten aufgeblasen werden.
               </>
             )}
           </>
@@ -402,22 +380,23 @@ function Normkugeln({ volumenZeigen }: { volumenZeigen: boolean }) {
 }
 
 /**
- * Der Abschnitts-Baustein: erst tippen, dann drehen. Die Schätzfrage zielt auf
- * den Volumenvergleich, den erst die 3D-Tafel plausibel macht.
+ * Der Abschnitts-Baustein: erst tippen, dann ziehen. Die Schätzfrage zielt auf
+ * die eine Einsicht (Norm = Aufblasfaktor): Die kleinste Kugel, die Raute,
+ * muss am weitesten aufgeblasen werden.
  */
 export function S32NormBallWidget() {
   return (
     <Schaetzfrage
-      frage="Im Raum ist die Einheitskugel der Maximumsnorm ein Würfel, die der Summennorm ein Oktaeder. Um welchen Faktor ist der Würfel voluminöser?"
+      frage="Welche der drei Normen ist für den Startvektor x = (−1,2; 0,9) am größten?"
       variante="auswahl"
-      loesung="sechs"
+      loesung="eins"
       optionen={[
-        { id: "zwei", text: "etwa 2-mal" },
-        { id: "sechs", text: "etwa 6-mal" },
-        { id: "zwanzig", text: "etwa 20-mal" },
+        { id: "eins", text: "‖x‖₁" },
+        { id: "zwei", text: "‖x‖₂" },
+        { id: "unendlich", text: "‖x‖∞" },
       ]}
     >
-      {({ aufgeloest }) => <Normkugeln volumenZeigen={aufgeloest} />}
+      {({ aufgeloest }) => <Normkugeln vergleichZeigen={aufgeloest} />}
     </Schaetzfrage>
   );
 }

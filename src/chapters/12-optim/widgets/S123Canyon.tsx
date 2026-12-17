@@ -56,6 +56,11 @@ import { ref } from "../../numbers.generated";
  *    und „beide Richtungen schießen über" feuern auf diesem Raster NIE; sie
  *    bleiben als Absicherung stehen und sind hier ausdrücklich als
  *    unerreichbar dokumentiert.
+ *  - Phase B (2026-12-16): Reglerende von 1,10 auf 1,25 geöffnet, damit
+ *    γ = 0,25 bei κ = 10 aus dem Beispiel des Textes einstellbar ist (Anteil
+ *    1,25: steiler Faktor 1 − 2,5 = −1,5, Zweig „über der Stabilitätsgrenze").
+ *    Die zusätzlichen Rasterzustände (Anteil 1,15 … 1,25) liegen alle über
+ *    2/L und landen in diesem Zweig. Der Regler zeigt γ selbst mit an.
  */
 
 const BLAU = FMM_COLORS.blau; // Iterierte, Fehlerkurve
@@ -419,8 +424,9 @@ export function CanyonWidget() {
             value={anteil}
             onChange={setAnteil}
             min={0.05}
-            max={1.1}
+            max={1.25}
             step={0.05}
+            fmt={(v) => `${fmt(v, 2)} · 2/L = ${fmt((v * 2) / L, 3)}`}
           />
           <div className="space-y-1 font-mono text-xs">
             <p>

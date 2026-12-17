@@ -11,15 +11,15 @@ $$
 $$
 
 Im Skript ist der Gradient also ein *Zeilen*vektor; als Richtung im $\R^n$
-steht deshalb das :k[Transponierte]{#transpose} $\nabla \phi(\bx)^T$.
+steht deshalb das :k[Transponierte]{#transpose} $\nabla \phi(\bx)^\top$.
 
 Zum Beispiel hat $\phi(\bx) = x_1^2 + 2x_2^2$ den
 Gradienten $\nabla \phi(\bx) = (2x_1,\, 4x_2)$.
-Geometrisch zeigt $\nabla \phi(\bx)^T$ in die Richtung des steilsten Anstiegs
+Geometrisch zeigt $\nabla \phi(\bx)^\top$ in die Richtung des steilsten Anstiegs
 (unter allen Richtungen der Länge 1), und seine Länge sagt, wie steil es dort bergauf geht.
 So wie $f'(x) = 0$ am Boden eines eindimensionalen Tals gilt, kann ein
 glattes $\phi$ im Inneren ein Minimum nur dort haben, wo
-$\nabla \phi(\bx) = \bzero^T$ ist; sonst ginge es entgegen dem Gradienten noch
+$\nabla \phi(\bx) = \bnull^\top$ ist; sonst ginge es entgegen dem Gradienten noch
 bergab. Die Bedingung ist nur notwendig: Auch Sattelpunkte und Maxima erfüllen
 sie. Welcher Fall vorliegt, zeigt oft die
 :k[Hesse-Matrix]{#hessian-matrix}. Für die Quadratsumme
@@ -29,5 +29,5 @@ Welche Richtung lässt $\phi$ am gewählten Punkt am stärksten wachsen?
 
 <GradientWidget />
 
-$\nabla \phi(\bx)^T$ steht senkrecht auf der Höhenlinie durch den Punkt; jede andere
+$\nabla \phi(\bx)^\top$ steht senkrecht auf der Höhenlinie durch den Punkt; jede andere
 Richtung der Länge 1 steigt flacher, die tangentiale gar nicht.

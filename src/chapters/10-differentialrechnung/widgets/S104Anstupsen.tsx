@@ -18,7 +18,7 @@ import { ref } from "../../numbers.generated";
  *
  * EINE EINSICHT: Der Eintrag (i,j) der Gradientenmatrix ist genau die Antwort
  * von f auf einen Stups an der Stelle (i,j) — die Gradientenmatrix ist die
- * Tafel dieser Einzelantworten (Satz 10.4.10).
+ * Tafel dieser Einzelantworten (bemerkung:der-ableitungsterm-ist-ein-skalarprodukt).
  *
  * Der Rechenkern ist aus PokeAWidget in
  * /workspace/interactive/interactive/mml-ch5-1/src/sections/S54.tsx portiert:

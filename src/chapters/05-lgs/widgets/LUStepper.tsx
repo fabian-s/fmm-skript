@@ -12,6 +12,16 @@ import { ref } from "../../numbers.generated";
  * Farbrollen: Pivot rot, aktuelle Zeile/Multiplikator blau, U-Nullen und L grün.
  * Provenienz: Ablauf-/Trace-Code aus heath-ch2 (nur Code), sichtbare Texte neu.
  * Zahlen: Standardbeispiel L·U=A in scripts/verify/REV29/05-lgs-Stepper.mjs, 2026-08-29.
+ *
+ * Phase B (2026-12-16): Schalter „partielle Pivotierung". Vor jeder Spalte k
+ * wird dann die Zeile mit dem betragsgrößten Eintrag ab Zeile k nach oben
+ * getauscht (eigene Phase „Zeilen tauschen"); die schon bekannten
+ * Multiplikatoren in L tauschen mit, P führt die Vertauschungen, und die Probe
+ * lautet P·A = L·U. Nachgerechnet in node (2026-12-16) am Standardbeispiel:
+ * Tausch 1↔2 (Pivot 4); in Spalte 2 stehen danach 4 und 4, bei Gleichstand
+ * wird nicht getauscht. U = (4 −6 0; 0 4 −1; 0 0 3),
+ * L = (1 0 0; 0,5 1 0; −0,5 1 1), P vertauscht Zeile 1 und 2, Lösung
+ * x = (2; 5/3; 2/3) wie ohne Tausch, max |PA − LU| = 0.
  */
 
 const { rot: RED, blau: BLUE, gruen: GREEN } = FMM_COLORS;
@@ -21,6 +31,7 @@ const PHASENNAME: Record<Phase, string> = {
   init: "Startzustand",
   mult: "Multiplikatoren bestimmen",
   apply: "Zeilen abziehen",
+  swap: "Zeilen tauschen",
   fail: "Abbruch: kein brauchbares Pivot",
   done: "Zerlegung fertig",
 };
@@ -32,7 +43,7 @@ function fmtExp(v: number): string {
   return `${fmtNum(v / 10 ** e)} · 10^${e}`;
 }
 
-type Phase = "init" | "mult" | "apply" | "fail" | "done";
+type Phase = "init" | "swap" | "mult" | "apply" | "fail" | "done";
 
 interface Step {
   phase: Phase;
@@ -41,6 +52,7 @@ interface Step {
   bw: number[]; // Momentaufnahme der rechten Seite
   L: (number | null)[][]; // bereits bekannter Teil von L
   Lk: number[][] | null; // Eliminationsmatrix dieser Stufe
+  perm: number[]; // Zeile i der Arbeitsmatrix stammt aus Zeile perm[i] von A
   lines: string[]; // Mono-Protokollzeilen
 }
 
@@ -48,8 +60,9 @@ function clone2(m: (number | null)[][]) {
   return m.map((r) => [...r]);
 }
 
-function buildTrace(A0: number[][], b0: number[]): Step[] {
+function buildTrace(A0: number[][], b0: number[], pivotieren: boolean): Step[] {
   const n = A0.length;
+  const perm = A0.map((_, i) => i);
   const W = A0.map((r) => [...r]);
   const bw = [...b0];
   const L: (number | null)[][] = A0.map((_, i) =>
@@ -64,11 +77,25 @@ function buildTrace(A0: number[][], b0: number[]): Step[] {
       bw: [...bw],
       L: clone2(L),
       Lk,
+      perm: [...perm],
       lines,
     });
 
   snap("init", -1, null, []);
   for (let k = 0; k < n - 1; k++) {
+    if (pivotieren) {
+      let p = k;
+      for (let i = k + 1; i < n; i++) if (Math.abs(W[i][k]) > Math.abs(W[p][k])) p = i;
+      if (p !== k) {
+        [W[k], W[p]] = [W[p], W[k]];
+        [bw[k], bw[p]] = [bw[p], bw[k]];
+        [perm[k], perm[p]] = [perm[p], perm[k]];
+        for (let j = 0; j < k; j++) [L[k][j], L[p][j]] = [L[p][j], L[k][j]];
+        snap("swap", k, null, [
+          `Zeile ${k + 1} ↔ Zeile ${p + 1}: |${fmtNum(W[k][k])}| ist der größte Betrag in Spalte ${k + 1} ab Zeile ${k + 1}`,
+        ]);
+      }
+    }
     const piv = W[k][k];
     if (Math.abs(piv) < 1e-12) {
       snap("fail", k, null, [
@@ -108,7 +135,8 @@ function buildTrace(A0: number[][], b0: number[]): Step[] {
   return steps;
 }
 
-/** Der Stepper: Standardbeispiel ist die 3×3-Matrix aus Beispiel 5.3.4/5.3.8. */
+/** Der Stepper: Standardbeispiel ist die 3×3-Matrix aus @beispiel:lu-zerlegung-einer-3-3-matrix
+ *  und seiner Fortsetzung @beispiel:fortsetzung-loesen-mit-der-zerlegung. */
 export function LUZerlegungStepper() {
   const [A0, setA0] = useState<number[][]>([
     [2, 1, -1],
@@ -117,7 +145,8 @@ export function LUZerlegungStepper() {
   ]);
   const [b0, setB0] = useState<number[][]>([[5], [-2], [9]]);
   const [step, setStep] = useState(0);
-  const trace = useMemo(() => buildTrace(A0, b0.map((r) => r[0])), [A0, b0]);
+  const [pivotieren, setPivotieren] = useState(true);
+  const trace = useMemo(() => buildTrace(A0, b0.map((r) => r[0]), pivotieren), [A0, b0, pivotieren]);
   const s = trace[Math.min(step, trace.length - 1)];
   const n = A0.length;
   const last = trace.length - 1;
@@ -134,6 +163,8 @@ export function LUZerlegungStepper() {
       if (j === s.k && i > s.k) return { background: GREEN + "26", fontWeight: 600 };
       if (i > s.k && j >= s.k) return { background: BLUE + "1a" };
     }
+    if (s.phase === "swap" && i === s.k && j === s.k) return { background: RED + "33", fontWeight: 600 };
+    if (s.phase === "swap" && i === s.k) return { background: BLUE + "1a" };
     if (s.phase === "fail" && i === s.k && j === s.k)
       return { background: RED + "33", fontWeight: 600 };
     return undefined;
@@ -153,7 +184,7 @@ export function LUZerlegungStepper() {
       for (let j = 0; j < n; j++) {
         let p = 0;
         for (let k = 0; k < n; k++) p += (s.L[i][k] ?? 0) * (k <= j ? s.W[k][j] : 0);
-        e = Math.max(e, Math.abs(p - A0[i][j]));
+        e = Math.max(e, Math.abs(p - A0[s.perm[i]][j]));
       }
     return e;
   }, [s, A0, n]);
@@ -165,6 +196,16 @@ export function LUZerlegungStepper() {
         mitmacht. Von <span className="font-mono">L</span> kennen wir bisher nur das Gerüst aus
         Einsen und Nullen; auf den Punkten darunter landen gleich die Multiplikatoren, einer
         pro eliminiertem Eintrag.
+      </>
+    ),
+    swap: (
+      <>
+        Spalte {s.k + 1}, vor dem Eliminieren: Unter den Einträgen ab der Diagonalen hat der
+        jetzt oben stehende den größten Betrag. Wir tauschen seine Zeile auf den Pivotplatz
+        (<span style={{ color: RED, fontWeight: 600 }}>rot</span>); die rechte Seite, die schon
+        bekannten Multiplikatoren in <span className="font-mono">L</span> und die Zeilen von{" "}
+        <span className="font-mono">P</span> tauschen mit. So bleibt jeder Multiplikator im
+        Betrag höchstens 1.
       </>
     ),
     mult: (
@@ -211,8 +252,14 @@ export function LUZerlegungStepper() {
         <span className="font-mono">U</span>. Dieselben Operationen haben aus{" "}
         <span className="font-mono">b</span> den Vektor <span className="font-mono">y</span>{" "}
         gemacht, den auch die Vorwärtssubstitution mit{" "}
-        <span className="font-mono">L</span> geliefert hätte. Bleibt der letzte Schritt:
-        rückwärts durch <span className="font-mono">Ux = y</span>.
+        <span className="font-mono">L</span> geliefert hätte
+        {pivotieren && (
+          <>
+            {" "}(bei vertauschten Zeilen: aus <span className="font-mono">Pb</span>, denn
+            zerlegt ist <span className="font-mono">PA = LU</span>)
+          </>
+        )}
+        . Bleibt der letzte Schritt: rückwärts durch <span className="font-mono">Ux = y</span>.
       </>
     ),
   };
@@ -230,6 +277,14 @@ export function LUZerlegungStepper() {
           <MatrixInput value={b0} onChange={(m) => { setB0(m); setStep(0); }} step={1} />
         </div>
       </div>
+      <label className="my-2 flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={pivotieren}
+          onChange={(e) => { setPivotieren(e.target.checked); setStep(0); }}
+        />
+        <span>mit Zeilentausch (partielle Pivotierung, siehe unten)</span>
+      </label>
       <Stepper step={Math.min(step, last)} setStep={setStep} max={last} narration={PHASENNAME[s.phase]} />
       <div className="my-3 flex flex-wrap items-start gap-5">
         <WidgetLabel label={s.phase === "done" ? "U | y  (fertig)" : "Arbeitsmatrix | b"}>
@@ -243,6 +298,11 @@ export function LUZerlegungStepper() {
         <WidgetLabel label="L (Multiplikatoren)">
           <MatTable m={s.L} cellStyle={lStyle} />
         </WidgetLabel>
+        {pivotieren && (
+          <WidgetLabel label="P (Zeilentausch)">
+            <MatTable m={s.perm.map((q) => s.perm.map((_, j) => (j === q ? 1 : 0)))} />
+          </WidgetLabel>
+        )}
       </div>
       <Verdikt kind={s.phase === "fail" ? "fail" : s.phase === "done" ? "ok" : "neutral"}>{phaseText[s.phase]}</Verdikt>
       {s.lines.length > 0 && (
@@ -275,7 +335,7 @@ export function LUZerlegungStepper() {
               <span className="font-mono" style={{ color: GREEN, fontWeight: 600 }}>
                 x = ({doneX.x.map((v) => fmtNum(v as number)).join("; ")})
               </span>
-              . Probe der Zerlegung: max |A − L·U| ={" "}
+              . Probe der Zerlegung: max |{pivotieren ? "P·A" : "A"} − L·U| ={" "}
               <span className="font-mono">{fmtExp(luErr ?? 0)}</span>.
             </>
           )}

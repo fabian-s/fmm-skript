@@ -5,7 +5,7 @@
  *   RegressionWidget – Keine Wahl von (β₀, β₁) unterbietet die Quadratsumme
  *     der KQ-Geraden; man kann sich von Hand nur annähern.
  *   ProjektionWidget – Die Quadratsumme ist genau dort minimal, wo das
- *     Residuum senkrecht auf col(A) steht (Satz 7.1.4).
+ *     Residuum senkrecht auf col(A) steht (satz:kq-loesung-als-projektion).
  *
  * FARBROLLEN Kapitel 7 (durchgehend, vgl. Header S72Kondition.tsx):
  *   b / Daten .................. rot   (FMM_COLORS.rot)

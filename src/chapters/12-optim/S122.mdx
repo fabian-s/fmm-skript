@@ -10,6 +10,11 @@ Netzes. Dieser Abschnitt klärt, was ein Optimum ist, welche Bedingungen dort
 gelten und warum :k[Konvexität]{#convexity} den Unterschied zwischen „irgendein
 Minimum" und „das Minimum" ausmacht.
 
+:::abbildung{bild="lokal-global"}
+$f(x) = x^3 - 3x$ auf $\Xcal = [-3, 3]$: In $x = 1$ liegt ein lokales Minimum, das globale liegt
+am Rand bei $x = -3$.
+:::
+
 :::definition[#lokales-und-globales-minimum (Lokales und globales Minimum)]
 Seien $\Xcal \subseteq \R^n$ die *zulässige Menge* (feasible set) und
 $f\colon \Xcal \to \R$ die :k[Zielfunktion]{#objective-function} (objective
@@ -30,6 +35,9 @@ Ein Punkt $\cgreen{\bx^\star} \in \Xcal$ heißt
 Gilt jeweils die strikte Ungleichung für $\bx \neq \cgreen{\bx^\star}$, so heißt das
 Minimum *strikt*.
 :::
+
+$f(x) = x^3 - 3x$ auf $\Xcal = [-3, 3]$ hat in $x = 1$ ein striktes lokales Minimum mit
+$f(1) = -2$; das globale liegt am Rand, $f(-3) = -18$ (@abb:lokal-global).
 
 In @sec:nichtlineare-gleichungen hieß die zulässige Menge $S$; hier schreiben
 wir $\Xcal$, weil $S$ in den Sätzen unten den offenen Definitionsbereich
@@ -56,8 +64,10 @@ Maximum-Likelihood-Schätzung dort in aller Regel die *negative*
 
 ### Die Bedingung erster Ordnung
 
-Die folgende Bedingung haben wir in @sec:nichtlineare-gleichungen schon benutzt;
-sie ist der Ausgangspunkt jedes Optimierungsverfahrens.
+Wo der Gradient nicht verschwindet, geht es in Richtung
+$-\corange{\nabla f(\bx)}^\top$ ein Stück bergab
+(@satz:richtung-des-staerksten-anstiegs), dort liegt also kein Minimum. Den
+folgenden Satz haben wir in @sec:nichtlineare-gleichungen schon benutzt.
 
 :::satz[#notwendige-bedingung-erster-ordnung (Notwendige Bedingung erster Ordnung)]
 Seien $S \subseteq \R^n$ offen, $f\colon S \to \R$ und $\cgreen{\bx^\star} \in S$
@@ -123,15 +133,15 @@ Punkt* von $f$. In @sec:differentialrechnung/hoehere-ableitungen heißt derselbe
 
 Die Bedingung erster Ordnung ist *notwendig*, nicht hinreichend: Ein
 stationärer Punkt kann
-ebenso ein Maximum oder ein Sattelpunkt sein. Außerdem gilt sie nur im
-*Inneren*. Am Rand der zulässigen Menge darf der :d[Gradient]{#gradient} im Minimum von null
+ebenso ein Maximum oder ein Sattelpunkt sein. Sie braucht außerdem die
+Ableitung: $f(x) = \left|x\right|$ hat sein Minimum im Knick bei $0$. Und sie
+gilt nur im *Inneren*. Am Rand der zulässigen Menge darf der :d[Gradient]{#gradient} im Minimum von null
 verschieden sein, so bei $f(x) = x$ auf $\Xcal = [0, 1]$ mit Minimum in $0$ und
 $f'(0) = 1$; davon handelt @sec:beschraenkt.
 
 :::bemerkung[#optimieren-heisst-gleichungen-loesen (Optimieren heißt Gleichungen lösen)]
 Gleichung @eq:notwendige-bedingung-erster-ordnung ist ein System aus $n$ Gleichungen in $n$ Unbekannten, meist
-nichtlinear. Damit sind wir wieder bei @sec:nichtlineare-gleichungen, und die
-dortigen Verfahren stehen bereit. Insbesondere ist
+nichtlinear, also ein Fall für @sec:nichtlineare-gleichungen. Insbesondere ist
 
 $$ {#eq-optimieren-heisst-gleichungen-loesen}
 \Phi(\bx) := \bx - \gamma\,\corange{\nabla f(\bx)}^\top
@@ -361,7 +371,8 @@ landet von jedem Startpunkt aus in einem einzigen Schritt exakt in
 $\cpurp{\bx^\star}$, denn $f$ ist quadratisch und seine Näherung zweiter Ordnung
 damit exakt. Der Gradientenabstieg dagegen entkommt: Mit $\gamma = 0{,}25$ steht
 er aus $(1{,}5;\, 0{,}4)$ nach acht Schritten bei $(0{,}0059;\, 10{,}25)$; die
-erste Komponente fällt gegen null, die zweite wächst.
+erste Komponente fällt gegen null, die zweite wächst. Ein Minimum findet er
+nicht: $f$ ist nach unten unbeschränkt.
 :::
 
 :::bemerkung[#was-sattelpunkte-fuer-die-verfahren (Was Sattelpunkte für die Verfahren bedeuten)]

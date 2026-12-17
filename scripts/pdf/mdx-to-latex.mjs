@@ -444,7 +444,28 @@ const INLINE_TYPES = new Set([
   "footnoteReference",
 ]);
 
+/** Randbilder (:::abbildung ohne {breit}) stehen im Quelltext VOR dem Block,
+ *  neben dem sie im Web schweben; im Druck folgen sie diesem Block. */
+const isRandbild = (n) =>
+  n?.type === "containerDirective" && n.name === "abbildung" && !("breit" in (n.attributes ?? {}));
+function randbilderNachhinten(nodes) {
+  const out = [];
+  for (let i = 0; i < (nodes ?? []).length; i++) {
+    if (!isRandbild(nodes[i])) {
+      out.push(nodes[i]);
+      continue;
+    }
+    const run = [];
+    while (i < nodes.length && isRandbild(nodes[i])) run.push(nodes[i++]);
+    if (i < nodes.length) out.push(nodes[i]);
+    // mehrere Randbilder: eine Zeile nebeneinander, je mit eigener Unterschrift
+    out.push(run.length === 1 ? run[0] : { type: "containerDirective", name: "abbildung-zeile", attributes: {}, children: run });
+  }
+  return out;
+}
+
 function blocks(nodes) {
+  nodes = randbilderNachhinten(nodes);
   const out = [];
   let run = [];
   const flush = () => {
@@ -678,6 +699,41 @@ function containerDirective(n) {
   if (name === "vertiefung") {
     const title = takeLabel(n) ?? a.title ?? "";
     return `\\begin{fmmvertiefung}{${esc(title)}}\n${blocks(n.children)}\n\\end{fmmvertiefung}`;
+  }
+
+  if (name === "abbildung-zeile") {
+    const cells = n.children.map((c) => `\\begin{minipage}[t]{0.45\\fmmtb}\\centering\n${containerDirective({ ...c, fmmInZeile: true })}\n\\end{minipage}`);
+    return `\\begin{fmmabbildung}\n${cells.join("\\hspace{0.04\\fmmtb}\n")}\n\\end{fmmabbildung}`;
+  }
+
+  if (name === "abbildung") {
+    // Statische Abbildung: build.sh legt die Druckfassung als
+    // fig/<kap>--<name>.pdf ab (npm run gen:figures -- --print, dann rsvg).
+    const names = String(a.bild ?? "").trim().split(/\s+/).filter(Boolean);
+    if (!names.length) warn(":::abbildung ohne bild=");
+    for (const b of names)
+      if (!existsSync(join(root, "src", "chapters", currentChapterId, "figures", `${b}.svg`)))
+        warn("Abbildung fehlt", `${currentChapterId}/figures/${b}.svg`);
+    // Breite im Druck: Randbild 0.4\fmmtb (240 px); breite Bilder im selben
+    // Maßstab (0.4 je 240 px Entwurfsbreite), höchstens 0.95\fmmtb, aufgeteilt
+    // auf die Bilder einer Reihe.
+    const breit = "breit" in a && !n.fmmInZeile;
+    const svgW = (b) => {
+      const f = join(root, "src", "chapters", currentChapterId, "figures", `${b}.svg`);
+      const m = existsSync(f) ? /width="([0-9.]+)"/.exec(readFileSync(f, "utf8").slice(0, 400)) : null;
+      return m ? +m[1] : 240;
+    };
+    const total = names.reduce((s, b) => s + svgW(b), 0) || 240;
+    const scale = breit ? Math.min(0.4 / 240, 0.95 / total) : 0.4 / 240;
+    const files = names
+      .map((b) => `\\fmmabbbild[${(svgW(b) * (breit ? scale : 0.4 / 240 / Math.max(1, names.length))).toFixed(3)}]{fig/${currentChapterId}--${b}.pdf}`)
+      .join("\\hspace{1.5em}");
+    const fig = numbers.figs?.[names[0]];
+    if (!fig) warn("Abbildung nicht in der Nummerntabelle", names[0]);
+    const nr = fig ? `\\phantomsection\\label{${fig.anchor}}\\textbf{Abbildung ${fig.num}.} ` : "";
+    const capW = breit ? Math.max(0.45, Math.min(0.85, total * scale)).toFixed(2) : "0.45";
+    const body = `${files}\n\\fmmabbunterschrift[${capW}]{${nr}${blocks(n.children).trim()}}`;
+    return n.fmmInZeile ? body : `\\begin{fmmabbildung}\n${body}\n\\end{fmmabbildung}`;
   }
 
   if (name === "interaktiv") {

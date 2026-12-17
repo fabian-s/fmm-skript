@@ -1,5 +1,4 @@
 import { SplineKonvergenz } from "./widgets/S136Konvergenz";
-import { Schaetzfrage } from "../../lib";
 
 Splines setzen sich aus Polynomstücken zusammen und sind darum effizient zu
 berechnen (@sec:splines), und unter allen Interpolanten mit stetiger zweiter
@@ -30,7 +29,8 @@ Teilintervall bestimmt die Gitterweite, wie fein die übrigen auch liegen.
 
 :::satz[#approximationsfehler-kubischer-splines (Approximationsfehler kubischer Splines)]
 Sei $a = \corange{x_0} < \dots < \corange{x_n} = b$ eine Partition mit
-Gitterweite $\corange{h}$, und sei $f \in \Ccal^4[a, b]$. Dann gibt es einen
+Gitterweite $\corange{h}$, und sei $f \in \Ccal^4[a, b]$, also viermal stetig
+differenzierbar. Dann gibt es einen
 kubischen Spline $\cgreen{s}$ mit Knoten
 $\corange{x_0}, \dots, \corange{x_n}$, der $f$ an allen Knoten interpoliert,
 
@@ -103,15 +103,12 @@ behauptete.
    :k[glatter]{#smooth-function} also $f$ ist, desto weniger Knoten kostet
    dieselbe Genauigkeit. Für ein :k[Polynom]{#polynomial} vom Grad höchstens
    drei steht rechts sogar null.
-3. Beide Faktoren sind Maxima über das *ganze* Intervall; lokal gerechnet steht
-   für jedes Teilintervall dessen eigene Länge neben dem dortigen Maximum von
-   $\left| f^{(4)} \right|$. Sauber gilt diese lokale Form nur für
-   Geradenstücke (mit $f''$, im Beweis zu
-   @satz:fehler-der-stueckweise-linearen). Beim kubischen Spline koppelt das
-   Gleichungssystem die Stücke, ein Teilintervall spürt also auch seine
-   Nachbarn; auf gleichmäßigem Gitter klingt deren Einfluss aber im Inneren je
-   Knotenabstand um etwa den Faktor $2 - \sqrt{3} \approx 0{,}27$ ab
-   (@sec:splines). Deshalb verdichten wir das Gitter
+3. Beide Faktoren sind Maxima über das *ganze* Intervall. Für Geradenstücke
+   gilt die entsprechende Schranke Stück für Stück, mit der Länge des Teilintervalls und
+   dem Maximum von $\left| f'' \right|$ darauf
+   (@satz:fehler-der-stueckweise-linearen unten). Beim kubischen Spline koppelt
+   das Gleichungssystem die Stücke, doch der Einfluss der Nachbarn klingt
+   schnell ab (@sec:splines). Deshalb verdichten wir das Gitter
    dort, wo $\left| f^{(4)} \right|$ groß ist, $f$ also stark von einem
    kubischen Polynom abweicht, und dünnen es aus, wo $f$ fast gerade verläuft.
 :::
@@ -129,6 +126,10 @@ Warum vier? Der Exponent hängt am Grad der Polynomstücke; am einfachsten sehen
 wir das an geraden Stücken, dem Streckenzug durch die Punkte
 $(\corange{x_i}, f(\corange{x_i}))$.
 
+:::abbildung{bild="sehnenfehler"}
+Auf einem Teilintervall der Breite $\corange{h_i}$ ist $\cgreen{p}$ die Sehne von $f$; der Abstand $\cred{|f - p|}$ ist an den Knoten null und für diese Parabel in der Mitte genau $\tfrac{\corange{h_i}^2}{8} \max |f''|$.
+:::
+
 :::satz[#fehler-der-stueckweise-linearen (Fehler der stückweise linearen Interpolation)]
 Sei $f \in \Ccal^2[a, b]$ und sei $\cgreen{p}$ der Streckenzug durch die Punkte
 $(\corange{x_i}, f(\corange{x_i}))$ zu einer Partition mit Gitterweite
@@ -140,7 +141,7 @@ $$ {#eq-fehler-der-stueckweise-linearen}
 $$
 :::
 
-Bei Geradenstücken steht $\corange{h}^2$ neben $f''$, allgemein bei
+Bei Geradenstücken steht $\corange{h}^2$ neben $f''$ (@abb:sehnenfehler), allgemein bei
 Polynomstücken vom Grad $q$ die Potenz $\corange{h}^{q+1}$ neben der
 $(q+1)$-ten Ableitung, für kubische Stücke also $\corange{h}^4$ neben $f^{(4)}$. Der Grad
 bleibt dabei fest, verfeinert wird nur das Gitter; die Probleme der
@@ -262,9 +263,7 @@ praktisch null.
 Auf gleichmäßigen Gittern mit $n + 1$ Knoten ist $\corange{h} = 1/n$, und
 @eq:approximationsfehler-kubischer-splines liefert die Schranke
 $\tfrac{5}{384} \corange{h}^4 M_4$. Die vierte Spalte haben wir selbst
-gerechnet: Wir bestimmen den eingespannten kubischen Spline über das
-tridiagonale System seiner zweiten Ableitungen an den Knoten und messen
-$\max \cred{|f - s|}$ auf einem feinen Raster.
+gerechnet, als $\max \cred{|f - s|}$ auf einem feinen Raster.
 
 | Knoten $n+1$ | Gitterweite $h$ | Schranke $C h^4 M_4$ | gemessener Fehler | Faktor |
 |:---|:---|:---|:---|:---|
@@ -280,11 +279,9 @@ er $0{,}324$, rund ein Drittel der Buckelhöhe $1$. Der Spline erreicht an der
 Spitze nur $0{,}71$ und schwingt rechts davon bis $-0{,}056$ unter die
 Nulllinie.
 
-Der Faktor $16$ stellt sich nicht sofort ein. Die Schranke fällt bei jeder
-Halbierung exakt auf ein Sechzehntel, der gemessene Fehler dagegen erst um den
-Faktor $13{,}6$, dann um $21{,}6$ und $21{,}4$; ab $65$ Knoten liegen die
-Faktoren bei $16{,}9$ und $16{,}3$. Der Grund ist Punkt 3 von
-@bemerkung:wie-wir-die-schranke-lesen: $\left| f^{(4)} \right|$ ist fast nur
+Die Schranke fällt bei jeder Halbierung exakt auf ein Sechzehntel, der
+gemessene Fehler erst ab $65$ Knoten ungefähr so (letzte Spalte). Der Grund ist
+Punkt 3 von @bemerkung:wie-wir-die-schranke-lesen: $\left| f^{(4)} \right|$ ist fast nur
 auf der Breite $1/\sqrt{\alpha} \approx 0{,}16$ um die Spitze von null
 verschieden, und solange $\corange{h}$ von dieser Größenordnung ist, hängt der
 Fehler stark davon ab, wie die Knoten zur Spitze liegen; die Ordnung $4$ zeigt
@@ -306,22 +303,22 @@ ist der Exponent der Gitterweite.
 :::
 
 :::interaktiv[Vom groben zum feinen Gitter]
-Um welchen Faktor erwarten wir beim Halbieren von $h$ einen kleineren Fehler?
 Das Widget rechnet den Buckel aus @beispiel:buckel-auf-dem-einheitsintervall
-nach und beginnt schon bei drei Knoten.
+nach und beginnt schon bei drei Knoten. Die Spalte „Faktor" zeigt, um wie viel
+der Fehler beim Halbieren von $h$ fällt: Auf groben Gittern schwankt er stark
+und kommt der $16$ der Schranke erst am rechten Ende nahe.
 
-<Schaetzfrage
-  frage="Schätzen wir den asymptotischen Faktor beim Halbieren von h."
-  loesung={16}
-  toleranz={1}
-  verdeckt={<p>Die Schranke fällt bei jeder Halbierung von h exakt auf ein Sechzehntel, denn sie hängt an h⁴. Der gemessene Faktor schwankt auf den groben Gittern stark (1,36, 13,58, 21,59 und 21,44) und kommt dem asymptotischen Wert erst am rechten Ende mit 16,91 nahe.</p>}
-  children={({ aufgeloest }) => <SplineKonvergenz zeigeFaktor={aufgeloest} />}
-/>
+<SplineKonvergenz />
 
 Im oberen Bild bleibt der Spline mit drei Knoten bei $0{,}67$; erst ab neun
 Knoten liegen Funktion und Interpolant nahezu übereinander. Im unteren Bild
 verschwindet der Fehler an jedem Knoten und bildet dazwischen Bäuche, die sich
 um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
+
+Im dritten Bild halbiert sich $\corange{h}$ von Marke zu Marke, und die
+Hochachse ist logarithmisch. Die gestrichelte Schranke wird so zur Geraden,
+die je Marke um $\log_{10} 16 \approx 1{,}2$ Zehnerpotenzen fällt; die
+Fehlerkurve läuft zuletzt fast parallel.
 :::
 
 ### Was Splines stark macht
@@ -336,18 +333,15 @@ um die Spitze sammeln, wo $\left| f^{(4)} \right|$ groß ist.
 2. *Stabilität und Lokalität.* :d[B-Splines]{#erweiterte-knotenfolge-und-b-splines} haben kompakten Träger: Bei gut
    konditionierten Bandsystemen klingt die Wirkung einer Änderung an einem
    Datenpunkt mit dem Abstand typischerweise schnell ab
-   (@bemerkung:was-die-lokalitaet-praktisch-bedeutet), bei kubischer
-   Interpolation auf gleichmäßigem Gitter im Inneren um etwa den Faktor
-   $2 - \sqrt{3} \approx 0{,}27$ je Knotenabstand. Die Basis ist zudem weit besser
+   (@bemerkung:was-die-lokalitaet-praktisch-bedeutet). Die Basis ist zudem weit besser
    konditioniert als die :d[Monombasis]{#monombasis-und-vandermonde-matrix} (@sec:polynominterpolation, Kondition in
    @sec:fehler/kondition).
 3. *Minimale Krümmung.* Unter allen Interpolanten aus $\Ccal^2$ macht der
    natürliche kubische Spline $\int_a^b \left| f''(x) \right|^2 dx$ am
    kleinsten (@sec:minimale-kruemmung).
-4. *Approximationsfehler $O(h^4)$ bei passenden Randbedingungen.* Halbieren
-   wir $h$, so fällt die Schranke aus
-   @satz:approximationsfehler-kubischer-splines um den Faktor $16$, ohne dass
-   wir den Polynomgrad anrühren. Für einen natürlichen Spline ohne passende
+4. *Approximationsfehler $O(h^4)$ bei passenden Randbedingungen*
+   (@satz:approximationsfehler-kubischer-splines), ohne dass wir den
+   Polynomgrad anrühren. Für einen natürlichen Spline ohne passende
    Randkrümmung gilt diese globale Ordnung im Allgemeinen nicht
    (@bemerkung:welcher-spline-die-konstante-traegt).
 :::

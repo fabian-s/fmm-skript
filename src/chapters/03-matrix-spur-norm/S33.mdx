@@ -49,9 +49,19 @@ $c\,\bx$ mit $c \neq 0$, kürzt sich $|c|$ heraus.
 
 ::::
 
+Für $\bD = \diag(3, 1)$ können wir das Maximum direkt ausrechnen: Für einen
+Einheitsvektor ($x_1^2 + x_2^2 = 1$) ist
+$\left\|\bD\bx\right\|_2^2 = 9x_1^2 + x_2^2 = 1 + 8x_1^2$, am größten für
+$\bx = \pm\be_1$. Also ist $\left\|\bD\right\|_2 = 3$.
+
+:::abbildung{bild="einheitskreis-ellipse"}
+$\bD = \diag(3, 1)$ bildet den Einheitskreis (gestrichelt) auf eine Ellipse mit Halbachsen $3$ und $1$ ab; die Operatornorm $\left\|\bD\right\|_2 = 3$ ist die längste Halbachse.
+:::
+
 Geometrisch: In der euklidischen Norm ($p = 2$) bilden die Einheitsvektoren des $\R^2$
-den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse, und die
-Operatornorm ist deren längste Halbachse.
+den Einheitskreis. Sein Bild unter einer $2 \times 2$-Matrix ist eine Ellipse (bei $\bD$:
+Halbachsen $3$ und $1$, @abb:einheitskreis-ellipse), und die Operatornorm ist deren längste Halbachse. Meist liegt
+die Ellipse schräg, und wir brauchen eine Formel.
 
 :::beispiel[#visualisierung (Visualisierung)]
 Betrachten wir
@@ -65,7 +75,7 @@ $$
 
 Die :k[Eigenwerte]{#eigenvalue-eigenvector} sind die
 Nullstellen des charakteristischen Polynoms
-$\lambda^2 - 6\lambda + 4$, also
+$\lambda^2 - 6\lambda + 4$ (:d[Spur]{#spur} $6$, Determinante $8 - 4 = 4$), also
 $\lambda_{1,2} = 3 \pm \sqrt{5}$, und damit
 
 $$
@@ -85,9 +95,7 @@ sqrt(eigen(AtA)$values)
 
 Der größte Wert ist die Operatornorm: Kein Einheitsvektor wird um mehr als den
 Faktor $2{,}29$ gestreckt. Der kleinere Wert $0{,}874$ ist
-die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung. In
-@beispiel:beispiel-3-4-6 berechnen wir aus denselben Eigenwerten die Schattennormen
-dieser Matrix.
+die kürzeste Halbachse der Bildellipse, also die stärkste Stauchung.
 :::
 
 :::interaktiv[Wie schwankt der Streckfaktor, wenn der Vektor um den Einheitskreis wandert?]
@@ -108,8 +116,7 @@ den Koordinatenachsen; welche Richtung es ist, klärt
 
 ### Die wichtigsten Operatornormen :id[die-wichtigsten-operatornormen]
 
-Jede $p$-Norm
-$\left\| \bv \right\|_p = \left( \sum_i |v_i|^p \right)^{1/p}$
+Jede $p$-Norm (@sec:matrixnormen)
 induziert ihre eigene Operatornorm. Drei Fälle sind so wichtig, dass sie eigene
 Namen tragen, und für zwei davon gibt es einfache Formeln:
 
@@ -138,11 +145,19 @@ $$
 
 Die $1$-Norm einer Matrix ist also die größte betragsmäßige Spaltensumme, die
 $\infty$-Norm die größte betragsmäßige Zeilensumme; beide lassen sich ohne
-Eigenwertrechnung ablesen. Als Eselsbrücke: Die $1$ steht senkrecht wie eine Spalte, das
+Eigenwertrechnung ablesen. Warum Spalten? $\bA\bx$ mischt die Spalten von $\bA$ mit
+den Gewichten $x_j$; bei $\left\|\bx\right\|_1 = 1$ wird die Mischung am längsten,
+wenn alles Gewicht auf der Spalte mit der größten Betragssumme liegt
+(@abb:operatornormen-parallelogramm). Als
+Eselsbrücke: Die $1$ steht senkrecht wie eine Spalte, das
 Symbol $\infty$ liegt waagrecht wie eine Zeile. Die Spektralnorm ist teurer zu
 berechnen, passt dafür aber zur euklidischen Geometrie: Sie ist die längste Halbachse der
 Bildellipse aus @beispiel:visualisierung. Ihre Formel beweisen wir in
 @satz:spektralnorm-und-spektralzerlegung.
+
+:::abbildung{bild="operatornormen-parallelogramm" breit}
+Für $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 3 \end{smallmatrix}\bigr)$ (Beispiel unten): Jede Norm hat ihre eigene Einheitskugel, und $\bA$ verformt jeweils diese: Für $p = 1$ (links) ist das die Raute $\left|x_1\right| + \left|x_2\right| \le 1$ (grau), nicht das Quadrat. Ihr Bild ist ein Parallelogramm mit den Spalten $\cgreen{(2, 0)^\top}$ und $\cblue{(1, 3)^\top}$ als Ecken, die größere Spaltensumme $\cblue{4}$ ist $\left\|\bA\right\|_1$. Für $p = \infty$ (rechts) ist die Einheitskugel das Quadrat; seine Ecken gehen auf Punkte mit $\infty$-Norm $3 = \left\|\bA\right\|_\infty$.
+:::
 
 :::::vertiefung[Beweis der Spaltensummenformel]
 <p className="text-sm">Wir zeigen $\left\| \bA \right\|_1 = \max_j \cgreen{c_j}$ mit den Spaltensummen $\cgreen{c_j} := \sum_{i=1}^m |a_{ij}|$ (grün). Der Fall $p = \infty$ verläuft analog und ist eine gute Übung.</p>
@@ -201,6 +216,12 @@ $$
 $$
 :::
 
+Der Eintrag $(i, j)$ von $\bQ^\top\bQ$ ist das Skalarprodukt der Spalten $i$ und $j$:
+Einsen auf der Diagonale heißen Länge $1$, Nullen daneben paarweise senkrecht. Beispiele
+sind die Drehung um $90^\circ$,
+$\bigl(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$, und die
+Permutationsmatrix $\bA_2$ aus @beispiel:gleiche-frobenius-norm-voellig.
+
 :::bemerkung[#operatornormen-eigenschaften-von-orthogonalmatrizen (Eigenschaften von Orthogonalmatrizen)]
 - Geometrisch beschreibt $\bQ$ eine
   :k[Rotation]{#rotation-matrix} und/oder
@@ -213,24 +234,21 @@ $$
   \left\| \bQ\bx \right\|_2 = \sqrt{\bx^\top\bQ^\top\bQ\bx} = \sqrt{\bx^\top\bx} = \left\| \bx \right\|_2.
   $$
 
-  Insbesondere ist $\left\| \bQ \right\|_2 = 1$: Jeder
-  Normquotient ist exakt 1.
+  Insbesondere ist $\left\| \bQ \right\|_2 = 1$.
 - Die :k[Inverse]{#matrix-inverse} ist $\bQ^{-1} = \bQ^\top$: Statt ein
   Gleichungssystem zu lösen, genügt Transponieren.
 - Alle :k[Eigenwerte]{#eigenvalue-eigenvector} haben
   Betrag 1: Aus $\bQ\bx = \lambda\bx$ mit
   $\bx \neq \bnull$ folgt
   $\left\| \bx \right\|_2 = \left\| \bQ\bx \right\|_2 = |\lambda| \left\| \bx \right\|_2$,
-  also $|\lambda| = 1$.
+  also $|\lambda| = 1$ (bei komplexem $\lambda$ mit $\bx \in \C^n$ und der komplexen
+  2-Norm).
 - Mit $\bQ$ ist auch $\bQ^{-1} = \bQ^\top$ orthogonal
   (denn $(\bQ^\top)^\top\bQ^\top = \bQ\bQ^\top = \bI$), hat
-  also ebenfalls Spektralnorm 1. Für die
-  :k[Konditionszahl]{#condition-number .hilfreich} folgt
-  $\kappa_2(\bQ) = \left\| \bQ \right\|_2 \left\| \bQ^{-1} \right\|_2 = 1$:
-  Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verstärkt relative Störungen in der
-  $2$-Norm nicht. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
+  also Spektralnorm 1. Multiplikation mit $\bQ$ oder $\bQ^{-1}$ verlängert
+  keinen Fehlervektor. Stabil implementierte orthogonale Transformationen gehören deshalb zu den
   wichtigsten Werkzeugen der numerischen linearen Algebra
-  (mehr dazu bei der QR-Zerlegung in @kap:kq).
+  (QR-Zerlegung, @kap:kq).
 - Produkte bleiben orthogonal: Sind $\bQ_1, \dots, \bQ_k$
   orthogonal, dann auch $\bQ = \bQ_1 \cdots \bQ_k$. Warum? Weil
   $(\bQ_1\bQ_2)^\top \bQ_1\bQ_2 = \bQ_2^\top \bQ_1^\top \bQ_1 \bQ_2 = \bQ_2^\top \bQ_2 = \bI$
@@ -242,7 +260,7 @@ $$
 ### Spektralnorm und Spektralzerlegung :id[spektralnorm-und-spektralzerlegung]
 
 Die Formel $\left\| \bA \right\|_2 = \sqrt{\lambda_{\max}(\bA^\top\bA)}$ beruht auf
-der Spektralzerlegung $\bA^\top\bA = \bP\bLambda\bP^\top$: Als
+der :k[Spektralzerlegung]{#spectral-theorem} $\bA^\top\bA = \bP\bLambda\bP^\top$: Als
 :k[symmetrische]{#symmetric-matrix .hilfreich} Matrix hat $\bA^\top\bA$ eine *orthogonale*
 Eigenvektormatrix $\bP$. Die Eigenwerte von $\bA^\top\bA$ sind nichtnegativ, denn
 $\bx^\top\bA^\top\bA\bx = \left\| \bA\bx \right\|_2^2 \geq 0$
@@ -342,7 +360,7 @@ $$
 $$
 
 Das charakteristische Polynom ist
-$\lambda^2 - 14\lambda + 36$ (:d[Spur]{#spur} 14, Determinante
+$\lambda^2 - 14\lambda + 36$ (Spur 14, Determinante
 $4 \cdot 10 - 2 \cdot 2 = 36$), mit Nullstellen
 $\lambda_{1,2} = 7 \pm \sqrt{13}$. Also
 

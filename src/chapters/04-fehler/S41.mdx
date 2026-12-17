@@ -59,6 +59,8 @@ $$
 \corange{\text{relativer Fehler}} = \frac{\cblue{\text{fehlerhafter Wert}} - \cgreen{\text{tatsächlicher Wert}}}{\cgreen{\text{tatsächlicher Wert}}}.
 $$
 
+Im 5 m langen Zimmer ist ein Meter ein relativer Fehler von $20\,\%$, auf den rund
+600 km nach Hamburg sind es weniger als $0{,}0002\,\%$.
 Der Vorteil: Der relative Fehler ist einheitenfrei und lässt sich als Prozentzahl lesen.
 Der Nachteil: Der tatsächliche Wert darf nicht $0$ sein. Lösen wir die
 Definition nach dem fehlerhaften Wert auf, erhalten wir eine Umformung, die uns noch oft
@@ -81,7 +83,7 @@ Fehlerbegriffe übertragen sich auf beliebige
 :k[Vektorräume]{#vector-space}:
 
 :::definition[#fehlermass (Fehlermaß)]
-Sei $V$ ein Vektorraum mit (Semi-)Norm $\left\| \cdot \right\|$
+Sei $V$ ein Vektorraum mit Norm $\left\| \cdot \right\|$
 und $\cblue{\wt{\bv}} \in V$ eine Approximation zu
 $\cgreen{\bv} \in V$. Dann ist
 
@@ -114,10 +116,11 @@ $\corange{\delta_{\bv}} \le \eps$, so nennen wir $\eps$ eine
 auch, wie weit die Norm der Approximation von der Norm des wahren Werts abweichen kann:
 
 :::lemma[#fehlerschranken (Fehlerschranken)]
-Es gilt
+Für jede Approximation $\cblue{\wt{\bv}}$ von $\cgreen{\bv}$ mit
+$\left\| \cgreen{\bv} \right\| \neq 0$ und relativem Fehler $\corange{\delta_{\bv}}$ gilt
 
 $$
-\left\| \cgreen{\bz} \right\| \left(1 - \corange{\delta_{\bz}}\right) \;\le\; \left\| \cblue{\wt{\bz}} \right\| \;\le\; \left\| \cgreen{\bz} \right\| \left(1 + \corange{\delta_{\bz}}\right).
+\left\| \cgreen{\bv} \right\| \left(1 - \corange{\delta_{\bv}}\right) \;\le\; \left\| \cblue{\wt{\bv}} \right\| \;\le\; \left\| \cgreen{\bv} \right\| \left(1 + \corange{\delta_{\bv}}\right).
 $$
 :::
 
@@ -125,15 +128,15 @@ $$
 
 :::schritt
 $$
-\corange{\delta_{\bz}} = \frac{\left\| \cblue{\wt{\bz}} - \cgreen{\bz} \right\|}{\left\| \cgreen{\bz} \right\|} \quimpl \left\| \cblue{\wt{\bz}} - \cgreen{\bz} \right\| = \corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\|
+\corange{\delta_{\bv}} = \frac{\left\| \cblue{\wt{\bv}} - \cgreen{\bv} \right\|}{\left\| \cgreen{\bv} \right\|} \quimpl \left\| \cblue{\wt{\bv}} - \cgreen{\bv} \right\| = \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\|
 $$
 
-::why[Definition des relativen Fehlers $\corange{\delta_{\bz}}$, beide Seiten mit $\left\| \cgreen{\bz} \right\| > 0$ multipliziert]
+::why[Definition des relativen Fehlers $\corange{\delta_{\bv}}$, beide Seiten mit $\left\| \cgreen{\bv} \right\| > 0$ multipliziert]
 :::
 
 :::schritt
 $$
-\Bigl| \left\| \cblue{\wt{\bz}} \right\| - \left\| \cgreen{\bz} \right\| \Bigr| \le \left\| \cblue{\wt{\bz}} - \cgreen{\bz} \right\| = \corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\|
+\Bigl| \left\| \cblue{\wt{\bv}} \right\| - \left\| \cgreen{\bv} \right\| \Bigr| \le \left\| \cblue{\wt{\bv}} - \cgreen{\bv} \right\| = \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\|
 $$
 
 ::why[umgekehrte :k[Dreiecksungleichung]{#triangle-inequality .hilfreich}: $\bigl| \left\| \ba \right\| - \left\| \bb \right\| \bigr| \le \left\| \ba - \bb \right\|$ für alle $\ba, \bb \in V$]
@@ -141,7 +144,7 @@ $$
 
 :::schritt
 $$
--\corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\| \;\le\; \left\| \cblue{\wt{\bz}} \right\| - \left\| \cgreen{\bz} \right\| \;\le\; \corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\|
+-\corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\| \;\le\; \left\| \cblue{\wt{\bv}} \right\| - \left\| \cgreen{\bv} \right\| \;\le\; \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\|
 $$
 
 ::why[Definition des Betrags: $|t| \le c \quequiv -c \le t \le c$]
@@ -149,15 +152,15 @@ $$
 
 :::schritt
 $$
-\left\| \cgreen{\bz} \right\| - \corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\| \;\le\; \left\| \cblue{\wt{\bz}} \right\| \;\le\; \left\| \cgreen{\bz} \right\| + \corange{\delta_{\bz}} \left\| \cgreen{\bz} \right\|
+\left\| \cgreen{\bv} \right\| - \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\| \;\le\; \left\| \cblue{\wt{\bv}} \right\| \;\le\; \left\| \cgreen{\bv} \right\| + \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\|
 $$
 
-::why[überall $\left\| \cgreen{\bz} \right\|$ addiert; Ausklammern liefert die Behauptung]
+::why[überall $\left\| \cgreen{\bv} \right\|$ addiert; Ausklammern liefert die Behauptung]
 :::
 
 ::::
 
-Ein relativer Fehler von zum Beispiel $\corange{\delta_{\bz}} = 0{,}01$
+Ein relativer Fehler von zum Beispiel $\corange{\delta_{\bv}} = 0{,}01$
 garantiert also: Die Norm der Approximation liegt zwischen $99\,\%$ und
 $101\,\%$ der wahren Norm.
 
@@ -239,7 +242,7 @@ $f(\wt{\bx})$ (das ideale Problem am tatsächlichen Input), zerfällt der Gesamt
 exakt in diese zwei Anteile:
 
 $$ {#eq-eq-4-1-1}
-\cpurp{\underbrace{\wt{f}(\wt{\bx}) - f(\bx)}_{\text{Gesamtfehler}}} \;=\; \cred{\underbrace{\wt{f}(\wt{\bx}) - f(\wt{\bx})}_{\substack{\text{Fehler im Algorithmus} \\ \text{(Maschinenarithmetik)}}}} \;+\; \corange{\underbrace{f(\wt{\bx}) - f(\bx)}_{\substack{\text{Folgefehler aus Input} \\ \text{(exakte Arithmetik)}}}}
+\cpurp{\underbrace{\wt{f}(\wt{\bx}) - f(\bx)}_{\text{Gesamtfehler}}} \;=\; \cred{\underbrace{\wt{f}(\wt{\bx}) - f(\wt{\bx})}_{\substack{\text{Fehler im Algorithmus} \\ \text{(Rundung, Approximation)}}}} \;+\; \corange{\underbrace{f(\wt{\bx}) - f(\bx)}_{\substack{\text{Folgefehler aus Input} \\ \text{(exakte Arithmetik)}}}}
 $$
 
 :::bemerkung[#stabilitaet-und-kondition-ausblick (Stabilität und Kondition: Ausblick)]
@@ -321,24 +324,26 @@ nicht von $N$ ab. Weiter kommen wir dann nur mit einem genaueren Input.
 
 ::::quiz
 
-:::frage{falsch}
-Ein absoluter Fehler von $0{,}36$ ist ein kleiner Fehler.
+:::frage{wahr}
+Ob ein absoluter Fehler von $0{,}36$ klein ist, hängt von der Bezugsgröße ab.
 
-Ohne Bezugsgröße sagt der absolute Fehler nichts. In @beispiel:fehlermasse-fuer-vektoren sind
+In @beispiel:fehlermasse-fuer-vektoren sind
 $0{,}36$ gemessen an $\left\| \cgreen{\bv} \right\|_2 = 5$ gerade
 7,2 %, bei einem Vektor der Länge $0{,}5$ wären dieselben
 $0{,}36$ ein relativer Fehler von über 70 %. Deshalb steht neben dem
 absoluten Fehler immer auch der relative.
 :::
 
-:::frage{wahr}
-Der absolute Fehler $\cred{\bDelta_{\bv}}$ trägt mehr Information als der relative Fehler
-$\corange{\delta_{\bv}}$.
+:::frage{falsch}
+Kennen wir $\cgreen{\bv}$ und den relativen Fehler $\corange{\delta_{\bv}}$, dann können wir
+den absoluten Fehler $\cred{\bDelta_{\bv}}$ daraus berechnen.
 
-$\cred{\bDelta_{\bv}}$ ist ein Element von $V$ und sagt auch, in welche
-*Richtung* die Näherung danebenliegt; $\corange{\delta_{\bv}}$ ist eine einzelne
-nichtnegative Zahl (@definition:fehlermass). Aus $\cred{\bDelta_{\bv}}$ und
-$\cgreen{\bv}$ lässt sich $\corange{\delta_{\bv}}$ berechnen, umgekehrt nicht.
+Nur seine Länge:
+$\left\| \cred{\bDelta_{\bv}} \right\| = \corange{\delta_{\bv}} \left\| \cgreen{\bv} \right\|$.
+In welche *Richtung* die Näherung danebenliegt, sagt $\corange{\delta_{\bv}}$ nicht: Es ist
+eine einzelne nichtnegative Zahl, $\cred{\bDelta_{\bv}}$ dagegen ein Element von $V$
+(@definition:fehlermass). Umgekehrt geht es: Aus $\cred{\bDelta_{\bv}}$ und
+$\cgreen{\bv}$ folgt $\corange{\delta_{\bv}}$.
 :::
 
 :::frage{falsch}

@@ -18,9 +18,10 @@ und für stetige Größen wird aus der Summe ein Integral über die Dichte
 (vgl. MML §6.4.1). Kleines Beispiel: Ein fairer Würfel hat
 $\E[X] = \tfrac{1}{6}(1 + 2 + \dots + 6) = 3{,}5$: Kein
 einzelner Wurf zeigt $3{,}5$, aber der Durchschnitt vieler Würfe landet dort.
-Diese Verbindung nutzt das stochastische Gradientenverfahren: Der Mittelwert
-über eine zufällige Teilstichprobe schätzt denselben Erwartungswert wie die
-volle Gradientensumme, nur mit mehr Rauschen.
+Die wichtigste Rechenregel ist die *Linearität*: $\E[aX + bY] = a\,\E[X] + b\,\E[Y]$
+für Zahlen $a, b$, auch wenn $X$ und $Y$ abhängig sind. Für einen zufälligen
+Vektor $\bx$ nehmen wir den Erwartungswert eintragsweise, und für eine feste
+Matrix $\bA$ gilt entsprechend $\E[\bA\bx] = \bA\,\E[\bx]$.
 
 Ab welcher Gewinnwahrscheinlichkeit lohnt eine Wette mit $2$ € Einsatz und
 $12$ € Auszahlung im Gewinnfall?

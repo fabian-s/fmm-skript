@@ -256,6 +256,8 @@ $$
   $\bA\pinv$ von $\R^m$ nach $\R^n$ abbilden, und tatsächlich ist $\bA\pinv$ vom
   Format $(n \times r) \cdot (r \times r) \cdot (r \times m) = n \times m$.
 - Für die Nullmatrix, also $r = 0$, setzt man $\bA\pinv = \bnull \in \R^{n \times m}$.
+- In R rechnet `MASS::ginv()` so und setzt dabei Singulärwerte, die nur durch
+  Rundung von null abweichen, gleich null.
 :::
 
 ::::vertiefung[Eindeutigkeit der Pseudoinversen]
@@ -280,6 +282,11 @@ $\cgreen{\bU_r} \mapsto \cgreen{\bU_r}\bQ$, und weil
 $\corange{\bSigma_r^{-1}}$ in diesem Block ein Vielfaches der Einheitsmatrix
 ist, kürzt sich $\bQ\bQ^\top = \bI$ ebenso weg.
 ::::
+
+:::abbildung{bild="projektion-rang1"}
+$\bA\bA\pinv$ projiziert $\bb = (1, 3, 5)^\top$ auf die Gerade $\col(\bA)$ (grün); das
+Residuum (rot) steht senkrecht darauf.
+:::
 
 :::beispiel[#fortsetzung-die-pseudoinverse-der-rang-1 (Fortsetzung: die Pseudoinverse der Rang-1-Matrix)]
 Für $\bA$ aus @beispiel:reduzierte-svd-einer-rang-1-matrix setzen wir die drei Faktoren in umgekehrter
@@ -316,7 +323,7 @@ $$
 $$
 
 der Punkt von $\col(\bA) = \spann\{(1,1,0)^\top\}$, der $\bb$ am nächsten
-liegt: Die ersten beiden Einträge werden gemittelt, der dritte fällt weg.
+liegt (@abb:projektion-rang1): Die ersten beiden Einträge werden gemittelt, der dritte fällt weg.
 $\bA\bA\pinv$ wirkt also als :k[Projektion]{#projection .hilfreich}.
 :::
 
@@ -348,10 +355,18 @@ $$
 
 denn die inneren Faktoren heben sich nach
 @eq:was-die-reduzierte-form-spart-und-was weg; ebenso wird
-$\bA\pinv\bA = \cblue{\bV_r\bV_r^\top}$. Die Spalten von $\cgreen{\bU_r}$
-sind eine Orthonormalbasis von $\col(\bA)$, die von $\cblue{\bV_r}$ eine von
-$\col(\bA^\top)$. Daraus folgen die Aussagen 1 und 2, und aus ihnen die
-Aussagen 3 und 4.
+$\bA\pinv\bA = \cblue{\bV_r\bV_r^\top}$. Ausgeschrieben ist
+
+$$
+\cgreen{\bU_r\bU_r^\top}\bx = \sum_{i=1}^{r} \bigl(\cgreen{\bu_i^\top}\bx\bigr)\,\cgreen{\bu_i} .
+$$
+
+Von $\bx$ bleiben also die Anteile entlang $\cgreen{\bu_1}, \dots, \cgreen{\bu_r}$
+stehen, alles dazu Senkrechte fällt weg. Weil diese Vektoren eine
+Orthonormalbasis von $\col(\bA)$ sind, ist das die orthogonale Projektion auf
+$\col(\bA)$, also Aussage 1; Aussage 2 geht mit $\cblue{\bV_r}$ genauso. Die
+Aussagen 3 und 4 folgen daraus, denn die Spalten von $\bA$ liegen schon in
+$\col(\bA)$ und die von $\bA\pinv$ in $\col(\bA^\top)$.
 
 :::::vertiefung[Beweis der Eigenschaften der Pseudoinversen]
 Der Beweis zeigt, dass $\cgreen{\bU_r\bU_r^\top}$ auf $\col(\bA)$ nichts
@@ -587,8 +602,9 @@ $\left\|\cred{\proj_{\col(\bA)}\bb - \bb}\right\|$ wird das Residuum nicht.
 Bei vollem Spaltenrang ist $\wh{\bx}$ nach
 @eq:voller-spaltenrang-eine-geschlossene die vertraute Lösung der
 Normalengleichungen; bei kleinerem Rang gibt es unendlich viele Lösungen, und
-$\bA\pinv\bb$ wählt unter ihnen die mit der kleinsten Norm. Ausgeführt wird das
-in @sec:kq/pseudoinverse, wo die Pseudoinverse der robusteste von drei
+$\bA\pinv\bb$ wählt unter ihnen die mit der kleinsten Norm. In
+@beispiel:fortsetzung-die-pseudoinverse-der-rang-1 mit $\bb = (1, 3, 5)^\top$
+ist $\bA\pinv\bb = (1, 1)^\top$. Ausgeführt wird das in @sec:kq/pseudoinverse, wo die Pseudoinverse der robusteste von drei
 Lösungswegen ist.
 :::
 

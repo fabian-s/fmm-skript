@@ -4,7 +4,8 @@ import { CoxDeBoorSchritt } from "./widgets/S134CoxDeBoor";
 import { StoerungVergleich } from "./widgets/S134Stoerung";
 
 @sec:polynominterpolation endet mit einer Beobachtung: Ein einzelnes
-Polynom durch viele Datenpunkte oszilliert zwischen ihnen. Es ist ein
+Polynom durch viele Datenpunkte oszilliert zwischen ihnen
+(@beispiel:runge-1901). Es ist ein
 $\cred{\text{globales}}$ Objekt, jeder Koeffizient wirkt überall und jede
 Messung auf die ganze Kurve. Wir zerlegen deshalb das Intervall in kleine
 Stücke und legen auf jedes ein Polynom von *festem, niedrigem* Grad; mit der
@@ -54,9 +55,13 @@ Spline vom Grad $0$ ist eine Treppenfunktion. Ab $q = 1$ ist $s$ stetig, ab
 $q = 2$ auch knickfrei.
 :::
 
+:::abbildung{bild="spline-grade" breit}
+Splines vom Grad $0$, $1$ und $3$ auf dem Gitter $\corange{0} < \corange{1} < \corange{2} < \corange{3}$: Sprünge (Stufen frei gewählt), Knicke, keine sichtbare Naht; die beiden rechten interpolieren $\cblue{(0,0)}$, $\cblue{(1,1)}$, $\cblue{(2,0)}$, $\cblue{(3,-1)}$.
+:::
+
 :::beispiel[#die-grade-0-1-und-3 (Die Grade 0, 1 und 3)]
 Auf dem Gitter $\corange{0} < \corange{1} < \corange{2} < \corange{3}$ sehen
-die drei gebräuchlichsten Grade so aus.
+die drei gebräuchlichsten Grade so aus (@abb:spline-grade).
 
 - $q = 0$: konstante Stücke, Sprünge an den Knoten erlaubt. Das ist der
   Histogramm-Fall.
@@ -70,7 +75,10 @@ die drei gebräuchlichsten Grade so aus.
 ### Wie viele Parameter hat ein Spline?
 
 Nach @sec:basisdarstellung entscheidet die Größe des :d[Ansatzraums]{#ansatzraum-basisdarstellung} darüber,
-wie viele Bedingungen wir stellen dürfen.
+wie viele Bedingungen wir stellen dürfen. Im kleinsten Fall zählen wir direkt:
+Zwei Geradenstücke ($q = 1$, $m = 2$) haben vier Koeffizienten, die
+Stetigkeit am inneren Knoten bindet einen. Es bleiben drei, etwa die Werte an
+den drei Knoten.
 
 :::satz[#dimension-des-spline-raums (Dimension des Spline-Raums)]
 Sei $q \ge 1$ und sei $\Scal_q$ der Raum der Polynom-Splines vom Grad $q$ zum
@@ -92,6 +100,12 @@ $$
 bilden eine Basis, die *Basis der abgeschnittenen Potenzen* (truncated power
 basis).
 :::
+
+Die abgeschnittene Potenz $(x - \corange{\xi_i})_+^q$ ist links von
+$\corange{\xi_i}$ null und rechts davon $(x - \corange{\xi_i})^q$. Mit ihr kann
+der Spline am Knoten $\corange{\xi_i}$ das Polynom wechseln, ohne an
+Glattheit zu verlieren. Für die zwei Geradenstücke von eben sind das $1$, $x$
+und $(x - \corange{\xi_1})_+$.
 
 :::::vertiefung[Warum die abgeschnittenen Potenzen eine Basis bilden]
 Der Beweis baut einen Spline von links nach rechts aus Monomen und
@@ -253,8 +267,8 @@ Messwert verschieben?
 Die Naht ist unsichtbar, obwohl links und rechts davon verschiedene Polynome
 stehen; das Readout zeigt, dass Wert, Steigung und Krümmung bis auf Rundung
 übereinstimmen. Beim Verschieben eines einzigen Messwerts ändern sich dagegen
-*alle* zwölf Koeffizienten. Dass eine andere Darstellung desselben
-Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
+zehn oder elf der zwölf Koeffizienten, in allen drei Stücken. Dass eine andere
+Darstellung desselben Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
 :::
 
 ### B-Splines
@@ -262,12 +276,21 @@ Ansatzraums darin anders ausgeht, zeigt @bemerkung:bandstruktur-und-aufwand.
 Die stückweise Monomdarstellung aus
 @beispiel:kubischer-spline-durch-vier-punkte erbt die schlechte Kondition der
 :d[Monombasis]{#monombasis-und-vandermonde-matrix} (@sec:polynominterpolation), ihre Matrix hat keine erkennbare
-Struktur, und jeder Koeffizient hängt an allen Daten. Wir suchen deshalb eine
+Struktur, und die meisten Koeffizienten hängen an allen Daten. Wir suchen deshalb eine
 bessere :k[*Basis*]{#basis} von $\Scal_q$ im Sinn von @sec:basisdarstellung;
 nach @satz:dimension-des-spline-raums hat sie genau $m + q$ Funktionen. Die
-abgeschnittenen Potenzen aus demselben Satz taugen dafür nicht, denn jede ist
-auf dem ganzen Stück rechts ihres Knotens von null verschieden und wird für
-großes $x$ sehr groß. Stattdessen nehmen wir die B-Splines.
+abgeschnittenen Potenzen taugen dafür nicht, denn jede wächst rechts ihres
+Knotens bis zum Intervallende immer weiter. Stattdessen nehmen wir die B-Splines.
+
+:::abbildung{bild="bspline-huete" breit}
+B-Splines zum Gitter $\corange{0} < \corange{1} < \corange{2}$, links vom Grad $1$ (die Hutfunktionen), rechts vom Grad $2$: Jede lebt auf höchstens $q + 1$ Teilintervallen, und ihre Summe ist überall $1$ (gestrichelt).
+:::
+
+Für $q = 1$ kennen wir sie schon: Der Streckenzug durch die Daten ist die
+Summe „Messwert mal *Hutfunktion*". Die Hutfunktion eines Knotens ist dort
+$1$, fällt linear auf $0$ an den beiden Nachbarknoten und ist sonst null (@abb:bspline-huete). Die
+Definition liefert solche Hügel für jeden Grad; je Grad werden sie ein
+Teilintervall breiter und eine Ableitung glatter.
 
 :::definition[#erweiterte-knotenfolge-und-b-splines (Erweiterte Knotenfolge und B-Splines)]
 Zum Gitter $a = \corange{\xi_0} < \dots < \corange{\xi_m} = b$ und zum Grad
@@ -284,7 +307,9 @@ Die Randknoten treten also $(q+1)$-fach auf, die inneren einfach; zusammen
 sind das $(q+1) + (m-1) + (q+1) = m + 2q + 1$ Knoten.
 
 Die *B-Splines* $\corange{B_k^{(q)}}$, $k = 1, \dots, m+q$, sind rekursiv
-über den Grad erklärt. Für $q = 0$ ist
+über den Grad erklärt, alle Grade auf dieser einen Knotenfolge; zum
+Zwischengrad $j < q$ gehören dabei die Indizes $k = 1, \dots, m+2q-j$. Für
+$q = 0$ ist
 
 $$
 \corange{B_k^{(0)}(x)} = \ind\left(\corange{\tau_k} \le x < \corange{\tau_{k+1}}\right),
@@ -338,7 +363,7 @@ das System $\bB\ba = \cblue{\by}$ auf und lösen es. Neu ist nur, wie gut
 dieses System konditioniert ist.
 
 :::interaktiv[Die B-Spline-Basis erkunden]
-Wie viele Basisfunktionen sind an einer Stelle aktiv, und wie entsteht ihre Form aus der Rekursion?
+Wie viele Basisfunktionen sind an einer Stelle aktiv, und was ergibt ihre Summe?
 
 <BSplineBasis />
 
@@ -363,6 +388,10 @@ Indizes $m+q+1, \dots, m+2q+1$: Jeder Index bekommt genau einen Wert. Begänne
 der rechte Block schon bei $m+1$, so bekäme für $q = 3$ und $m = 5$ der Knoten
 $\corange{\tau_6}$ sowohl $\corange{\xi_2}$ als auch $\corange{\xi_5}$
 zugewiesen.
+
+In `R` erwartet `splines::splineDesign(knots, x, ord)` diese volle Folge
+$\corange{\tau}$ als `knots` und dazu die *Ordnung* `ord` $= q + 1$ statt des
+Grads. `bs()` nimmt nur die inneren Knoten und baut die Randblöcke selbst.
 :::
 
 :::beispiel[#grad-1-die-hutfunktionen (Grad 1: die Hutfunktionen)]
@@ -373,8 +402,46 @@ $$
 \corange{\tau} = (0,\ 0,\ 1,\ 2,\ 2),
 $$
 
-das sind $m + 2q + 1 = 5$ Knoten und damit $m + q = 3$ Basisfunktionen. Die
-Rekursion liefert
+das sind $m + 2q + 1 = 5$ Knoten und damit $m + q = 3$ Basisfunktionen.
+
+*Grad 0.* Zu fünf Knoten gehören vier Indikatorfunktionen
+$\corange{B_k^{(0)}} = \ind(\corange{\tau_k} \le x < \corange{\tau_{k+1}})$,
+bei zweien ist das Intervall leer:
+
+| $k$ | $[\corange{\tau_k}, \corange{\tau_{k+1}})$ | $\corange{B_k^{(0)}}$ |
+|:---:|:---:|:---|
+| 1 | $[0, 0)$ | überall $0$ |
+| 2 | $[0, 1)$ | $1$ auf $[0,1)$ |
+| 3 | $[1, 2)$ | $1$ auf $[1,2)$ |
+| 4 | $[2, 2)$ | überall $0$ |
+
+*Grad 1.* Wir setzen $q = 1$ und $k = 1$ in
+@eq:erweiterte-knotenfolge-und-b-splines-2 ein:
+
+$$
+\corange{B_1^{(1)}(x)}
+= \underbrace{\frac{x - \corange{\tau_1}}{\corange{\tau_2} - \corange{\tau_1}}\,
+  \corange{B_1^{(0)}(x)}}_{\text{Nenner } 0 - 0:\ \text{entfällt}}
++ \frac{\corange{\tau_3} - x}{\corange{\tau_3} - \corange{\tau_2}}\,
+  \corange{B_2^{(0)}(x)}
+= \frac{1 - x}{1 - 0}\,\corange{B_2^{(0)}(x)} ,
+$$
+
+also $1 - x$ auf $[0,1)$ und null sonst. Mit $k = 2$ sind beide Nenner
+gleich $1$:
+
+$$
+\corange{B_2^{(1)}(x)}
+= \frac{x - \corange{\tau_2}}{\corange{\tau_3} - \corange{\tau_2}}\,
+  \corange{B_2^{(0)}(x)}
++ \frac{\corange{\tau_4} - x}{\corange{\tau_4} - \corange{\tau_3}}\,
+  \corange{B_3^{(0)}(x)}
+= x\,\corange{B_2^{(0)}(x)} + (2 - x)\,\corange{B_3^{(0)}(x)} .
+$$
+
+Die linke Rampe $x$ zählt nur auf $[0,1)$, die rechte $2 - x$ nur auf
+$[1,2)$. Der Fall $k = 3$ ist das Spiegelbild von $k = 1$, hier entfällt der
+zweite Summand. Zusammen:
 
 $$
 \corange{B_1^{(1)}(x)} = \begin{cases} 1 - x, & 0 \le x < 1 \\ 0 & \text{sonst,} \end{cases}
@@ -403,6 +470,7 @@ Glattheit; wo nur eine trägt, wächst der Träger um ein Intervall.
 
 :::::
 
+::::vertiefung[B-Splines in R]
 :::bemerkung[#b-splines-in-r (B-Splines in R)]
 In `R` liefert `splines::bs()` die Auswertungsmatrix $\bB$ direkt:
 
@@ -420,7 +488,11 @@ fhat <- Bnew %*% a
 ```
 
 Die erste Hälfte ist der Algorithmus aus @sec:basisdarstellung: Basis
-auswerten, System lösen. Die zweite wertet den Interpolanten an neuen Stellen
+auswerten, System lösen. Dabei ist `df = 10` die Zahl $m + q$ der
+Basisfunktionen. Ohne `intercept = TRUE` lässt `bs()` die erste weg, denn
+wegen der Zerlegung der Eins summieren sich die Spalten von $\bB$ zur
+Einserspalte, neben einem Achsenabschnitt wäre eine überzählig.
+Die zweite wertet den Interpolanten an neuen Stellen
 aus, und dafür muss die neue Basismatrix zu *derselben* Basis gehören; deshalb
 reichen wir innere Knoten, Randknoten und Grad weiter, statt `bs()` sie aus
 `xnew` neu bestimmen zu lassen. Vergessen wir das, gibt es keine
@@ -428,6 +500,7 @@ Fehlermeldung: Die Spaltenzahl stimmt, und heraus kommt eine glatte Kurve, nur
 nicht die geschätzte. Am sichersten erledigt das bei einem angepassten Modell
 die zugehörige `predict()`-Methode.
 :::
+::::
 
 ### Warum B-Splines? Kondition und Aufwand
 
@@ -442,15 +515,17 @@ Knotenwahl ab.
 | Monombasis | 19 | $\cred{\kappa(\bB_{\text{mono}}) \approx 10^{16}}$ |
 | kubische B-Splines | 3 | $\cgreen{\kappa(\bB_{\text{spline}}) \approx 10^{1} \text{ bis } 10^{2}}$ |
 
-Die obere Zeile setzt die Tabelle aus @sec:polynominterpolation fort; in
-exakter rationaler Arithmetik nachgerechnet ist
-$\cred{\kappa_1 = 4{,}4 \cdot 10^{16}}$, während die kubische
-B-Spline-Kollokationsmatrix mit ebenfalls $20$ Basisfunktionen in derselben
-Norm auf $\cgreen{\kappa_1 = 37}$ kommt, gut fünfzehn Größenordnungen
-weniger (mit dem aufgerundeten Tabellenwert $10^2$ vierzehn). Bei $\cred{\kappa \approx 10^{16}}$ ist von den etwa sechzehn
+Die obere Zeile setzt die Tabelle aus @sec:polynominterpolation fort. Exakt
+nachgerechnet ist $\cred{\kappa_1 = 4{,}4 \cdot 10^{16}}$, während die Matrix
+der $20$ kubischen B-Splines in derselben Norm auf $\cgreen{\kappa_1 = 37}$
+kommt, gut fünfzehn Größenordnungen weniger. Bei $\cred{\kappa \approx 10^{16}}$ ist von den etwa sechzehn
 signifikanten Stellen eines `double` im Ergebnis
 nichts mehr sicher, während $\cgreen{\kappa \approx 40}$ nicht einmal zwei
 Stellen kostet (Faustregel in @sec:fehler/kondition).
+:::
+
+:::abbildung{bild="bspline-band"}
+Besetzungsmuster von $\bB$ für $n = 20$ gleichmäßige Stellen in $[0, 1]$: Die Monome füllen die Matrix (nur die Zeile zu $x = 0$ hat Nullen), die $20$ kubischen B-Splines höchstens vier Einträge je Zeile.
 :::
 
 :::bemerkung[#bandstruktur-und-aufwand (Bandstruktur und Aufwand)]
@@ -458,7 +533,7 @@ Der zweite Vorteil ist die Struktur der Matrix. Nach @satz:die-b-splines-sind-ei
 Stelle $x_i$ höchstens $q+1$ Basisfunktionen von null verschieden, in der
 $i$-ten Zeile von $\bB$ stehen also höchstens $q+1$ Einträge ungleich null,
 und sie stehen nebeneinander. $\bB$ ist eine
-:k[dünn besetzte]{#sparse-matrix} *Bandmatrix* mit Bandbreite ungefähr $q$.
+:k[dünn besetzte]{#sparse-matrix} *Bandmatrix* mit Bandbreite ungefähr $q$ (@abb:bspline-band).
 
 Die Elimination bearbeitet deshalb in jedem Schritt nur die höchstens $q$
 Zeilen unterhalb des Pivots, die noch im Band liegen, und in jeder nur die
@@ -470,7 +545,7 @@ O(N q^2) \quad \text{statt} \quad O(N^3)
 $$
 
 (@sec:algos/landau). Dabei ist $N = m+q$ die Zahl der Basisfunktionen; bei
-Interpolation an $n$ Punkten ist $N = n$.
+Interpolation an $n$ Punkten ist $N$ ungefähr $n$.
 
 Für $N = 1000$ und $q = 3$ ist das Verhältnis
 $N^3 / (N q^2) = N^2/q^2 = 10^6/9 \approx 111\,000$, also ein
@@ -524,9 +599,7 @@ Seite, und die zugehörige Zeile von $\bB$ enthält nur die wenigen
 Basisfunktionen in seiner Umgebung. Die Lösung des Gleichungssystems koppelt
 die Koeffizienten allerdings weiter, denn die Inverse einer Bandmatrix ist im
 Allgemeinen dicht; bei gut konditionierten Bandsystemen fällt der Einfluss
-aber typischerweise schnell mit dem Abstand ab. Ein globales Polynom wirkt
-dagegen über das ganze Intervall, am stärksten oft weit weg von der gestörten
-Stelle (@sec:polynominterpolation).
+aber typischerweise schnell mit dem Abstand ab.
 :::
 
 :::interaktiv[Ein Datenpunkt wandert]
@@ -540,9 +613,7 @@ Knoten entfernt bleibt die Spline-Änderung in der Voreinstellung unter
 $0{,}037$, während das Polynom dort weiterhin $2{,}320$ ausschlägt, und zwar
 am äußeren Rand. Lokal ist die B-Spline-Darstellung damit, abgeschottet aber
 nicht: Neun der elf Koeffizienten reagieren messbar, obwohl an der
-verschobenen Stelle nur drei Basisfunktionen von null verschieden sind. Nur
-die beiden Randkoeffizienten bleiben exakt stehen, weil sie beim offenen
-Knotenvektor unmittelbar an den Randwerten hängen.
+verschobenen Stelle nur drei Basisfunktionen von null verschieden sind.
 :::
 
 ### Selbsttest
@@ -624,14 +695,11 @@ $1{,}732$, dann $0{,}464$, $0{,}124$, $0{,}031$, $0{,}010$. Das
 Gleichungssystem koppelt die Koeffizienten über das Band, und die Kopplung
 fällt im Inneren je Knotenabstand um etwa den Faktor $2 - \sqrt{3} \approx 0{,}268$,
 statt abzubrechen. Der Faktor kommt aus den inneren Zeilen
-$\tfrac16, \tfrac23, \tfrac16$ der Kollokationsmatrix: Abseits der
+$\tfrac16, \tfrac23, \tfrac16$ von $\bB$: Abseits der
 gestörten Zeile gilt für die Änderungen $\Delta a_{k-1} + 4\Delta a_k + \Delta a_{k+1} = 0$,
 und der Ansatz $\Delta a_k = r^k$ führt auf $r^2 + 4r + 1 = 0$ mit der betragskleineren Wurzel
 $r = \sqrt{3} - 2$. Im Inneren wechseln die Vorzeichen der Änderungen deshalb
-von Koeffizient zu Koeffizient. Nahe den Rändern gelten andere Zeilen der
-Kollokationsmatrix, dort weicht das Muster ab: Im Beispiel des Widgets haben
-auf jeder Seite die beiden äußersten reagierenden Koeffizienten dieselbe
-Richtung der Änderung (das Widget zeigt nur Beträge).
+von Koeffizient zu Koeffizient.
 :::
 
 ::::

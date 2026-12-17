@@ -3,6 +3,7 @@ import {
   Aufgabe,
   FMM_COLORS,
   MatrixInput,
+  Schaetzfrage,
   TransformCanvas,
   Verdikt,
   W_BUTTON,
@@ -30,6 +31,13 @@ import { ref } from "../../numbers.generated";
  * σ₂ = 0,8740 = √(3−√5), σ₁/σ₂ = 2,618, v₁ = (0,851; 0,526);
  * Presets: Drehung (0 −1; 1 0) σ₁ = σ₂ = 1; gleiche Spalten (1 1; 1 1)
  * σ₁ = 2, σ₂ = 0; Scherung (1 1,5; 0 1) σ₁ = 2, σ₂ = 0,5.
+ *
+ * Phase B (2026-12-16): Schätzfrage zur Scherung vorweg (det = 1, trotzdem
+ * σ₁ = 2, σ₂ = 0,5; AᵀA = (1 1,5; 1,5 3,25), Spur 4,25, det 1, λ = 4 und
+ * 0,25); erster Knopf heißt nach dem Beispiel im Motivationsabschnitt, aus dem die Matrix
+ * stammt; „singulär" wird bei exakt singulärer Eingabe (Produktvergleich der
+ * eingegebenen Einträge, wie im Ellipsen-Widget) als σ₂ = 0 gemeldet, die
+ * Rechenschwelle 10⁻⁹ bleibt nur für fast singuläre freie Eingaben.
  */
 
 const BLUE = FMM_COLORS.blau;
@@ -38,7 +46,7 @@ const ORANGE = FMM_COLORS.orange;
 const GREY = FMM_COLORS.grau;
 
 const PRESETS: { id: string; name: string; A: number[][] }[] = [
-  { id: "beispiel", name: `Beispiel aus ${ref("kap:matrix-spur-norm")}`, A: [[2, 1], [0, 1]] },
+  { id: "beispiel", name: ref("beispiel:der-einheitskreis-wird-zur-ellipse"), A: [[2, 1], [0, 1]] },
   { id: "drehung", name: "Drehmatrix", A: [[0, -1], [1, 0]] },
   { id: "scherung", name: "Scherung", A: [[1, 1.5], [0, 1]] },
   { id: "gleich", name: "zwei gleiche Spalten", A: [[1, 1], [1, 1]] },
@@ -92,6 +100,29 @@ function fmtExp(v: number): string {
 const vecStr = (v: [number, number]) => `(${fmt(v[0])}, ${fmt(v[1])})`;
 
 export function SvdGeometrieExplorer() {
+  return (
+    <Schaetzfrage
+      variante="auswahl"
+      frage="Die Scherung (1 1,5; 0 1) hat Determinante 1, ändert also keinen Flächeninhalt. Um welchen Faktor σ₁ streckt sie höchstens?"
+      optionen={[
+        { id: "1", text: "1" },
+        { id: "1,5", text: "1,5" },
+        { id: "2", text: "2" },
+      ]}
+      loesung="2"
+      verdeckt={
+        <p className="max-w-prose text-sm">
+          Mit dem Knopf „Scherung" zeigt Station 2 die Halbachsen σ₁ = 2 und σ₂ = 0,5. Ihr
+          Produkt ist 1: Die Fläche bleibt, die Form nicht.
+        </p>
+      }
+    >
+      <SvdGeometrieTafeln />
+    </Schaetzfrage>
+  );
+}
+
+function SvdGeometrieTafeln() {
   // voreingestellt die 2×2-Matrix aus Kapitel 3 (σ₁ ≈ 2,288, σ₂ ≈ 0,874)
   const [raw, setRaw] = useState<number[][]>(PRESETS[0].A);
   const [preset, setPreset] = useState("beispiel");
@@ -180,6 +211,8 @@ export function SvdGeometrieExplorer() {
   // σ₁/σ₂ = 1,0·10¹² vor, während das Verdikt darunter „σ₂ = 0" behauptete.
   const NULLSCHWELLE = 1e-9;
   const kappa = s2 > NULLSCHWELLE ? s1 / s2 : s1 > NULLSCHWELLE ? Infinity : NaN;
+  // Exakt singulär auf den EINGEGEBENEN Werten (Strukturaussage, keine Toleranz).
+  const exaktSingulaer = A[0][0] * A[1][1] === A[0][1] * A[1][0];
 
   return (
     <div>
@@ -259,14 +292,14 @@ export function SvdGeometrieExplorer() {
         </Verdikt>
       ) : s2 < NULLSCHWELLE ? (
         <Verdikt kind="warn" titel="Singulär:">
-          σ₂ = {fmtExp(s2)} liegt unter der Nullschwelle 10⁻⁹: Station 2 drückt eine ganze
+          {exaktSingulaer ? "σ₂ = 0" : `σ₂ = ${fmtExp(s2)} ist praktisch null`}: Station 2 drückt eine ganze
           Richtung auf null, aus dem Kreis wird eine Strecke. Das Verhältnis σ₁/σ₂ ist nicht mehr endlich, der Rang ist 1 ({ref("satz:charakterisierung-der-fundamentalen")}),
           und die letzte Drehung legt die Strecke nur noch in ihre Endlage.
         </Verdikt>
       ) : s1 / s2 > 5 ? (
         <Verdikt kind="warn" titel="Stark verzerrt:">
           σ₁/σ₂ = {fmt(kappa)}: Die Ellipse ist weit in die Länge gezogen, die Abbildung wirkt
-          in den beiden Richtungen sehr unterschiedlich. Genau dieses Verhältnis ist die
+          in den beiden Richtungen sehr unterschiedlich. Dieses Verhältnis ist die
           Konditionszahl κ₂(A) aus {ref("sec:matrix-spur-norm/eigenschaften")}.
         </Verdikt>
       ) : s1 / s2 > 1.5 ? (

@@ -10,8 +10,15 @@ zur :k[Konditionszahl]{#condition-number} und zur Fehleranalyse.
 
 ### Normenäquivalenz :id[normenaequivalenz]
 
+:::abbildung{bild="norm-aequivalenz"}
+Für $n = 2$: Der Einheitskreis der $2$-Norm liegt im Einheitsquadrat der $\infty$-Norm, und dieses liegt im Kreis vom Radius $\sqrt{2}$.
+:::
+
 Auf $\R^n$ sind alle :k[Vektornormen]{#norm} äquivalent: Je zwei schätzen sich
-gegenseitig bis auf konstante Faktoren ab. Da eine Matrix aus Sicht der Normaxiome nur
+gegenseitig bis auf konstante Faktoren ab, zum Beispiel
+$\left\|\bx\right\|_\infty \le \left\|\bx\right\|_2 \le \sqrt{n}\,\left\|\bx\right\|_\infty$
+(@abb:norm-aequivalenz).
+Da eine Matrix aus Sicht der Normaxiome nur
 ein langer Vektor mit $mn$ Einträgen ist, überträgt sich das direkt:
 
 :::satz[#alle-matrixnormen-sind-aequivalent (Alle Matrixnormen sind äquivalent)]
@@ -351,11 +358,23 @@ $$
 :::
 
 Die zweite Gleichheit der Spektralkondition folgt in @kap:svd aus der
-:k[Singulärwertzerlegung]{#singular-value-decomposition}. Inhaltlich ist $\kappa_2(\bA)$
+:k[Singulärwertzerlegung]{#singular-value-decomposition}. Die Idee: Was $\bA$
+am schwächsten streckt (Faktor $\sigma_{\min}$), muss $\bA^{-1}$ am stärksten
+zurückstrecken (Faktor $1/\sigma_{\min}$). Inhaltlich ist $\kappa_2(\bA)$
 das *Verhältnis der extremen Streckungsfaktoren*: maximale Streckung durch $\bA$ geteilt
 durch minimale Streckung, also der Quotient aus größtem und kleinstem Singulärwert. Für
 *symmetrische* Matrizen sind die Singulärwerte die Beträge der Eigenwerte; dort ist
 $\kappa_2(\bA) = \max_i |\lambda_i| \,/\, \min_i |\lambda_i|$.
+
+:::abbildung{bild="kondition-ellipsen" breit}
+Bildellipsen des Einheitskreises (gestrichelt) im gleichen Maßstab: Für $\bA$ mit $\kappa_2 \approx 2{,}62$ ist sie kompakt, für die Matrix mit fast parallelen Spalten ($\kappa_2 \approx 402$) fast ein Strich.
+:::
+
+Für die Matrix aus @beispiel:beispiel-3-4-6 ist
+$\kappa_2(\bA) = 2{,}288 / 0{,}874 \approx 2{,}62$, für
+$\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1{,}01 \end{smallmatrix}\bigr)$ mit fast parallelen
+Spalten (wie bei zwei fast kollinearen Kovariablen) dagegen $\kappa_2 \approx 402$
+(@abb:kondition-ellipsen).
 
 Diese Deutung als Verhältnis von Streckungsfaktoren gilt in jeder *Operatornorm*. In
 anderen submultiplikativen Normen kann schon die Normierung abweichen:

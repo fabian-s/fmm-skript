@@ -32,7 +32,13 @@ $$
 Multiplizieren wir $\bA = \cgreen{\bU}\corange{\bSigma}\cblue{\bV^\top}$ aus,
 so fallen fast alle Summanden weg, weil $\corange{\bSigma}$ außerhalb der
 Diagonalen nur Nullen trägt: Übrig bleibt für jeden von null verschiedenen
-Singulärwert genau ein Term.
+Singulärwert genau ein Term (@abb:summenform).
+
+:::abbildung{bild="summenform" breit}
+Die Summenform: $\bA$ ist eine gewichtete Summe von $r$ Rang-1-Bausteinen
+$\cgreen{\bu_i}\cblue{\bv_i}^\top$ vom Format von $\bA$, jeder aus einer Spalte mal einer
+Zeile; die Gewichte $\corange{\sigma_i}$ fallen ab.
+:::
 
 :::satz[#summenform-der-svd (Summenform der SVD)]
 Sei $\bA \in \R^{m \times n}$ mit $\rang(\bA) = r$ und der Zerlegung
@@ -105,7 +111,37 @@ Bausteinen, die in der Frobeniusnorm alle gleich groß sind. Was sie
 unterscheidet, sind allein die Gewichte $\corange{\sigma_i}$: Ein großes
 $\corange{\sigma_i}$ markiert eine wichtige Richtung, ein kleines eine
 unwichtige. Weil die Singulärwerte absteigend sortiert sind, stehen die
-wichtigen Terme vorn. Das legt nahe, nur die ersten Summanden zu behalten.
+wichtigen Terme vorn.
+
+:::beispiel[#summenform-einer-2-2-matrix (Eine Matrix aus zwei Bausteinen)]
+Für
+
+$$
+\bA = \begin{pmatrix} 4 & 0 \\ 3 & 5 \end{pmatrix}
+\qquad\text{hat}\qquad
+\bA^\top\bA = \begin{pmatrix} 25 & 15 \\ 15 & 25 \end{pmatrix}
+$$
+
+die Eigenwerte $40$ und $10$, also
+$\corange{\sigma_1} = \sqrt{40} \approx 6{,}32$ und
+$\corange{\sigma_2} = \sqrt{10} \approx 3{,}16$. Die normierten Eigenvektoren
+sind $\cblue{\bv_1} = \tfrac{1}{\sqrt{2}}(1, 1)^\top$ und
+$\cblue{\bv_2} = \tfrac{1}{\sqrt{2}}(1, -1)^\top$, und
+$\cgreen{\bu_i} = \bA\cblue{\bv_i}/\corange{\sigma_i}$ liefert
+$\cgreen{\bu_1} = \tfrac{1}{\sqrt{5}}(1, 2)^\top$,
+$\cgreen{\bu_2} = \tfrac{1}{\sqrt{5}}(2, -1)^\top$. Ausmultipliziert:
+
+$$
+\bA
+= \corange{\sigma_1}\,\cgreen{\bu_1}\cblue{\bv_1}^\top + \corange{\sigma_2}\,\cgreen{\bu_2}\cblue{\bv_2}^\top
+= \begin{pmatrix} 2 & 2 \\ 4 & 4 \end{pmatrix} + \begin{pmatrix} 2 & -2 \\ -1 & 1 \end{pmatrix} .
+$$
+
+Der erste Baustein hat die Frobeniusnorm $\sqrt{40}$, der zweite mit
+$\sqrt{10}$ die halbe.
+:::
+
+Das legt nahe, nur die ersten Summanden zu behalten.
 
 ### Die beste Approximation von kleinem Rang
 
@@ -156,31 +192,43 @@ $$ {#eq-eckart-und-young-beste-approximation-von}
 $$
 :::
 
-Den Beweis lassen wir aus (vgl. Heath §3.6; MML §4.6). Eckart und Young (1936)
-haben den Fall der Frobeniusnorm behandelt, die Aussage für die Spektralnorm
+Die Fehlerformeln können wir ablesen: Der Rest
+$\cred{\bA - \bA_k} = \sum_{i=k+1}^{r} \corange{\sigma_i}\,\cgreen{\bu_i}\cblue{\bv_i}^\top$
+ist selbst eine Summenform, mit den Singulärwerten
+$\corange{\sigma_{k+1}} \geq \cdots \geq \corange{\sigma_r}$. Seine
+Spektralnorm ist der größte davon, seine Frobeniusnorm die Wurzel aus ihrer
+Quadratsumme. Den Beweis der Optimalität lassen wir aus (vgl. Heath §3.6; MML
+§4.6). Eckart und Young (1936) haben den Fall der Frobeniusnorm behandelt, die Aussage für die Spektralnorm
 geht auf Mirsky (1960) zurück.
 
 :::bemerkung[#was-der-satz-liefert-und-was-nicht (Was der Satz liefert und was nicht)]
-- **Der Fehler steht in den weggeworfenen Singulärwerten.** In der
-  Spektralnorm ist es der größte weggelassene Wert $\corange{\sigma_{k+1}}$,
-  in der Frobeniusnorm die Wurzel aus der Summe aller weggelassenen Quadrate.
-  Wir kennen den Approximationsfehler also, bevor wir approximieren.
+- **Der Fehler steht in den weggeworfenen Singulärwerten.** Wir kennen den
+  Approximationsfehler also, bevor wir approximieren.
 - **Beide Normen führen zum selben Minimierer.** Selbstverständlich ist das
   nicht, denn zwei verschiedene Gütemaße haben im Allgemeinen verschiedene
   Optima.
 - **Der Satz sagt, dass $\bA_k$ das Minimum annimmt, nicht dass es der einzige
-  Minimierer ist.** In der Frobeniusnorm ist $\bA_k$ eindeutig, solange
-  $\corange{\sigma_k} > \corange{\sigma_{k+1}}$ gilt; bei Gleichheit gibt es
-  mehrere. In der Spektralnorm ist die Lage anders. Für
-  $\bA = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$ und
-  $k = 1$ etwa hat jede Matrix
-  $\bB = \bigl(\begin{smallmatrix} b & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$ mit
-  $b \in [1, 5]$ den Fehler
-  $\cred{\left\| \bA - \bB \right\|_2} = \max(|3 - b|, 2) = 2 = \corange{\sigma_2}$.
-  $\bA_1$ ist also *eine* beste Approximation, nicht *die*. In der
-  Frobeniusnorm ist dagegen nur $b = 3$ optimal, denn dort beträgt der Fehler
-  $\sqrt{(3 - b)^2 + 2^2}$.
+  Minimierer ist** (Beispiel in der Vertiefung unten).
 :::
+
+::::vertiefung[Zahlenprobe und Eindeutigkeit]
+In @beispiel:summenform-einer-2-2-matrix ist der Rest $\cred{\bA - \bA_1}$ der
+zweite Baustein, in beiden Normen $\sqrt{10} \approx 3{,}16$ groß. Behalten wir
+stattdessen nur die erste Spalte von $\bA$, so bleibt als Rest die zweite
+Spalte $(0, 5)^\top$, und der Fehler ist $5$.
+
+Eindeutig ist $\bA_k$ in der Frobeniusnorm, solange
+$\corange{\sigma_k} > \corange{\sigma_{k+1}}$ gilt; bei Gleichheit gibt es
+mehrere Minimierer. In der Spektralnorm ist die Lage anders. Für
+$\bA = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 2 \end{smallmatrix}\bigr)$ und
+$k = 1$ etwa hat jede Matrix
+$\bB = \bigl(\begin{smallmatrix} b & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$ mit
+$b \in [1, 5]$ den Fehler
+$\cred{\left\| \bA - \bB \right\|_2} = \max(|3 - b|, 2) = 2 = \corange{\sigma_2}$.
+$\bA_1$ ist also *eine* beste Approximation, nicht *die*. In der
+Frobeniusnorm ist dagegen nur $b = 3$ optimal, denn dort beträgt der Fehler
+$\sqrt{(3 - b)^2 + 2^2}$.
+::::
 
 ### Wie wählen wir k?
 
@@ -222,8 +270,8 @@ Aufwand; drei Kriterien sind gebräuchlich.
 
 Kriterium 3 hat eine Schwäche: Wenn $\corange{\sigma_1}$ die übrigen
 Singulärwerte weit überragt, ist der Energieanteil schon bei $k = 1$ nahe bei
-eins, obwohl die Approximation noch grob ist. Als alleiniges Kriterium taugt es
-deshalb wenig.
+eins, obwohl die Approximation noch grob ist. Als alleiniges Kriterium
+taugt der Energieanteil deshalb wenig.
 
 In der Praxis wählt man $k$ oft am *Ellenbogen* (elbow): Tragen wir
 $\log \corange{\sigma_i}$ gegen $i$ auf, so ist das die Stelle, an der die
@@ -295,11 +343,13 @@ $$
 
 Das sind $58\,600 / 337\,408 \approx 17{,}4\,\%$ des Originals, wir sparen also
 rund $83\,\%$ des Speichers.
+:::
 
+::::vertiefung[Bis zu welchem k lohnt sich die Kompression?]
 Der Speicherbedarf $k \cdot (659 + 512 + 1)$ wächst linear in $k$ und
 übersteigt ab $k = 288$ die $337\,408$ Zahlen des Bildes selbst. Kompression
 gibt es hier nur für $k \leq 287$.
-:::
+::::
 
 :::algorithmus[#kompression-mit-der-svd (Kompression mit der SVD)]
 1. Berechne die SVD $\bA = \cgreen{\bU}\corange{\bSigma}\cblue{\bV^\top}$.
@@ -371,6 +421,7 @@ kleinem Rang.
 3. Lies die Vorhersagen an den zuvor fehlenden Stellen von $\bR_k$ ab.
 :::
 
+::::vertiefung[Was die Faktoren bedeuten]
 :::bemerkung[#was-die-faktoren-bedeuten (Was die Faktoren bedeuten)]
 - Die *rechten* :d[Singulärvektoren]{#rechte-und-linke-singulaervektoren} $\cblue{\bv_j} \in \R^n$ leben im Filmraum.
   Sie sind gelernte Genres: $\cblue{\bv_1}$ könnte eine Achse von Action nach
@@ -386,6 +437,7 @@ Eine Vorhersage ist damit ein gewichtetes Skalarprodukt aus Nutzerprofil und
 Filmprofil, summiert über die ersten $k$ Achsen mit den Gewichten
 $\corange{\sigma_i}$.
 :::
+::::
 
 :::interaktiv[Rang-k-Glättung einer Bewertungsmatrix]
 Wie gut trifft dieses Verfahren eine Bewertung, die es nicht kennt? Das Widget
@@ -450,6 +502,7 @@ kostet Genauigkeit, denn es quadriert die
 (@sec:effizient-aber-moeglicherweise-instabil). Die SVD arbeitet direkt an
 $\bX$ und vermeidet diesen Schritt.
 
+::::vertiefung[Rechenaufwand]
 :::bemerkung[#rechenaufwand (Rechenaufwand)]
 Für $\bA \in \R^{m \times n}$ gilt in der
 :k[Landau-Notation]{#big-o-notation}
@@ -464,6 +517,7 @@ Für $m \gg n$ ist die SVD also grob viermal so teuer. Das ist der übliche
 Kompromiss: Geschwindigkeit gegen Stabilität. Bei schlecht konditionierten
 Daten lohnt sich der Faktor.
 :::
+::::
 
 ### SVD und Eigenwertzerlegung im Vergleich
 
@@ -514,27 +568,29 @@ symmetrischen Fall wird daraus die Spektralzerlegung mit orthogonalem $\bP$ aus
 ::::quiz
 
 :::zahlfrage{loesung=98.59 toleranz=0.2}
-Stellen wir im Rang-k-Explorer oben $k = 2$ ein. Wie viel Prozent der Energie
-$\sum_i \corange{\sigma_i}^2$ stecken dann schon in $\bA_2$?
+Das Testbild im Rang-k-Explorer oben hat
+$\corange{\sigma_1} = \corange{26{,}475}$,
+$\corange{\sigma_2} = \corange{6{,}060}$ und
+$\left\| \bA \right\|_F = 27{,}353$. Wie viel Prozent der Energie
+$\left\| \bA \right\|_F^2$ stecken schon in $\bA_2$?
 
-$98{,}59\,\%$. Die ersten beiden Singulärwerte des Testbilds sind
-$\corange{26{,}475}$ und $\corange{6{,}060}$, alle übrigen zusammen tragen nur
-noch den Rest bei. Trotzdem sieht die Rekonstruktion bei $k = 2$ noch sichtbar
+$(26{,}475^2 + 6{,}060^2)/27{,}353^2 \approx 98{,}59\,\%$. Trotzdem sieht
+die Rekonstruktion bei $k = 2$ noch sichtbar
 falsch aus: Der Energie-Anteil misst Quadrate und wird deshalb schon von den
 großflächigen Helligkeiten fast ausgeschöpft, während die feinen Kanten in den
 kleinen $\corange{\sigma_i}$ stecken. Ein Kriterium allein reicht für die Wahl
 von $k$ nicht (@bemerkung:drei-kriterien-fuer-die-wahl-von-k).
 :::
 
-:::zahlfrage{loesung=1.8 toleranz=0.3}
-Halten wir im Empfehlungs-Widget Adas Bewertung für „Sternenstaub" zurück, also
-die $5$ links oben, und setzen wir $k = 2$ bei Auffüllung mit dem Filmmittel.
-Welche Vorhersage steht danach in diesem Feld?
+:::zahlfrage{loesung=2 toleranz=0.05}
+Halten wir in @beispiel:eine-duenn-besetzte-bewertungsmatrix die $5$ links oben
+zurück (im Widget: Ada, „Sternenstaub"). Mit welchem Spaltenmittel füllt
+Schritt 1 von @algorithmus:empfehlungen-ueber-eine-rang-k dieses Feld?
 
-Rund $1{,}8$, bei einem wahren Wert von $5$. Der Grund ist Schritt 1 von
-@algorithmus:empfehlungen-ueber-eine-rang-k: Ohne Adas Bewertung sinkt das Mittel der Spalte
-„Sternenstaub" von $3{,}5$ auf $2{,}0$, und dieser selbst gesetzte Wert
-bestimmt die Vorhersage fast allein. Bei elf bekannten Bewertungen sagt das
+Mit $2$, denn in der ersten Spalte bleibt nur die $2$ aus der dritten Zeile;
+vorher war das Mittel $3{,}5$. Dieser selbst gesetzte Wert bestimmt die
+Vorhersage fast allein: Bei $k = 2$ zeigt das Widget rund $1{,}8$, bei einem
+wahren Wert von $5$. Bei elf bekannten Bewertungen sagt das
 Ergebnis mehr über die Füllregel als über Ada; das ist der Einwand gegen
 das Auffüllen in Schritt 1.
 :::
@@ -571,6 +627,16 @@ von $\bA$ sind $\corange{\sigma_1} = 3$ und $\corange{\sigma_2} = 2$, die beste
 Rang-1-Approximation ist
 $\bA_1 = \bigl(\begin{smallmatrix} 3 & 0 \\ 0 & 0 \end{smallmatrix}\bigr)$, und
 der Fehler beträgt $\cred{\left\| \bA - \bA_1 \right\|_2} = \corange{\sigma_2} = 2$.
+:::
+
+:::frage{falsch}
+Trägt $\bA_k$ schon $90\,\%$ der Energie, so beträgt der relative Fehler in
+der Frobeniusnorm $10\,\%$.
+
+Er beträgt $\sqrt{0{,}1} \approx 32\,\%$, denn der Energieanteil ist $1$ minus
+dem *Quadrat* des relativen Frobeniusfehlers
+(@bemerkung:drei-kriterien-fuer-die-wahl-von-k). Für $10\,\%$ Fehler braucht es
+$99\,\%$ der Energie.
 :::
 
 :::frage{falsch}

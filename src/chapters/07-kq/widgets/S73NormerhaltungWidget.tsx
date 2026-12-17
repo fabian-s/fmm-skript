@@ -200,7 +200,7 @@ export function S73NormerhaltungWidget() {
           ariaLabel={`Das Bild des Einheitskreises unter der aktuellen Abbildung; ‖v‖₂ = ${fmtDe(nv, 3)}, ‖Mv‖₂ = ${fmtDe(nw, 3)}.`}
         />
         <div className="min-w-48 grow basis-56 space-y-2">
-          <MD>{`\\bM = \\begin{pmatrix} ${Q[0][0].toFixed(2)} & ${Q[0][1].toFixed(2)} \\\\ ${Q[1][0].toFixed(2)} & ${Q[1][1].toFixed(2)} \\end{pmatrix}`}</MD>
+          <MD>{`\\bM = \\begin{pmatrix} ${fmtDe(Q[0][0], 2).replace(",", "{,}")} & ${fmtDe(Q[0][1], 2).replace(",", "{,}")} \\\\ ${fmtDe(Q[1][0], 2).replace(",", "{,}")} & ${fmtDe(Q[1][1], 2).replace(",", "{,}")} \\end{pmatrix}`}</MD>
           <p className="font-mono text-xs tabular-nums">
             ‖v‖₂ = {fmtDe(nv, 3)}
             <br />
@@ -229,7 +229,7 @@ export function S73NormerhaltungWidget() {
         </Verdikt>
       ) : zufallstreffer ? (
         <Verdikt kind="warn" className="mt-2" titel="Zufallstreffer, keine Regel:">
-          Bei <M>{`m = ${fmtDe(mult, 2)}`}</M> stimmt ‖Mv‖₂ ausnahmsweise mit ‖v‖₂ überein – aber
+          Bei <M>{`m = ${fmtDe(mult, 2).replace(",", "{,}")}`}</M> stimmt ‖Mv‖₂ ausnahmsweise mit ‖v‖₂ überein – aber
           nur für <em>dieses</em> v: Die Scherung spiegelt es gerade an der x₁-Achse. Eine
           Scherung mit <M>{"m \\ne 0"}</M> ist keine Orthogonalmatrix; das sieht man am
           Einheitskreis, aus dem eine Ellipse geworden ist. Ein anderes v wird hier sehr wohl

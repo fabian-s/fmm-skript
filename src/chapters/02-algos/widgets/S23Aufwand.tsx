@@ -52,7 +52,9 @@ import { ref } from "../../numbers.generated";
  *     2 000 000), Speicher 30 000.
  *   Schnittpunkt von 1000n + 10 000 und n²: n* = 500 + √260 000 =
  *     1009,9019513592784. Größtes n mit n² < 1000n + 10 000 ist 1009
- *     (1 018 081 < 1 019 000), ab n = 1010 gewinnt n² (1 020 100 > 1 020 000).
+ *     (1 018 081 < 1 019 000): Bis dahin ist das n²-Verfahren das schnellere,
+ *     ab n = 1010 das lineare (1 020 100 > 1 020 000). [Richtung korrigiert
+ *     in Phase B 2026-12-16; vorher stand hier „gewinnt n²“.]
  *     Bei n = 100: 110 000 gegen 10 000.
  *   2^200 = 1,607 · 10^60; bei 10^18 Operationen pro Sekunde sind das
  *     5,09 · 10^34 Jahre.
@@ -258,7 +260,7 @@ export function S23KonstantenWidget() {
       frage={
         <>
           Ein Verfahren braucht 1000n + 10 000 Operationen, ein zweites n². Ab welchem n ist
-          das zweite schneller? Erst tippen, dann auflösen.
+          das zweite langsamer? Erst tippen, dann auflösen.
         </>
       }
       loesung={N_STERN}
@@ -273,7 +275,7 @@ export function S23KonstantenWidget() {
         return (
           <Verdikt kind={Math.abs(diff) <= 150 ? "ok" : "warn"}>
             Die Kurven schneiden sich bei <M>{"n \\approx 1010"}</M>; bis <M>{"n = 1009"}</M>{" "}
-            ist das <M>{"O(n^2)"}</M>-Verfahren das <em>langsamere</em>.{" "}
+            ist das <M>{"O(n^2)"}</M>-Verfahren das <em>schnellere</em>, erst danach gewinnt das lineare.{" "}
             {Math.abs(diff) <= 150 ? (
               <>Gut getippt ({fmtInt(g)}).</>
             ) : diff < 0 ? (

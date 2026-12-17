@@ -132,6 +132,25 @@ Element kleinster Norm. Der Vektor der angepassten Werte $\bB\wh\ba$ ist in
 beiden Fällen eindeutig.
 :::
 
+:::beispiel[#vier-punkte-eine-gerade (Vier Punkte, eine Gerade)]
+Zu den Daten $\cblue{(0, 1)}$, $\cblue{(1, 3)}$, $\cblue{(2, 2)}$, $\cblue{(3, 4)}$ und den Basisfunktionen
+$\corange{\phi_1(x)} = 1$, $\corange{\phi_2(x)} = x$ lauten Designmatrix und
+Normalengleichungen
+
+$$
+\bB = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix},
+\qquad
+\begin{pmatrix} 4 & 6 \\ 6 & 14 \end{pmatrix} \ba
+= \begin{pmatrix} 10 \\ 19 \end{pmatrix} .
+$$
+
+Die Lösung ist $\wh\ba = (1{,}3;\ 0{,}8)^\top$, also
+$\cgreen{\wh f(x)} = 1{,}3 + 0{,}8\,x$: die Regressionsgerade der
+Einführungsstatistik. Die Residuen $(-0{,}3;\ 0{,}9;\ -0{,}9;\ 0{,}3)$
+verschwinden nicht ($\operatorname{RSS} = 1{,}8$), stehen aber senkrecht auf
+beiden Spalten von $\bB$.
+:::
+
 :::::vertiefung[Beweis der Kleinste-Quadrate-Darstellung]
 ::::beweis
 
@@ -207,9 +226,9 @@ $\kappa_2(\bB^\top\bB) = \kappa_2(\bB)^2$; deshalb zieht @kap:kq die
 `qr.solve`. Für B-Splines ist der Schaden klein: Für den Datensatz unseres
 Widgets messen wir $\kappa_2(\bB) \approx 5{,}6$ bei $K = 10$ und
 $\kappa_2(\bB) \approx 65$ bei $K = 40$, die :d[Monombasis]{#monombasis-und-vandermonde-matrix} derselben Größe liegt
-viele Zehnerpotenzen darüber (@sec:polynominterpolation). Dazu kommt die
-Bandstruktur: Jede Basisfunktion lebt nur über wenigen Teilintervallen, also
-ist $\bB^\top\bB$ dünn besetzt und die Zerlegung günstig (@sec:lgs/lu).
+viele Zehnerpotenzen darüber (@sec:polynominterpolation). Weil jede
+Basisfunktion nur über wenigen Teilintervallen lebt, ist $\bB^\top\bB$
+zudem eine Bandmatrix, und die Zerlegung ist günstig (@sec:lgs/lu).
 :::
 
 :::bemerkung[#wann-die-designmatrix-vollen-spaltenrang (Wann die Designmatrix vollen Spaltenrang hat)]
@@ -331,15 +350,13 @@ $$
 
 Die größte Abweichung messen wir nur zwischen der ersten und der letzten
 Messstelle, auf $[0{,}050;\, 6{,}257]$. Das Widget sucht sie auf ganz
-$[0, 2\pi]$ und findet sie für jedes $K \le 29$ am Rand, bei $x = 0$ oder
-$x = 2\pi$. Dort liegen keine Daten mehr, die Kurve extrapoliert nur noch, und
-das Widget zeigt deshalb größere Werte.
+$[0, 2\pi]$, also auch an den Rändern, wo die Kurve ohne Daten extrapoliert,
+und zeigt deshalb größere Werte.
 
 Die beiden mittleren Spalten lassen sich aus den Daten berechnen, die beiden
 rechten nur mit Kenntnis von $f$. Und sie laufen auseinander: Von $K = 10$ auf
 $K = 40$ fällt die Residuenquadratsumme auf weniger als ein Fünftel, während
-der Abstand zur wahren Funktion auf das Zweiundzwanzigfache steigt. Am besten
-trifft in unserem Lauf $K = 11$ mit einem Abstand von $0{,}072$.
+der Abstand zur wahren Funktion auf das Zweiundzwanzigfache steigt.
 :::
 
 Die Tabelle zeigt drei Regime. Bei $K = 4$ ist der Ansatzraum der Raum der
@@ -349,6 +366,7 @@ $0{,}278$ und $0{,}306$ nahe der wahren Streuung $0{,}3$. Ab $K = 16$ beginnen
 die Ausschläge, und der Abstand zu $f$ wächst wieder, während die Residuen
 weiter fallen.
 
+::::vertiefung[Warum die Residuenquadratsumme auch steigen kann]
 :::bemerkung[#die-residuen-fallen-nicht-immer (Die Residuen fallen nicht immer)]
 Für *geschachtelte* Räume kann die Residuenquadratsumme mit wachsendem $K$
 nicht steigen, denn der alte Minimierer bleibt zulässig. Knoten auf Quantilen
@@ -356,6 +374,7 @@ wandern aber mit $K$, und dann sind die Räume nicht geschachtelt. In unserem
 Lauf steigt die Residuenquadratsumme bei elf der $36$ Schritte von $K$ auf
 $K+1$ wieder an, etwa von $K = 6$ auf $K = 7$.
 :::
+::::
 
 :::interaktiv[Ein Regler für die Flexibilität]
 Welcher der drei Werte von $K$ dürfte die unbekannte wahre Funktion am
@@ -367,16 +386,20 @@ neu.
   frage="Welcher der drei Fälle wirkt als Schätzer am plausibelsten?"
   loesung="passend"
   optionen={[{id: "starr", text: "K = 4"}, {id: "passend", text: "K = 11"}, {id: "flexibel", text: "K = 40"}]}
-  verdeckt={<p>K = 4 ist zu starr, K = 40 zu flexibel. Im Reglerbereich hat K = 11 den kleinsten mittleren Abstand zum wahren f – ausrechnen ließe sich das an echten Daten allerdings nicht, weil dazu f bekannt sein müsste.</p>}
+  verdeckt={<p>K = 4 ist zu starr, K = 40 zu flexibel. Im Reglerbereich hat K = 11 den kleinsten mittleren Abstand zum wahren f (0,072) – ausrechnen ließe sich das an echten Daten allerdings nicht, weil dazu f bekannt sein müsste.</p>}
 >
 <SplineGlaettung />
 </Schaetzfrage>
 
-Am Regler durchlaufen wir die drei Regime: Die rot gezeichneten Residuen
+Am Regler durchlaufen wir die drei Regime (@abb:glaettung-regime): Die rot gezeichneten Residuen
 werden im Mittel kürzer, während die grüne Kurve immer weniger mit der violett
 gezeichneten wahren Funktion zu tun hat und von $K = 30$ an meist das
 Bildfenster verlässt. Die untere Tafel zeigt die $K$ Basisfunktionen, die mit
 wachsendem $K$ schmaler und zahlreicher werden.
+:::
+
+:::abbildung{bild="glaettung-regime" breit}
+Dieselben $50$ Punkte (blau) um $f$ (violett), angepasst mit $K = 4$, $K = 11$ und $K = 40$ kubischen B-Splines; bei $K = 40$ verlässt der Fit an den Rändern das Bildfenster.
 :::
 
 ### Der zweite Weg: strafen statt weglassen
@@ -385,12 +408,19 @@ Bei der Glättung über einen kleinen Ansatzraum steuert $K$ die Glattheit in
 groben Stufen, und Zahl und Lage der Knoten müssen vorab feststehen. Der zweite
 Weg aus @bemerkung:die-aufgabe-ist-so-noch-entartet lässt viele Knoten zu und
 bestraft unruhige Lösungen: Wir minimieren
-$\sum_i (\cblue{y_i} - g(x_i))^2 + \lambda \int_a^b |g''(x)|^2 \dx$ entweder
+
+$$
+\underbrace{\sum_{i=1}^{n} (\cblue{y_i} - g(x_i))^2}_{\text{Datentreue}}
+\;+\; \lambda \underbrace{\int_a^b |g''(x)|^2 \dx}_{\text{Rauheit}}
+$$
+
+entweder
 über allen $\Ccal^2$-Funktionen (*Glättungsspline*, Knoten in allen
 Datenpunkten) oder über einer großen B-Spline-Basis mit $K < n$ (*Penalized
 Splines*, die Grundlage der additiven Modelle). Der Strafterm ist das
 :d[Krümmungsfunktional]{#kruemmungsfunktional} aus @sec:minimale-kruemmung, und gesteuert wird mit
-$\lambda$ statt mit $K$.
+$\lambda$ statt mit $K$: Kleines $\lambda$ lässt die Kurve den Punkten
+nachlaufen wie großes $K$, großes $\lambda$ drückt sie zur Regressionsgeraden.
 
 ::::vertiefung[Glättungssplines und Penalized Splines im Detail]
 
@@ -452,7 +482,8 @@ $$
 \left( \bB^\top\bB + \lambda \bP \right) \ba = \bB^\top \cblue{\by} .
 $$
 
-Mit $\bP = \bI$ steht dort die Ridge-Regression aus
+Für $\lambda = 0$ sind das die Normalengleichungen
+@eq:glaettung-ist-ein-lineares-kleinste-2. Mit $\bP = \bI$ steht dort die Ridge-Regression aus
 @sec:optim/beschraenkt, und der Effekt ist derselbe: Der
 Zuschlag macht das System auch dann eindeutig lösbar, wenn $\bB$ keinen vollen
 Spaltenrang hat. Beim Krümmungs-Strafterm ist $\bP$ allerdings nur positiv
@@ -465,6 +496,68 @@ bestraft, hier *unruhige* Funktionen.
 Wie $\lambda$ gewählt wird, ist dieselbe Frage wie die nach dem richtigen $K$;
 @sec:bias-varianz kommt darauf zurück.
 :::
+
+:::beispiel[#strafe-an-vier-punkten (Die Strafe an vier Punkten)]
+Wie der Strafterm arbeitet, zeigen die vier Punkte aus
+@beispiel:vier-punkte-eine-gerade. Als Basis nehmen wir die vier Hutfunktionen
+(@beispiel:grad-1-die-hutfunktionen) zu den Knoten $0, 1, 2, 3$. Dann ist
+$\bB = \bI$, und $a_k$ ist der Wert des Streckenzugs im $k$-ten Knoten. Ein
+Streckenzug hat keine zweite Ableitung, die sich integrieren ließe. *P-Splines*
+(B-Splines auf gleichmäßigen Knoten) bestrafen stattdessen die zweiten
+Differenzen benachbarter Koeffizienten, hier also die Knicke:
+
+$$
+\bD = \begin{pmatrix} 1 & -2 & 1 & 0 \\ 0 & 1 & -2 & 1 \end{pmatrix},
+\qquad
+\bP = \bD^\top\bD = \begin{pmatrix}
+1 & -2 & 1 & 0 \\ -2 & 5 & -4 & 1 \\ 1 & -4 & 5 & -2 \\ 0 & 1 & -2 & 1
+\end{pmatrix},
+\qquad
+\ba^\top\bP\ba = \left\| \bD\ba \right\|_2^2 .
+$$
+
+Für die Daten ist $\bD\cblue{\by} = (-3;\ 3)^\top$, die Strafe also $18$;
+für Werte auf einer Geraden ist sie null. Die gestraften Normalengleichungen
+lauten hier $(\bI + \lambda\bP)\,\ba = \cblue{\by}$:
+
+| $\lambda$ | $\wh\ba$ | $\tr(\bH_\lambda)$ |
+|:---|:---|:---|
+| $0$ | $(1;\ 3;\ 2;\ 4)$ | $4$ |
+| $0{,}1$ | $(1{,}15;\ 2{,}55;\ 2{,}45;\ 3{,}85)$ | $3{,}33$ |
+| $\to \infty$ | $(1{,}3;\ 2{,}1;\ 2{,}9;\ 3{,}7)$ | $2$ |
+
+Ohne Strafe interpoliert der Streckenzug. Für $\lambda \to \infty$ bleiben die
+Werte der Regressionsgeraden $1{,}3 + 0{,}8\,x$, und $\lambda = 0{,}1$ halbiert
+den Abstand der Daten zu ihr.
+
+Die letzte Spalte misst, wie viel Freiheit dem Fit bleibt. Die angepassten
+Werte sind $\bH_\lambda \cblue{\by}$ mit
+$\bH_\lambda = \bB(\bB^\top\bB + \lambda\bP)^{-1}\bB^\top$, hier
+$(\bI + \lambda\bP)^{-1}$. $\bP$ hat die Eigenwerte $\mu = 0, 0, 2, 10$,
+$\bH_\lambda$ also die Eigenwerte $1/(1 + \lambda\mu)$, und die
+:k[Spur]{#trace} ist die Summe der Eigenwerte
+(@satz:spur-als-summe-der-eigenwerte):
+
+$$
+\tr(\bH_\lambda) = 1 + 1 + \frac{1}{1 + 2\lambda} + \frac{1}{1 + 10\lambda} .
+$$
+
+Sie fällt stetig von $4$ (ein Parameter je Punkt) auf $2$ (Achsenabschnitt und
+Steigung) und heißt *Anzahl effektiver Freiheitsgrade*
+(@bemerkung:was-die-varianzformel-erzaehlt).
+:::
+
+In R passt `smooth.spline()` einen Glättungsspline an, `mgcv::gam()` mit
+`bs = "ps"` P-Splines; $\lambda$ wählen beide aus den Daten. Für $50$ Punkte nach
+dem Modell aus @beispiel:fuenfzig-verrauschte-punkte:
+
+```r
+fit <- mgcv::gam(y ~ s(x, bs = "ps", k = 20))   # 20 Koeffizienten
+sum(fit$edf)                                    # tr(H)
+#> [1] 8.21
+```
+
+Von $20$ Koeffizienten bleiben rund acht effektive Freiheitsgrade.
 
 ::::
 
@@ -484,8 +577,8 @@ der ist bei einer glatten Schätzung kleiner
 
 ### Beispiel: Glättung in R
 
-Für den Datensatz aus @beispiel:fuenfzig-verrauschte-punkte sieht das in R
-so aus:
+Für $50$ neu gezogene Punkte nach dem Modell aus
+@beispiel:fuenfzig-verrauschte-punkte sieht das in R so aus:
 
 ```r
 B <- splines::bs(x, df = 10, intercept = TRUE)   # n x 10 Designmatrix

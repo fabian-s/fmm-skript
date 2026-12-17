@@ -233,7 +233,7 @@ export function MomentumVergleich() {
     <div className="space-y-3">
       <Aufgabe>
         Vergleichen wir die drei Konditionen bei festem α = 0,9: Ab wann überholt Violett das
-        Blau?
+        Blau? Gezählt werden die Schritte bis f ≤ 10⁻⁶·f(x⁽⁰⁾).
       </Aufgabe>
       <p className="max-w-prose text-xs text-slate-600 dark:text-slate-400">
         Modellproblem ist f(x) = ½(x₁² + c·x₂²) mit Start (5; 1); die Hesse-Matrix ist diag(1; c),

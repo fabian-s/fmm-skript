@@ -18,7 +18,7 @@ import { ref } from "../../numbers.generated";
  * DIE EINE EINSICHT: Ist A singulär, so hat das Kleinste-Quadrate-Problem eine
  * ganze Gerade von Lösungen. Alle liefern dasselbe Bild Ax und denselben
  * Residuenbetrag; A⁺b ist unter ihnen die eine mit der kleinsten Norm
- * (Satz 6.3.8, Bemerkung 6.3.12).
+ * (@satz:eigenschaften-der-pseudoinversen, @bemerkung:ausblick-kleinste-quadrate).
  *
  * FARBROLLEN (Kapitel 6): grün = Spaltenraum col(A) und alles, was in ihm
  * liegt (die Gerade, das Bild Ax); blau = die V-Seite, also der Kern als
@@ -30,7 +30,7 @@ import { ref } from "../../numbers.generated";
  * PROVENIENZ: eigener Aufbau auf TransformCanvas v2; der 2×2-Eigenlöser für
  * AᵀA ist derselbe wie in S62Geometrie.tsx (dort aus der privaten mml-ch4-App
  * portiert), die Pseudoinverse entsteht daraus über die reduzierte SVD
- * A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also über Definition 6.3.5. Texte neu.
+ * A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also über @definition:moore-penrose-pseudoinverse. Texte neu.
  *
  * PRÜFSTATUS (scripts/verify/REV29/06-svd-Widgets.mjs, 2026-08-29), Voreinstellung A = (1 1; 1 1), b = (1; 5):
  *   σ = 2 und 0, Rang 1; A⁺ = ¼(1 1; 1 1); A⁺b = (1,5; 1,5) mit ‖A⁺b‖ = 2,1213;
@@ -38,6 +38,10 @@ import { ref } from "../../numbers.generated";
  *   ‖r‖ = 2,8284; ⟨A⁺b, v₂⟩ = 0; entlang der Lösungsgeraden ändert sich ‖r‖
  *   über t ∈ [−3, 3] um höchstens 4,4e−16, während ‖x(t)‖ genau bei t = 0
  *   minimal wird (‖x(1)‖ = 2,3452).
+ * Phase B (2026-12-16): Zeilenraum span{v₁} als gepunktete blaue Gerade; bei
+ *   der Voreinstellung v₁ = (1; 1)/√2, und A⁺b = (1,5; 1,5) liegt darauf.
+ *   Der erste Knopf nennt das 3×2-Beispiel des Texts nur noch mit dem Zusatz
+ *   „ohne Nullzeile" (eingestellt ist die 2×2-Matrix (1 1; 1 1)).
  * Presets: (1 2; 2 4) mit b = (1; 5): A⁺b = (0,44; 0,88), ‖A⁺b‖ = 0,9839,
  *   ‖r‖ = 1,3416; (2 1; 0 1): Rang 2, A⁺ = A⁻¹ = (0,5 −0,5; 0 1),
  *   x̂ = (−2; 5), Residuum 0.
@@ -87,7 +91,7 @@ function svd2x2(A: Mat2): Zerlegung {
   return { v1, v2, u1, u2, s1, s2 };
 }
 
-/** A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also Definition 6.3.5 für den 2×2-Fall. */
+/** A⁺ = Σ_{σ_i > 0} v_i u_iᵀ / σ_i, also @definition:moore-penrose-pseudoinverse für den 2×2-Fall. */
 function pseudoinverse(z: Zerlegung): Mat2 {
   const P: Mat2 = [
     [0, 0],
@@ -124,7 +128,7 @@ function fensterRadius(p: [number, number], d: [number, number], h: number): num
 }
 
 const PRESETS: { id: string; name: string; A: number[][]; b: [number, number] }[] = [
-  { id: "rang1", name: `Rang 1 (${ref("beispiel:reduzierte-svd-einer-rang-1-matrix")})`, A: [[1, 1], [1, 1]], b: [1, 5] },
+  { id: "rang1", name: `Rang 1 (wie ${ref("beispiel:reduzierte-svd-einer-rang-1-matrix")}, ohne Nullzeile)`, A: [[1, 1], [1, 1]], b: [1, 5] },
   { id: "rang1b", name: "andere Rang-1-Matrix", A: [[1, 2], [2, 4]], b: [1, 5] },
   { id: "exakt", name: "b liegt in col(A)", A: [[1, 1], [1, 1]], b: [3, 3] },
   { id: "regulaer", name: "regulär", A: [[2, 1], [0, 1]], b: [1, 5] },
@@ -144,7 +148,7 @@ export function PseudoinverseExplorer() {
   const rang = (z.s1 > 1e-9 ? 1 : 0) + (z.s2 > 1e-9 ? 1 : 0);
   const Aplus = pseudoinverse(z);
   const xDach = mv(Aplus, b);
-  // Kernrichtung: bei Rang 1 ist v₂ eine Basis des Kerns (Satz 6.2.11)
+  // Kernrichtung: bei Rang 1 ist v₂ eine Basis des Kerns (@satz:charakterisierung-der-fundamentalen)
   const kern: [number, number] = z.s2 > 1e-9 ? [0, 0] : z.v2;
   const x: [number, number] =
     rang === 1 ? [xDach[0] + t * kern[0], xDach[1] + t * kern[1]] : xDach;
@@ -266,7 +270,10 @@ export function PseudoinverseExplorer() {
             yLabel="x₂"
             lines={
               rang === 1
-                ? [{ dir: kern, color: BLAU, label: "Kern" }]
+                ? [
+                    { dir: kern, color: BLAU, label: "Kern" },
+                    { dir: z.v1, color: BLAU, label: "span{v₁}", dash: [2, 4] },
+                  ]
                 : []
             }
             vectors={
@@ -289,8 +296,9 @@ export function PseudoinverseExplorer() {
             }
           />
           <figcaption className={`mt-1 text-xs ${W_MUTED}`}>
-            Urbildraum: Lösungsgerade (grau gestrichelt), Kern (blau) und der Kreis um den
-            Ursprung durch <span className="font-mono">A⁺b</span>
+            Urbildraum: Lösungsgerade (grau gestrichelt), Kern (blau), Zeilenraum span{"{"}v₁{"}"}{" "}
+            (blau gepunktet, senkrecht zum Kern) und der Kreis um den Ursprung durch{" "}
+            <span className="font-mono">A⁺b</span>
           </figcaption>
         </figure>
 
@@ -415,7 +423,7 @@ export function PseudoinverseExplorer() {
           <M>{"\\proj_{\\col(\\bA)}\\bb"}</M>, und das Residuum bleibt {fmt(rNorm)}, wie weit wir{" "}
           <M>{"\\bx"}</M> auch schieben.{" "}
           {Math.abs(t) < 0.05
-            ? `Nur die Norm unterscheidet die Lösungen, und eingestellt ist gerade die kürzeste: ‖A⁺b‖ = ${fmt(xDachNorm)}, der kleinste Wert auf der ganzen Geraden. Die Lösungsgerade berührt den grauen Kreis genau hier, denn A⁺b steht senkrecht auf dem Kern (${ref("bemerkung:ausblick-kleinste-quadrate")}).`
+            ? `Nur die Norm unterscheidet die Lösungen, und eingestellt ist gerade die kürzeste: ‖A⁺b‖ = ${fmt(xDachNorm)}, der kleinste Wert auf der ganzen Geraden. Die Lösungsgerade berührt den grauen Kreis genau hier, denn A⁺b liegt auf der gepunkteten Geraden span{v₁} und steht damit senkrecht auf dem Kern (${ref("bemerkung:ausblick-kleinste-quadrate")}).`
             : `Nur die Norm unterscheidet die Lösungen: ${fmt(xNorm)} gegen ‖A⁺b‖ = ${fmt(xDachNorm)}, also ${fmt(xNorm - xDachNorm)} mehr. Zurück bei t = 0 steht die kürzeste.`}
         </Verdikt>
       )}

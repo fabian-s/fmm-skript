@@ -11,7 +11,7 @@
  * Geprüft mit verify-hdr.mjs, 2026-08-20.
  */
 import { useState, type ReactNode } from "react";
-import { Aufgabe, FMM_COLORS, M, Slider, Verdikt, fmtDe } from "../../../lib";
+import { Aufgabe, FMM_COLORS, M, Slider, Verdikt, W_BUTTON, W_BUTTON_AKTIV, fmtDe } from "../../../lib";
 
 /**
  * Die drei Problemvarianten aus §13.1 als drei Tafeln nebeneinander
@@ -32,6 +32,17 @@ import { Aufgabe, FMM_COLORS, M, Slider, Verdikt, fmtDe } from "../../../lib";
  *    also exakt.
  *  - RMS-Abstand der Punkte zur wahren Funktion ist exakt sigma (weil die
  *    z_i auf RMS 1 normiert sind).
+ *
+ * Glaettungstafel (Phase B, 2026-12-16): wahlweise ohne Kurve, mit dem
+ * Polygonzug durch alle zwoelf Punkte oder mit einer KQ-Anpassung durch ein
+ * Polynom vom Grad 4 (fuenf Koeffizienten). Nachgerechnet (node,
+ * scripts/verify/DID12/13-phaseB-widgets.mjs, 2026-12-16; Wortlaut in
+ * reviews/didaktik-2026-12-15/B-13.md), groesster Abstand zu f auf
+ * [x_1, x_12] = [0,042; 0,958]:
+ *   sigma = 0:    Polygonzug 0,009, Grad-4-KQ 0,019
+ *   sigma = 0,07: Polygonzug 0,153, Grad-4-KQ 0,072
+ *   sigma = 0,12: Polygonzug 0,262, Grad-4-KQ 0,113
+ * Die geglaettete Kurve liegt fuer alle sigma in [0,19; 0,79], also im Bild.
  *
  * Farbcode Kapitel 13: Daten blau, Schaetzer/Interpolant gruen,
  * Problemzone (hier die Residuen) rot; die unbekannte wahre Funktion f
@@ -68,6 +79,52 @@ const Z_RMS = Math.sqrt(ZOBS_ROH.reduce((summe, z) => summe + z * z, 0) / ZOBS_R
 const ZOBS = ZOBS_ROH.map((z) => z / Z_RMS);
 
 const fmt = fmtDe;
+
+/** Kleinste-Quadrate-Polynom vom Grad `grad` durch (xs, ys); Normalengleichungen
+ *  mit Gauss-Elimination (5×5, gut genug fuer zwoelf Punkte auf [0, 1]). */
+function kqPolynom(xs: number[], ys: number[], grad: number): (x: number) => number {
+  const k = grad + 1;
+  const A = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+  const b = new Array<number>(k).fill(0);
+  xs.forEach((x, i) => {
+    for (let r = 0; r < k; r++) {
+      b[r] += x ** r * ys[i];
+      for (let c = 0; c < k; c++) A[r][c] += x ** (r + c);
+    }
+  });
+  for (let i = 0; i < k; i++) {
+    for (let j = i + 1; j < k; j++) {
+      const m = A[j][i] / A[i][i];
+      for (let c = i; c < k; c++) A[j][c] -= m * A[i][c];
+      b[j] -= m * b[i];
+    }
+  }
+  const koef = new Array<number>(k).fill(0);
+  for (let i = k - 1; i >= 0; i--) {
+    let summe = b[i];
+    for (let j = i + 1; j < k; j++) summe -= A[i][j] * koef[j];
+    koef[i] = summe / A[i][i];
+  }
+  return (x) => koef.reduce((summe, c, j) => summe + c * x ** j, 0);
+}
+
+/** Polygonzug durch (xs, ys), ausserhalb [xs[0], xs[last]] nicht definiert. */
+function polygonzug(xs: number[], ys: number[]): (x: number) => number {
+  return (x) => {
+    if (x < xs[0] || x > xs[xs.length - 1]) return NaN;
+    let j = 0;
+    while (j < xs.length - 2 && x > xs[j + 1]) j++;
+    const t = (x - xs[j]) / (xs[j + 1] - xs[j]);
+    return ys[j] + t * (ys[j + 1] - ys[j]);
+  };
+}
+
+type KurvenModus = "keine" | "alle" | "glatt";
+const MODI: [KurvenModus, string][] = [
+  ["keine", "ohne Kurve"],
+  ["alle", "Kurve durch alle Punkte"],
+  ["glatt", "geglättete Kurve"],
+];
 
 /** Polylinie einer Funktion ueber [0, 1] als SVG-points-String. */
 function kurve(fn: (x: number) => number): string {
@@ -143,7 +200,20 @@ function Tafel({
 /** Drei Tafeln: Approximation, Interpolation, Glaettung. */
 export function DreiProbleme() {
   const [sigma, setSigma] = useState(0.07);
+  const [modus, setModus] = useState<KurvenModus>("alle");
   const yObs = XOBS.map((x, i) => f(x) + sigma * ZOBS[i]);
+  const fDach =
+    modus === "alle" ? polygonzug(XOBS, yObs) : modus === "glatt" ? kqPolynom(XOBS, yObs, 4) : null;
+  // groesster Abstand der gruenen Kurve zu f auf [x_1, x_12]
+  let abstandKurve = 0;
+  if (fDach) {
+    const a = XOBS[0];
+    const b = XOBS[XOBS.length - 1];
+    for (let i = 0; i <= 1000; i++) {
+      const x = a + (i / 1000) * (b - a);
+      abstandKurve = Math.max(abstandKurve, Math.abs(fDach(x) - f(x)));
+    }
+  }
   const rms = Math.sqrt(yObs.reduce((s, y, i) => s + (y - f(XOBS[i])) ** 2, 0) / XOBS.length);
   const groesster = yObs.reduce(
     (best, y, i) => (Math.abs(y - f(XOBS[i])) > best.d ? { d: Math.abs(y - f(XOBS[i])), x: XOBS[i] } : best),
@@ -184,7 +254,7 @@ export function DreiProbleme() {
           <Tafel
             titel="Glättung"
             formula={"y_i = f(x_i) + \\eps_i \\ \\ \\forall i"}
-            beschreibung={`Glättung: zwölf blaue Beobachtungen streuen mit σ = ${fmt(sigma, 3)} um die graue wahre Funktion; rote Strecken markieren die Abstände.`}
+            beschreibung={`Glättung: zwölf blaue Beobachtungen streuen mit σ = ${fmt(sigma, 3)} um die graue wahre Funktion; rote Strecken markieren die Abstände${modus === "alle" ? "; grün der Polygonzug durch alle Punkte" : modus === "glatt" ? "; grün eine geglättete Kurve" : ""}.`}
           >
           <polyline points={kurve(f)} fill="none" stroke={WAHR} strokeWidth={1.5} strokeDasharray="5 3" />
           {sigma > 0 && XOBS.map((x, i) => (
@@ -198,6 +268,14 @@ export function DreiProbleme() {
               strokeWidth={1.5}
             />
           ))}
+          {fDach ? (
+            <polyline
+              points={kurve((x) => (x < XOBS[0] || x > XOBS[XOBS.length - 1] ? NaN : fDach(x)))}
+              fill="none"
+              stroke={SCHAETZER}
+              strokeWidth={2}
+            />
+          ) : null}
           {XOBS.map((x, i) => (
             <circle key={x} cx={sx(x)} cy={sy(yObs[i])} r={3.5} fill={DATEN} />
           ))}
@@ -220,9 +298,23 @@ export function DreiProbleme() {
             Beobachtungen auf <M>{"f"}</M>, rote Strecken gibt es keine.
           </>
         )}{" "}
-        Eine aus diesen Punkten geschätzte grüne Kurve ist dort bewusst noch
-        nicht eingezeichnet.
+        Die grüne Kurve dort ist entweder der Polygonzug durch alle zwölf
+        Punkte oder ein Polynom vom Grad 4, das wir mit kleinsten Quadraten an
+        die Punkte anpassen.
       </p>
+      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Grüne Kurve in der Tafel Glättung">
+        {MODI.map(([id, text]) => (
+          <button
+            key={id}
+            type="button"
+            className={modus === id ? W_BUTTON_AKTIV : W_BUTTON}
+            aria-pressed={modus === id}
+            onClick={() => setModus(id)}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
       <Slider
         label="σ (Rauschen)"
         value={sigma}
@@ -248,6 +340,14 @@ export function DreiProbleme() {
               : "Solange σ groß genug ist, um die Punkte sichtbar von f wegzuziehen, wäre eine Kurve durch alle Punkte die falsche Antwort, denn sie würde das Rauschen mitzeichnen."}
           </>
         )}
+        {fDach ? (
+          <>
+            {" "}
+            {modus === "alle" ? "Der Polygonzug durch alle Punkte" : "Die geglättete Kurve"} liegt zwischen
+            dem ersten und dem letzten Punkt bis zu{" "}
+            <span className="font-mono">{fmt(abstandKurve, 3)}</span> von <M>{"f"}</M> entfernt.
+          </>
+        ) : null}
       </Verdikt>
     </div>
   );

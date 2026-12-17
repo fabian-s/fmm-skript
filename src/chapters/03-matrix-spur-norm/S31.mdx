@@ -68,6 +68,9 @@ $\bP \in \R^{n \times n}$ und $c \in \R$ gilt:
 4. *Ähnlichkeitsinvariant:* $\tr(\bP\bA\bP^{-1}) = \tr(\bA)$
 5. *Transpositionsinvariant:* $\tr(\bA^\top) = \tr(\bA)$
 
+Eigenschaft 3 gilt auch für rechteckige $\bA \in \R^{m \times n}$,
+$\bB \in \R^{n \times m}$: Die Produkte $\bA\bB$ ($m \times m$) und $\bB\bA$
+($n \times n$) haben dieselbe Spur.
 :::
 
 Die Eigenschaften 1, 2 und 5 folgen direkt aus der Definition: Addition und Skalierung
@@ -94,7 +97,7 @@ $$
 = \sum_{k=1}^n \sum_{i=1}^n \cblue{b_{ki}}\,\cred{a_{ik}} = \sum_{k=1}^n (\bB\bA)_{kk} = \tr(\bB\bA)
 $$
 
-::why[endliche Summen dürfen wir vertauschen, und die Faktoren $\cred{a_{ik}}$, $\cblue{b_{ki}}$ sind Skalare, kommutieren also]
+::why[endliche Summen dürfen wir vertauschen, und die Faktoren $\cred{a_{ik}}$, $\cblue{b_{ki}}$ sind Skalare, kommutieren also. Für rechteckige Faktoren läuft $i$ bis $m$ statt bis $n$, sonst ändert sich nichts]
 :::
 
 :::schritt
@@ -139,7 +142,7 @@ im Kreis bleibt erhalten, nur der Startpunkt wandert.
 ::::vertiefung[Anwendung: Freiheitsgrade in der linearen Regression]
 
 :::beispiel[#zyklische-vertauschung-in-der-statistik (Zyklische Vertauschung in der Statistik)]
-In der :k[linearen Regression]{#linear-regression} mit Designmatrix
+In der :k[linearen Regression]{#linear-regression} mit :k[Designmatrix]{#design-matrix}
 $\bX \in \R^{n \times p}$ (voller Spaltenrang) erzeugt die „Hutmatrix"
 $\bH = \bX(\bX^\top\bX)^{-1}\bX^\top \in \R^{n \times n}$ die
 gefitteten Werte $\wh{\by} = \bH\by$. Ihre Spur zählt die effektiven
@@ -172,7 +175,7 @@ $$
 $$
 :::
 
-Für diagonalisierbares $\bA$ folgt der Satz direkt aus der Ähnlichkeitsinvarianz
+Für :k[diagonalisierbares]{#diagonalizable} $\bA$ folgt der Satz direkt aus der Ähnlichkeitsinvarianz
 (Eigenschaft 4 in @satz:eigenschaften-der-spur; :k[ähnliche Matrizen]{#similar-matrices .hilfreich}
 haben dieselbe Spur). Ist $\bA = \bP\bD\bP^{-1}$ mit der
 :k[Diagonalmatrix]{#diagonal-matrix}
@@ -217,10 +220,7 @@ $$
 :::
 
 :::bemerkung[#bemerkung-3-1-9]
-- Die Frobenius-Norm ist das Analogon zur euklidischen Vektornorm: quadrieren,
-  aufsummieren, Wurzel ziehen, über alle $m \cdot n$ Einträge. Sie ist auch für
-  rechteckige Matrizen definiert.
-- In der Literatur heißt sie auch *Hilbert-Schmidt-Norm*.
+- In der Literatur heißt die Frobenius-Norm auch *Hilbert-Schmidt-Norm*.
 - Sie misst so etwas wie die „Größe" der Matrix. Ob sie misst, was wir in der
   Fehleranalyse brauchen, nämlich wie stark eine Matrix Vektoren verzerren kann,
   klären wir in @sec:matrixnormen.
@@ -292,11 +292,10 @@ Diagonalsumme verlangt.
 :::
 
 :::zahlfrage{loesung=4 toleranz=0.001}
-Stellen wir im Spur-Widget die Voreinstellung „defekt (Jordan)" ein. Welchen Wert zeigt die
-Summe der Eigenwerte?
+Die Matrix $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$ hat
+nur den Eigenwert $2$. Welchen Wert hat die Summe der Eigenwerte in @satz:spur-als-summe-der-eigenwerte?
 
-Vier. Die Voreinstellung ist $\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$
-mit dem doppelten Eigenwert $2$. @satz:spur-als-summe-der-eigenwerte zählt Eigenwerte mit ihrer algebraischen
+Vier: $2$ ist doppelte Nullstelle von $(2 - \lambda)^2$. @satz:spur-als-summe-der-eigenwerte zählt Eigenwerte mit ihrer algebraischen
 Vielfachheit, die Summe ist also $2 + 2 = 4 = \tr(\bA)$ und nicht $2$. Die Matrix ist
 nicht diagonalisierbar; die Rechnung über $\bP\bD\bP^{-1}$ greift hier nicht, die
 Aussage gilt trotzdem.

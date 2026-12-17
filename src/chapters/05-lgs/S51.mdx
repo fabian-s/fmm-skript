@@ -139,15 +139,18 @@ braucht aber kubischen Aufwand $n^3$.
 ### Geht Matrixmultiplikation schneller?
 
 Für quadratische Matrizen $\bA, \bB \in \R^{n \times n}$ gibt es
-Algorithmen mit besserer Komplexität als $O(n^3)$. Der erste stammt von
+Algorithmen mit besserer Komplexität als $O(n^3)$. Der aktuelle Rekord liegt bei
+$O(n^{2{,}3714})$ (Alman et al., 2024).
+
+::::vertiefung[Strassen und AlphaTensor]
+Der erste solche Algorithmus stammt von
 Strassen (1969): Er zerlegt beide Matrizen in vier Blöcke und kommt mit
 sieben statt acht Blockmultiplikationen aus. Rekursiv angewandt kostet das
 $O\bigl(n^{\log_2 7}\bigr)$ Operationen, also etwa $O(n^{2{,}8})$, denn
-$\log_2 7 \approx 2{,}807$. Der aktuelle Rekord (2026) ist
-$O(n^{2{,}25 + \varepsilon})$ für jedes $\varepsilon > 0$, der Exponent lässt sich also
-beliebig nah an $9/4$ drücken. 2022 hat DeepMinds AlphaTensor per
+$\log_2 7 \approx 2{,}807$. 2022 hat DeepMinds AlphaTensor per
 Reinforcement Learning bisher unbekannte Multiplikationsschemata für kleine
 Matrixformate gefunden.
+::::
 
 :::bemerkung[#warum-wir-trotzdem-mit-o-nmk-rechnen (Warum wir trotzdem mit O(nmk) rechnen)]
 Die Landau-Notation versteckt konstante Faktoren, und bei den schnellen

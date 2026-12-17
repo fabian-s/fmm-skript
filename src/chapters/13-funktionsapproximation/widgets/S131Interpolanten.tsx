@@ -81,9 +81,9 @@ function Muster({ dash }: { dash: number[] }) {
 /**
  * Vier Interpolanten durch (0,1), (1,2), (2,5), einzeln zuschaltbar.
  *
- * `zeigeSpanne` schaltet das Spannen-Readout ab, solange die umgebende
- * Schätzfrage noch auf einen Tipp wartet: der Startzustand darf die Antwort
- * nicht schon anzeigen.
+ * `zeigeSpanne` schaltet das Spannen-Readout und die Wertetabelle ab, solange
+ * die umgebende Schätzfrage noch auf einen Tipp wartet: der Startzustand darf
+ * die Antwort nicht schon anzeigen (auch nicht als Differenz zweier Werte).
  */
 export function VierInterpolanten({ zeigeSpanne = true }: { zeigeSpanne?: boolean } = {}) {
   const [an, setAn] = useState([true, true, true, true]);
@@ -140,23 +140,27 @@ export function VierInterpolanten({ zeigeSpanne = true }: { zeigeSpanne?: boolea
             step={0.05}
             fmt={(v) => fmt(v, 2)}
           />
-          <table className="mt-2 border-collapse text-left">
-            <tbody>
-              {KANDIDATEN.map((k, i) => {
-                const v = k.f(xStern);
-                return (
-                  <tr key={k.name} className={an[i] ? "" : "opacity-40"}>
-                    <td className="py-0.5 pr-3">
-                      <M>{`\\wh{f}_${i + 1}(x^{\\ast})`}</M>
-                    </td>
-                    <td className="py-0.5 font-mono">
-                      {Number.isFinite(v) ? fmt(v) : "nicht definiert"}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          {/* Die Wertetabelle erst nach dem Auflösen: Aus den vier Werten
+              ließe sich die Spanne sonst durch Subtrahieren ablesen. */}
+          {zeigeSpanne ? (
+            <table className="mt-2 border-collapse text-left">
+              <tbody>
+                {KANDIDATEN.map((k, i) => {
+                  const v = k.f(xStern);
+                  return (
+                    <tr key={k.name} className={an[i] ? "" : "opacity-40"}>
+                      <td className="py-0.5 pr-3">
+                        <M>{`\\wh{f}_${i + 1}(x^{\\ast})`}</M>
+                      </td>
+                      <td className="py-0.5 font-mono">
+                        {Number.isFinite(v) ? fmt(v) : "nicht definiert"}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : null}
           <Verdikt kind={werte.length < 2 ? "warn" : aufKnoten ? "ok" : "neutral"}>
             {werte.length < 2 ? (
               "Zum Vergleichen brauchen wir mindestens zwei eingeschaltete Kurven."

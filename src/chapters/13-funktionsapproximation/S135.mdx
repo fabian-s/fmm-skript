@@ -44,7 +44,10 @@ Um „möglichst glatt" rechenbar zu machen, brauchen wir eine Zahl für die
 Welligkeit einer Funktion. Die :k[zweite Ableitung]{#derivative} $f''$ ist
 groß, wo sich die Steigung schnell ändert, und verschwindet genau für
 Geraden; weil nur die Stärke der Biegung zählt und nicht ihre Richtung,
-quadrieren wir sie und integrieren über das Intervall.
+quadrieren wir sie und integrieren über das Intervall. Das Vorbild ist
+mechanisch: *Spline* hieß die biegsame Leiste, die Zeichner durch feste Punkte
+bogen, und ihre Biegeenergie ist näherungsweise proportional zu diesem
+Integral.
 
 :::definition[#kruemmungsfunktional (Krümmungsfunktional)]
 Für $g \in \Ccal^2[a, b]$ heißt
@@ -58,12 +61,12 @@ das *Krümmungsfunktional* von $g$ auf $[a, b]$.
 
 $J$ ist eine :k[Zielfunktion]{#objective-function} auf einem Funktionenraum,
 und $J(g) = 0$ gilt genau für die affinen Funktionen
-$g(x) = \alpha x + \beta$. Je größer $J(g)$, desto stärker ist die Kurve gekrümmt.
+$g(x) = \alpha x + \beta$. Für $g(x) = c\,x^2$ auf $[0,1]$ ist $g'' = 2c$ und
+$J(g) = 4c^2$: Doppelte Biegung kostet das Vierfache.
 
 Streng genommen misst $J$ nicht die geometrische Krümmung
-$\kappa(x) = |g''(x)| / (1 + g'(x)^2)^{3/2}$; nur für flache Kurven mit
-$|g'| \ll 1$ ist $\kappa \approx |g''|$. Der Name „minimale Krümmung" ist
-trotzdem eingebürgert, gemeint ist immer @eq:kruemmungsfunktional. Dass $J$
+$|g''(x)| / (1 + g'(x)^2)^{3/2}$, die nur für flache Kurven mit $|g'| \ll 1$
+ungefähr $|g''|$ ist. Der Name „minimale Krümmung" ist trotzdem eingebürgert. Dass $J$
 quadratisch ist, macht das Folgende möglich: Quadratische Ziele führen auf
 lineare Gleichungen, wie bei den Kleinsten Quadraten in @kap:kq.
 
@@ -296,6 +299,10 @@ Ansatz für vier Punkte durch.
 An drei Punkten lässt sich @satz:kubische-splines-haben-minimale von Hand
 nachrechnen.
 
+:::abbildung{bild="spline-parabel" breit}
+Links der natürliche Spline $\cgreen{s}$ und die Parabel $\cred{p}$ durch dieselben drei Punkte, kaum zu unterscheiden; rechts die quadrierten zweiten Ableitungen, deren Flächen $J(\cgreen{s}) = 6$ und $J(\cred{p}) = 8$ sind.
+:::
+
 :::beispiel[#drei-punkte-zwei-interpolanten (Drei Punkte, zwei Interpolanten)]
 **Gegeben:** die Punkte $\cblue{(0,0)}$, $\cblue{(1,1)}$, $\cblue{(2,0)}$,
 also $a = 0$, $b = 2$ und Knoten $\corange{x_1 = 0}$, $\corange{x_2 = 1}$,
@@ -351,7 +358,7 @@ $$
 | Spline $\cgreen{s}$ | $6$ |
 | Parabel $\cred{p}$ | $8$ |
 
-Der Spline gewinnt, wie @satz:kubische-splines-haben-minimale es verlangt. Der Überschuss lässt sich
+Der Spline gewinnt (@abb:spline-parabel), wie @satz:kubische-splines-haben-minimale es verlangt. Der Überschuss lässt sich
 mit @eq:eq-13-5-3 sogar benennen: Mit $\cred{h} = \cred{p} - \cgreen{s}$ ist
 $\cred{h''(x)} = -2 + 3x$ auf $[0,1]$ und
 
@@ -368,23 +375,26 @@ $\int_0^2 (\cred{h''})^2 \dx = 2$, und tatsächlich ist $6 + 2 = 8$.
 Weil $\cred{h} = \cred{p} - \cgreen{s}$ an allen drei Stützstellen
 verschwindet, interpoliert jede Mischung $g_t = \cgreen{s} + t\,\cred{h}$
 dieselben Daten, für jedes $t \in \R$. Der Regler fährt diese Schar ab:
-$t = 0$ ist der Spline, $t = 1$ die Parabel des Beispiels. Die Farben tragen
-dieselben Rollen wie im Text.
+$t = 0$ ist der Spline, $t = 1$ die Parabel des Beispiels.
 
 <Schaetzfrage
-  frage="Bei welchem t wird die Krümmungsenergie minimal?"
-  loesung={0}
-  toleranz={0.05}
-  einheit="t"
-  verdeckt={<p>Das Krümmungsintegral der Schar ist J(g_t) = J(s) + t² ∫ (h″)² dx = 6 + 2t², eine nach oben geöffnete Parabel in t. Ihr Minimum liegt bei t = 0, und das ist gerade der Spline.</p>}
+  frage="Bei t = 1 ist J = 8. Wie groß ist J bei t = −1, wenn wir vom Spline aus in die Gegenrichtung gehen?"
+  loesung={8}
+  toleranz={0.25}
+  min={0}
+  max={20}
+  schritt={0.5}
+  verdeckt={<p>Ebenfalls 8. Das Krümmungsintegral der Schar ist J(g_t) = J(s) + t² ∫ (h″)² dx = 6 + 2t² und hängt nur von t² ab: In jeder Richtung weg vom Spline (t = 0) wird die Kurve krummer.</p>}
 >
 <KruemmungsVergleich />
 </Schaetzfrage>
 
 Die zweite Ansicht zeigt, woher der Unterschied kommt: zwei Geradenstücke von
-$\cgreen{s''}$ gegen die Konstante $-2$ von $\cred{p''}$. Wegen
-$\int_0^2 \cgreen{s''}\cred{h''}\dx = 0$ fällt der gemischte Term aus dem
-Integral heraus, und übrig bleibt der quadratische Zuschlag in $t$.
+$\cgreen{s''}$ gegen die Konstante $-2$ von $\cred{p''}$. Lesen wir
+$\int u\,v \dx$ als Skalarprodukt, so besagt $\int_0^2 \cgreen{s''}\cred{h''}\dx = 0$,
+dass $\cgreen{s''}$ und $\cred{h''}$ senkrecht aufeinander stehen, und
+$J(g_t) = 6 + 2t^2$ ist der Satz des Pythagoras wie im Beweis von
+@satz:kq-loesung-als-projektion.
 :::
 
 Über die Approximationsgüte sagt @satz:kubische-splines-haben-minimale

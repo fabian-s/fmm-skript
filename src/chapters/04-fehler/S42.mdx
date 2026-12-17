@@ -18,6 +18,10 @@ ungenau, Daten wurden gerundet gespeichert, und schon das Ablegen einer reellen 
 :k[Rundungsfehler]{#rounding-error} von der Größenordnung der
 :k[Maschinengenauigkeit]{#machine-epsilon .hilfreich}.
 
+:::abbildung{bild="kondition-mengen" breit}
+Alle Inputs in $E$ sind plausibel. Ist ihr Bild $R = f(E)$ klein wie $E$ (oben), ist das Problem gut konditioniert; ist es groß gegen $E$ (unten), schlecht, und das Bild des gestörten Inputs $\wt{\bx}$ kann weit von $f(\bx)$ entfernt liegen.
+:::
+
 Wie stark sich solche Inputfehler im Ergebnis niederschlagen, ist eine Eigenschaft des
 *Problems* $f$, noch bevor ein Algorithmus ins Spiel kommt. Stellen wir uns die Menge aller Inputs vor, die
 wir von $\bx$ nicht unterscheiden können, weil ihr relativer Fehler unter einer
@@ -29,7 +33,7 @@ $$
 
 Jeder Punkt in $E$ ist ein plausibler Input, also ist jeder Punkt der Bildmenge
 $R = f(E)$ ein plausibles Ergebnis. Ist $R$ *groß* im Vergleich
-zu $E$, macht $f$ aus kleinen Eingabestörungen große
+zu $E$ (@abb:kondition-mengen), macht $f$ aus kleinen Eingabestörungen große
 Ergebnisänderungen. Wir nennen das Problem dann
 *schlecht konditioniert*. Kein Algorithmus kann das
 reparieren, denn er sieht nur $\wt{\bx}$ und kann nicht wissen, welcher Punkt
@@ -38,18 +42,18 @@ von $E$ der „wahre" Input war.
 ### Ein Warnbeispiel: der Kehrwert :id[ein-warnbeispiel-der-kehrwert]
 
 :::beispiel[#kehrwert-nahe-null (Kehrwert nahe null)]
-Sei $f(x) = x^{-1}$ mit Input $x = 10^{-17}$, und sei der gestörte
-Input $\wt{x} = x + \cred{\eps}$ mit
-$\cred{\eps} \in \left(-10^{-17},\, 10^{-17}\right)$. Dann durchläuft
-$\wt{x}$ das Intervall $\left(0,\, 2 \cdot 10^{-17}\right)$ und
+Sei $f(x) = x^{-1}$ mit Input $x = 0{,}01$, gemessen mit einem Fehler von
+höchstens $\pm 0{,}01$: Der gestörte Input ist $\wt{x} = x + \cred{\eps}$ mit
+$\cred{\eps} \in \left(-0{,}01;\, 0{,}01\right)$. Dann durchläuft
+$\wt{x}$ das Intervall $\left(0;\, 0{,}02\right)$ und
 damit
 
 $$
-f(\wt{x}) = \frac{1}{\wt{x}} \in \left( \tfrac{1}{2} \cdot 10^{17},\, \infty \right).
+f(\wt{x}) = \frac{1}{\wt{x}} \in \left( 50,\, \infty \right).
 $$
 
 Der Output kann also um *Größenordnungen* vom wahren Wert
-$f(x) = 10^{17}$ abweichen. Den relativen Outputfehler erhalten wir so (die Störung
+$f(x) = 100$ abweichen. Den relativen Outputfehler erhalten wir so (die Störung
 $\cred{\eps}$ in Rot):
 
 $$
@@ -65,9 +69,9 @@ $$
 Der *relative Outputfehler* ist also der *relative Inputfehler*, multipliziert mit dem
 *Verstärkungsfaktor*
 $\corange{|x| / |x + \cred{\eps}|}$. Für
-$\cred{\eps} \to -10^{-17}$ wächst dieser Faktor über alle Grenzen;
+$\cred{\eps} \to -0{,}01$ wächst dieser Faktor über alle Grenzen;
 insgesamt durchläuft der relative Outputfehler das gesamte Intervall
-$[0, \infty)$, obwohl die Störung absolut winzig ist: $|\cred{\eps}| < 10^{-17}$.
+$[0, \infty)$, obwohl die Störung absolut klein ist: $|\cred{\eps}| < 0{,}01$.
 Relativ zu $x$ kann sie allerdings bis zu 100 % betragen.
 :::
 
@@ -113,10 +117,19 @@ wir $\|\bx\|\ne0$ und $\|f(\bx)\|\ne0$ voraus.
 
 :::bemerkung[#wie-lesen-wir-das (Wie lesen wir das?)]
 
-- Der Limes superior läuft über alle Richtungen, aus denen Störungen gegen
-  null gehen: $\kappa$ ist der größte Verstärkungsfaktor *im Grenzfall*
-  verschwindender Störungen. Konditionszahlen sind also lokale Größen; sie
-  hängen vom Problem $f$ und von der Stelle $\bx$ ab.
+- Der Bruch ist der Verstärkungsfaktor einer einzelnen Störung $\bh$. Der Limes
+  superior nimmt davon das :k[Supremum]{#supremum} über alle Störungen mit
+  $\|\bh\| \le r$, in allen Richtungen, und lässt dann $r \to 0$ gehen: $\kappa$ ist
+  der größte Verstärkungsfaktor *im Grenzfall* verschwindender Störungen. Für kleine
+  Inputfehler gilt damit die Faustformel
+
+  $$
+  \frac{\|f(\wt{\bx})-f(\bx)\|}{\|f(\bx)\|}
+  \;\lesssim\; \kappa_{rel}(f,\bx) \cdot \frac{\|\wt{\bx}-\bx\|}{\|\bx\|}.
+  $$
+
+- Konditionszahlen sind lokale Größen: Sie hängen vom Problem $f$ und von der
+  Stelle $\bx$ ab.
 
 - Meist ist $\kappa_{rel}$ die relevantere Größe: Gleitkommarechnung
   erzeugt *relative* Fehler (@sec:fehlermasse), und relative Fehler
@@ -244,10 +257,10 @@ Mit @satz:kondition-differenzierbarer-funktionen können wir das Warnbeispiel au
 
 :::beispiel[#der-kehrwert-aufgeloest (Der Kehrwert, aufgelöst)]
 Für $f(x) = x^{-1}$ ist $f'(x) = -x^{-2}$, also an der Stelle
-$x = 10^{-17}$:
+$x = 0{,}01$:
 
 $$
-\kappa_{abs} = \left| f'(x) \right| = \frac{1}{x^2} = 10^{34}, \qquad \kappa_{rel} = \frac{\left| f'(x) \right| \, |x|}{\left| f(x) \right|} = \frac{x^{-2} \cdot x}{x^{-1}} = 1.
+\kappa_{abs} = \left| f'(x) \right| = \frac{1}{x^2} = 10^{4}, \qquad \kappa_{rel} = \frac{\left| f'(x) \right| \, |x|}{\left| f(x) \right|} = \frac{x^{-2} \cdot x}{x^{-1}} = 1.
 $$
 
 Absolut gemessen ist das Problem also extrem sensitiv, relativ gemessen gut
@@ -255,7 +268,7 @@ konditioniert: Asymptotisch wird ein relativer Inputfehler
 von 0,1 % zu einem relativen Outputfehler von ebenfalls 0,1 %. Der große Fehler in
 @beispiel:kehrwert-nahe-null entsteht, weil die Störungen dort *relativ zu* $x$
 nicht klein waren (bis zu 100 %): Ein absoluter Fehler fester Größe, etwa ein
-additiver Messfehler, bedeutet bei winzigem $x$ eine riesige relative
+additiver Messfehler, bedeutet bei kleinem $x$ eine große relative
 Störung. *Welche* Konditionszahl zählt, hängt also davon ab, welche
 Fehlerart im Input unvermeidbar ist.
 :::
@@ -270,10 +283,37 @@ fehlerbehaftete Input ist. Als Problem geschrieben:
 $f(\bx) = \bA^{-1} \bx = \by$; die
 :k[Inverse]{#matrix-inverse} bezeichnet hier nur die Lösungsabbildung
 und ist keine Empfehlung, sie auszurechnen. Wie empfindlich reagiert die
-Lösung $\by$ auf Störungen von $\bx$? Die Antwort führt auf
+Lösung $\by$ auf Störungen von $\bx$? In der Statistik stellt sich die Frage etwa
+bei den :k[Normalengleichungen]{#normal-equations} der Regression: Sind zwei Regressoren
+hoch korreliert, ist eine Zeile der Matrix fast ein Vielfaches der anderen, wie im
+folgenden System.
+
+:::abbildung{bild="fast-parallele-geraden"}
+Jede Gleichung des Systems ist eine Gerade: $y_1 + y_2 = 2$ (schwarz) und $y_1 + 1{,}05\,y_2 = 2{,}05$ (blau) sind fast parallel und schneiden sich in $\by = (1;\ 1)$. Ändern wir die rechte Seite der zweiten Gleichung auf $2{,}10$, rückt die blaue Gerade nur um $0{,}034$ zur roten (gestrichelt; Lupe: achtfach vergrößert), der Schnittpunkt aber um $\sqrt2 \approx 1{,}41$ nach $\wt{\by} = (0;\ 2)$.
+:::
+
+:::beispiel[#lgs-kleine-stoerung-grosse-wirkung (Kleine Störung, große Wirkung)]
+Das System
+
+$$
+\begin{pmatrix} 1 & 1 \\ 1 & 1{,}05 \end{pmatrix} \by = \begin{pmatrix} 2 \\ 2{,}05 \end{pmatrix}
+$$
+
+hat die Lösung $\by = (1;\ 1)^\top$. Ändern wir die zweite Komponente der rechten
+Seite von $2{,}05$ auf $2{,}10$, ist die Lösung $\wt{\by} = (0;\ 2)^\top$
+(Probe: $0 + 2 = 2$ und $0 + 1{,}05 \cdot 2 = 2{,}10$). In der euklidischen Norm
+beträgt der relative Inputfehler $0{,}05 / \|(2;\ 2{,}05)^\top\|_2 \approx 1{,}7\,\%$,
+der relative Outputfehler $\|(-1;\ 1)^\top\|_2 / \|(1;\ 1)^\top\|_2 = 100\,\%$: eine
+Verstärkung um den Faktor $57$. Geometrisch beschreiben die beiden Gleichungen zwei
+fast parallele Geraden (@abb:fast-parallele-geraden). Verschieben wir eine davon ein wenig, wandert der Schnittpunkt
+weit.
+:::
+
+Wie groß kann dieser Faktor werden? Die Antwort gibt
 die :d[*Konditionszahl der Matrix*]{#eigenschaften-konditionszahl-einer-matrix}
 $\kappa(\bA) = \left\| \bA \right\| \left\| \bA^{-1} \right\|$
-aus @sec:matrix-spur-norm/eigenschaften.
+aus @sec:matrix-spur-norm/eigenschaften. Dort hieß das System $\bA\bx = \bb$; hier heißt
+die rechte Seite $\bx$, weil sie der Input ist.
 
 :::satz[#kondition-der-loesung-eines-lgs (Kondition der Lösung eines LGS)]
 Sei $\bA \in \R^{n \times n}$ invertierbar und
@@ -361,11 +401,11 @@ und für welche nicht?
 <LgsKonditionWidget />
 
 Beide Tafeln zeigen dieselbe Störung, einmal vor und einmal nach dem Lösen. In der
-Voreinstellung ($\bA = \begin{pmatrix} 1 & 1 \\ 1 & 1{,}05 \end{pmatrix}$,
-$\bx = (2;\ 2{,}05)^\top$, also $\by = (1;\ 1)^\top$) schöpft
+Voreinstellung (das System aus @beispiel:lgs-kleine-stoerung-grosse-wirkung) schöpft
 $\kappa_{rel}(f, \bx) \approx 82{,}0$ die Schranke
 $\corange{\kappa(\bA)} \approx 82{,}0$ zu 99,99 % aus: Aus 5 % Inputfehler werden
-410 % Outputfehler, aus dem kleinen roten Kreis links wird die lange Nadel rechts. Ziehen wir
+410 % Outputfehler, aus dem roten Kreis wird eine Nadel. Der rote Punkt $\wt{\bx}$ zeigt
+die Störung aus dem Beispiel (Faktor $57$), noch nicht die ungünstigste. Ziehen wir
 $\bx$ dagegen in Richtung $(1;\ -1)^\top$, fällt
 $\kappa_{rel}$ auf $1$, obwohl die Matrix dieselbe bleibt.
 :::
@@ -481,10 +521,10 @@ Fehler nicht größer wird, als das Problem erzwingt.
 :::
 
 :::frage{falsch}
-Die absolute Konditionszahl von $f(x) = 1/x$ ist bei $x = 10^{-17}$
-riesig, also ist das Problem dort in jedem Sinn schlecht konditioniert.
+Die absolute Konditionszahl von $f(x) = 1/x$ ist bei $x = 0{,}01$
+groß, also ist das Problem dort in jedem Sinn schlecht konditioniert.
 
-$\kappa_{abs} = 10^{34}$, aber $\kappa_{rel} = 1$ (@beispiel:der-kehrwert-aufgeloest).
+$\kappa_{abs} = 10^{4}$, aber $\kappa_{rel} = 1$ (@beispiel:der-kehrwert-aufgeloest).
 Welche der beiden zählt, hängt davon ab, welche Fehlerart im Input unvermeidbar ist. Bei
 Gleitkommarechnung sind das *relative* Fehler, und die gibt der Kehrwert
 unverändert weiter.

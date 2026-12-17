@@ -1,0 +1,21 @@
+export const title = "Tschebyscheff-Ungleichung";
+
+{/* Konzept-Tooltip: Tschebyscheff-Ungleichung, aus der Markov-Ungleichung. */}
+
+Die *Tschebyscheff-Ungleichung* (Chebyshev's inequality) schätzt ab, wie oft
+eine Zufallsgröße $X$ weit von ihrem :k[Erwartungswert]{#expected-value}
+abweicht. Für jedes $\eps > 0$ gilt
+
+$$
+\Pr\bigl(|X - \E[X]| \ge \eps\bigr) \;\le\; \frac{\var[X]}{\eps^2} .
+$$
+
+Sie folgt aus der *Markov-Ungleichung* $\Pr(Y \ge a) \le \E[Y]/a$ für
+nichtnegatives $Y$ und $a > 0$, angewandt auf $Y = (X - \E[X])^2$ und
+$a = \eps^2$. Mit $\eps = 2\sigma$, also zwei Standardabweichungen, liefert
+sie die Schranke $1/4$.
+
+Die Ungleichung braucht nur Erwartungswert und :k[Varianz]{#variance} und gilt
+für jede Verteilung. Dafür ist sie oft grob: Bei der Normalverteilung liegt die
+Wahrscheinlichkeit für zwei Standardabweichungen tatsächlich bei etwa
+$0{,}046$.

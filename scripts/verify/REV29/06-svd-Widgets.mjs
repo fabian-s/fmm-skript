@@ -102,7 +102,7 @@ nah(e629.lambda[1], 1.469, 5e-4, "λ₂");
 const s629 = e629.lambda.map((l) => Math.sqrt(l));
 nah(s629[0], 3.087, 5e-4, "σ₁");
 nah(s629[1], 1.212, 5e-4, "σ₂");
-nah(s629[0] / s629[1], 2.547, 5e-4, "σ₁/σ₂ (Zahlfrage S62.mdx:729)");
+nah(s629[0] / s629[1], 2.547, 5e-4, "σ₁/σ₂ (Kopfkommentar S62Rechner.tsx)");
 // v₁ bis aufs Vorzeichen; das Widget zeigt die Wahl (−0,750; −0,662).
 const v1 = e629.v[0].map((x) => -Math.sign(e629.v[0][0]) * x);
 nah(Math.abs(v1[0]), 0.75, 5e-4, "|v₁₁|");

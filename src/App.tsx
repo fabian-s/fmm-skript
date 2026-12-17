@@ -151,7 +151,7 @@ export default function App() {
             </p>
           </div>
 
-          <main id="inhalt" className="mx-auto max-w-3xl px-5 py-8 lg:px-10 lg:py-12">
+          <main id="inhalt" className="fmm-main mx-auto max-w-3xl px-5 py-8 lg:px-10 lg:py-12">
             <header className="mb-10 border-b border-slate-300 pb-6 dark:border-slate-700">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-400">
                 Kapitel {entry.num}
@@ -217,7 +217,7 @@ export default function App() {
               <section
                 key={id}
                 id={`sec-${id}`}
-                className="mb-14 scroll-mt-20 [content-visibility:auto] [contain-intrinsic-size:auto_3000px] lg:scroll-mt-8"
+                className="fmm-section mb-14 scroll-mt-20 [content-visibility:auto] [contain-intrinsic-size:auto_3000px] lg:scroll-mt-8"
               >
                 {/* Zweitanker über den stabilen Schlüssel; der Nummernanker sec-K.k
                     bleibt, weil er öffentlich verlinkt ist. */}

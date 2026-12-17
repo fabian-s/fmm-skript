@@ -73,7 +73,7 @@ werden:
 $$
 \cred{S} = \{\bx \in \R^n \colon \cred{g_i(\bx)} = 0,\ i = 1, \dots, m\}
 \qquad \text{oder} \qquad
-\cred{S} = \{\bx \in \R^n \colon \cred{h_j(\bx)} \le 0,\ j = 1, \dots, p\}
+\cred{S} = \{\bx \in \R^n \colon \cred{h_j(\bx)} \le 0,\ j = 1, \dots, q\}
 $$
 
 oder eine Kombination aus beidem. Die Funktion $\cblue{f}$ heißt
@@ -105,6 +105,12 @@ für lineare Gleichungssysteme (@sec:la-misc/iterative-loeser).
 :::
 
 ### Warum Optimierung?
+
+:::abbildung{bild="ridge-lasso-ecke"}
+Die um den Kleinste-Quadrate-Punkt $\wh{\bbeta}$ wachsende Ellipse berührt die Kreisscheibe (Ridge)
+in einem Randpunkt mit zwei Koordinaten ungleich null, die Raute (Lasso) in ihrer Ecke auf der
+$\beta_1$-Achse.
+:::
 
 :::beispiel[#optimierungsprobleme-in-statistik-und (Optimierungsprobleme in Statistik und maschinellem Lernen)]
 Ein großer Teil beider Fächer besteht daraus, ein Minimum zu suchen.
@@ -147,23 +153,17 @@ Dieselbe Aufgabe lässt sich als beschränktes Problem schreiben,
 
 $$
 \argmin_{\bbeta} \left\|\by - \bX\bbeta\right\|_2^2
-\quad \text{so dass} \quad \cred{\left\|\bbeta\right\|_p \le c} ,
+\quad \text{so dass} \quad \cred{\left\|\bbeta\right\|_p^p \le c} ,
 $$
 
-und daran lässt sich die Geometrie ablesen: Liegt der KQ-Schätzer außerhalb
-der $p$-Norm-Kugel vom Radius $\cred{c}$, so ist die Lösung der Punkt, an dem
+und daran lässt sich die Geometrie ablesen (@abb:ridge-lasso-ecke): Liegt der KQ-Schätzer außerhalb
+der $p$-Norm-Kugel vom Radius $\cred{c^{1/p}}$, so ist die Lösung der Punkt, an dem
 eine um ihn wachsende :k[Niveaumenge]{#level-sets .hilfreich} des
 Kleinste-Quadrate-Verlusts die Kugel zuerst berührt. Bei $p = 1$ ist das oft
 eine Ecke auf einer Achse; deshalb setzt Lasso Koeffizienten exakt auf null
 (@sec:beschraenkt). Zu jeder penalisierten Lösung gehört ein Budget $\cred c$,
 das dieselbe Lösung liefert, umgekehrt aber nur, solange die Nebenbedingung
-bindet (@beispiel:kkt-stationaritaet-fuer-ridge). Im Strafterm steht die
-$p$-te *Potenz* der Norm; für $p = 2$ ist das
-$\lambda\left\|\bbeta\right\|_2^2$, die Form mit der geschlossenen Lösung
-$\wh{\bbeta} = (\bX^\top\bX + \lambda\bI_p)^{-1}\bX^\top\by$ aus
-@beispiel:ridge-regression. In der Nebenbedingung spielt die Potenz keine
-Rolle, weil $\left\|\bbeta\right\|_2 \le c$ und
-$\left\|\bbeta\right\|_2^2 \le c^2$ dieselbe Menge beschreiben.
+bindet (@beispiel:kkt-stationaritaet-fuer-ridge).
 :::
 
 ### Wann hat $f(x) = 0$ überhaupt eine Lösung?
@@ -278,8 +278,18 @@ Als Näherung geben wir die Mitte $\cblue{a} + (\cblue{b} - \cblue{a})/2$ des
 Endintervalls zurück.
 :::
 
-Das $\epsilon$ ist hier die gewünschte Genauigkeit, nicht die Maschinengenauigkeit
-aus @kap:fehler. Wie viele Schritte kostet das?
+Ein Beispiel, das im Rest des Abschnitts wiederkehrt: $f(x) = x^2 - 2$ auf
+$[1, 2]$, also die Suche nach $\sqrt 2 = 1{,}4142$, mit $\cblue{f(1)} = -1$ und
+$\cblue{f(2)} = 2$. Die ersten drei Durchläufe:
+
+| Durchlauf | $\corange{m}$ | $\corange{f(m)}$ | neues Intervall |
+| --- | --- | --- | --- |
+| 1 | $1{,}5$ | $0{,}25 > 0$ | $[1;\ 1{,}5]$ |
+| 2 | $1{,}25$ | $-0{,}44 < 0$ | $[1{,}25;\ 1{,}5]$ |
+| 3 | $1{,}375$ | $-0{,}11 < 0$ | $[1{,}375;\ 1{,}5]$ |
+
+Das $\epsilon$ im Algorithmus ist die gewünschte Genauigkeit, nicht die
+Maschinengenauigkeit aus @kap:fehler. Wie viele Schritte kostet sie?
 
 :::satz[#schrittzahl-der-bisektion (Schrittzahl der Bisektion)]
 Es gelten die Voraussetzungen von @algorithmus:bisektionsverfahren, und das Startintervall sei
@@ -365,8 +375,7 @@ $$
 
 :::::
 
-Ein Beispiel, das im Rest des Abschnitts wiederkehrt: $f(x) = x^2 - 2$ auf
-$[1, 2]$, also die Suche nach $\sqrt 2$. Für $\epsilon = 10^{-6}$ ist
+Im Beispiel auf $[1, 2]$ ist für $\epsilon = 10^{-6}$
 $\log_2(10^6) = 19{,}93$, aufgerundet ergibt das die Schrittzahl. Pro Schritt
 gewinnt die Bisektion genau ein Bit, also $\log_{10} 2 \approx 0{,}301$
 Dezimalstellen; eine weitere gültige Stelle kostet rund $3{,}3$ Schritte. Das
@@ -469,9 +478,9 @@ wechselt zu $f(x) = x^3 - 3x + 1$ auf $[-2, 2]$, wo die Voraussetzung von
 Die Schranke aus @satz:schrittzahl-der-bisektion ist für jedes $\epsilon$
 exakt; der Stepper stellt am Ende die vorhergesagte Schrittzahl neben die
 gebrauchte. Beim zweiten Menüpunkt mit drei Nullstellen in $[-2, 2]$
-entscheidet schon der erste Mittelpunkt, welche wir finden: Weil $f(0) = 1$
-dasselbe Vorzeichen trägt wie $f(2) = 3$, fällt die rechte Hälfte samt zwei
-Nullstellen sofort weg. Eindeutig ist die Lösung hier nicht, weil die strenge
+entscheidet der erste Mittelpunkt, welche wir finden: $f(-2) = -1$ und
+$f(0) = 1$ haben verschiedene Vorzeichen, also $b \leftarrow 0$; die rechte
+Hälfte fällt samt zwei Nullstellen weg. Eindeutig ist die Lösung hier nicht, weil die strenge
 Monotonie aus @satz:existenz-und-eindeutigkeit-einer fehlt.
 :::
 
@@ -508,10 +517,20 @@ $\left|\cblue{x^{(k+1)}} - \cblue{x^{(k)}}\right|$ unter eine vorgegebene
 Schranke fällt.
 :::
 
+:::abbildung{bild="newton-tangente"}
+Zwei Newton-Schritte für $f(x) = x^2 - 2$ ab $x^{(0)} = 2$: Die Tangente im aktuellen Graphpunkt
+trifft die $x$-Achse in der nächsten Iterierten.
+:::
+
 Geometrisch ist $\cblue{x^{(k+1)}}$ der Schnittpunkt der Tangente an $f$ im
-Punkt $\bigl(\cblue{x^{(k)}}, \cblue{f(x^{(k)})}\bigr)$ mit der $x$-Achse. Der
+Punkt $\bigl(\cblue{x^{(k)}}, \cblue{f(x^{(k)})}\bigr)$ mit der $x$-Achse
+(@abb:newton-tangente). Der
 Bruch in @eq:newton-raphson-verfahren-fuer sagt dasselbe in Zahlen: Wir teilen die Höhe, die
 abzubauen ist, durch die Rate, mit der die Tangente sie abbaut.
+
+Für $f(x) = x^2 - 2$ mit $\corange{f'(x)} = 2x$ und $\cblue{x^{(0)}} = 2$ ist
+$\cblue{x^{(1)}} = 2 - 2/4 = 1{,}5$ und
+$\cblue{x^{(2)}} = 1{,}5 - 0{,}25/3 = 1{,}4167$.
 
 ::::vertiefung[Newton-Raphson einmal vollständig durchgerechnet]
 
@@ -540,35 +559,40 @@ $$
 
 Die letzte Spalte pendelt sich bei $1/(2\cgreen{x^\star}) = 0{,}3536$ ein. Die
 Zahl der gültigen Dezimalstellen läuft dabei über $0{,}2$, $1{,}1$, $2{,}6$,
-$5{,}7$ und $11{,}8$: Sie verdoppelt sich in jedem Schritt grob. Zum Vergleich
-brauchte die Bisektion auf demselben Intervall $20$ Schritte für sechs Stellen.
+$5{,}7$ und $11{,}8$: Sie verdoppelt sich in jedem Schritt grob.
 :::
 
 ::::
 
 :::bemerkung[#quadratische-konvergenz (Quadratische Konvergenz)]
-Nahe einer einfachen Nullstelle konvergiert Newton-Raphson *quadratisch*
-(:k[Konvergenzordnung]{#rate-of-convergence .hilfreich}): Mit
-$e_k := \left|\cblue{x^{(k)}} - \cgreen{x^\star}\right|$ verhält sich der Fehler
-des nächsten Schrittes wie das Quadrat des aktuellen,
+Sei $e_k := \left|\cblue{x^{(k)}} - \cgreen{x^\star}\right|$ der Fehler.
+Schrumpft er pro Schritt um einen festen Faktor,
+$e_{k+1} \approx \rho\, e_k$ mit $\rho < 1$, so heißt die Konvergenz *linear*;
+so verhält sich die Fehlerschranke der Bisektion mit $\rho = \tfrac12$.
+Newton-Raphson konvergiert nahe einer *einfachen* Nullstelle, also einer mit
+$\corange{f'(\cgreen{x^\star})} \neq 0$, *quadratisch*
+(:k[Konvergenzordnung]{#rate-of-convergence .hilfreich}): Der Fehler des nächsten
+Schrittes verhält sich wie das Quadrat des aktuellen,
 
 $$
 e_{k+1} \approx C \cdot e_k^2 ,
 $$
 
-mit einer Konstanten $C$, die von $f$ abhängt. Ist $f$ in einer Umgebung einer
-einfachen Nullstelle zweimal stetig differenzierbar, so ist asymptotisch
+mit einer Konstanten $C$, die von $f$ abhängt. Ist $f$ in einer Umgebung der
+Nullstelle zweimal stetig differenzierbar, so ist asymptotisch
 $C = \left|f''(\cgreen{x^\star})\right| / \bigl(2\left|f'(\cgreen{x^\star})\right|\bigr)$,
 für $f(x) = x^2 - 2$ also $2/(2 \cdot 2\sqrt 2) = 0{,}354$. Praktisch heißt
 das: Sobald wir nah genug dran sind, verdoppelt jeder Schritt grob die Zahl der
 richtigen Stellen, und wenige Schritte genügen bis zur Maschinengenauigkeit.
 
-Das Verfahren braucht allerdings die Ableitung, und es konvergiert nur *lokal*:
-Weit weg vom Ziel kann die Tangente irgendwohin zeigen, und die Iteration
-kann divergieren. Außerdem muss die Nullstelle einfach sein. Ist
-$\corange{f'(\cgreen{x^\star})} = 0$, so fällt die Konvergenz auf lineare
-Geschwindigkeit, und ein $\corange{f'(x^{(k)})} = 0$ unterwegs macht den Schritt
-undefiniert. Die Bisektion hat keinen dieser Vorbehalte, braucht aber ein
+Das Verfahren braucht allerdings die Ableitung, und es konvergiert nur *lokal*,
+also nur von Startwerten nahe der Nullstelle aus: Weit weg vom Ziel kann die
+Tangente irgendwohin zeigen, und die Iteration kann divergieren. Außerdem muss
+die Nullstelle einfach sein. Bei $f(x) = x^2$ mit der doppelten Nullstelle $0$
+lautet der Schritt $\cblue{x^{(k+1)}} = \cblue{x^{(k)}}/2$: Der Fehler halbiert
+sich nur noch, die Konvergenz ist linear. Und ein $\corange{f'(x^{(k)})} = 0$
+unterwegs macht den Schritt undefiniert. Die Bisektion hat keinen dieser
+Vorbehalte, braucht aber ein
 Vielfaches an Schritten; in der Praxis kombinieren wir beides: erst klammern,
 dann Newton.
 :::
@@ -601,16 +625,16 @@ Voreinstellung $\cblue{x^{(0)}} = 3$ bei $0{,}3536$ ein. Auf
 $f(x) = x^3 - 3x + 1$ entscheidet der Startpunkt, welche der drei Nullstellen
 wir finden; bei $\cblue{x^{(0)}} = 1{,}05$ ist $\corange{f'} = 0{,}31$, der
 erste Schritt springt nach $4{,}28$, und der Lauf braucht doppelt so viele
-Schritte wie aus einem günstigen Startpunkt. Der Arkustangens hat genau eine
-Nullstelle, doch jenseits einer Schwelle für $\left|\cblue{x^{(0)}}\right|$
-überholt jeder Schritt den vorigen, und die Iterierten laufen auseinander. Die
-Bisektion wäre hier langsam, aber sie divergiert nicht.
+Schritte wie aus einem günstigen Startpunkt. Beim Arkustangens wäre die
+Bisektion langsam, aber sie divergiert nicht.
 :::
 
 :::bemerkung[#von-der-nullstelle-zum-minimum (Von der Nullstelle zum Minimum)]
 Suchen wir das Minimum einer differenzierbaren Funktion $\cblue{f}$, so suchen
 wir eine Nullstelle von $\corange{\nabla f}$
-(@bemerkung:zwei-probleme-ein-werkzeugkasten). Wenden wir
+(@bemerkung:zwei-probleme-ein-werkzeugkasten); für eine Log-Likelihood ist das
+die Scoregleichung der ML-Schätzung
+(@bemerkung:warum-statistik-und-ml-voll-davon-sind). Wenden wir
 @eq:newton-raphson-verfahren-fuer auf diese Funktion an, so steht im Nenner die
 Ableitung des Gradienten, die Hesse-Matrix:
 
@@ -652,6 +676,15 @@ $g(\bx) := \bx - \corange{\gamma} f(\bx)$ ist: Wegen $\corange{\gamma} \neq 0$
 gilt $g(\cgreen{\bx^\star}) = \cgreen{\bx^\star}$ genau dann, wenn
 $f(\cgreen{\bx^\star}) = \bnull$ ist. Fixpunkte von $g$ und Nullstellen von $f$
 sind dasselbe.
+
+Für $f(x) = x^2 - 2$, $\cblue{x^{(0)}} = 2$ und $\corange{\gamma} = 0{,}25$ ist
+$\cblue{x^{(1)}} = 2 - 0{,}25 \cdot 2 = 1{,}5$, dann
+$\cblue{x^{(2)}} = 1{,}5 - 0{,}25 \cdot 0{,}25 = 1{,}4375$ und
+$\cblue{x^{(3)}} = 1{,}4209$. Die Fehler $0{,}586$, $0{,}0858$, $0{,}0233$,
+$0{,}0067$ schrumpfen zuletzt um den Faktor $0{,}29$ pro Schritt, also linear. Mit
+$\cred{\gamma = 1}$ dagegen ist $\cblue{x^{(1)}} = 2 - 2 = 0$ und
+$\cblue{x^{(2)}} = 0 - (-2) = 2$, und die Iteration pendelt für immer zwischen
+$2$ und $0$.
 
 Für affines $f(\bx) = \bA\bx - \bb$ ist @eq:fixpunktiteration-erster-ordnung das
 Richardson-Verfahren aus @sec:la-misc/iterative-loeser, und die dortige
@@ -744,6 +777,13 @@ $\corange{f'(x^\star)} > 0$ voraus. Ist $f$ dort fallend, arbeiten wir mit $-f$,
 das dieselben Nullstellen hat. Deshalb wird $f$ für die Fixpunktiteration oft
 gleich als monoton steigend vorausgesetzt.
 
+Im Beispiel ist $\corange{f'(x^\star)} = 2\sqrt 2 = 2{,}83$, also
+$\corange{\rho} = 0{,}293$ für $\corange{\gamma} = 0{,}25$ und
+$\cred{\rho = 1{,}83}$ für $\gamma = 1$. Null wird $\corange{\rho}$ für
+$\corange{\gamma} = 1/\corange{f'(x^\star)}$: Newton-Raphson wählt diese
+Schrittweite in jedem Schritt neu, mit $\corange{f'(x^{(k)})}$ an Stelle von
+$\corange{f'(x^\star)}$, und ist deshalb schneller als linear.
+
 :::bemerkung[#das-dilemma-der-schrittweite (Das Dilemma der Schrittweite)]
 Die Vor- und Nachteile des Verfahrens hängen an einer einzigen Zahl. Positiv:
 Es ist einfach, funktioniert für multivariates $f$ und braucht keine
@@ -776,9 +816,7 @@ den Gradientenabstieg in @satz:gradientenabstieg-auf-einer-quadrik, mit der
 Jacobi- an Stelle der Hesse-Matrix.
 
 In der Praxis wählen wir $\corange{\gamma_k}$ adaptiv, etwa durch eine
-Liniensuche (@sec:nelder-mead-gradient); die akzeptierten Schrittweiten müssen
-dabei nicht gegen null gehen. Folgen mit $\corange{\gamma_k} \to 0$ spielen erst
-beim stochastischen Gradientenabstieg eine Rolle (@sec:newton-sgd).
+Liniensuche (@sec:nelder-mead-gradient).
 :::
 
 Ab welcher Schrittweite divergiert die Iteration? Drei kleine Systeme zeigen

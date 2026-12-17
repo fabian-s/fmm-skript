@@ -26,8 +26,8 @@ Wir nennen $\corange{\wh{\bx}}$ die :k[*Projektion*]{#projection .hilfreich} von
 $\cblue{\Xcal}$.
 :::
 
-Der Satz gilt ebenso in jedem *vollständigen* Skalarproduktraum; wir brauchen nur den
-endlichdimensionalen Fall.
+Für die abgeschlossene Einheitskreisscheibe und $\bx = (1{,}6;\ 1{,}2)^\top$ ist
+$\corange{\wh{\bx}} = \bx/\left\|\bx\right\| = (0{,}8;\ 0{,}6)^\top$, im Abstand $1$.
 
 :::::vertiefung[Beweisskizze und Voraussetzungen des Projektionstheorems]
 
@@ -296,6 +296,9 @@ $\cblue{\epi(f)}$ eine konvexe Teilmenge des Umgebungsraums
 $\R^n \times \R$ ist.
 :::
 
+Für $f(x) = x^2$ liegen $(-1, 1)$ und $(3, 9)$ im Epigraphen, ihr Mittelpunkt
+$\cgreen{(1, 5)}$ auch, denn $5 \ge f(1) = 1$.
+
 :::bemerkung[#der-definitionsbereich-muss-mitspielen (Der Definitionsbereich muss mitspielen)]
 Dass $\Xcal$ dabei konvex ist, müssen wir nicht eigens fordern: Mit $(\bx, f(\bx))$ und
 $(\by, f(\by))$ liegt im konvexen Epigraphen auch
@@ -366,8 +369,8 @@ Konvexkombination der beiden Punkte damit wieder in $\cblue{\epi(f)}$.
 Für $f\colon \R^n \to \R$ hat @eq:konvexitaet-als-ungleichung eine anschauliche Bedeutung. Die rechte Seite ist der
 Wert, den die Verbindungsstrecke zwischen den Graphenpunkten $(\bx, f(\bx))$ und
 $(\by, f(\by))$ an der Stelle $\cgreen{\lambda\bx + (1-\lambda)\by}$ hat, die linke der
-Funktionswert dort. Die *Sehne* liegt also nie unter dem Graphen; konvexe Funktionen sind in
-diesem Sinn nach oben geöffnet.
+Funktionswert dort, im Beispiel oben $5$ gegen $f(1) = 1$. Die *Sehne* liegt also nie unter
+dem Graphen; konvexe Funktionen sind in diesem Sinn nach oben geöffnet.
 
 Wir nennen $f$ *konkav* (concave), wenn $-f$ konvex ist; für
 konkave Funktionen dreht sich in @eq:konvexitaet-als-ungleichung das Ungleichheitszeichen um, die Sehne liegt nie
@@ -495,14 +498,14 @@ die Menge *unter* dem Graphen konvex ist. Für $f(x) = -x^2$ etwa ist der Epigra
 $(1,-1)$ läuft durch $(0,-1)$, was wegen $-1 < f(0) = 0$ nicht im Epigraphen liegt.
 :::
 
-:::zahlfrage{loesung=1.891 toleranz=0.02}
-Wählen wir im Sehnentest die Doppelmulde in ihrer Voreinstellung $x = -1{,}55$, $y = 1{,}25$.
-Wie dick ist der rote Streifen an seiner stärksten Stelle, also wie weit ragt der Graph über
-die Sehne?
+:::zahlfrage{loesung=3 toleranz=0.01}
+Sei $f(x) = x^2$ mit den Endpunkten $x = -1$ und $y = 3$. Wie weit liegt die Sehne an der
+Stelle $\lambda x + (1-\lambda)y$ mit $\lambda = \tfrac14$ über dem Graphen?
 
-Um $1{,}891$. Das ist die größte Verletzung von @eq:konvexitaet-als-ungleichung auf diesem
-Paar, und mehr braucht es nicht: @satz:konvexitaet-als-ungleichung fordert die Ungleichung für
-alle Paare, ein einziges Gegenbeispiel entscheidet die Frage.
+Um $3$. An der Stelle $-\tfrac14 + \tfrac94 = 2$ hat die Sehne den Wert
+$\tfrac14 \cdot 1 + \tfrac34 \cdot 9 = 7$, der Graph $f(2) = 4$. Für $x^2$ ist diese Lücke
+stets $\lambda(1-\lambda)(x-y)^2$; mit derselben Rechnung wird unten
+@satz:quadratische-funktionen bewiesen.
 :::
 
 ::::
@@ -566,6 +569,11 @@ die strikte Ungleichung.
 
 ::::
 
+:::abbildung{bild="quadrik-sehne" breit}
+Die Sehne zwischen $(\bx, f(\bx))$ und $(\by, f(\by))$ liegt in der Mitte um $1{,}5$ über der
+Fläche.
+:::
+
 :::beispiel[#eine-quadrik-ausgerechnet (Eine Quadrik ausgerechnet)]
 Sei
 $f(\bx) = \bx^\top\bQ\bx + \bb^\top\bx + a$ mit
@@ -587,6 +595,12 @@ f(\bx) &= \begin{pmatrix} 1 & 2 \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 1 \end
 = 6 - 3 + 3 = 6 .
 \end{aligned}
 $$
+
+Damit lässt sich die Lücke zwischen Sehne und Graph vorhersagen (@abb:quadrik-sehne). Zwischen $\bx = (1, 2)^\top$
+und $\by = \bnull$ mit $f(\by) = 3$ hat die Sehne in der Mitte den Wert
+$\tfrac12(6 + 3) = 4{,}5$, die Funktion dort $f(0{,}5;\ 1) = 3$. Die Differenz $1{,}5$ ist
+$\lambda(1-\lambda)\,\bd^\top\bQ\bd = \tfrac14 \cdot (2 \cdot 1^2 + 1 \cdot 2^2)$ aus
+Schritt 1 des Beweises, mit $\bd = \bx - \by$.
 
 Weil $\bQ$ hier diagonal ist, lässt sich $f$ auch als
 $2x_1^2 + x_2^2 + x_1 - 2x_2 + 3$ schreiben, und daran ist die strikte Konvexität ohne
@@ -645,51 +659,51 @@ $\left\|\bx\right\|_2^2 = \bx^\top\bI\bx$, ist dagegen nach @satz:quadratische-f
 strikt konvex, weil $\bI$ positiv definit ist.
 
 :::beispiel[#kleinste-quadrate-und-ridge (Kleinste Quadrate und Ridge)]
-Sei $\bA \in \R^{m \times n}$ die Designmatrix und $\by \in \R^m$ der Beobachtungsvektor. Der
+Sei $\bX \in \R^{n \times p}$ die Designmatrix und $\by \in \R^n$ der Beobachtungsvektor. Der
 :k[Kleinste-Quadrate-Verlust]{#linear-least-squares} lässt sich ausmultiplizieren zu
 
 $$
-f(\bw) = \left\|\bA\bw - \by\right\|^2
-= \bw^\top\!\left(\bA^\top\bA\right)\bw - 2\by^\top\bA\bw + \left\|\by\right\|^2 ,
+f(\bbeta) = \left\|\by - \bX\bbeta\right\|_2^2
+= \bbeta^\top\!\left(\bX^\top\bX\right)\bbeta - 2\by^\top\bX\bbeta + \left\|\by\right\|_2^2 ,
 $$
 
-also zu einer quadratischen Funktion mit $\bQ = \bA^\top\bA$. Diese Matrix ist symmetrisch und
+also zu einer quadratischen Funktion mit $\bQ = \bX^\top\bX$. Diese Matrix ist symmetrisch und
 stets positiv semidefinit, denn
 
 $$
-\bw^\top\!\left(\bA^\top\bA\right)\bw = \left(\bA\bw\right)^\top\!\left(\bA\bw\right)
-= \left\|\bA\bw\right\|^2 \ge 0 .
+\bbeta^\top\!\left(\bX^\top\bX\right)\bbeta = \left(\bX\bbeta\right)^\top\!\left(\bX\bbeta\right)
+= \left\|\bX\bbeta\right\|_2^2 \ge 0 .
 $$
 
 Nach @satz:quadratische-funktionen ist der Kleinste-Quadrate-Verlust deshalb immer konvex, unabhängig von den
 Daten. Deshalb spielten lokale Minima in @kap:kq keine Rolle.
 
-Strikt konvex ist er dagegen nur bei vollem Spaltenrang. Hat $\bA$ zwei gleiche Spalten, etwa
+Strikt konvex ist er dagegen nur bei vollem Spaltenrang. Hat $\bX$ zwei gleiche Spalten, etwa
 
 $$
-\bA = \begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 3 & 3 \end{pmatrix} ,
+\bX = \begin{pmatrix} 1 & 1 \\ 2 & 2 \\ 3 & 3 \end{pmatrix} ,
 \qquad
-\bA^\top\bA = \begin{pmatrix} 14 & 14 \\ 14 & 14 \end{pmatrix} ,
+\bX^\top\bX = \begin{pmatrix} 14 & 14 \\ 14 & 14 \end{pmatrix} ,
 $$
 
-so ist $\bd^\top(\bA^\top\bA)\bd = 0$ für $\bd = (1,-1)^\top$, und entlang dieser Richtung ist
+so ist $\bd^\top(\bX^\top\bX)\bd = 0$ für $\bd = (1,-1)^\top$, und entlang dieser Richtung ist
 $f$ konstant. Die Lösung ist dann nicht eindeutig.
 
 Hier setzt die *Ridge-Regression* an. Sie addiert einen Strafterm,
 
 $$
-f_\lambda(\bw) = \left\|\bA\bw - \by\right\|^2 + \lambda\left\|\bw\right\|^2
-= \bw^\top\!\left(\bA^\top\bA + \lambda\bI\right)\bw - 2\by^\top\bA\bw + \left\|\by\right\|^2 ,
+f_\lambda(\bbeta) = \left\|\by - \bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2
+= \bbeta^\top\!\left(\bX^\top\bX + \lambda\bI\right)\bbeta - 2\by^\top\bX\bbeta + \left\|\by\right\|_2^2 ,
 $$
 
-und für $\lambda > 0$ ist $\bA^\top\bA + \lambda\bI$ positiv definit:
-$\bw^\top(\bA^\top\bA + \lambda\bI)\bw = \left\|\bA\bw\right\|^2 + \lambda\left\|\bw\right\|^2 > 0$
-für $\bw \neq \bnull$. Nach @satz:quadratische-funktionen ist $f_\lambda$ also strikt konvex, und die Lösung ist
-eindeutig, auch bei rangdefizientem $\bA$. Die Rechnung dazu, samt :d[Gradient]{#gradient}, steht in
+und für $\lambda > 0$ ist $\bX^\top\bX + \lambda\bI$ positiv definit:
+$\bbeta^\top(\bX^\top\bX + \lambda\bI)\bbeta = \left\|\bX\bbeta\right\|_2^2 + \lambda\left\|\bbeta\right\|_2^2 > 0$
+für $\bbeta \neq \bnull$. Nach @satz:quadratische-funktionen ist $f_\lambda$ also strikt konvex, und die Lösung ist
+eindeutig, auch bei rangdefizientem $\bX$. Die Rechnung dazu, samt :d[Gradient]{#gradient}, steht in
 @beispiel:ridge-regression.
 
 Der Strafterm hebt dabei alle Eigenwerte um $\lambda$ an und drückt so die
-:k[Konditionszahl]{#condition-number .hilfreich}: Das rangdefiziente $\bA^\top\bA$ von oben hat die
+:k[Konditionszahl]{#condition-number .hilfreich}: Das rangdefiziente $\bX^\top\bX$ von oben hat die
 Eigenwerte $28$ und $0$, $\kappa_2$ ist also unendlich; mit $\lambda = 1$ stehen dort $29$ und
 $1$, und $\kappa_2$ fällt auf $29$.
 :::

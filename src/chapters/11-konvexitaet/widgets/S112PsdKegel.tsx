@@ -57,6 +57,14 @@ import { ref } from "../../numbers.generated";
  * ((a−c)/2)² + b² ≤ 1 (401 × 401 Proben, 0 Abweichungen). Und die gezeichnete
  * blaue Fläche deckt sich über das ganze b-Reglerraster mit dem Kriterium —
  * einschließlich des Falls b = 0, in dem sie der volle Viertelraum ist.
+ *
+ * Phase B (2026-12-16): Der Satz des Abschnitts (Strecke zwischen zwei
+ * PSD-Matrizen bleibt im Kegel) ist jetzt in der 3D-Tafel zu sehen: grüne
+ * Strecke von A zur Einheitsmatrix I = (u, b, s) = (0, 0, 1), abschaltbar.
+ * Die Mitte ½(A + I) hat die Eigenwerte (λ_i(A) + 1)/2 (A und I kommutieren);
+ * Voreinstellung A = (1 1; 1 1): Eigenwerte 0 und 2, Mitte 0,5 und 1,5, also
+ * vom Rand ins Innere. Die Knöpfe der Reihe a = c = 1 tragen den Zusatz
+ * „(b = 0/1/2)", damit die Reihe A_b des Textes erkennbar ist.
  */
 
 const BLAU = FMM_COLORS.blau; // der Kegel und sein Schnitt
@@ -88,8 +96,8 @@ type Vor = { name: string; titel: string; a: number; b: number; c: number };
 const VOREINSTELLUNGEN: Vor[] = [
   { name: "Einheitsmatrix", titel: "positiv definit, im Inneren", a: 1, b: 0, c: 1 },
   { name: "Rang 1", titel: "semidefinit, auf dem Rand", a: 1, b: 1, c: 1 },
-  { name: "Nullzeile", titel: "semidefinit, auf der Kante c = 0", a: 2, b: 0, c: 0 },
   { name: "indefinit", titel: "b zu groß, außerhalb", a: 1, b: 2, c: 1 },
+  { name: "Nullzeile", titel: "semidefinit, auf der Kante c = 0", a: 2, b: 0, c: 0 },
   { name: "negativ definit", titel: "der gespiegelte Kegel", a: -1, b: 0, c: -1 },
 ];
 
@@ -98,6 +106,7 @@ export function PsdKegel() {
   const [b, setB] = useState(1);
   const [c, setC] = useState(1);
   const [sicht, setSicht] = useState<Sicht3D>({ azimuth: 38, elevation: 18 });
+  const [strecke, setStrecke] = useState(true);
 
   const [l1, l2] = eigenwerte(a, b, c);
   const det = a * c - b * b;
@@ -196,8 +205,11 @@ export function PsdKegel() {
   const u = (a - c) / 2;
   const sHalb = (a + c) / 2;
   const punkte3d = useMemo<Punkt3D[]>(
-    () => [{ p: [u, b, sHalb] as Vec3, color: farbeA, r: 4.5, label: "A", onTop: true }],
-    [u, b, sHalb, farbeA],
+    () => [
+      { p: [u, b, sHalb] as Vec3, color: farbeA, r: 4.5, label: "A", onTop: true },
+      ...(strecke ? [{ p: [0, 0, 1] as Vec3, color: GRUEN, r: 4, label: "I", onTop: true }] : []),
+    ],
+    [u, b, sHalb, farbeA, strecke],
   );
   // die Ebene b = const: genau der Schnitt, den die linke Tafel zeigt
   const ebenen3d = useMemo<Ebene3D[]>(
@@ -243,8 +255,12 @@ export function PsdKegel() {
       { pts: hyperbel, color: BLAU, width: 2, onTop: true },
       { pts: spurKreis, color: FMM_COLORS.grau, dash: "4 3", width: 1.4, onTop: true },
       { pts: strahl, color: GRUEN, dash: "5 4", width: 1.6, onTop: true },
+      // die Strecke λA + (1 − λ)I, λ ∈ [0, 1]: der Satz des Abschnitts
+      ...(strecke
+        ? [{ pts: [[u, b, sHalb], [0, 0, 1]] as Vec3[], color: GRUEN, width: 2.6, onTop: true }]
+        : []),
     ];
-  }, [u, b, sHalb]);
+  }, [u, b, sHalb, strecke]);
 
   const setzePreset = (v: Vor) => {
     setA(v.a);
@@ -271,6 +287,8 @@ export function PsdKegel() {
             onClick={() => setzePreset(v)}
           >
             {v.name}
+            {/* die Reihe A_b mit a = c = 1 aus dem Text als Gruppe kenntlich machen */}
+            {v.a === 1 && v.c === 1 ? ` (b = ${fmtDe(v.b, 0)})` : ""}
           </button>
         ))}
       </div>
@@ -399,8 +417,13 @@ export function PsdKegel() {
           <p className="mt-1 max-w-[280px] text-xs text-slate-500 dark:text-slate-400">
             Blau der Rand des Kegels, grau gestrichelt sein Schnitt bei Spur 2, die graue
             Scheibe die Ebene b = {fmtDe(b)} mit der Hyperbel der linken Tafel, grün der
-            Halbstrahl t·A. Ziehen dreht die Ansicht.
+            Halbstrahl t·A, grün durchgezogen die Strecke von A zur Einheitsmatrix I. Ziehen dreht
+            die Ansicht.
           </p>
+          <label className="mt-1 flex items-center gap-2 text-xs">
+            <input type="checkbox" checked={strecke} onChange={(e) => setStrecke(e.target.checked)} />
+            <span>Strecke λA + (1 − λ)I zeigen</span>
+          </label>
         </div>
 
         <div className="min-w-[15rem] grow basis-[15rem] space-y-1 text-sm">
@@ -429,6 +452,16 @@ export function PsdKegel() {
                   {fmtDe(l1)}; {fmtDe(l2)}
                 </td>
               </tr>
+              {strecke && (
+                <tr>
+                  <td className="pr-3" style={{ color: GRUEN }}>
+                    Eigenwerte der Mitte ½(A + I)
+                  </td>
+                  <td className="font-mono text-xs" style={{ color: GRUEN }}>
+                    {fmtDe((l1 + 1) / 2)}; {fmtDe((l2 + 1) / 2)}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -436,8 +469,8 @@ export function PsdKegel() {
 
       {art === "definit" && knappDefinit ? (
         <Verdikt kind="ok" titel="Positiv definit, aber schlecht konditioniert.">
-          Beide Eigenwerte sind positiv, also ist xᵀAx {">"} 0 für jedes x ≠ 0 und A definit im
-          Sinne von {ref("definition:positiv-semidefinit")}. Der kleinere Eigenwert ist mit{" "}
+          Beide Eigenwerte sind positiv, also ist xᵀAx {">"} 0 für jedes x ≠ 0: A ist positiv
+          definit, erst recht semidefinit im Sinne von {ref("definition:positiv-semidefinit")}. Der kleinere Eigenwert ist mit{" "}
           {fmtDe(l1)} aber winzig gegen den größeren ({fmtDe(l2)}): Der Punkt liegt zwar im blauen
           Schnitt, aber dicht am Rand. Cholesky läuft noch durch, verliert dabei jedoch Stellen.
         </Verdikt>
@@ -472,7 +505,7 @@ export function PsdKegel() {
         </Verdikt>
       ) : (
         <Verdikt kind="neutral" titel="Die Nullmatrix.">
-          Alle drei Zahlen sind null. Dann ist xᵀAx = 0 für jedes x, die Bedingung aus
+          Alle drei Zahlen sind null. Dann ist xᵀAx = 0 für jedes x, die Bedingung aus{" "}
           {ref("definition:positiv-semidefinit")} ist mit Gleichheit erfüllt, und A liegt in 𝒫₂, und zwar als Spitze
           des Kegels, in der sich alle Halbstrahlen treffen.
         </Verdikt>

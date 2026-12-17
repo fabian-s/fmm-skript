@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useId } from "react";
 import {
   Aufgabe,
   FMM_COLORS,
@@ -23,7 +23,7 @@ import { ref } from "../../numbers.generated";
  *
  * Eigenbau, kein portierter Code; das Zoom-Muster ist die kanonische Figur zum
  * Ableitungsbegriff (Muster 2 aus design-patterns.md, Victor 2011). Ersetzt die
- * Interaktivität, die aus `S111Merkregel.tsx` herausgenommen wurde (dort steht
+ * Interaktivität, die aus `S105Merkregel.tsx` herausgenommen wurde (dort steht
  * jetzt eine statische Tafel).
  *
  * Gemessen wird die Abweichung von der Geraden in Einheiten der halben
@@ -56,7 +56,7 @@ import { ref } from "../../numbers.generated";
  *               (Quotient 0,7071 = 1/√2), und der Graph verlässt das Fenster
  *               bei w = 0,01 um den Faktor 10 nach oben.
  * Die einseitigen Differenzenquotienten von |x| in 0 sind exakt +1 und −1
- * (geprüft für h = 0,5, 0,01, 10⁻⁸), passend zu Beispiel 10.5.3.
+ * (geprüft für h = 0,5, 0,01, 10⁻⁸), passend zu beispiel:die-betragsfunktion-am-nullpunkt.
  * Auf der Zoomleiter des Reglers (w = 2^(−z), z = 0 … 12, x₀ = 0) steht bei x²
  * genau w (also 1; 0,5; 0,25; … 0,000244), bei |x| auf jeder Stufe 1,00000 und
  * bei √|x| 1; 1,414; 2; 2,828; 4; … 64 — dasselbe Skript, Abschnitt
@@ -113,6 +113,7 @@ const breite = (z: number) => 2 ** -z;
 const Z_MAX = 12;
 
 export function ZoomWidget() {
+  const clipId = `clip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [kurveId, setKurveId] = useState("quadrat");
   const [x0, setX0] = useState(0);
   const [z, setZ] = useState(1);
@@ -194,10 +195,10 @@ export function ZoomWidget() {
       `Die Abweichung von der grünen Geraden beträgt das ${fmt(dRel, 4)}-fache der halben ` +
       `Fensterbreite w. ` +
       `${dRel < 0.05 ? "Auf dieser Zoomstufe ist der Unterschied zwischen Kurve und Gerade kaum noch zu sehen. " : "Noch ist die Krümmung sichtbar. "}` +
-      `Jeder Schritt am Zoomregler halbiert das Fenster und halbiert damit auch diese Zahl; im ` +
+      `Jeder Schritt am Zoomregler halbiert das Fenster und damit ungefähr auch diese Zahl; im ` +
       `Grenzwert geht sie gegen null: ` +
-      `Das ist die Aussage von ${ref("definition:differenzierbarkeit")}, dass der Rest o(h) ist. Die Gerade selbst hat ` +
-      `die Steigung der Ableitung an dieser Stelle, und weil f dort differenzierbar ist, ist f ` +
+      `Das ist die Aussage von ${ref("definition:differenzierbarkeit")}, dass der Rest o(h) ist. Die Steigung der Sehne ` +
+      `nähert sich dabei f′(x₀), und weil f dort differenzierbar ist, ist f ` +
       `nach ${ref("satz:stetigkeit-aus-differenzierbarkeit")} dort auch stetig.`;
   } else if (kurve.art === "knick" && knickInMitte) {
     art = "fail";
@@ -242,8 +243,7 @@ export function ZoomWidget() {
         der Regler „x₀“ verschiebt die Stelle.
       </Aufgabe>
       <p className={`max-w-prose text-xs ${W_MUTED}`}>
-        Blau: die Funktion. Grün: die Sehne durch die beiden Fensterränder, also die Gerade, die im
-        Fenster am besten passt. Rot: die größte Abweichung zwischen beiden, gemessen in Vielfachen
+        Blau: die Funktion. Grün: die Sehne durch die Kurvenpunkte an den beiden Fensterrändern. Rot: die größte Abweichung zwischen beiden, gemessen in Vielfachen
         der halben Fensterbreite w. Das Fenster ist quadratisch, beide Achsen werden beim Zoomen
         gleich gestaucht.
       </p>
@@ -298,7 +298,7 @@ export function ZoomWidget() {
         }}
       >
         <defs>
-          <clipPath id="s111-zoom-clip">
+          <clipPath id={clipId}>
             <rect x={PAD_L} y={0} width={SIZE} height={SIZE} />
           </clipPath>
         </defs>
@@ -309,7 +309,7 @@ export function ZoomWidget() {
         {Math.abs(f0) <= w && (
           <line x1={PAD_L} x2={PAD_L + SIZE} y1={py(0)} y2={py(0)} stroke="var(--w-grid-strong)" strokeWidth={0.8} />
         )}
-        <g clipPath="url(#s111-zoom-clip)">
+        <g clipPath={`url(#${clipId})`}>
           <line
             x1={px(x0 - w)}
             y1={py(sehne(-w))}

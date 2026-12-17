@@ -28,14 +28,20 @@ hochdimensionaler Räume.
 
 ### Fast orthogonale Zufallsvektoren
 
+:::abbildung{bild="zufallswinkel"}
+Dichte des Winkels $\theta$ zwischen zwei unabhängigen Zufallsvektoren mit standardnormalverteilten Einträgen im $\R^n$ (sie ist proportional zu
+$\sin^{n-2}\theta$, hier jeweils auf Höhe $1$ skaliert): flach für $n = 2$, für $n = 10\,000$ eine Nadel bei $90^\circ$.
+:::
+
 In der Ebene sind zwei zufällige Richtungen selten senkrecht: Der Winkel
 zwischen ihnen ist gleichverteilt. Im $\R^n$ mit großem $n$ stehen zwei
 zufällige Vektoren dagegen mit hoher Wahrscheinlichkeit fast senkrecht
 aufeinander. Für unabhängige, standardnormalverteilte $\bs_1, \bs_2 \in \R^n$
 hat der Kosinus des Winkels zwischen ihnen den Erwartungswert $0$ und die
-Varianz $1/n$. Seine Streuung schrumpft also wie $1/\sqrt{n}$: In hohen
-Dimensionen drängt sich der Winkel um $90^\circ$ zusammen, zufällige Richtungen
-sind praktisch :k[orthogonal]{#orthogonality}.
+Varianz $1/n$. Seine Streuung schrumpft also wie $1/\sqrt{n}$ und beträgt bei
+$n = 10\,000$ nur $0{,}01$: In hohen Dimensionen drängt sich der Winkel
+um $90^\circ$ zusammen (@abb:zufallswinkel), zufällige Richtungen sind praktisch
+:k[orthogonal]{#orthogonality}.
 
 :::::vertiefung[Fast-Orthogonalität zufälliger Vektoren]
 
@@ -97,7 +103,7 @@ Beide Werte hängen nicht mehr von $\bv$ ab, gelten also auch unbedingt.
 
 :::schritt
 Wegen $\E[\cos\theta] = 0$ ist $\var[\cos\theta] = \E\left[\cos^2\theta\right] = 1/n$,
-und die Tschebyscheff-Ungleichung liefert
+und die :k[Tschebyscheff-Ungleichung]{#chebyshev-inequality} liefert
 
 $$
 \Pr\left(\left|\cos\theta\right| \ge \frac{t}{\sqrt{n}}\right)
@@ -125,15 +131,24 @@ zwischen $60^\circ$ und $120^\circ$. Die Aussage lebt von großem $n$.
 
 :::::
 
-Ziehen wir $m$ solcher Richtungen und schreiben sie als Zeilen in eine Matrix
-$\bS$, so stehen je zwei Zeilen fast senkrecht aufeinander. Ein
-Orthonormalsystem sind sie deshalb nicht: Für eine Gauss-Zeile
-$\bs_i \sim \Ncal(\bnull, \bI_n/m)$ ist
-$\E\left[\left\|\bs_i\right\|^2\right] = n/m$, bei $n = 10\,000$ und
-$m = 50$ also $200$. Die fast senkrechten Richtungen verdankt $\bS$ der hohen
-Dimension, die passende Skalierung dem Faktor $1/m$ in der Verteilung. Die Abbildung
-$\bx \mapsto \bS\bx$ misst die Länge von $\bx$ dann entlang $m$ zufälliger,
-fast senkrechter Achsen.
+Ziehen wir $m$ solcher Richtungen und schreiben sie als Zeilen
+$\bs_1^\top, \dots, \bs_m^\top$ in eine Matrix $\bS$, so ist die $i$-te
+Komponente von $\bS\bx$ das Skalarprodukt $\bs_i^\top\bx$: Die Abbildung
+$\bx \mapsto \bS\bx$ misst $\bx$ entlang $m$ zufälliger, fast senkrechter
+Achsen. Damit dabei die Länge stimmt, geben wir den Einträgen die Varianz
+$1/m$, also $\bs_i \sim \Ncal(\bnull, \bI_n/m)$. Dann hat
+$\bs_i^\top\bx = \sum_j s_{ij}x_j$ den Erwartungswert $0$ und die Varianz
+$\sum_j x_j^2/m = \left\|\bx\right\|^2/m$. Jedes Quadrat
+$\left(\bs_i^\top\bx\right)^2$ ist also im Mittel $\left\|\bx\right\|^2/m$,
+und die $m$ Quadrate summieren sich zu
+
+$$
+\E\left[\left\|\bS\bx\right\|^2\right] = \left\|\bx\right\|^2 .
+$$
+
+Orthonormal sind die Zeilen nicht:
+$\E\left[\left\|\bs_i\right\|^2\right] = n/m$, bei $n = 10\,000$, $m = 50$
+also $200$.
 
 :::definition[#sketching-matrix-und-skizze (Sketching-Matrix und Skizze)]
 Sei $m < n$. Eine Zufallsmatrix $\bS \in \R^{m \times n}$ heißt
@@ -186,9 +201,7 @@ c(angle(x, y), angle(Sx, Sy))
 #> [1] 0.728 0.735
 ```
 
-Die Einträge sind unabhängig $\Ncal(0, 1/m)$-verteilt, eine Zeile $\bs_i$ hat
-also die Kovarianzstruktur $\E\left[\bs_i\bs_i^\top\right] = \bI_n/m$; diese
-Bedingung brauchen wir gleich. Für diesen Seed weicht der Abstand um rund
+Für diesen Seed weicht der Abstand um rund
 $3\,\%$ ab, der Winkel um rund $1\,\%$, obwohl $99{,}5\,\%$ der
 Dimensionen wegfallen.
 
@@ -212,17 +225,20 @@ keine Garantie für die eine Skizze, mit der wir gerade rechnen.
 :::
 
 ::::quiz
-:::zahlfrage{loesung=10 toleranz=0.2}
-Wie groß ist im Sketching-Widget die eingeblendete Faustregel in Prozent bei $m=50$?
+:::zahlfrage{loesung=200 toleranz=2}
+Bei $m = 50$ zeigt das orange Band die Faustregel $1/\sqrt{2m} = 10\,\%$. Wie
+viele Zeilen $m$ braucht eine Skizze, damit die Faustregel auf $5\,\%$ fällt?
 
-Nach dem Einblenden zeigt das orange Band $1/\sqrt{2m} = 10\,\%$.
+$m = 200$: Aus $1/\sqrt{2m} = 0{,}05$ folgt $2m = 400$.
 :::
 ::::
 
 ### Der Einbettungssatz
 
-Der folgende Satz macht das präzise. Sein Beweis braucht nur Erwartungswert,
-Varianz und die Tschebyscheff-Ungleichung.
+Wie groß muss $m$ sein, damit eine Skizze die Länge eines Vektors mit
+vorgegebener Sicherheit trifft? Der Beweis des folgenden Satzes braucht nur
+Erwartungswert, Varianz und die Tschebyscheff-Ungleichung
+$\Pr\left(\left|Z - \E[Z]\right| \ge t\right) \le \var[Z]/t^2$.
 
 :::satz[#zufaellige-einbettung-eines-festen (Zufällige Einbettung eines festen Vektors)]
 Sei $\bS \in \R^{m \times n}$ eine Zufallsmatrix, deren Zeilen
@@ -250,6 +266,13 @@ $$ {#eq-zufaellige-einbettung-eines-festen-3}
 \corange{\eps} = \sqrt{\frac{K}{\delta m}} .
 $$
 :::
+
+Die erste Bedingung sorgt dafür, dass $\left\|\bS\bx\right\|^2$ im Mittel
+stimmt; die zweite begrenzt die
+Streuung um dieses Mittel. Mit Wahrscheinlichkeit $1 - \delta$ liegt das
+Längenquadrat dann um höchstens den Anteil $\corange{\eps}$ daneben.
+$\corange{\eps}$ fällt wie $1/\sqrt{m}$, und die Dimension $n$ kommt in der
+Schranke höchstens über $K$ vor.
 
 :::::vertiefung[Beweis des Einbettungssatzes]
 
@@ -420,16 +443,6 @@ Aussage nicht gelten. $\bS$ hat höchstens :k[Rang]{#rank .hilfreich} $m < n$, b
 also einen nichttrivialen :k[Kern]{#kernel .hilfreich}, und für ein $\bx \neq \bnull$ mit
 $\bS\bx = \bnull$ ist @eq:zufaellige-einbettung-eines-festen-3 verletzt, wie
 auch immer $\bS$ ausgefallen ist.
-
-Gleichmäßige Aussagen sind trotzdem möglich, aber nur auf einem
-:k[Unterraum]{#subspace} kleiner Dimension und mit etwas größerem $m$ (*Subspace
-Embeddings*): Wir kontrollieren endlich viele Richtungen eines feinen Netzes und
-übertragen das Ergebnis per Vereinigungsschranke auf den ganzen Unterraum.
-Solche simultanen Garantien braucht etwa das gesketchte
-Kleinste-Quadrate-Problem (@algorithmus:sketching-fuer-ein-kq-problem). Dort
-hängt der Minimierer selbst von $\bS$ ab, und die Skizze muss alle Vektoren des
-von den Spalten von $\bA$ und $\bb$ aufgespannten Unterraums gleichzeitig gut
-treffen.
 :::
 
 ### Drei Bauarten von Sketching-Matrizen
@@ -463,8 +476,8 @@ $$
 also ebenfalls $K = 3$. Der praktische Vorteil gegenüber Gauss liegt im
 Erzeugen und Speichern: ein Bit pro Eintrag.
 
-**Subsampling.** $\bs_i = \sqrt{n/m}\,\be_{K_i}$ mit
-$K_i \sim \unif\{1, \dots, n\}$, die Skizze greift also $m$ zufällige
+**Subsampling.** $\bs_i = \sqrt{n/m}\,\be_{J_i}$ mit
+$J_i \sim \unif\{1, \dots, n\}$, die Skizze greift also $m$ zufällige
 Koordinaten heraus und skaliert sie. Auch hier ist
 $\E\left[\bs_i\bs_i^\top\right] = \frac{n}{m}\cdot\frac{1}{n}\bI_n = \bI_n/m$.
 Das vierte Moment sieht aber anders aus:
@@ -508,7 +521,7 @@ einmal für ein einzelnes Produkt $\bS\bx$.
 - **Subsampling** wählt $m$ zufällige Koordinaten und ist damit extrem
   schnell; die Qualität hängt aber an den Daten
   (@beispiel:gauss-rademacher-subsampling).
-- **SRHT** verbindet beides. Die Matrix wird nicht explizit gespeichert,
+- **SRHT** (*Subsampled Randomized Hadamard Transform*) verbindet beides. Die Matrix wird nicht explizit gespeichert,
   sondern durch eine schnelle Transformation angewendet, daher die
   $O(n \log n)$ in der Tabelle. Neben den $m$ gezogenen Indizes gehören $n$
   Vorzeichen zur Transformation; sie werden gespeichert oder reproduzierbar
@@ -541,14 +554,7 @@ einmal für ein einzelnes Produkt $\bS\bx$.
 Schneller wird ein Algorithmus allerdings nur, wenn sich $\bS\bx$ schnell
 berechnen lässt. Bei einer dichten Gauss-Matrix kostet $\bS\bx$ schon $O(mn)$
 Operationen, und dann kann die Skizze teurer sein als das Problem, das sie
-vereinfachen soll. Subsampling zieht nur $m$ Komponenten von $\bx$ heraus und
-kostet $O(m)$, taugt nach @beispiel:gauss-rademacher-subsampling aber nur für
-gestreute Information. Schnelle Anwendung und sehr gute Qualität verbindet die
-*Subsampled Randomized Hadamard Transform* (SRHT): $\bS$ wird nicht
-gespeichert, sondern über eine schnelle Transformation angewendet. Die
-vollständige Hadamard-Transformation kostet $O(n\log n)$ Rechenschritte;
-beschnittene (pruned) Varianten kommen unter zusätzlichen
-Implementationsannahmen mit weniger aus.
+vereinfachen soll.
 
 ::::vertiefung[Sketching für ein Kleinste-Quadrate-Problem]
 :::algorithmus[#sketching-fuer-ein-kq-problem (Sketching für ein KQ-Problem)]
@@ -568,6 +574,17 @@ Schritt 2: Eine dichte Gauss-Matrix braucht dort $O(mnp)$ Operationen, und
 wegen $m > p$ ist das mehr als die $O(np^2)$, die wir sparen wollten. Erst
 mit schnell anwendbaren Skizzen wie der SRHT geht die Rechnung auf.
 :::
+
+Für alle $\bx$ zugleich gilt @satz:zufaellige-einbettung-eines-festen nicht
+(@bemerkung:ein-fester-vektor-ist-nicht-jeder-vektor). Gleichmäßige Aussagen
+sind trotzdem möglich, aber nur auf einem Unterraum kleiner Dimension und mit etwas größerem $m$ (*Subspace
+Embeddings*): Wir kontrollieren endlich viele Richtungen eines feinen Netzes und
+übertragen das Ergebnis per Vereinigungsschranke auf den ganzen Unterraum.
+Solche simultanen Garantien braucht etwa das gesketchte
+Kleinste-Quadrate-Problem (@algorithmus:sketching-fuer-ein-kq-problem). Dort
+hängt der Minimierer selbst von $\bS$ ab, und die Skizze muss alle Vektoren des
+von den Spalten von $\bA$ und $\bb$ aufgespannten Unterraums gleichzeitig gut
+treffen.
 ::::
 
 ### Wie klein darf $m$ sein?
@@ -591,7 +608,9 @@ Punktepaares mit Wahrscheinlichkeit $95\,\%$ auf $10\,\%$ genau erhalten,
 gemessen im Quadrat der Länge, in der Länge selbst auf rund $5\,\%$. Der
 Speicher sinkt von $10\,000$ auf $6000$ Zahlen je Punkt, und eine einzelne
 Distanzberechnung kostet statt $O(n)$ nur noch $O(m)$ Operationen, beide Male
-ein Gewinn um den Faktor $n/m \approx 1{,}7$. Typische Anwendungen sind die Suche
+ein Gewinn um den Faktor $n/m \approx 1{,}7$. In
+@eq:dimensionsreduktion-mit-matrix-sketching kommt $n$ aber nicht vor: Für
+$n = 10^6$ genügten dieselben $6000$ Zeilen, und der Faktor wäre $167$. Typische Anwendungen sind die Suche
 nach nächsten Nachbarn und die Clusteranalyse in hohen Dimensionen: Beide
 berühren die Daten fast nur über Abstände, und die bleiben unter der Skizze
 erhalten.
@@ -611,7 +630,10 @@ also die Verlässlichkeit eines Münzwurfs. Für Gauss-Skizzen ist das viel zu
 pessimistisch, denn dort lässt sich exakt rechnen. Ist $\bz \in \R^n$ fest, so
 sind die $m$ Komponenten $\bs_i^\top\bz$ von $\bS\bz$ unabhängig
 $\Ncal(0, \left\|\bz\right\|^2/m)$-verteilt; damit ist
-$\left\|\bS\bz\right\|^2/\left\|\bz\right\|^2$ genau $\chi^2_m/m$-verteilt.
+$\left\|\bS\bz\right\|^2/\left\|\bz\right\|^2$ genau $\chi^2_m/m$-verteilt,
+mit Erwartungswert $1$ und Varianz $2/m$. Beim Wurzelziehen halbiert sich die
+relative Streuung; daher die Faustregel $\tfrac{1}{2}\sqrt{2/m} = 1/\sqrt{2m}$
+für die Länge.
 Die Verteilungsfunktion verlangt für $\corange{\eps} = 0{,}1$ und
 $\delta = 0{,}05$ nur $m = 768$ Zeilen; Tschebyscheff fordert das Achtfache.
 Auch die Ziehung aus @beispiel:sketching-zweier-vektoren-mit-10-000 lässt sich

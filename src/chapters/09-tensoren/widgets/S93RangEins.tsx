@@ -2,10 +2,10 @@ import { useState, type ReactNode } from "react";
 import { Aufgabe, DragHandle, FMM_COLORS, MatrixDisplay, Slider, useDrag, Verdikt, fmtDe } from "../../../lib";
 
 /**
- * Einsicht: A = v wᵀ arbeitet in zwei Schritten: wᵀx misst x zu einer Zahl,
- * danach legt die Multiplikation mit v das Ergebnis Ax auf span(v). Genau
+ * Einsicht: M = v wᵀ arbeitet in zwei Schritten: wᵀx misst x zu einer Zahl,
+ * danach legt die Multiplikation mit v das Ergebnis Mx auf span(v). Genau
  * w⊥ wird im ersten Schritt zu null und ist daher der Kern.
- * Farbrollen: v und im(A) blau, w und ker(A) grün, x grau, Ax orange.
+ * Farbrollen: v und im(M) blau, w und ker(M) grün, x grau, Mx orange.
  * Provenienz: Eigenbau. Verifizierte Zahlen: Für v=(1,1), w=(1,0),
  * x=(1,3;0,3) ist A=((1,0),(1,0)), wᵀx=1,3 und Ax=(1,3;1,3);
  * für x=(0;1,2) gilt wᵀx=0 und Ax=0.
@@ -69,7 +69,7 @@ function FaktorAnzeige({ v, w, A }: { v: Vektor2; w: Vektor2; A: number[][] }) {
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm" aria-label="Faktoren und aktuelle Rang-eins-Matrix">
       <div><span style={{ color: BLAU }}>v = </span><MatrixDisplay value={[[v[0]], [v[1]]]} /></div>
       <div><span style={{ color: GRUEN }}>w = </span><MatrixDisplay value={[[w[0]], [w[1]]]} /></div>
-      <div><span>A = vwᵀ = </span><MatrixDisplay value={A} /></div>
+      <div><span>M = vwᵀ = </span><MatrixDisplay value={A} /></div>
     </div>
   );
 }
@@ -120,11 +120,11 @@ export function RangEinsExplorer() {
 
   return (
     <div className="space-y-3">
-      <Aufgabe>Ziehen wir nur x: Zuerst lesen wir die Zahl wᵀx ab, dann das daraus entstehende Ax.</Aufgabe>
+      <Aufgabe>Ziehen wir nur x: Zuerst lesen wir die Zahl wᵀx ab, dann das daraus entstehende Mx.</Aufgabe>
 
       <div className="mx-auto max-w-xl rounded-md border border-slate-200 bg-white/60 p-3 dark:border-slate-700 dark:bg-slate-900/30">
         <FaktorAnzeige v={v} w={w} A={A} />
-        <div className="mt-3 grid gap-2 sm:grid-cols-2" aria-label="Die zwei Rechenschritte von A x">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2" aria-label="Die zwei Rechenschritte von M x">
           <div className="rounded-md border-l-4 border-emerald-600 bg-slate-50 p-2 dark:bg-slate-800/60">
             <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: GRUEN }}>1 · Messen</div>
             <div className="mt-1 font-mono text-sm tabular-nums">
@@ -135,7 +135,7 @@ export function RangEinsExplorer() {
           <div className="rounded-md border-l-4 border-orange-500 bg-slate-50 p-2 dark:bg-slate-800/60">
             <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: ORANGE }}>2 · Auf v ablegen</div>
             <div className="mt-1 font-mono text-sm tabular-nums">
-              Ax = {fmtDe(skalar, 2)} · v
+              Mx = {fmtDe(skalar, 2)} · v
               <span className="ml-2 font-semibold" style={{ color: ORANGE }}>= ({fmtDe(Ax[0], 2)}; {fmtDe(Ax[1], 2)})ᵀ</span>
             </div>
           </div>
@@ -147,8 +147,8 @@ export function RangEinsExplorer() {
         className="mx-auto block h-auto w-full max-w-[27rem] overflow-hidden"
         role="img"
         aria-label={kernExakt
-          ? "Der Eingabevektor x liegt exakt im gestrichelten Kern; das Ergebnis A x ist der Nullvektor."
-          : "Der Eingabevektor x wird auf einen Vektor A x entlang der blauen Bildgeraden abgebildet."}
+          ? "Der Eingabevektor x liegt exakt im gestrichelten Kern; das Ergebnis M x ist der Nullvektor."
+          : "Der Eingabevektor x wird auf einen Vektor M x entlang der blauen Bildgeraden abgebildet."}
         {...zieh.svgProps}
       >
         <line x1="54" y1="150" x2="246" y2="150" stroke="var(--w-axis)" />
@@ -184,8 +184,8 @@ export function RangEinsExplorer() {
         <line x1="150" y1="150" x2={px(AxImBild[0])} y2={py(AxImBild[1])} stroke={ORANGE} strokeWidth="4" />
         <circle cx={px(AxImBild[0])} cy={py(AxImBild[1])} r="3.5" fill={ORANGE} />
 
-        <text x="158" y="69" fill={GRUEN} fontSize="10">ker A = w⊥</text>
-        <text x="190" y="223" fill={BLAU} fontSize="10">im A = span(v)</text>
+        <text x="158" y="69" fill={GRUEN} fontSize="10">ker M = w⊥</text>
+        <text x="190" y="223" fill={BLAU} fontSize="10">im M = span(v)</text>
         <text x={px(w[0]) + 6} y={py(w[1]) + 13} fill={GRUEN} fontSize="11">w</text>
         <text x={px(v[0]) + 6} y={py(v[1]) - 6} fill={BLAU} fontSize="11">v</text>
         <text x={px(x[0]) + 6} y={py(x[1]) - 6} fill="var(--w-text)" fontSize="11">x</text>
@@ -196,7 +196,7 @@ export function RangEinsExplorer() {
           fill={ORANGE}
           fontSize="11"
         >
-          {AxAusserhalb ? "Ax (außerhalb)" : "Ax"}
+          {AxAusserhalb ? "Mx (außerhalb)" : "Mx"}
         </text>
         <DragHandle x={px(x[0])} y={py(x[1])} farbe={GRAU} aktiv={zieh.dragging === "x"} {...zieh.handleProps("x")} />
       </svg>
@@ -231,14 +231,14 @@ export function RangEinsExplorer() {
 
       <Verdikt kind={nullFaktor ? "warn" : kurzerFaktor ? "warn" : kernExakt ? "ok" : kernNah ? "neutral" : "neutral"}>
         {nullFaktor
-          ? "Einer der beiden Faktoren ist der Nullvektor: A ist dann die Nullmatrix, hat Rang 0 und ist keine Rang-1-Matrix."
+          ? "Einer der beiden Faktoren ist der Nullvektor: M ist dann die Nullmatrix, hat Rang 0 und ist keine Rang-1-Matrix."
           : kurzerFaktor
-            ? `Beide Faktoren sind ungleich null, A = v wᵀ hat also weiterhin Rang 1 – aber mit ‖v‖ = ${fmtDe(norm(v), 2)} und ‖w‖ = ${fmtDe(norm(w), 2)} ist einer davon so kurz, dass im Maßstab des Bildes kaum noch etwas zu sehen ist.`
+            ? `Beide Faktoren sind ungleich null, M = v wᵀ hat also weiterhin Rang 1 – aber mit ‖v‖ = ${fmtDe(norm(v), 2)} und ‖w‖ = ${fmtDe(norm(w), 2)} ist einer davon so kurz, dass im Maßstab des Bildes kaum noch etwas zu sehen ist.`
             : kernExakt
-              ? `1. Messen: wᵀx = 0 exakt. 2. Auf v ablegen: Ax = 0 · v = 0. Genau deshalb gehört x zum Kern.`
+              ? `1. Messen: wᵀx = 0 exakt. 2. Auf v ablegen: Mx = 0 · v = 0. Genau deshalb gehört x zum Kern.`
               : kernNah
-                ? `1. Messen: wᵀx = ${fmtDe(skalar, 2)} – klein, aber nicht null. 2. Auf v ablegen: Ax = (${fmtDe(Ax[0], 2)}; ${fmtDe(Ax[1], 2)})ᵀ ist schon sehr kurz, verschwindet aber erst genau auf der grünen Kerngeraden.`
-                : `1. Messen: wᵀx = ${fmtDe(skalar, 2)}. 2. Auf v ablegen: Ax = ${fmtDe(skalar, 2)} · v = (${fmtDe(Ax[0], 2)}; ${fmtDe(Ax[1], 2)})ᵀ. Das Ergebnis liegt auf der blauen Bildgeraden span(v).`}
+                ? `1. Messen: wᵀx = ${fmtDe(skalar, 2)} – klein, aber nicht null. 2. Auf v ablegen: Mx = (${fmtDe(Ax[0], 2)}; ${fmtDe(Ax[1], 2)})ᵀ ist schon sehr kurz, verschwindet aber erst genau auf der grünen Kerngeraden.`
+                : `1. Messen: wᵀx = ${fmtDe(skalar, 2)}. 2. Auf v ablegen: Mx = ${fmtDe(skalar, 2)} · v = (${fmtDe(Ax[0], 2)}; ${fmtDe(Ax[1], 2)})ᵀ. Das Ergebnis liegt auf der blauen Bildgeraden span(v).`}
       </Verdikt>
 
       <details className="mx-auto max-w-xl rounded-md border border-slate-200 p-3 dark:border-slate-700">
