@@ -187,14 +187,14 @@ starten und auf die angefangenen Berichte und `git diff 5f4ff9f -- <datei>` verw
   Browser (vite preview, alle 13 Kapitel durchgescrollt, 1300 und 390 px): keine Seiten-/Konsolenfehler,
   kein horizontaler Überlauf.
 - Haupttext ohne Bildunterschriften (`zaehlen.mjs <kap> --ohne-abb`, Regel 8) gegen `5f4ff9f`: 01 +0,4 %,
-  02 +1,9 %, 03 +1,8 %, 04 +0,2 %, 05 +1,8 %, 06 +1,7 %, 07 +1,2 %, 08 −0,9 %, 09 +1,5 %, 10 +1,2 %,
-  11 +1,9 %, 12 +1,9 %, 13 +0,1 %; zusammen 148 118 → 149 813 (+1,1 %). Ziel ≤ +2 % je Kapitel erreicht.
+  02 +1,9 %, 03 +1,8 %, 04 +0,2 %, 05 +2,0 %, 06 +1,7 %, 07 +1,2 %, 08 −0,9 %, 09 +1,5 %, 10 +1,2 %,
+  11 +1,9 %, 12 +1,9 %, 13 +0,1 %; zusammen 148 118 → 149 824 (+1,1 %). Ziel ≤ +2 % je Kapitel erreicht.
 - Offen für den Dozenten: Selbsttestfragen 10.3/10.6 fragen nach der g∘f-Umstellung fast dasselbe
   (`D-entscheidungen-10.md`); ν sieht in der Widget-Schrift wie v aus (`D-entscheidungen-11-13.md`).
 - PR #10: Beschreibung aktualisiert, aus dem Entwurfsstatus genommen (16.12. spät).
 - Fable-Review fertig (`FABLE-REVIEW.md`, 17.12.): kein Fachfehler von Gewicht, kein Bruch; Befunde 1 (Pop-up
   diagonalisierbar: „reelle" Eigenwerte) und 3 (Kommentar S123Armijo) behoben; Befund 2 (Rahmensatz zum
-  LU-Stepper mit Pivotierung) wartet auf den Dozenten.
+  LU-Stepper mit Pivotierung) nach OK des Dozenten ergänzt (S53, längenneutral bis auf +11 Wörter, Kap. 05 +2,0 %).
   Danach: Befunde dem Dozenten vorlegen; Korrekturen erst nach seinem OK.
 
 ## Phase E (neu, Wunsch des Dozenten vom 15.12.): Randabbildungen im ganzen Skript

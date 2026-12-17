@@ -325,9 +325,10 @@ Welche Einträge speichert die LU-Zerlegung zusätzlich zur Arbeitsmatrix?
 
 <LUZerlegungStepper />
 
-Zu jeder neuen Null der Arbeitsmatrix erscheint an derselben Position in
-$\bL$ der Multiplikator, der sie erzeugt hat. Was von der Arbeitsmatrix
-übrig bleibt, ist $\bU$.
+Das Widget tauscht zuerst Zeilen (Pivotierung, unten), daher weichen $\bL$ und
+$\bU$ vom Beispiel ab; ohne Häkchen rechnet es wie dort.
+Zu jeder neuen Null erscheint an derselben Stelle in $\bL$ ihr Multiplikator;
+der Rest ist $\bU$.
 :::
 
 ### Pivotierung
