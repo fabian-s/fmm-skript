@@ -39,7 +39,7 @@ import { num, ref } from "../../numbers.generated";
  * 2026-08-29): A₁ = I, A₂ = Vertauschung und A₃ = diag(√2, 0)
  * haben alle ‖A‖_F = 1,414214 = √2; ihre Summennormen sind 2, 2 und 1,414214,
  * ihre Maximumsnormen 1, 1 und 1,414214. Die Beispielmatrix (1 −2; 3 4) hat
- * ‖·‖_F = 5,477226 = √30, ‖·‖_S = 10, ‖·‖_M = 4.
+ * ‖·‖_F = 5,477226 = √30, ‖·‖_Σ = 10, ‖·‖_M = 4.
  */
 
 /** Singulärwerte σ₁ ≥ σ₂ ≥ 0 einer 2×2-Matrix über die Eigenwerte von AᵀA. */
@@ -142,7 +142,7 @@ export function S32VecNormWidget() {
         <M>{`\\quimpl \\vec(\\bA) = (${vecList})^\\top`}</M>
       </div>
       <MD>{`\\cblue{\\left\\| \\bA \\right\\|_F} = \\left\\| \\vec(\\bA) \\right\\|_2 = \\sqrt{${sqTerms}} = \\cblue{${de(frob)}}`}</MD>
-      <MD>{`\\corange{\\left\\| \\bA \\right\\|_S} = \\left\\| \\vec(\\bA) \\right\\|_1 = ${absTerms} = \\corange{${de(sum)}}`}</MD>
+      <MD>{`\\corange{\\left\\| \\bA \\right\\|_\\Sigma} = \\left\\| \\vec(\\bA) \\right\\|_1 = ${absTerms} = \\corange{${de(sum)}}`}</MD>
       <MD>{`\\cpurp{\\left\\| \\bA \\right\\|_M} = \\left\\| \\vec(\\bA) \\right\\|_\\infty = \\max\\left\\{ ${absList} \\right\\} = \\cpurp{${de(max)}}`}</MD>
       <p className={`text-xs ${W_MUTED}`}>
         <span style={{ color: BLAU }}>blau</span> Frobenius-Norm,{" "}

@@ -330,7 +330,7 @@ export function S34SchattenWidget() {
             <hr style={{ borderColor: "var(--w-border)" }} />
             {zeile(
               <>
-                <M>{"\\left\\| \\bQ_\\theta\\bA \\right\\|_S"}</M> (Summennorm)
+                <M>{"\\left\\| \\bQ_\\theta\\bA \\right\\|_\\Sigma"}</M> (Summennorm)
               </>,
               fmtDe(summennorm(B), 3),
             )}

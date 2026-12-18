@@ -157,7 +157,7 @@ Vektornormen:
 - *Summennorm* (aus der $1$-Norm):
 
   $$
-  \corange{\left\| \bA \right\|_S} = \left\| \vec(\bA) \right\|_1 = \sum_{i,j} \left| a_{ij} \right|
+  \corange{\left\| \bA \right\|_\Sigma} = \left\| \vec(\bA) \right\|_1 = \sum_{i,j} \left| a_{ij} \right|
   $$
 
 - *Maximumsnorm* (aus der $\infty$-Norm):
@@ -168,7 +168,7 @@ Vektornormen:
 
 Für $\bA = \bigl(\begin{smallmatrix} 1 & -2 \\ 3 & 4 \end{smallmatrix}\bigr)$:
 $\cblue{\left\|\bA\right\|_F} = \sqrt{30}$,
-$\corange{\left\|\bA\right\|_S} = 1 + 2 + 3 + 4 = 10$,
+$\corange{\left\|\bA\right\|_\Sigma} = 1 + 2 + 3 + 4 = 10$,
 $\cpurp{\left\|\bA\right\|_M} = 4$.
 :::
 
@@ -247,7 +247,7 @@ Für die Identitätsmatrix $\bI_n \in \R^{n \times n}$ liefern die drei
 Vektorisierungsnormen
 
 $$
-\cblue{\left\| \bI_n \right\|_F} = \sqrt{\underbrace{1 + \cdots + 1}_{n}} = \cblue{\sqrt{n}}, \qquad \corange{\left\| \bI_n \right\|_S} = \corange{n}, \qquad \cpurp{\left\| \bI_n \right\|_M} = \cpurp{1}.
+\cblue{\left\| \bI_n \right\|_F} = \sqrt{\underbrace{1 + \cdots + 1}_{n}} = \cblue{\sqrt{n}}, \qquad \corange{\left\| \bI_n \right\|_\Sigma} = \corange{n}, \qquad \cpurp{\left\| \bI_n \right\|_M} = \cpurp{1}.
 $$
 
 Die Abbildung $\bx \mapsto \bI_n\bx = \bx$ ändert überhaupt nichts,
