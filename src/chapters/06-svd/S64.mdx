@@ -19,8 +19,8 @@ gilt:
 
 :::satz[#spektralnorm-und-groesster-singulaerwert (Spektralnorm und größter Singulärwert)]
 Sei $\bA \in \R^{m \times n}$ mit Singulärwerten
-$\corange{\sigma_1} \geq \corange{\sigma_2} \geq \cdots \geq \corange{\sigma_n} \geq 0$.
-Dann gilt
+$\corange{\sigma_1} \geq \corange{\sigma_2} \geq \cdots \geq \corange{\sigma_n} \geq 0$
+(für $m < n$ ergänzt um $\sigma_i := 0$, $i > m$). Dann gilt
 
 $$ {#eq-spektralnorm-und-groesster-singulaerwert}
 \left\| \bA \right\|_2 = \corange{\sigma_1} = \corange{\sigma_{\max}}(\bA) .
@@ -508,12 +508,14 @@ Für $\bA \in \R^{m \times n}$ gilt in der
 :k[Landau-Notation]{#big-o-notation}
 (@sec:algos/landau):
 
-- *SVD:* $O(\min(m^2 n,\, m n^2))$; für $m \gg n$ sind das rund $4 m n^2$
-  Operationen.
+- *SVD:* $O(\min(m^2 n,\, m n^2))$; für $m \gg n$ (mit vorgeschalteter
+  QR-Zerlegung) grob $2 m n^2$ Operationen für die Singulärwerte allein und
+  rund $6 m n^2$, wenn auch die Singulärvektoren $\bU_n$ und $\bV$ gebraucht werden.
 - *Normalengleichungen:* $O(m n^2 + n^3)$; für $m \gg n$ dominiert der Aufbau von
   $\bA^\top\bA$ mit rund $m n^2$ Operationen.
 
-Für $m \gg n$ ist die SVD also grob viermal so teuer. Das ist der übliche
+Für $m \gg n$ ist die SVD also grob doppelt (nur Singulärwerte) bis sechsmal
+so teuer (mit Singulärvektoren). Das ist der übliche
 Kompromiss: Geschwindigkeit gegen Stabilität. Bei schlecht konditionierten
 Daten lohnt sich der Faktor.
 :::

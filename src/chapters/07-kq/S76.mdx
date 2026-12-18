@@ -13,7 +13,9 @@ Normalengleichungen mit :k[Cholesky-Zerlegung]{#cholesky-factorization}
 Ist $\bA$ rangdefizient, so ist $\bA^\top\bA$ singulär, die Cholesky-Zerlegung bricht
 ab, und auch $\bR$ in der QR-Zerlegung ist singulär. Hier hilft die
 :k[Singulärwertzerlegung]{#singular-value-decomposition .hilfreich} (SVD) aus @kap:svd; sie
-liefert das dritte und robusteste Lösungsverfahren.
+liefert das dritte Lösungsverfahren. Es ist ebenso rückwärts stabil wie QR,
+kommt zusätzlich mit rangdefizientem $\bA$ zurecht und zeigt an den
+Singulärwerten, ob $\bA$ fast rangdefizient ist.
 
 <h3 id="sec-7.6-svd-loesung">Die SVD-Lösung über die Pseudoinverse</h3>
 
@@ -201,7 +203,7 @@ Warum dann nicht immer die SVD? Weil sie am teuersten ist.
 :::
 
 :::interaktiv[Wie teuer ist Stabilität?]
-<p className="mb-2 text-sm">Um welchen Faktor ist QR teurer als die Normalengleichungen, und hängt dieser Faktor von der Problemgröße ab? Die SVD-Konstante hängt vom Algorithmus ab (typisch 4–12, iterative Verfahren, vgl. @kap:svd).</p>
+<p className="mb-2 text-sm">Um welchen Faktor ist QR teurer als die Normalengleichungen, und hängt dieser Faktor von der Problemgröße ab? Die SVD-Konstante hängt vom Algorithmus ab: Mit Singulärvektoren und $m \gg n$ ist $c \approx 3$ (die rund $6mn^2$ Flops aus @kap:svd sind etwa $3mn^2$ Multiplikationen), andere Verfahren liegen höher.</p>
 
 <CostWidget />
 
@@ -283,8 +285,10 @@ Die Bausteine des Kapitels:
   $O(mn^2)$. Stabil, quadriert die Kondition nicht und ist die Standardwahl.
 - **SVD und Pseudoinverse** (dieser Abschnitt):
   $\wh{\bx} = \bA\pinv\bb$; $O(mn^2)$ mit großen
-  Konstanten. Am stabilsten, funktioniert auch für rangdefiziente $\bA$ und
-  liefert dann die Minimal-Norm-Lösung.
+  Konstanten. Stabil wie QR; der Vorteil: Sie funktioniert auch für
+  rangdefiziente $\bA$ und liefert dann die Minimal-Norm-Lösung, und an den
+  Singulärwerten sehen wir, ob $\bA$ fast rangdefizient ist. Winzige
+  Singulärwerte schneiden wir dann ab.
 
 :::interaktiv[Welche Methode wählen wir wann?]
 <p className="mb-2 text-sm">Form von $\bA$, Kondition und Anspruch lassen sich hier frei kombinieren. Welche der drei Einstellungen ändert die Empfehlung am häufigsten?</p>
@@ -309,7 +313,7 @@ $n$ kürzt sich heraus: Der Faktor hängt nur vom Seitenverhältnis $m/n$ ab.
 :::
 
 :::frage{falsch}
-Weil die SVD am stabilsten ist, sollte man KQ-Probleme grundsätzlich über die
+Weil die SVD auch rangdefiziente Probleme löst, sollte man KQ-Probleme grundsätzlich über die
 Pseudoinverse lösen.
 
 Die SVD kostet ein Vielfaches von QR (das Aufwands-Widget zeigt Faktoren von etwa 7
