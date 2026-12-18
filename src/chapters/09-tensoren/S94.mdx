@@ -496,8 +496,8 @@ $\bB_y \kron \bB_x$. In R, mit je sechs B-Splines auf $50$ Punkten je Achse:
 ```r
 library(splines)
 x <- seq(0, 1, length.out = 50)
-Bx <- bs(x, df = 6)  # B-Spline-Basis
-By <- bs(x, df = 6)
+Bx <- bs(x, df = 6, intercept = TRUE)  # vollständige B-Spline-Basis
+By <- bs(x, df = 6, intercept = TRUE)
 B <- kronecker(By, Bx)
 dim(B)  # 2500 Gitterpunkte, 6*6 Koeffizienten
 #> [1] 2500   36

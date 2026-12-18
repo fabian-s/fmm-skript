@@ -255,8 +255,8 @@ $\bB \in \R^{32 \times 224 \times 224 \times 3}$ ist ein Tensor der Stufe $4$
 mit rund $4{,}8 \cdot 10^6$ Zahlen; bei einem Video zählt dieselbe vierte
 Indexposition die Einzelbilder. Eine Faltungsschicht (convolutional layer) bildet
 Tensoren auf Tensoren ab, etwa
-$c\colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 64}$,
-mit $64$ Merkmalskanälen (*Feature-Maps*) statt der drei Farbkanäle.
+$c\colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 256}$,
+mit $256$ Merkmalskanälen (*Feature-Maps*) statt der drei Farbkanäle.
 
 :::interaktiv[Farbbild als Kanäle]
 Wie setzen sich die drei Zahlen eines Pixels zu seiner sichtbaren Farbe zusammen?
@@ -318,24 +318,24 @@ Eine Faltungsschicht (convolutional layer) eines CNN bildet Tensoren auf Tensore
 ab, etwa
 
 $$
-c \colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 64} .
+c \colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 256} .
 $$
 
 Sie senkt die räumliche Auflösung von $224 \times 224$ auf $56 \times 56$ und
-erhöht dabei die Zahl der Kanäle von $3$ auf $64$. Diese Kanäle stehen jetzt
-nicht mehr für Farben, sondern für Merkmale (features): Jede der $64$ Ebenen hält
+erhöht dabei die Zahl der Kanäle von $3$ auf $256$. Diese Kanäle stehen jetzt
+nicht mehr für Farben, sondern für Merkmale (features): Jede der $256$ Ebenen hält
 für jede Position fest, wie stark ein bestimmtes lokales Muster dort anspricht,
 und heißt deshalb *Feature-Map*.
 
 Kleiner wird der Tensor dabei nicht:
 
 $$
-32 \cdot 56 \cdot 56 \cdot 64 = 6\,422\,528 \approx 6{,}4 \cdot 10^{6} ,
+32 \cdot 56 \cdot 56 \cdot 256 = 25\,690\,112 \approx 2{,}6 \cdot 10^{7} ,
 $$
 
-also mehr als die $4\,816\,896$ Einträge des Eingangs. Die Auflösung fällt zwar
-um den Faktor $16$, die Kanalzahl wächst aber um den Faktor $64/3$, und
-$\tfrac{64}{3 \cdot 16} = \tfrac{4}{3}$. Das Bild unten zeigt Feature-Maps aus
+also gut fünfmal so viel wie die $4\,816\,896$ Einträge des Eingangs. Die Auflösung fällt zwar
+um den Faktor $16$, die Kanalzahl wächst aber um den Faktor $256/3$, und
+$\tfrac{256}{3 \cdot 16} = \tfrac{16}{3}$. Das Bild unten zeigt Feature-Maps aus
 Block 3 des VGG16-Modells: Jede einzelne sieht aus wie ein grobes
 Graustufenbild, hell an den Stellen, an denen das jeweilige Muster kräftig
 anspricht.
@@ -379,14 +379,14 @@ Bibliothek zu Bibliothek verschieden.
 
 :::frage{falsch}
 Weil die Faltungsschicht
-$c \colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 64}$
+$c \colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 256}$
 die Auflösung von $224 \times 224$ auf $56 \times 56$ senkt, hat ihr Ausgang
 weniger Einträge als ihr Eingang.
 
 Nachgezählt: $32 \cdot 224 \cdot 224 \cdot 3 = 4\,816\,896$ gegen
-$32 \cdot 56 \cdot 56 \cdot 64 = 6\,422\,528$. Die Auflösung fällt um den Faktor
-$16$, die Kanalzahl wächst um den Faktor $64/3$, zusammen wächst die Zahl der
-Einträge um den Faktor $4/3$ (@beispiel:feature-maps-eine-abbildung-von-tensoren).
+$32 \cdot 56 \cdot 56 \cdot 256 = 25\,690\,112$. Die Auflösung fällt um den Faktor
+$16$, die Kanalzahl wächst um den Faktor $256/3$, zusammen wächst die Zahl der
+Einträge um den Faktor $16/3$ (@beispiel:feature-maps-eine-abbildung-von-tensoren).
 :::
 
 ::::
