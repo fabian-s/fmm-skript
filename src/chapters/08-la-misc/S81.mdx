@@ -649,7 +649,8 @@ liefen alle $n$ Spalten gegen dieselbe Richtung $\cgreen{\bv_1}$, und die
 
 Daran sehen wir, warum $\cblue{\bA^{(k)}}$ dreieckig wird. Die erste Spalte
 $\bq_1$ von $\bQ_k$ ist das normierte $\bA^k\be_1$ und läuft wie in der
-Potenzmethode gegen $\pm\cgreen{\bv_1}$. Die erste Spalte von
+Potenzmethode gegen $\pm\cgreen{\bv_1}$, sofern $\be_1$ einen Anteil in
+Richtung $\cgreen{\bv_1}$ hat. Die erste Spalte von
 $\cblue{\bA^{(k)}} = \bQ_k^\top\bA\bQ_k$ ist deshalb
 
 $$
@@ -674,9 +675,14 @@ $$
 |\lambda_1| > |\lambda_2| > \cdots > |\lambda_n| > 0 ,
 $$
 
-so konvergiert $\cblue{\bA^{(k)}}$ gegen eine obere Dreiecksmatrix mit den
-Eigenwerten auf der Diagonalen. Das ist die *Schur-Zerlegung* von $\bA$. Die
-Einträge unterhalb der Diagonalen fallen dabei :k[linear]{#rate-of-convergence}, der Eintrag an der
+so wird $\cblue{\bA^{(k)}}$ zur oberen Dreiecksmatrix: Die Einträge unterhalb
+der Diagonalen gehen gegen $0$, die Diagonale konvergiert gegen die Eigenwerte.
+Das ist die *Schur-Zerlegung* von $\bA$. Die Einträge oberhalb der Diagonalen
+konvergieren dagegen nur bis auf das Vorzeichen: Für
+$\bA = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & -1 \end{smallmatrix}\bigr)$ ist
+$\bQ^{(k)} = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$
+in jedem Schritt, und der Eintrag oben rechts springt zwischen $-1$ und $1$.
+Die Einträge unterhalb der Diagonalen fallen :k[linear]{#rate-of-convergence}, der Eintrag an der
 Stelle $(i, j)$ mit $i > j$ wie $\corange{|\lambda_i/\lambda_j|}^k$; die
 langsamste dieser Raten gehört zum engsten Paar benachbarter Eigenwerte.
 
