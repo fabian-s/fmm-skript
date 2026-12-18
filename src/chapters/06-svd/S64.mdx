@@ -514,7 +514,8 @@ Für $\bA \in \R^{m \times n}$ gilt in der
 - *Normalengleichungen:* $O(m n^2 + n^3)$; für $m \gg n$ dominiert der Aufbau von
   $\bA^\top\bA$ mit rund $m n^2$ Operationen.
 
-Für $m \gg n$ ist die SVD also grob viermal so teuer. Das ist der übliche
+Für $m \gg n$ ist die SVD also grob doppelt (nur Singulärwerte) bis sechsmal
+so teuer (mit Singulärvektoren). Das ist der übliche
 Kompromiss: Geschwindigkeit gegen Stabilität. Bei schlecht konditionierten
 Daten lohnt sich der Faktor.
 :::

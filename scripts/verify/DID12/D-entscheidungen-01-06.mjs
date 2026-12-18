@@ -1,7 +1,9 @@
 // Didaktik-Durchgang 2026-12-15, Phase D: Entscheidungen des Dozenten vom 16.12.
 // (ZUSAMMENFASSUNG §6) in den Kapiteln 01–06. Prüft die neuen Zahlen und die
 // Stellen im Text.
-//   Nr. 1 c:  Matrixmultiplikation zurück auf ω < 2,3714 (S11-Tabelle und Satz, S51)
+//   Nr. 1 c:  Matrixmultiplikation zurück auf ω < 2,3714 (S11-Tabelle und Satz, S51).
+//             Nachtrag 18.12.: Die Tabelle bleibt bei 2,3714; die unbegutachteten
+//             2,25-Preprints (Herbst 2026) stehen als Hinweis darunter bzw. in S51.
 //   Nr. 13 a: „rund n³ statt n³/3 … wenn wir die Nullen in den e_j ausnutzen" (S52)
 //   Nr. 16 a: SGD-Beispiel S43 in einer Vertiefung, Label unverändert
 //   Nr. 47 a: Kehrwert-Beispiel S42 mit x = 0,01 und Messfehler ±0,01
@@ -34,10 +36,12 @@ assert.ok(faktor > 250 && faktor < 400, `Faktor ${faktor} ist nicht „300"`);
 const s11 = lies("src/chapters/01-intro/S11.mdx");
 steht(s11, "| Asymptotisch schnellere Verfahren | $\\approx 1{,}3 \\cdot 10^7$ | $O(n^{2{,}3714})$ |", "S11-Tabelle");
 steht(s11, "etwa $3 \\cdot 10^{9}$ der schnellsten Verfahren gegenüber, ohne Konstanten gerechnet ein Faktor 300.", "S11-Satz");
-fehlt(s11, "2{,}25", "S11");
+steht(s11, "Die Tabelle nennt den begutachteten Stand. Noch nicht begutachtete Preprints", "S11-Preprint-Hinweis");
+fehlt(s11, "| $O(n^{2{,}25", "S11-Tabelle (2,25 gehört nicht in die Tabelle)");
 const s51 = lies("src/chapters/05-lgs/S51.mdx");
 steht(s51, "$O(n^{2{,}3714})$ (Alman et al., 2024)", "S51");
-fehlt(s51, "2{,}25", "S51");
+steht(s51, "Noch nicht begutachtete\nPreprints (OpenAI, Oktober 2026; darauf aufbauend u. a. Pass, arXiv 2610.28627)", "S51-Preprints");
+fehlt(s51, "unabhängigen Beweisen", "S51");
 
 // --- Nr. 13 a: Inverse über n Systeme, Multiplikationen gezählt --------------
 // LU: Σ_k (n−k)(n−k+1) ≈ n³/3. Vorwärtseinsetzen für e_j beginnt erst in Zeile j

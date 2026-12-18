@@ -252,9 +252,10 @@ Pixeln zu einem Tensor der Stufe $3$, $\bI \in \R^{224 \times 224 \times 3}$, mi
 $224 \cdot 224 \cdot 3 = 150\,528$ Zahlen. Neuronale Netze verarbeiten Bilder
 stapelweise, etwa $32$ auf einmal. Der Stapel
 $\bB \in \R^{32 \times 224 \times 224 \times 3}$ ist ein Tensor der Stufe $4$
-mit rund $4{,}8 \cdot 10^6$ Zahlen; bei einem Video zählt dieselbe vierte
-Indexposition die Einzelbilder. Eine Faltungsschicht (convolutional layer) bildet
-Tensoren auf Tensoren ab, etwa
+mit rund $4{,}8 \cdot 10^6$ Zahlen; bei einem Video zählt dieselbe erste
+Indexposition die Einzelbilder. Faltungsschichten (convolutional layers) bilden
+Tensoren auf Tensoren ab. Mehrere davon, mit Pooling-Schritten dazwischen, führen
+etwa in VGG16 zu
 $c\colon \R^{32 \times 224 \times 224 \times 3} \to \R^{32 \times 56 \times 56 \times 256}$,
 mit $256$ Merkmalskanälen (*Feature-Maps*) statt der drei Farbkanäle.
 

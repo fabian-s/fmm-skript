@@ -98,7 +98,7 @@ const expDe = (v: number, d = 1) => v.toExponential(d).replace(".", ",").replace
 export function CostWidget() {
   const [n, setN] = useState(50);
   const [verh, setVerh] = useState(10); // Seitenverhältnis m/n
-  const [c, setC] = useState(6); // SVD-Proportionalitätskonstante
+  const [c, setC] = useState(3); // SVD-Proportionalitätskonstante (≈ 3 Mult. ≙ 6mn² Flops aus S64)
   const m = Math.round(verh * n);
   const ne = (m * n * n) / 2 + n ** 3 / 6;
   const qr = m * n * n - n ** 3 / 3;
@@ -114,7 +114,7 @@ export function CostWidget() {
       </Aufgabe>
       <Slider label="n (Spalten)" value={n} onChange={setN} min={5} max={200} step={5} fmt={(v) => fmtDe(v, 0)} />
       <Slider label="m / n" value={verh} onChange={setVerh} min={1} max={20} step={0.5} fmt={(v) => fmtDe(v, 1)} />
-      <Slider label="SVD-Konstante c" value={c} onChange={setC} min={4} max={12} step={1} accent={COL.svd} fmt={(v) => fmtDe(v, 0)} />
+      <Slider label="SVD-Konstante c" value={c} onChange={setC} min={2} max={12} step={1} accent={COL.svd} fmt={(v) => fmtDe(v, 0)} />
       <p className="my-2 text-xs text-slate-600 dark:text-slate-400">
         Aktuelle Problemgröße: <M>{"m = "}</M>
         <span className="font-mono">{m}</span>, <M>{"n = "}</M>
@@ -384,15 +384,17 @@ export function MethodChooser() {
       </>
     );
   } else if (cond === "borderline") {
-    pick = critical ? "SVD" : "QR (Householder)";
-    color = critical ? COL.svd : COL.qr;
+    pick = critical ? "QR (SVD zur Diagnose)" : "QR (Householder)";
+    color = COL.qr;
     why = (
       <>
         Mit <M>{"\\kappa_2(\\bA)"}</M> nahe <M>{"1/\\sqrt{\\eps}"}</M> sind die Normalengleichungen
         raus: ihr <M>{"\\kappa^2"}</M>-Fehler frisst praktisch alle Stellen, und der
         Cholesky-Schritt bricht voraussichtlich ab. QR arbeitet zuverlässig bis{" "}
         <M>{"\\kappa_2(\\bA) \\approx 1/\\eps"}</M>
-        {critical ? ". Wenn wirklich viel auf dem Spiel steht, lohnt der SVD-Aufpreis." : "."}
+        {critical
+          ? ". Genauer rechnet die SVD hier nicht; wenn viel auf dem Spiel steht, lohnt sie sich aber als Diagnose: Ihre Singulärwerte zeigen, ob das Problem schon fast rangdefizient ist."
+          : "."}
       </>
     );
   } else if (shape === "tall") {

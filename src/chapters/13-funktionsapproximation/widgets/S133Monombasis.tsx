@@ -472,7 +472,7 @@ export function VandermondeKondition() {
     n < 3
       ? `Mit ${n} Stellen ist die Basismatrix winzig, und alle drei Systeme sind unbedenklich.`
       : verlorene >= 15.5
-        ? `${name}: Bei ${n} Stellen frisst die Konditionszahl rechnerisch alle rund 16 Stellen, die doppelte Genauigkeit hergibt. Das gelöste System hat mit dem gemeinten nichts mehr zu tun.`
+        ? `${name}: Bei ${n} Stellen frisst die Konditionszahl rechnerisch alle rund 16 Stellen, die doppelte Genauigkeit hergibt. Den berechneten Koeffizienten ist nicht mehr zu trauen, auch wenn die Kurve an den Stützstellen noch passen kann.`
         : verlorene >= 6
           ? `${name}: Von den rund 16 sicheren Dezimalstellen sind bei ${n} Stellen etwa ${fmt(verlorene, 1)} in Gefahr, es bleiben ungefähr ${fmt(16 - verlorene, 1)} übrig. Das ist keine Kleinigkeit mehr.`
           : `${name}: Bei ${n} Stellen sind rund ${fmt(verlorene, 1)} der etwa 16 sicheren Dezimalstellen in Gefahr, das ist noch harmlos.`;
